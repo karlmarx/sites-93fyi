@@ -45,6 +45,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .viewer{position:relative;background:#0b0705;border:1px solid var(--line);border-radius:var(--r);height:min(68vh,760px);min-height:320px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 @media(max-width:600px){.viewer{height:58vh}}
 .viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.empty[hidden],.pill:empty{display:none}
 .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .empty strong{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--ink);margin-bottom:6px}
 .hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
@@ -136,7 +137,7 @@ footer{padding:4px max(3vw,14px) 28px;color:var(--muted);font-size:13.5px;max-wi
     <div class="card">
       <h2><span class="n">2</span><span id="ptTitle">Fit the seat grid</span></h2>
       <div id="pGrid">
-        <p class="hint">Line the grid up with the train on every photo, base included. Horizontal lines sit at the top of each row's heads; the last one at their laps.</p>
+        <p class="hint">Line the grid up with the seats on every photo, base included. The top line sits just above the riders' heads; the bottom line at their laps (Mummy) or feet (Forbidden Journey).</p>
         <div class="seg" role="group" aria-label="Grid handles" style="margin:8px 0">
           <button data-gm="corners" aria-pressed="true">Corners</button>
           <button data-gm="points" aria-pressed="false">Every point</button>
