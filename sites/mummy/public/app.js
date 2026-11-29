@@ -22,8 +22,10 @@
   let hover = null, liveStroke = null;
 
   function newProject() {
-    return { app: APP, version: 2, template: { ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols }, base: 0, feather: 6, grow: 0.06, protectFrame: true, photos: [], fill: {} };
+    return { app: APP, version: 2, template: { ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols, frame: frameOf(tpl.id) }, base: 0, feather: 6, grow: 0.06, protectFrame: true, photos: [], fill: {} };
   }
+  function frameOf(id) { const p = C.PRESETS[id]; return p && p.frame ? JSON.parse(JSON.stringify(p.frame)) : []; }
+  function validFrame(f) { return Array.isArray(f) && f.length <= 20 && f.every(poly => Array.isArray(poly) && poly.length >= 3 && poly.length <= 64 && poly.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && v >= -0.5 && v <= 1.5))); }
   function loadTemplate(id) {
     try {
       const t = JSON.parse(localStorage.getItem(LS_TPL + id) || 'null');
@@ -362,7 +364,7 @@
     if (comparing) return;
     if (S.coords === 'sel') {
       const lat = P.photos[sel].lattice; if (!lat) return;
-      if (tool === 'grid') drawGrid(lat, true);
+      if (tool === 'grid') { drawFrame(S.w, S.h); drawGrid(lat, true); }
       if (tool === 'people') { drawMarks(lat); drawGrid(lat, false); }
       return;
     }
@@ -377,6 +379,12 @@
       if (liveStroke) { ctx.save(); path(liveStroke.pts); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = liveStroke.size * view.s; ctx.strokeStyle = liveStroke.mode === 'add' ? 'rgba(255,106,31,.45)' : 'rgba(159,211,255,.45)'; ctx.stroke(); ctx.restore(); }
       if (hover) { const [x, y] = toScr(hover[0], hover[1]); ctx.beginPath(); ctx.arc(x, y, brushSize / 2 * view.s, 0, 7); ctx.strokeStyle = brushMode === 'add' ? '#ff6a1f' : '#9fd3ff'; ctx.lineWidth = 2; ctx.stroke(); }
     }
+  }
+  function drawFrame(w, h) {
+    if (P.protectFrame === false || !validFrame(P.template.frame)) return;
+    ctx.save(); ctx.fillStyle = 'rgba(232,179,75,.13)'; ctx.strokeStyle = 'rgba(232,179,75,.55)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+    for (const poly of P.template.frame) { path(poly.map(([x, y]) => [x * w, y * h])); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
   }
   function quadOf(lat, id, g) { const [r, c] = C.parseId(id); return C.seatQuad(lat, cols(), r, c, g); }
   function placed(id, f) { return C.placedQuad(P.photos[P.base].lattice, cols(), { to: C.parseId(id), dx: +f.dx || 0, dy: +f.dy || 0, k: +f.k || 1 }, P.grow); }
@@ -551,7 +559,7 @@
     ride = id; try { localStorage.setItem(LS_RIDE, id); } catch (e) { /* fine */ }
     tpl = loadTemplate(id);
     if (P.photos.length) snapshot();
-    P.template = { ride: id, name: tpl.name, rows: tpl.rows, cols: tpl.cols };
+    P.template = { ride: id, name: tpl.name, rows: tpl.rows, cols: tpl.cols, frame: frameOf(id) };
     for (const p of P.photos) { p.lattice = templateLattice(p.w, p.h); p.marks = p.marks.filter(inRange); }
     for (const k of Object.keys(P.fill)) if (!inRange(k) || !inRange(P.fill[k].from)) delete P.fill[k];
     seat = null; syncControls(); changed(); toast(`Seat grid set for ${tpl.short || tpl.name}`);
@@ -643,7 +651,7 @@
     const R = q.template.rows | 0, Cc = q.template.cols | 0;
     if (!(R > 0 && Cc > 0 && R <= 8 && Cc <= 8)) throw new Error('bad template');
     const rideId = C.PRESETS[q.template.ride] ? q.template.ride : 'custom';
-    P = { app: APP, version: 2, template: { ride: rideId, name: String(q.template.name || '').slice(0, 120), rows: R, cols: Cc }, base: q.base | 0, feather: Math.min(30, Math.max(0, +q.feather || 0)), grow: Math.min(0.3, Math.max(0, +q.grow || 0)), protectFrame: q.protectFrame !== false, photos: [], fill: {} };
+    P = { app: APP, version: 2, template: { ride: rideId, name: String(q.template.name || '').slice(0, 120), rows: R, cols: Cc, frame: validFrame(q.template.frame) ? q.template.frame : frameOf(rideId) }, base: q.base | 0, feather: Math.min(30, Math.max(0, +q.feather || 0)), grow: Math.min(0.3, Math.max(0, +q.grow || 0)), protectFrame: q.protectFrame !== false, photos: [], fill: {} };
     imgs = []; undoStack = []; result = null; resultKey = ''; seat = null;
     for (let i = 0; i < q.photos.length; i++) {
       const s = q.photos[i] || {};
@@ -676,7 +684,7 @@
     if (R === rows() && Cc === cols()) return;
     snapshot();
     const oR = rows(), oC = cols();
-    P.template = { ride: 'custom', name: 'Custom', rows: R, cols: Cc };
+    P.template = { ride: 'custom', name: 'Custom', rows: R, cols: Cc, frame: P.template.frame || [] };
     for (const p of P.photos) { if (p.lattice) p.lattice = gridFromCorners(corners(p.lattice, oR, oC), R, Cc); p.marks = p.marks.filter(inRange); }
     for (const k of Object.keys(P.fill)) if (!inRange(k) || !inRange(P.fill[k].from)) delete P.fill[k];
     seat = null; syncControls(); changed();
@@ -691,8 +699,8 @@
   };
   $('tplExport').onclick = () => {
     const p = P.photos[sel];
-    const t = p ? { app: APP + '-template', ride: P.template.ride, name: P.template.name, rows: rows(), cols: cols(), lattice: C.latticeToNorm(p.lattice, p.w, p.h) }
-      : { app: APP + '-template', ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols, lattice: tpl.lattice };
+    const t = p ? { app: APP + '-template', ride: P.template.ride, name: P.template.name, rows: rows(), cols: cols(), lattice: C.latticeToNorm(p.lattice, p.w, p.h), frame: P.template.frame || [] }
+      : { app: APP + '-template', ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols, lattice: tpl.lattice, frame: tpl.frame || [] };
     download(new Blob([JSON.stringify(t, null, 1)], { type: 'application/json' }), 'every-seat-template.json');
   };
   $('tplImport').onchange = async (e) => {
@@ -701,8 +709,8 @@
       const t = JSON.parse(await f.text());
       if (!validTemplate(t)) throw new Error('bad');
       snapshot();
-      tpl = { id: 'custom', name: String(t.name || 'Imported').slice(0, 120), rows: t.rows, cols: t.cols, lattice: t.lattice };
-      P.template = { ride: 'custom', name: tpl.name, rows: t.rows, cols: t.cols };
+      tpl = { id: 'custom', name: String(t.name || 'Imported').slice(0, 120), rows: t.rows, cols: t.cols, lattice: t.lattice, frame: validFrame(t.frame) ? t.frame : [] };
+      P.template = { ride: 'custom', name: tpl.name, rows: t.rows, cols: t.cols, frame: tpl.frame };
       for (const p of P.photos) { p.lattice = templateLattice(p.w, p.h); p.marks = p.marks.filter(inRange); }
       for (const k of Object.keys(P.fill)) if (!inRange(k) || !inRange(P.fill[k].from)) delete P.fill[k];
       seat = null; syncControls(); changed(); toast('Template applied to every photo');
