@@ -28,6 +28,13 @@
         [0.288, 0.405], [0.430, 0.445], [0.560, 0.505], [0.660, 0.560], [0.750, 0.585],
         [0.300, 0.725], [0.450, 0.775], [0.585, 0.830], [0.690, 0.865], [0.778, 0.885],
       ],
+      // Frame art printed over the photo (mummies, logos, the U.C. & Sons panel, date): never
+      // pasted over and never copied from. Normalized polygons; fits both print sizes.
+      frame: [
+        [[0.00, 0.00], [0.19, 0.00], [0.20, 0.20], [0.22, 0.40], [0.22, 0.55], [0.24, 0.70], [0.30, 0.85], [0.32, 1.00], [0.00, 1.00]],
+        [[0.71, 0.00], [1.00, 0.00], [1.00, 1.00], [0.80, 1.00], [0.80, 0.80], [0.76, 0.62], [0.73, 0.45], [0.70, 0.10]],
+        [[0.22, 0.72], [0.45, 0.77], [0.69, 0.87], [0.80, 0.92], [0.80, 1.00], [0.22, 1.00]],
+      ],
     },
     fj: {
       id: 'fj', name: 'Harry Potter and the Forbidden Journey (Islands of Adventure)', short: 'Forbidden Journey',
@@ -35,6 +42,13 @@
       lattice: [
         [0.170, 0.130], [0.365, 0.110], [0.535, 0.085], [0.695, 0.065], [0.880, 0.050],
         [0.220, 0.720], [0.400, 0.700], [0.570, 0.680], [0.750, 0.660], [0.970, 0.640],
+      ],
+      // Frame art: castle, Harry, the logo block, the date line.
+      frame: [
+        [[0.00, 0.00], [0.15, 0.00], [0.16, 0.10], [0.19, 0.14], [0.20, 0.30], [0.18, 0.40], [0.12, 0.43], [0.00, 0.42]],
+        [[0.00, 0.42], [0.05, 0.40], [0.12, 0.42], [0.20, 0.445], [0.30, 0.505], [0.35, 0.555], [0.38, 0.58], [0.43, 0.575], [0.475, 0.575], [0.485, 0.61], [0.475, 0.655], [0.445, 0.69], [0.405, 0.71], [0.41, 0.76], [0.48, 0.82], [0.56, 0.89], [0.60, 0.95], [0.60, 1.00], [0.00, 1.00]],
+        [[0.68, 0.61], [0.96, 0.61], [0.96, 0.96], [0.68, 0.96]],
+        [[0.00, 0.95], [1.00, 0.95], [1.00, 1.00], [0.00, 1.00]],
       ],
     },
   };
@@ -445,43 +459,24 @@
   }
 
   /**
-   * Frame protection. Ride prints of the same size share the same frame art (logos, characters,
-   * date text) at the same pixels. Where every photo of that size agrees, the pixel is frame or
-   * an unchanged background, so pasting there can only copy frame art into the wrong place.
-   * (Measured on real prints: frame pixels differ by 0 to a few levels of JPEG noise, camera
-   * content by 40 or more, except near-black shadows.)
-   * Returns, per photo index, a Float32Array (1 = frame, 0 = free) or null when fewer than two
-   * photos share that size.
+   * Frame protection. Each ride prints the same frame art (characters, logos, date) over the
+   * camera photo. frame is a list of polygons normalized to the print; inside them nothing is
+   * pasted over the base and nothing is copied from a source photo. Edges are softened a little.
+   * Returns, per photo index, a Float32Array (1 = frame, 0 = free), or nulls with no frame.
    */
-  function frameMasks(images) {
-    const out = images.map(() => null), groups = {};
-    images.forEach((I, i) => { if (I) (groups[I.w + 'x' + I.h] = groups[I.w + 'x' + I.h] || []).push(i); });
-    for (const key of Object.keys(groups)) {
-      const g = groups[key]; if (g.length < 2) continue;
-      const { w, h } = images[g[0]], n = w * h;
-      const D = new Float32Array(n), ref = images[g[0]].rgba;
-      for (let k = 1; k < g.length; k++) {
-        const o = images[g[k]].rgba;
-        for (let i = 0, j = 0; i < n; i++, j += 4) {
-          const d = Math.max(Math.abs(o[j] - ref[j]), Math.abs(o[j + 1] - ref[j + 1]), Math.abs(o[j + 2] - ref[j + 2]));
-          if (d > D[i]) D[i] = d;
-        }
+  function frameMasks(images, frame) {
+    const out = images.map(() => null), cache = {};
+    if (!Array.isArray(frame) || !frame.length) return out;
+    images.forEach((I, i) => {
+      if (!I) return;
+      const key = I.w + 'x' + I.h;
+      if (!cache[key]) {
+        let M = new Float32Array(I.w * I.h);
+        for (const poly of frame) fillPoly(M, I.w, I.h, poly.map(([x, y]) => [x * I.w, y * I.h]), 1);
+        cache[key] = boxBlur(M, I.w, I.h, Math.max(2, Math.round(I.w / 600)), 2);
       }
-      // Frame art is pixel-identical between prints (difference 0); camera content almost never is.
-      const B = boxBlur(D, w, h, 1, 2);
-      const M = new Float32Array(n);
-      // Dark camera areas (shadows) can agree within a few levels by chance, so outside the
-      // exact matches only bright pixels count as frame.
-      for (let i = 0, j = 0; i < n; i++, j += 4) {
-        const lum = 0.3 * ref[j] + 0.59 * ref[j + 1] + 0.11 * ref[j + 2];
-        const lim = lum > 45 ? 7 : 2.5;
-        const v = (lim - B[i]) / 1.5; M[i] = v <= 0 ? 0 : v >= 1 ? 1 : v;
-      }
-      // Grow the frame a few pixels so the anti-aliased halo of letters and logos is covered too.
-      const G = boxBlur(M, w, h, 4, 1);
-      for (let i = 0; i < n; i++) { const v = G[i] * 3; M[i] = v >= 1 ? 1 : v; }
-      for (const i of g) out[i] = M;
-    }
+      out[i] = cache[key];
+    });
     return out;
   }
 
@@ -498,7 +493,7 @@
     const grow = project.grow == null ? 0.06 : project.grow;
     const feather = project.feather == null ? 6 : project.feather;
     const { pieces } = planPieces(project);
-    const fm = project.protectFrame === false ? images.map(() => null) : frameMasks(images);
+    const fm = project.protectFrame === false ? images.map(() => null) : frameMasks(images, project.template.frame);
     const fb = fm[bi];
     pieces.forEach((pc, n) => {
       const ph = project.photos[pc.photo], P = images[pc.photo];
