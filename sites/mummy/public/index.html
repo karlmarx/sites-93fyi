@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#140d08">
+<meta name="description" content="Stack your ride photos (Revenge of the Mummy, Forbidden Journey) into one shot with you in every seat, or clone yourself across the row. Runs in your browser; photos never leave your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23140d08%27/%3E%3Cg fill=%27%23e8b34b%27%3E%3Crect x=%276%27 y=%277%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%2713.5%27 y=%277%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%2721%27 y=%277%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%276%27 y=%2714%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%2721%27 y=%2714%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%276%27 y=%2721%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3Crect x=%2713.5%27 y=%2721%27 width=%275%27 height=%275%27 rx=%271%27/%3E%3C/g%3E%3Crect x=%2713.5%27 y=%2714%27 width=%275%27 height=%275%27 rx=%271%27 fill=%27%23ff6a1f%27/%3E%3C/svg%3E">
+<title>Every Seat: ride photo stacker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a ride-photo kiosk in a torch-lit tomb; short, plain instructions.
+IDEA: the on-ride photo print, with a seat chart you tap like a ticket map and a strip of faces to spin.
+PICTURE: the photo itself, large, with the seat grid drawn over it.
+COLOUR and TYPE: tomb black-brown, torch gold, flame orange accent; Cinzel for the title, Inter for everything else.
+LAYOUT: viewer left and large, step panel right; below 900px the viewer stacks over the steps.
+*/
+:root{
+  --bg:#140d08;--panel:#1f150e;--panel2:#2a1d13;--line:#3d2b1d;--ink:#f6eadb;--muted:#c2ad95;
+  --gold:#e8b34b;--flame:#ff6a1f;--ok:#7fd08a;--bad:#ff8a7a;--r:14px;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:14px max(3vw,14px) 8px}
+h1{font:700 clamp(26px,3.4vw,38px)/1.05 Cinzel,Georgia,serif;margin:0;color:var(--gold);letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:0 max(3vw,14px) 18px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;gap:8px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1108}
+button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,input:focus-visible,select:focus-visible,label.btn:focus-within{outline:3px solid var(--flame);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--flame)!important;border-color:var(--flame)!important;color:#1b0b02!important}
+.small{min-height:38px;padding:0 11px;font-size:14px}
+.viewer{position:relative;background:#0b0705;border:1px solid var(--line);border-radius:var(--r);height:min(68vh,760px);min-height:320px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:600px){.viewer{height:58vh}}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.empty strong{display:block;font:700 22px/1.2 Cinzel,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.pill{background:rgba(20,13,8,.85);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink)}
+.pill:empty{display:none}
+.zoom{display:flex;gap:4px;margin-left:auto}
+.zoom button{min-height:40px;min-width:40px;padding:0;background:rgba(20,13,8,.85)}
+.hint{color:var(--muted);font-size:14px;margin:0}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h2{font:600 17px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.card h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1b1108;font-size:13px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.photos{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.photos:empty::before{content:"No photos yet.";color:var(--muted);font-size:14px}
+.ph{flex:none;width:104px;scroll-snap-align:start;border:2px solid var(--line);border-radius:10px;background:var(--panel2);padding:4px;cursor:pointer;color:var(--ink);text-align:left;display:block;min-height:0;font:inherit}
+.ph[aria-current=true]{border-color:var(--gold)}
+.ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;background:#000}
+.ph span{display:block;font:500 12.5px/1.3 Inter,sans-serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph em{font-style:normal;color:var(--gold)}
+.ph.missing img{opacity:.25}
+label{font-size:14px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--flame);min-height:32px}
+input[type=number],select{font:16px Inter,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 8px}
+input[type=number]{width:4.5em}
+.field{display:grid;gap:2px;flex:1 1 140px}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.check input{width:20px;height:20px;accent-color:var(--flame)}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin:6px 0 0}
+.status.bad{color:var(--bad)}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{padding:4px max(3vw,14px) 28px;color:var(--muted);font-size:13.5px;max-width:1000px}
+.picker{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;overflow-x:auto;padding:6px;background:rgba(20,13,8,.88);border:1px solid var(--line);border-radius:12px;scroll-snap-type:x proximity;z-index:2}
+.picker[hidden]{display:none}
+.pick{flex:none;flex-direction:column;gap:3px;min-height:0;padding:4px;border-radius:9px;background:var(--panel2);scroll-snap-align:center;font-size:12.5px;font-weight:600}
+.pick img{display:block;height:72px;width:auto;border-radius:6px}
+.pick:first-child{min-width:64px;justify-content:center}
+.pick[aria-pressed=true]{border-color:var(--flame);box-shadow:0 0 0 2px var(--flame)}
+.pickhint{margin:0;align-self:center;color:var(--muted);font-size:14px;padding:0 8px}
+.nudge{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.nudge button{padding:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#1b1108;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Every Seat</h1>
+  <p>Put you (and your crew) in every seat of a ride photo, or clone yourself down the row. For Revenge of the Mummy and Forbidden Journey. Photos stay on your device.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Photo viewer">
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Tool">
+        <button data-tool="grid" aria-pressed="true">Fit grid</button>
+        <button data-tool="people" aria-pressed="false">Mark people</button>
+        <button data-tool="fill" aria-pressed="false">Fill seats</button>
+        <button data-tool="brush" aria-pressed="false">Touch up</button>
+      </div>
+      <button id="undo" class="small" title="Undo (Ctrl+Z)">Undo</button>
+    </div>
+    <div class="viewer" id="viewer">
+      <canvas id="cv"></canvas>
+      <div class="picker" id="picker" hidden aria-label="Who sits in this seat"></div>
+      <div class="empty" id="empty"><div><strong>Add your ride photos</strong>Pick the ride, then drop the photos here or use Add photos. Two or more photos from the same ride camera.<br><br><label class="btn primary" for="files">Add photos</label></div></div>
+      <div class="hud"><span class="pill" id="hudText" aria-live="polite"></span><div class="zoom"><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Fit to screen">Fit</button><button id="zIn" aria-label="Zoom in">+</button></div></div>
+    </div>
+    <p class="hint" id="toolHint"></p>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2><span class="n">1</span>Photos</h2>
+      <label class="field" style="margin-bottom:8px">Ride <select id="ride" style="width:100%"></select></label>
+      <div class="photos" id="photos" aria-label="Your photos"></div>
+      <div class="row">
+        <label class="btn" for="files">Add photos</label>
+        <input id="files" class="sr" type="file" accept="image/*" multiple>
+        <button id="makeBase" class="small">Use as base</button>
+        <button id="removePhoto" class="small">Remove</button>
+      </div>
+      <p class="hint" style="margin-top:8px">The base photo is the background. People from your other photos get pasted onto it, seat by seat.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span><span id="ptTitle">Fit the seat grid</span></h2>
+      <div id="pGrid">
+        <p class="hint">Line the grid up with the train on every photo, base included. Horizontal lines sit at the top of each row's heads; the last one at their laps.</p>
+        <div class="seg" role="group" aria-label="Grid handles" style="margin:8px 0">
+          <button data-gm="corners" aria-pressed="true">Corners</button>
+          <button data-gm="points" aria-pressed="false">Every point</button>
+          <button data-gm="move" aria-pressed="false">Move all</button>
+        </div>
+        <div class="row">
+          <button id="gSame" class="small" title="Put the grid where it sits on the base photo">Same as base</button>
+          <button id="gAuto" class="small" title="Search for the train near where it sits on the base">Auto-fit (try)</button>
+          <button id="gReset" class="small">Template</button>
+        </div>
+      </div>
+      <div id="pPeople" hidden>
+        <p class="hint">Tap the seats where you (and anyone you want to reuse) sit in this photo. Do this on every photo, base included. Each marked person goes in the same seat on the base unless that seat is taken.</p>
+        <div class="field" style="margin-top:8px"><label for="gain">Brightness of this photo: <b id="gainV">100%</b></label><input id="gain" type="range" min="70" max="130" step="1" value="100"></div>
+      </div>
+      <div id="pFill" hidden>
+        <p class="hint">Tap a seat on the result, then pick who sits there from the strip on top. Pick the same person for several seats to clone them.</p>
+        <div class="row" style="margin-top:8px">
+          <button id="spin" class="primary">Spin every seat</button>
+          <button id="prevP" class="small" aria-label="Previous person for this seat">◀</button>
+          <button id="nextP" class="small" aria-label="Next person for this seat">▶</button>
+          <button id="clearFill" class="small">Clear all</button>
+        </div>
+        <label class="check" style="margin-top:8px"><input id="everyone" type="checkbox">Show everyone, not just marked people</label>
+        <p class="status" id="seatLabel">No seat selected.</p>
+        <div class="row" style="margin-top:6px;align-items:flex-start">
+          <div class="nudge" role="group" aria-label="Nudge this seat">
+            <span></span><button id="nU" aria-label="Move up">↑</button><span></span>
+            <button id="nL" aria-label="Move left">←</button><button id="nReset" aria-label="Reset position and strokes" class="small">0</button><button id="nR" aria-label="Move right">→</button>
+            <span></span><button id="nD" aria-label="Move down">↓</button><span></span>
+          </div>
+          <div style="display:grid;gap:4px"><button id="nB" class="small">Bigger</button><button id="nS" class="small">Smaller</button><button id="compare" class="small">Hold to compare</button></div>
+        </div>
+      </div>
+      <div id="pBrush" hidden>
+        <p class="hint">Paint inside a swapped seat. Add brings in more of that person (a raised hand, hair); Erase takes it away, for example a stranger's elbow.</p>
+        <div class="seg" role="group" aria-label="Brush" style="margin:8px 0">
+          <button data-bm="add" aria-pressed="true">Add</button>
+          <button data-bm="erase" aria-pressed="false">Erase</button>
+        </div>
+        <div class="field"><label for="bsize">Brush size: <b id="bsizeV">50 px</b></label><input id="bsize" type="range" min="8" max="200" value="50"></div>
+        <button id="clearStrokes" class="small" style="margin-top:6px">Clear all strokes</button>
+      </div>
+      <details>
+        <summary>Blend settings</summary>
+        <div class="row" style="margin-top:8px">
+          <div class="field"><label for="feather">Edge softness: <b id="featherV">6 px</b></label><input id="feather" type="range" min="0" max="30" value="6"></div>
+          <div class="field"><label for="grow">Seat padding: <b id="growV">6%</b></label><input id="grow" type="range" min="0" max="30" value="6"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span>Save</h2>
+      <div class="row">
+        <button id="exportImg" class="primary">Download image</button>
+        <select id="fmt" aria-label="Image format"><option value="png">PNG</option><option value="jpeg">JPEG</option></select>
+      </div>
+      <p class="status" id="buildInfo"></p>
+      <div class="row" style="margin-top:8px">
+        <button id="saveProj" class="small">Save project</button>
+        <label class="btn small" for="openProj">Open project</label>
+        <input id="openProj" class="sr" type="file" accept=".json,application/json">
+        <label class="check"><input id="embed" type="checkbox" checked>Include photos</label>
+      </div>
+      <p class="hint" style="margin-top:6px">A project file rebuilds the same image later, and you can keep adding photos to it. Without photos inside, it asks for the same files again.</p>
+      <details>
+        <summary>Seat grid template</summary>
+        <p class="hint">New photos start from the ride's built-in grid. Save a grid you fitted as your default, or share it as a file. Other rides work too: set the rows and seats per row.</p>
+        <div class="row" style="margin-top:8px">
+          <label>Rows <input id="rows" type="number" min="1" max="8" value="4"></label>
+          <label>Seats per row <input id="cols" type="number" min="1" max="8" value="4"></label>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="tplSave" class="small">Make this grid my default</button>
+          <button id="tplExport" class="small">Export template</button>
+          <label class="btn small" for="tplImport">Import template</label>
+          <input id="tplImport" class="sr" type="file" accept=".json,application/json">
+          <button id="tplReset" class="small">Built-in template</button>
+        </div>
+      </details>
+      <p class="status" id="status" role="status"></p>
+      <button id="startOver" class="small" style="margin-top:6px">Start over</button>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>Everything runs in your browser: no uploads, no account. Your work is kept in this browser until you start over. The same photos and project file always rebuild the same image. Ride photos and their frames belong to their owners; this is a fan-made tool, not affiliated with Universal or Warner Bros.</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
