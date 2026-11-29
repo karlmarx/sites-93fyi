@@ -22,7 +22,7 @@
   let hover = null, liveStroke = null;
 
   function newProject() {
-    return { app: APP, version: 2, template: { ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols }, base: 0, feather: 6, grow: 0.06, photos: [], fill: {} };
+    return { app: APP, version: 2, template: { ride: tpl.id, name: tpl.name, rows: tpl.rows, cols: tpl.cols }, base: 0, feather: 6, grow: 0.06, protectFrame: true, photos: [], fill: {} };
   }
   function loadTemplate(id) {
     try {
@@ -172,7 +172,7 @@
     if (save !== false) { clearTimeout(saveT); saveT = setTimeout(autosave, 700); }
   }
   function keyOf() {
-    return JSON.stringify([P.template, P.base, P.feather, P.grow, P.fill, P.photos.map((p, i) => [live(i), p.lattice, p.gain])]);
+    return JSON.stringify([P.template, P.base, P.feather, P.grow, P.protectFrame, P.fill, P.photos.map((p, i) => [live(i), p.lattice, p.gain])]);
   }
   function composeProject() {
     const q = JSON.parse(JSON.stringify(P));
@@ -252,6 +252,7 @@
   function syncControls() {
     $('feather').value = P.feather; $('featherV').textContent = P.feather + ' px';
     $('grow').value = Math.round(P.grow * 100); $('growV').textContent = Math.round(P.grow * 100) + '%';
+    $('protect').checked = P.protectFrame !== false;
     $('rows').value = rows(); $('cols').value = cols();
     $('ride').value = C.PRESETS[P.template.ride] ? P.template.ride : 'custom';
   }
@@ -606,6 +607,7 @@
   $('feather').onchange = () => { snapshot(); P.feather = +$('feather').value; changed(); };
   $('grow').oninput = () => { $('growV').textContent = $('grow').value + '%'; };
   $('grow').onchange = () => { snapshot(); P.grow = +$('grow').value / 100; changed(); };
+  $('protect').onchange = () => { snapshot(); P.protectFrame = $('protect').checked; changed(); };
   const cmpOn = (e) => { e.preventDefault(); comparing = true; draw(); }, cmpOff = () => { if (comparing) { comparing = false; draw(); } };
   $('compare').addEventListener('pointerdown', cmpOn); ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => $('compare').addEventListener(t, cmpOff));
   $('compare').addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') cmpOn(e); });
@@ -641,7 +643,7 @@
     const R = q.template.rows | 0, Cc = q.template.cols | 0;
     if (!(R > 0 && Cc > 0 && R <= 8 && Cc <= 8)) throw new Error('bad template');
     const rideId = C.PRESETS[q.template.ride] ? q.template.ride : 'custom';
-    P = { app: APP, version: 2, template: { ride: rideId, name: String(q.template.name || '').slice(0, 120), rows: R, cols: Cc }, base: q.base | 0, feather: Math.min(30, Math.max(0, +q.feather || 0)), grow: Math.min(0.3, Math.max(0, +q.grow || 0)), photos: [], fill: {} };
+    P = { app: APP, version: 2, template: { ride: rideId, name: String(q.template.name || '').slice(0, 120), rows: R, cols: Cc }, base: q.base | 0, feather: Math.min(30, Math.max(0, +q.feather || 0)), grow: Math.min(0.3, Math.max(0, +q.grow || 0)), protectFrame: q.protectFrame !== false, photos: [], fill: {} };
     imgs = []; undoStack = []; result = null; resultKey = ''; seat = null;
     for (let i = 0; i < q.photos.length; i++) {
       const s = q.photos[i] || {};
