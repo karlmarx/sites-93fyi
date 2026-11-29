@@ -445,6 +445,47 @@
   }
 
   /**
+   * Frame protection. Ride prints of the same size share the same frame art (logos, characters,
+   * date text) at the same pixels. Where every photo of that size agrees, the pixel is frame or
+   * an unchanged background, so pasting there can only copy frame art into the wrong place.
+   * (Measured on real prints: frame pixels differ by 0 to a few levels of JPEG noise, camera
+   * content by 40 or more, except near-black shadows.)
+   * Returns, per photo index, a Float32Array (1 = frame, 0 = free) or null when fewer than two
+   * photos share that size.
+   */
+  function frameMasks(images) {
+    const out = images.map(() => null), groups = {};
+    images.forEach((I, i) => { if (I) (groups[I.w + 'x' + I.h] = groups[I.w + 'x' + I.h] || []).push(i); });
+    for (const key of Object.keys(groups)) {
+      const g = groups[key]; if (g.length < 2) continue;
+      const { w, h } = images[g[0]], n = w * h;
+      const D = new Float32Array(n), ref = images[g[0]].rgba;
+      for (let k = 1; k < g.length; k++) {
+        const o = images[g[k]].rgba;
+        for (let i = 0, j = 0; i < n; i++, j += 4) {
+          const d = Math.max(Math.abs(o[j] - ref[j]), Math.abs(o[j + 1] - ref[j + 1]), Math.abs(o[j + 2] - ref[j + 2]));
+          if (d > D[i]) D[i] = d;
+        }
+      }
+      // Frame art is pixel-identical between prints (difference 0); camera content almost never is.
+      const B = boxBlur(D, w, h, 1, 2);
+      const M = new Float32Array(n);
+      // Dark camera areas (shadows) can agree within a few levels by chance, so outside the
+      // exact matches only bright pixels count as frame.
+      for (let i = 0, j = 0; i < n; i++, j += 4) {
+        const lum = 0.3 * ref[j] + 0.59 * ref[j + 1] + 0.11 * ref[j + 2];
+        const lim = lum > 45 ? 7 : 2.5;
+        const v = (lim - B[i]) / 1.5; M[i] = v <= 0 ? 0 : v >= 1 ? 1 : v;
+      }
+      // Grow the frame a few pixels so the anti-aliased halo of letters and logos is covered too.
+      const G = boxBlur(M, w, h, 4, 1);
+      for (let i = 0; i < n; i++) { const v = G[i] * 3; M[i] = v >= 1 ? 1 : v; }
+      for (const i of g) out[i] = M;
+    }
+    return out;
+  }
+
+  /**
    * Composite. images[i] = {rgba: Uint8ClampedArray, w, h} for project.photos[i].
    * Returns a new Uint8ClampedArray the size of the base photo.
    */
@@ -457,6 +498,8 @@
     const grow = project.grow == null ? 0.06 : project.grow;
     const feather = project.feather == null ? 6 : project.feather;
     const { pieces } = planPieces(project);
+    const fm = project.protectFrame === false ? images.map(() => null) : frameMasks(images);
+    const fb = fm[bi];
     pieces.forEach((pc, n) => {
       const ph = project.photos[pc.photo], P = images[pc.photo];
       const dq = placedQuad(baseLat, cols, pc, grow);
@@ -478,15 +521,19 @@
       for (const st of pc.strokes) strokeMask(sub, sw, sh, { size: st.size, pts: shift(st.pts) }, st.mode === 'erase' ? 0 : 1);
       if (feather > 0) sub = boxBlur(sub, sw, sh, feather, 3);
       const gain = ph.gain == null ? 1 : ph.gain;
-      const prgba = P.rgba, pw = P.w, phh = P.h;
+      const prgba = P.rgba, pw = P.w, phh = P.h, fs = fm[pc.photo];
       for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
-        const a = sub[y * sw + x];
+        let a = sub[y * sw + x];
         if (a <= 0.002) continue;
         const X = x + x0, Y = y + y0;
+        if (fb) a *= 1 - fb[Y * bw + X];          // keep the base's own frame art on top
+        if (a <= 0.002) continue;
         const [u, v] = homApply(H, X + 0.5, Y + 0.5);
         const sx = u - 0.5, sy = v - 0.5;
         if (sx < 0 || sy < 0 || sx > pw - 1 || sy > phh - 1) continue;
         const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy;
+        if (fs) a *= 1 - fs[Math.round(sy) * pw + Math.round(sx)]; // never copy the source's frame art
+        if (a <= 0.002) continue;
         const ix1 = ix < pw - 1 ? ix + 1 : ix, iy1 = iy < phh - 1 ? iy + 1 : iy;
         const o = (Y * bw + X) * 4;
         for (let ch = 0; ch < 3; ch++) {
@@ -511,6 +558,6 @@
   return {
     PRESETS, DEFAULT_TEMPLATE, parseId, placedQuad, makeLatticeFromNorm, latticeToNorm, toGray, downsample, boxBlur, gradMag,
     alignSimilarity, simApply, transformLattice, cellPoint, seatQuad, seatAt, pointInPoly,
-    homography, homApply, fillPoly, strokeMask, planPieces, composite, fingerprint,
+    homography, homApply, fillPoly, strokeMask, planPieces, frameMasks, composite, fingerprint,
   };
 });
