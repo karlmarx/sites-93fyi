@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%278%27 width=%2728%27 height=%2720%27 rx=%275%27 fill=%27%231d2a6b%27/%3E%3Ccircle cx=%2716%27 cy=%2718%27 r=%276%27 fill=%27%23ffc94a%27/%3E%3Crect x=%2710%27 y=%274%27 width=%2712%27 height=%276%27 rx=%272%27 fill=%27%231d2a6b%27/%3E%3C/svg%3E">
+<title>Universal ride photo compendium</title>
+<style>
+:root{
+  --bg:#f1f3fa;--card:#fff;--ink:#141a33;--muted:#56607d;--line:#dde2ef;
+  --ioa:#0e7c86;--ioa-soft:#e1f4f5;--usf:#5a3fd0;--usf-soft:#eeeafd;--spot:#c2601e;--spot-soft:#fdefe4;
+  --accent:#1d2a6b;--warn:#b5651d;--warn-soft:#fff3e3;--ok:#2f8a3a;--done:#9aa3b8;
+  --shadow:0 1px 2px rgba(20,26,51,.06),0 6px 18px rgba(20,26,51,.07);--r:16px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b0f1e;--card:#151b30;--ink:#eef1fa;--muted:#a6afc8;--line:#28304a;
+  --ioa:#45d0d9;--ioa-soft:#10292d;--usf:#a895ff;--usf-soft:#1f1a3b;--spot:#ff9d5c;--spot-soft:#33200f;
+  --accent:#9db0ff;--warn:#f3a54a;--warn-soft:#2d2010;--ok:#6fd07a;--done:#5f6880;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:16px/1.5 ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+header{color:#fff;padding:26px 18px 22px;background:radial-gradient(110% 140% at 90% -20%,#ffc94a 0%,rgba(255,201,74,0) 45%),linear-gradient(135deg,#1d2a6b 0%,#3b2aa0 50%,#0e7c86 100%)}
+header .inner{max-width:720px;margin:0 auto}
+header h1{margin:0;font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+header p{margin:8px 0 0;font-size:15px;opacity:.95}
+.progress{margin-top:14px;background:rgba(255,255,255,.22);border-radius:999px;height:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:#ffc94a;border-radius:999px;transition:width .3s}
+#count{font-weight:700;font-size:14px;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}
+main{max-width:720px;margin:0 auto;padding:4px 14px 30px}
+section{margin:22px 0 28px}
+h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.ioa{border-left:5px solid var(--ioa)}.card.usf{border-left:5px solid var(--usf)}.card.spot{border-left:5px solid var(--spot)}
+.card.closed{opacity:.75}
+.card.alldone .title{color:var(--done);text-decoration:line-through}
+.title{font-size:17px;font-weight:750;letter-spacing:-.01em}
+.land{font-size:13px;color:var(--muted);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin:6px 6px 0 0}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.ioa{background:var(--ioa-soft);color:var(--ioa)}.tag.usf{background:var(--usf-soft);color:var(--usf)}
+.kv{margin:8px 0 4px;font-size:15px}
+.kv div{margin:3px 0}.kv b{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-right:6px}
+ul.poses{list-style:none;margin:10px 0 0;padding:0}
+ul.poses li{border-top:1px solid var(--line)}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input[type=checkbox]{flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+input:checked+span{color:var(--done);text-decoration:line-through}
+.sig{font-weight:700}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.callout h3{margin:0 0 6px;font-size:16px}
+.callout p,.callout ul{margin:6px 0 0}.callout ul{padding-left:20px}.callout li{margin:4px 0}
+.small{font-size:13px;color:var(--muted)}
+button.reset{margin-top:10px;font:inherit;font-size:14px;font-weight:650;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <h1>Universal ride photo compendium</h1>
+  <p>Every on-ride camera at Islands of Adventure and Universal Studios Florida, where it fires, and what to do in front of it.</p>
+  <div class="progress"><i id="bar"></i></div>
+  <div id="count"></div>
+</div></header>
+<nav>
+  <a href="#start">Start here</a><a href="#ioa">Islands of Adventure</a><a href="#usf">Universal Studios</a><a href="#spots">Photo spots</a><a href="#themes">Themes &amp; tips</a><a href="#unsure">Unconfirmed</a>
+</nav>
+<main>
+<section id="start">
+  <h2>Start here</h2>
+  <div class="callout">
+    <h3>Signature pose: The Double Point</h3>
+    <p>Both of you point straight at the camera with mouths wide open, on every ride where you can free a hand. Hit it at each ride's cue below, and the whole set reads as one series.</p>
+  </div>
+  <div class="callout">
+    <h3>10 ride cameras, 9 live now</h3>
+    <ul>
+      <li>7 at Islands of Adventure, 3 at Universal Studios Florida.</li>
+      <li>Jurassic Park River Adventure is closed for refurbishment until Dec 16, 2026.</li>
+      <li>Hollywood Rip Ride Rockit closed for good on Aug 17, 2025, along with its ride video.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <h3>Getting the photos</h3>
+    <ul>
+      <li>Each photo shows on screens at the ride exit next to a "scan to view" QR code. Scan it in the park (location on, no VPN) to save it to your My Universal Photos account.</li>
+      <li>Photos you don't save or buy are wiped at the end of the day, so scan every one as you exit.</li>
+      <li>Packages: 1-Day $89.99 online, 3-Day $109.99 online ($129.99 on Universal's page), Annual Passholder package $159.99 in park with your AP discount (Orlando Informer, Oct 2025).</li>
+    </ul>
+  </div>
+  <p class="small">Checkboxes save on this phone only.</p>
+</section>
+<section id="ioa"><h2>Islands of Adventure, clockwise from the entrance</h2><div id="ioa-list"></div></section>
+<section id="usf"><h2>Universal Studios Florida, from the entrance</h2><div id="usf-list"></div></section>
+<section id="spots"><h2>Photo spots in the same package</h2><div id="spot-list"></div></section>
+<section id="themes">
+  <h2>Pose themes</h2>
+  <div class="callout">
+    <p>Pick one theme for a trip and run it across every ride so the compendium tells a story.</p>
+    <ul>
+      <li><b>The Double Point:</b> the signature, on every ride.</li>
+      <li><b>Reaction ladder:</b> calm on gentle rides (Trolls, Spider-Man), more panicked on each bigger one, full terror on VelociCoaster.</li>
+      <li><b>Role swap:</b> one of you always bored, the other always terrified. Switch on day two.</li>
+      <li><b>Mirror twins:</b> the exact same face and arms every time.</li>
+      <li><b>Letter series:</b> make one letter with your arms per ride and spell a word across rides.</li>
+    </ul>
+  </div>
+  <h2>Practical tips</h2>
+  <div class="callout">
+    <ul>
+      <li>Agree on the pose in the queue and call it out at the cue so you hit it together.</li>
+      <li>Hulk and VelociCoaster: metal detectors and lockers, nothing in pockets, glasses stowed on VelociCoaster (Universal rider guide, Oct 2025).</li>
+      <li>Hagrid's, Forbidden Journey, Mummy and MIB: stow loose articles in the ride lockers. No hats or props on any ride.</li>
+      <li>Glasses are usually fine elsewhere; a strap is a good idea on any coaster (rider reports).</li>
+      <li>Raising arms is fine on most rides, but follow the ride crew if they say hands down.</li>
+    </ul>
+  </div>
+</section>
+<section id="unsure">
+  <h2>Couldn't confirm</h2>
+  <div class="callout">
+    <ul>
+      <li><b>VelociCoaster:</b> Orlando Informer says the camera is before the top hat launch; another source says after the dive loop on the left. Pose through both.</li>
+      <li><b>Trolls Trollercoaster:</b> no source gives the camera spot.</li>
+      <li><b>Best seats:</b> no reliable source for most rides.</li>
+      <li><b>River Adventure after Dec 16:</b> the photo setup may change with the refurbishment.</li>
+      <li><b>Prices:</b> Universal and Orlando Informer differ on the 3-Day price, and the annual price may have changed.</li>
+    </ul>
+    <p class="small">Sources: Universal's My Universal Photo page and rider guide, Orlando Informer (updated Oct 1, 2025), WDWNT, ClickOrlando, TouringPlans forum. Checked Nov 29, 2026.</p>
+    <button class="reset" id="reset">Clear all checkboxes</button>
+  </div>
+</section>
+</main>
+<script>
+const SIG = "The Double Point";
+const DATA = {
+  ioa: [
+    {id:"hulk", name:"The Incredible Hulk Coaster", land:"Marvel Super Hero Island",
+     camera:"After the first brake run, through two banked turns, then the camera.",
+     cue:"The brakes grab, count two banks, pose.",
+     poses:[SIG, "Hulk Smash: fists up, flexing, furious face", "One flexes, the other fakes a faint against the restraint"]},
+    {id:"spidey", name:"The Amazing Adventures of Spider-Man", land:"Marvel Super Hero Island",
+     camera:"At the start, just before Electro's screen.",
+     cue:"As the first scene ends and you roll toward the big blue lightning screen.",
+     poses:[SIG, "Spidey web-shooter hands aimed at the camera", "Both shield your faces as if Electro is zapping you"]},
+    {id:"ripsaw", name:"Dudley Do-Right's Ripsaw Falls", land:"Toon Lagoon",
+     camera:"At the bottom of the big drop.",
+     cue:"Pose as you crest the final drop and hold it all the way down. Front row: cleanest shot, most water.",
+     poses:[SIG, "Hands up coaster style, mouths wide open", "One calm, sipping an imaginary drink, the other screaming"]},
+    {id:"jpra", name:"Jurassic Park River Adventure", land:"Jurassic Park", closed:"Closed until Dec 16, 2026",
+     camera:"Middle of the 85 ft final drop; the photo shows dinosaurs lunging at the raft.",
+     cue:"Pose as the raft tips over the top of the final drop.",
+     poses:[SIG, "Both turn and look back in terror at the T. rex", "Raptor claws held up by your faces"]},
+    {id:"velo", name:"Jurassic World VelociCoaster", land:"Jurassic Park",
+     camera:"Just before the launch up the top hat (one source says after the dive loop, left side).",
+     cue:"When the train slows into the second launch section, pose and hold. Glasses stowed.",
+     poses:[SIG, "Raptor claws and a hissing face", "Blue's pack: both lean the same way, claws out, staring it down"]},
+    {id:"hagrid", name:"Hagrid's Magical Creatures Motorbike Adventure", land:"Hogsmeade",
+     camera:"After the last launch, on the left side of the track.",
+     cue:"After the final launch, look left. One rides the bike, one the sidecar.",
+     poses:[SIG + ", aimed left", "Bike rider leans in like a racer, sidecar rider waves like royalty", "Both point finger wands at the camera"]},
+    {id:"fj", name:"Harry Potter and the Forbidden Journey", land:"Hogsmeade",
+     camera:"During the spider scene.",
+     cue:"When the giant spiders appear and spit at you.",
+     poses:[SIG, "Both recoil in horror, hands up", "One casts a spell at the spiders, the other hides behind them"]}
+  ],
+  usf: [
+    {id:"mummy", name:"Revenge of the Mummy", land:"New York",
+     camera:"Top right as you fall from the fake unload station.",
+     cue:"The car stops at what looks like the exit, then drops; look up and right as you fall.",
+     poses:[SIG + ", aimed up and right", "Both shield your faces from Imhotep", "One screams, the other plays mummified, arms crossed on chest"]},
+    {id:"mib", name:"MEN IN BLACK Alien Attack", land:"World Expo",
+     camera:"During the ambush scene, when the aliens swarm the car.",
+     cue:"Hands are on the blasters, so use faces and one arm. Photo cards (about $5) at the exit.",
+     poses:["One-hand " + SIG + " (other hand on the blaster)", "Both aim blasters at the camera with serious agent faces", "One firing, the other screaming with hands on cheeks"]},
+    {id:"trolls", name:"Trolls Trollercoaster", land:"DreamWorks Land",
+     camera:"On Universal's photo list; no source says where it fires.",
+     cue:"Hold your pose from the top of the lift to the end and watch for the flash. Gentle, so the easiest to nail.",
+     poses:[SIG, "Big Poppy grin with jazz hands", "Cheek to cheek, arms around each other"]}
+  ],
+  spots: [
+    ["wrap","It's a Wrap (entrance photographer)","USF","Double Point at each other, then at the camera"],
+    ["transformers","Meet the Transformers","USF","Both salute like soldiers beside the robot"],
+    ["et","E.T.'s Toy Closet & Photo Spot","USF","Both reach one finger toward E.T."],
+    ["bttf","Back to the Future Selfie-Post","USF","Both look at your watches in shock"],
+    ["seuss","Seuss Trolley queue photo","IOA","Cat in the Hat grins"],
+    ["defotos","DeFotos Expedition Photography (entrance)","IOA","Explorers peering through binocular hands"],
+    ["spidermeet","Spider-Man meet (across from the ride)","IOA","Web-shooter hands toward Spidey"],
+    ["spino","Spinosaurus Selfie-Post","IOA","One being eaten, the other pulling them out"],
+    ["raptor","Raptor Encounter photo op","IOA","Frozen still, eyes wide (movie rules: don't move)"],
+    ["grinch","Grinch photo op (holiday season)","IOA","Matching grumpy Grinch frowns"]
+  ]
+};
+const KEY = "uphoto-checks-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+function box(id, strong) {
+  const li = el("li"); const lab = el("label"); const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.dataset.id = id; cb.checked = !!state[id];
+  const sp = el("span", strong ? "sig" : "");
+  lab.append(cb, sp); li.append(lab); return [li, sp];
+}
+function rideCard(r, park) {
+  const c = el("div", "card " + park + (r.closed ? " closed" : "")); c.dataset.group = r.id;
+  c.append(el("div", "title", r.name), el("div", "land", r.land));
+  if (r.closed) c.append(el("span", "tag warn", r.closed));
+  const kv = el("div", "kv");
+  const a = el("div"); a.append(el("b", "", "Camera"), document.createTextNode(r.camera));
+  const b = el("div"); b.append(el("b", "", "Cue"), document.createTextNode(r.cue));
+  kv.append(a, b); c.append(kv);
+  const ul = el("ul", "poses");
+  r.poses.forEach((p, i) => { const [li, sp] = box(r.id + "-" + i, i === 0); sp.textContent = p; ul.append(li); });
+  c.append(ul); return c;
+}
+function render() {
+  DATA.ioa.forEach(r => document.getElementById("ioa-list").append(rideCard(r, "ioa")));
+  DATA.usf.forEach(r => document.getElementById("usf-list").append(rideCard(r, "usf")));
+  const c = el("div", "card spot"); const ul = el("ul", "poses");
+  DATA.spots.forEach(([id, name, park, pose]) => {
+    const [li, sp] = box("spot-" + id, false);
+    sp.append(el("b", "", name), el("br"), document.createTextNode(pose + " "), el("span", "tag " + park.toLowerCase(), park));
+    ul.append(li);
+  });
+  c.append(ul); document.getElementById("spot-list").append(c);
+}
+function refresh() {
+  const all = [...document.querySelectorAll("input[type=checkbox]")];
+  const done = all.filter(x => x.checked).length;
+  document.getElementById("bar").style.width = (all.length ? 100 * done / all.length : 0) + "%";
+  document.getElementById("count").textContent = done + " of " + all.length + " shots ticked";
+  document.querySelectorAll(".card[data-group]").forEach(card => {
+    const cbs = [...card.querySelectorAll("input")];
+    card.classList.toggle("alldone", cbs.length > 0 && cbs.every(x => x.checked));
+  });
+}
+render(); refresh();
+document.addEventListener("change", e => {
+  if (e.target.matches("input[type=checkbox]")) { state[e.target.dataset.id] = e.target.checked; save(); refresh(); }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("Clear every checkbox on this phone?")) return;
+  state = {}; save(); document.querySelectorAll("input[type=checkbox]").forEach(x => x.checked = false); refresh();
+});
+</script>
+</body>
+</html>
