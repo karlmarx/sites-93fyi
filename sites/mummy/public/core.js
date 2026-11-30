@@ -389,6 +389,21 @@
     }
     return M.map((row, i) => row[n] / (row[i] || 1e-12));
   }
+  // Least-squares similarity (uniform scale, rotation, shift) from src points to dst points,
+  // returned as a 3x3 matrix so homApply can use it.
+  function similarity(src, dst) {
+    const n = src.length;
+    let sx = 0, sy = 0, dx = 0, dy = 0;
+    for (let i = 0; i < n; i++) { sx += src[i][0]; sy += src[i][1]; dx += dst[i][0]; dy += dst[i][1]; }
+    sx /= n; sy /= n; dx /= n; dy /= n;
+    let num1 = 0, num2 = 0, den = 0;
+    for (let i = 0; i < n; i++) {
+      const x = src[i][0] - sx, y = src[i][1] - sy, u = dst[i][0] - dx, v = dst[i][1] - dy;
+      num1 += x * u + y * v; num2 += x * v - y * u; den += x * x + y * y;
+    }
+    const a = num1 / (den || 1e-12), b = num2 / (den || 1e-12);
+    return [a, -b, dx - a * sx + b * sy, b, a, dy - b * sx - a * sy, 0, 0, 1];
+  }
   function homApply(H, x, y) {
     const w = H[6] * x + H[7] * y + H[8];
     return [(H[0] * x + H[1] * y + H[2]) / w, (H[3] * x + H[4] * y + H[5]) / w];
@@ -499,7 +514,10 @@
       const ph = project.photos[pc.photo], P = images[pc.photo];
       const dq = placedQuad(baseLat, cols, pc, grow);
       const sq = seatQuad(ph.lattice, cols, pc.from[0], pc.from[1], grow);
-      const H = homography(dq, sq); // base -> photo
+      // 'shape' keeps the person's proportions (scale, turn and shift only); 'stretch' bends the
+      // source seat onto the base seat corner to corner, which can squash or shear a person.
+      const fit = project.fit === 'shape' ? 'shape' : 'stretch';
+      const H = fit === 'shape' ? similarity(dq, sq) : homography(dq, sq); // base -> photo
       // bounding box of the seat and any "add" strokes, plus the feather margin
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       const grow1 = (x, y, r) => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
@@ -553,6 +571,6 @@
   return {
     PRESETS, DEFAULT_TEMPLATE, parseId, placedQuad, makeLatticeFromNorm, latticeToNorm, toGray, downsample, boxBlur, gradMag,
     alignSimilarity, simApply, transformLattice, cellPoint, seatQuad, seatAt, pointInPoly,
-    homography, homApply, fillPoly, strokeMask, planPieces, frameMasks, composite, fingerprint,
+    homography, similarity, homApply, fillPoly, strokeMask, planPieces, frameMasks, composite, fingerprint,
   };
 });
