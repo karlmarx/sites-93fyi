@@ -17,6 +17,7 @@ Repo secret `CLOUDFLARE_API_TOKEN`: a scoped API token (not the Global API Key) 
 - `weekend` -> weekend.93.fyi: editable Orlando weekend plan (Nov 27 to 29, 2026).
 - `uphoto` -> uphoto.93.fyi: Universal ride photo compendium (IOA and USF on-ride cameras, poses, checklists).
 - `mummy` -> mummy.93.fyi: Every Seat, an in-browser ride photo stacker (Revenge of the Mummy, Forbidden Journey): put people from several ride photos into every seat, or clone one person across the row. No photos are stored in the repo or on the site.
+- `ontoobig` -> ontoobig.93.fyi: On items returned before (with sizes and reasons) and items kept, to check before buying again.
 
 ## Sites are public by default
 Your Cloudflare Zero Trust has a wildcard Access app ("93.fyi Subdomains") that puts a login in front of every *.93.fyi subdomain. After each deploy, `scripts/ensure-public.sh` creates a separate Access app for the site's exact hostname with a **Bypass / Everyone** policy, so that site opens with no login. The more specific hostname wins over the wildcard, and the wildcard app and other hostnames are never touched. If the hostname already has its own Access app, it is left alone.
