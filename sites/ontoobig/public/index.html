@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>On: check before you buy</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #fff; --text: #1a1a1a; --muted: #666; --line: #e3e3df;
+    --bad: #b42318; --bad-bg: #fdecea; --ok: #067647; --ok-bg: #e7f6ee; --warn-bg: #fff6e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121212; --card: #1c1c1c; --text: #eee; --muted: #a0a0a0; --line: #2c2c2c;
+      --bad: #ff8a80; --bad-bg: #3a1714; --ok: #6ee7a8; --ok-bg: #10291c; --warn-bg: #332a10;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 10px; display: flex; align-items: center; gap: 8px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: .95rem; }
+  .pill { font-size: .8rem; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); }
+  .summary { background: var(--warn-bg); border-radius: 12px; padding: 12px 16px; }
+  .summary ul { margin: 0; padding-left: 18px; }
+  .summary li { margin: 4px 0; }
+  input[type=search] { width: 100%; padding: 12px 14px; font-size: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); margin: 16px 0 4px; }
+  .group { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 6px 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+  .name { font-weight: 600; }
+  .size { font-weight: 700; font-size: 1.1rem; text-align: right; white-space: nowrap; }
+  .bad .size { color: var(--bad); }
+  .ok .size { color: var(--ok); }
+  .meta { color: var(--muted); font-size: .88rem; grid-column: 1 / -1; }
+  .why { font-size: .9rem; grid-column: 1 / -1; }
+  .bad .why { color: var(--bad); }
+  .foot { color: var(--muted); font-size: .85rem; margin-top: 28px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>On: check before you buy</h1>
+  <p class="sub">Every On item returned before, and what was kept, with sizes. Search a model name before checking out.</p>
+
+  <div class="summary">
+    <strong>Size takeaways</strong>
+    <ul>
+      <li><b>THE ROGER shoes:</b> 11 fits the Pro, Pro 3 and Pro Clay. 11 was too big in the Pro Fire and Pro 2 Clay. The ADV Pro was too big even in 10.5.</li>
+      <li><b>Tanks and tees:</b> Performance Tank in S fits (kept 4 times). XS was too small. Train-T S and Court Tank S were too long. Train Tank M was too wide.</li>
+      <li><b>Arm sleeves:</b> Solar Arm Sleeves M-L were too tight.</li>
+    </ul>
+  </div>
+
+  <input id="q" type="search" placeholder="Search a model, e.g. Roger, tank, sleeve" autocomplete="off">
+
+  <section id="returned">
+    <h2>Returned, don't rebuy in this size <span class="pill bad" id="rc"></span></h2>
+    <div id="rlist"></div>
+  </section>
+
+  <section id="kept">
+    <h2>Not returned (kept) <span class="pill ok" id="kc"></span></h2>
+    <div id="klist"></div>
+  </section>
+
+  <p class="foot">Built from On order, return and refund emails. Leaves out the Nov 18, 2026 order, which is still inside On's 30-day return window. "Kept" means no return turned up in email. Updated Dec 1, 2026.</p>
+</main>
+
+<script>
+const returned = [
+  { g: "Shoes", n: "THE ROGER Pro Fire", c: "Linen / Lime", s: "11", why: "Too big", d: "Feb 2026" },
+  { g: "Shoes", n: "THE ROGER Pro 2 Clay", c: "White / Black", s: "11", why: "Too big", d: "Feb 2026" },
+  { g: "Shoes", n: "THE ROGER ADV Pro", c: "Glacier / White", s: "10.5", why: "Too big", d: "Feb 2026" },
+  { g: "Shoes", n: "THE ROGER Advantage Pro Clay", c: "White / Cream", s: "10.5", why: "Changed my mind", d: "Feb 2026" },
+  { g: "Tops", n: "Performance Tank", c: "Zaffre / Navy", s: "XS", why: "Too small", d: "Feb 2026" },
+  { g: "Tops", n: "Train-T", c: "White", s: "S", why: "Too long", d: "Feb 2026" },
+  { g: "Tops", n: "Court Tank", c: "White", s: "S", why: "Too long", d: "Feb 2026" },
+  { g: "Tops", n: "Train Tank", c: "White", s: "M", why: "Too wide", d: "Sep 2026" },
+  { g: "Tops", n: "Train Tank", c: "Gourami", s: "S", why: "Color looked different online", d: "Sep 2026" },
+  { g: "Tops", n: "On Run Tank", c: "White", s: "S", why: "Didn't like the print", d: "Oct 2026" },
+  { g: "Accessories", n: "Solar Arm Sleeves", c: "White", s: "M-L", why: "Too narrow / tight", d: "Feb 2026" },
+  { g: "Accessories", n: "Performance Arm Sleeves", c: "Sailor", s: "M-L", why: "Style or color", d: "Feb 2026" }
+];
+const kept = [
+  { g: "Shoes", n: "THE ROGER Pro", c: "White / Indigo", s: "11", d: "Sep 2026" },
+  { g: "Shoes", n: "THE ROGER Pro 3", c: "Linen / Lime", s: "11", d: "Jul 2026" },
+  { g: "Shoes", n: "THE ROGER Pro Clay", c: "White / Lily", s: "11", d: "Jan 2026" },
+  { g: "Shoes", n: "Cloud 6 Coast", c: "Glacier / Biscayne", s: "11", d: "Jul 2026" },
+  { g: "Shoes", n: "Cloudvista 2", c: "Cream / Horizon", s: "10.5", d: "Jan 2026 (NYC store)" },
+  { g: "Shoes", n: "Cloud X 3", c: "Fog / Hay", s: "10.5", d: "Sep 2024" },
+  { g: "Shoes", n: "Cloud 5", c: "Fog / Savannah", s: "10.5", d: "Sep 2024" },
+  { g: "Shoes", n: "Cloud 5", c: "Black / White", s: "9", d: "Oct 2024" },
+  { g: "Tops", n: "Performance Tank", c: "Iceberg / Tin", s: "S", d: "Jul 2026 and Sep 2026 (2 bought)" },
+  { g: "Tops", n: "Performance Tank", c: "Gourami / Rock", s: "S", d: "Jul 2026" },
+  { g: "Tops", n: "Performance Tank", c: "Zaffre / Navy", s: "S", d: "Jan 2026" },
+  { g: "Bottoms", n: "5\" Performance Shorts", c: "Zaffre", s: "S", d: "Feb 2026" },
+  { g: "Socks", n: "Court Sock High", c: "White / Pink", s: "L (M 10-11.5)", d: "Jan 2026" },
+  { g: "Socks", n: "Court Sock Mid", c: "White / Pink", s: "L (M 10-11.5)", d: "Feb 2026" }
+];
+
+function render(list, el, cls, q) {
+  el.innerHTML = "";
+  let shown = 0, last = null;
+  for (const i of list) {
+    const hay = (i.n + " " + i.c + " " + i.g + " " + i.s + " " + (i.why || "")).toLowerCase();
+    if (q && !hay.includes(q)) continue;
+    if (i.g !== last) {
+      const h = document.createElement("div");
+      h.className = "group"; h.textContent = i.g; el.appendChild(h); last = i.g;
+    }
+    const d = document.createElement("div");
+    d.className = "card " + cls;
+    const name = document.createElement("div"); name.className = "name"; name.textContent = i.n;
+    const size = document.createElement("div"); size.className = "size"; size.textContent = i.s;
+    d.append(name, size);
+    if (i.why) { const w = document.createElement("div"); w.className = "why"; w.textContent = i.why; d.append(w); }
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = i.c + " · " + i.d;
+    d.append(meta);
+    el.appendChild(d); shown++;
+  }
+  return shown;
+}
+function update() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const r = render(returned, document.getElementById("rlist"), "bad", q);
+  const k = render(kept, document.getElementById("klist"), "ok", q);
+  document.getElementById("rc").textContent = r;
+  document.getElementById("kc").textContent = k;
+  document.getElementById("returned").classList.toggle("hidden", !!q && !r);
+  document.getElementById("kept").classList.toggle("hidden", !!q && !k);
+}
+document.getElementById("q").addEventListener("input", update);
+update();
+</script>
+</body>
+</html>
