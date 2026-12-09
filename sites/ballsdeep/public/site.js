@@ -55,7 +55,7 @@ ROSTER.forEach(p => {
   const li = document.createElement('li');
   if (p.open) {
     li.className = 'open';
-    li.innerHTML = '<div class="av">?</div><b>This could be you</b><small>Open spot</small><a data-mail>Join us</a>';
+    li.innerHTML = '<div class="av">?</div><b>This could be you</b><a data-mail>Join us</a>';
   } else {
     li.innerHTML = '<div class="av"></div><b></b><small></small>';
     li.querySelector('.av').textContent = p.name.trim().charAt(0).toUpperCase();

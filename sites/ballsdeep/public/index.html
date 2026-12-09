@@ -86,16 +86,20 @@
     .empty { margin: 12px 0 0; padding: 14px 16px; border-radius: 10px; border: 2px dashed var(--soft-line); color: var(--muted); text-align: center; }
 
     /* roster */
-    .roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 560px) { .roster { grid-template-columns: repeat(3, 1fr); } }
-    .roster li { padding: 16px 10px 14px; border-radius: 12px; background: var(--court-dark); border: 2px solid var(--soft-line); text-align: center; }
-    .roster .av { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center;
-      font-family: var(--head); font-size: 1.6rem; color: var(--court-dark); background: var(--lime); box-shadow: inset 0 -6px 0 #0002; }
-    .roster b { display: block; font-size: 1.1rem; }
-    .roster small { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+    /* cards wrap centered, 3 to a row (2 on very narrow phones), all the same height */
+    .roster { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .roster li { flex: 0 0 calc((100% - 20px) / 3); min-height: 168px; padding: 14px 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      border-radius: 12px; background: var(--court-dark); border: 2px solid var(--soft-line); }
+    @media (max-width: 359px) { .roster li { flex-basis: calc((100% - 10px) / 2); } }
+    .roster .av { width: 56px; height: 56px; margin: 0 0 8px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      font-family: var(--head); font-size: 1.4rem; color: var(--court-dark); background: var(--lime); box-shadow: inset 0 -5px 0 #0002; }
+    .roster b { display: block; font-size: 1.05rem; line-height: 1.2; }
+    .roster small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+    .roster small:empty { display: none; }
     .roster .open { border: 2px dashed var(--pink); background: #ff3fa414; }
-    .roster .open .av { background: none; border: 2px dashed var(--pink); color: var(--pink); }
-    .roster .open b { color: var(--pink); }
+    .roster .open .av { background: none; border: 2px dashed var(--pink); color: var(--pink); box-shadow: none; }
+    .roster .open b { color: var(--pink); font-size: .95rem; }
     .roster .open a { display: inline-block; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--pink); }
 
     /* recruiting */
@@ -169,7 +173,7 @@
     </section>
 
     <section class="join" id="join" data-join-box>
-      <h2>Wanna go deep with us?</h2>
+      <h2>Wanna hit it deep with us?</h2>
       <p>Bring a paddle and a sense of humor. We'll bring the puns.</p>
       <a class="btn" data-contact>Contact us</a>
       <p class="email" data-email></p>
