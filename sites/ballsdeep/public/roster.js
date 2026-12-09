@@ -9,10 +9,11 @@ const ROSTER = [
   { open: true },
 ];
 
-// How recruits get in touch. Leave joinUrl empty until you pick a method
-// (a sign-up link, a mailto: link, a group chat invite...).
-// While it's empty, the button says the join link is coming soon.
-const JOIN = {
-  joinUrl: '',
-  joinLabel: 'Ask to join',
+// The "Contact us" button in the recruiting box. Recruits use it to reach the team.
+// TODO: set url once the contact method is picked (a form link, a mailto: address,
+// a group chat invite...). Keep personal phone numbers and emails off the page.
+// While url is empty the button points at #contact and goes nowhere.
+const CONTACT = {
+  url: '',
+  label: 'Contact us',
 };

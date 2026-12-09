@@ -103,26 +103,18 @@
     section.join { margin-top: 28px; }
     .join h2 { color: var(--pink); }
     .join p { margin: 6px 0 16px; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: var(--pink); color: #fff;
-      font-weight: 800; text-decoration: none; font-size: 1.05rem; box-shadow: 0 4px 0 #0003; }
-    .btn.soon { background: none; color: var(--pink); border: 2px dashed var(--pink); cursor: default; box-shadow: none; }
-    .btn.lime { background: var(--lime); color: var(--court-dark); }
+    .btn { display: inline-block; padding: 14px 30px; border-radius: 999px; background: var(--pink); color: #fff;
+      font-weight: 800; text-decoration: none; font-size: 1.15rem; box-shadow: 0 4px 0 #0003; }
 
-    /* PrideSports league */
-    .ps-league { text-align: center; }
-    .ps-league p { margin: 12px auto 14px; max-width: 30ch; font-size: 1.05rem; line-height: 1.35; }
+    /* PrideSports league link (footer) */
     .ps-logo { flex: none; width: 56px; height: 56px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
     .ps-logo img { width: 48px; height: 48px; }
-    .ps-logo.big { width: 84px; height: 84px; margin: 0 auto; border-radius: 18px; }
-    .ps-logo.big img { width: 72px; height: 72px; }
 
     footer { margin-top: 26px; text-align: center; color: #e8f3ea; font-size: .85rem; }
-    footer p { margin: 14px 0 4px; }
     .ps { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 14px;
       background: #0000002e; border: 2px solid #ffffff66; color: #fff; text-decoration: none; text-align: left; }
     .ps:hover, .ps:focus-visible { border-color: var(--lime); }
-    .ps b { display: block; font-size: .95rem; }
-    .ps small { display: block; color: var(--lime); font-size: .8rem; }
+    .ps b { font-size: 1rem; color: var(--lime); }
   </style>
 </head>
 <body>
@@ -159,7 +151,6 @@
 
     <section>
       <h2>Results</h2>
-      <p class="sub" data-season-sub></p>
       <div class="record">
         <div class="w"><b data-w>0</b><span>Wins</span></div>
         <div class="l"><b data-l>0</b><span>Losses</span></div>
@@ -176,26 +167,19 @@
       <ul class="roster" data-roster></ul>
     </section>
 
-    <section class="join" data-join-box>
+    <section class="join" id="join" data-join-box>
       <h2>Wanna go deep with us?</h2>
-      <p>We have <b data-open-count>two</b> open <span data-open-word>spots</span> for Winter 2027. Bring a paddle and a sense of humor. We'll bring the puns.</p>
-      <a class="btn" data-join href="#"></a>
-    </section>
-
-    <section class="ps-league">
-      <span class="ps-logo big"><img src="pridesports-logo.png" alt="PrideSports logo" width="72" height="72"></span>
-      <p><b>Proud to play in the PrideSports Fort Lauderdale Winter 2027 pickleball league</b></p>
-      <a class="btn lime" href="https://pridesportsusa.com/register/rp_m6254p" target="_blank" rel="noopener">League signup</a>
+      <p>Bring a paddle and a sense of humor. We'll bring the puns.</p>
+      <a class="btn" data-contact href="#contact">Contact us</a>
     </section>
   </main>
   <div class="baseline" aria-hidden="true"></div>
 
   <footer>
-    <a class="ps" href="https://pridesportsusa.com/fort-lauderdale" target="_blank" rel="noopener">
-      <span class="ps-logo"><img src="pridesports-logo.png" alt="PrideSports logo" width="56" height="56"></span>
-      <span><b>Proud member of PrideSports Fort Lauderdale</b><small>Winter 2027 pickleball league · See the league</small></span>
+    <a class="ps" href="https://pridesportsusa.com/register/fort-lauderdale/pickleball" target="_blank" rel="noopener">
+      <span class="ps-logo"><img src="pridesports-logo.png" alt="PrideSports" width="56" height="56"></span>
+      <b>About the league</b>
     </a>
-    <p><b>Balls Deep</b> · ballsdeep.men</p>
   </footer>
   </div>
   <script src="roster.js"></script>

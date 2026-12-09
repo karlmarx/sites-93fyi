@@ -1,8 +1,7 @@
-// Renders the page from roster.js (ROSTER, JOIN) and season.js (SEASON, GAMES).
+// Renders the page from roster.js (ROSTER, CONTACT) and season.js (SEASON, GAMES).
 // You shouldn't need to edit this file to update the team or the record.
 
 const $ = sel => document.querySelector(sel);
-const NUM_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 
 // ---- season -------------------------------------------------------------
 const played = g => g.us != null && g.them != null;
@@ -20,7 +19,6 @@ const record = games.filter(g => !g.playoff && played(g)).reduce((r, g) => {
 $('[data-w]').textContent = record.w;
 $('[data-l]').textContent = record.l;
 $('[data-t]').textContent = record.t;
-$('[data-season-sub]').textContent = `${SEASON.season} · ${SEASON.league}`;
 
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const next = games.find(g => !played(g) && parseDay(g.date) >= today);
@@ -47,30 +45,13 @@ if (games.length === 0) {
 }
 
 // ---- roster -------------------------------------------------------------
-const hasJoin = Boolean(JOIN.joinUrl);
-const joinLink = (el, text) => {
-  if (hasJoin) {
-    el.href = JOIN.joinUrl;
-    el.textContent = text;
-    if (/^https?:/.test(JOIN.joinUrl)) { el.target = '_blank'; el.rel = 'noopener'; }
-  } else {
-    el.removeAttribute('href');
-    el.classList.add('soon');
-    el.textContent = 'Join link coming soon';
-  }
-};
 
 const roster = $('[data-roster]');
 ROSTER.forEach(p => {
   const li = document.createElement('li');
   if (p.open) {
     li.className = 'open';
-    li.innerHTML = '<div class="av">?</div><b>This could be you</b><small>Open spot</small>';
-    if (hasJoin) {
-      const a = document.createElement('a');
-      joinLink(a, 'Join us');
-      li.appendChild(a);
-    }
+    li.innerHTML = '<div class="av">?</div><b>This could be you</b><small>Open spot</small><a href="#join">Join us</a>';
   } else {
     li.innerHTML = '<div class="av"></div><b></b><small></small>';
     li.querySelector('.av').textContent = p.name.trim().charAt(0).toUpperCase();
@@ -87,9 +68,10 @@ $('[data-roster-sub]').textContent = open
   : `Full roster of ${named}. Ready to play.`;
 
 if (open) {
-  $('[data-open-count]').textContent = NUM_WORDS[open] || open;
-  $('[data-open-word]').textContent = open === 1 ? 'spot' : 'spots';
-  joinLink($('[data-join]'), JOIN.joinLabel || 'Ask to join');
+  const btn = $('[data-contact]');
+  btn.textContent = CONTACT.label || 'Contact us';
+  btn.href = CONTACT.url || '#contact'; // TODO: placeholder until a contact method is picked
+  if (/^https?:/.test(CONTACT.url)) { btn.target = '_blank'; btn.rel = 'noopener'; }
 } else {
   $('[data-join-box]').hidden = true;
 }
