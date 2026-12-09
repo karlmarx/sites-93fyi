@@ -12,6 +12,15 @@
   <meta property="og:url" content="https://ballsdeep.men/">
   <meta property="og:image" content="https://ballsdeep.men/logo.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Logo fallback chain: animation, then static logo.png, then the built-in badge.
+    function logoFail(img) {
+      const src = img.currentSrc || img.src;
+      if (!/logo\.png(\?|$)/.test(src)) { img.src = 'logo.png'; return; }
+      img.closest('picture').hidden = true;
+      document.getElementById('logo-badge').hidden = false;
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
@@ -35,8 +44,10 @@
 
     /* hero */
     .hero { text-align: center; }
-    .logo { width: min(64vw, 260px); aspect-ratio: 1; margin: 0 auto 8px; display: grid; place-items: center; }
-    .logo img, .logo svg { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 30px #3de0c833); }
+    .logo { width: min(100%, 560px); margin: 0 auto 14px; }
+    .logo picture, .logo img { display: block; width: 100%; height: auto; }
+    .logo img { max-height: 70vh; object-fit: contain; border-radius: 18px; filter: drop-shadow(0 10px 30px #3de0c833); }
+    .logo svg { display: block; width: min(64vw, 260px); height: auto; margin: 0 auto; filter: drop-shadow(0 10px 30px #3de0c833); }
     h1 { font-family: var(--head); font-weight: 400; font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: 1; margin: 0;
       letter-spacing: .02em; color: var(--ball); text-shadow: 0 4px 0 #0008, 0 0 28px #d7f03a40; }
     .league { margin: 10px 0 4px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; color: var(--glow); }
@@ -119,9 +130,13 @@
   <main>
     <header class="hero">
       <div class="logo">
-        <!-- Drop the real logo in as logo.png (square, transparent background). Until then the badge below shows. -->
-        <img src="logo.png" alt="Balls Deep logo" width="512" height="512" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-        <svg hidden viewBox="0 0 200 200" role="img" aria-label="Balls Deep">
+        <!-- logo-anim.gif plays normally. With reduced motion on, logo.png (the last frame) shows instead.
+             If the animation fails to load, logo.png is tried; if that fails too, the badge below shows. -->
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="logo.png">
+          <img src="logo-anim.gif" alt="Balls Deep logo" onerror="logoFail(this)">
+        </picture>
+        <svg id="logo-badge" hidden viewBox="0 0 200 200" role="img" aria-label="Balls Deep">
           <defs>
             <radialGradient id="ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f1ff8a"/><stop offset="1" stop-color="#b9d61c"/></radialGradient>
           </defs>
