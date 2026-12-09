@@ -60,7 +60,7 @@ const joinLink = (el, text) => {
   }
 };
 
-const crew = $('[data-crew]');
+const roster = $('[data-roster]');
 ROSTER.forEach(p => {
   const li = document.createElement('li');
   if (p.open) {
@@ -77,14 +77,14 @@ ROSTER.forEach(p => {
     li.querySelector('b').textContent = p.name;
     li.querySelector('small').textContent = p.note || '';
   }
-  crew.appendChild(li);
+  roster.appendChild(li);
 });
 
 const named = ROSTER.filter(p => !p.open).length;
 const open = ROSTER.filter(p => p.open).length;
-$('[data-crew-sub]').textContent = open
-  ? `${named} on board, ${open} ${open === 1 ? 'spot' : 'spots'} open.`
-  : `Full crew of ${named}. Fully submerged.`;
+$('[data-roster-sub]').textContent = open
+  ? `${named} signed up, ${open} ${open === 1 ? 'spot' : 'spots'} open.`
+  : `Full roster of ${named}. Ready to play.`;
 
 if (open) {
   $('[data-open-count]').textContent = NUM_WORDS[open] || open;
@@ -92,16 +92,4 @@ if (open) {
   joinLink($('[data-join]'), JOIN.joinLabel || 'Ask to join');
 } else {
   $('[data-join-box]').hidden = true;
-}
-
-// ---- bubbles ------------------------------------------------------------
-const bubbles = $('.bubbles');
-for (let i = 0; i < 14; i++) {
-  const b = document.createElement('i');
-  const size = 6 + Math.random() * 18;
-  Object.assign(b.style, {
-    left: `${Math.random() * 100}%`, width: `${size}px`, height: `${size}px`,
-    animationDuration: `${9 + Math.random() * 12}s`, animationDelay: `${-Math.random() * 20}s`,
-  });
-  bubbles.appendChild(b);
 }

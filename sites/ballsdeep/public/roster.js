@@ -1,4 +1,4 @@
-// The crew. Edit names here; the page renders whatever is in this list.
+// The roster. Edit names here; the page renders whatever is in this list.
 // note: optional short line under a name (keep it fun, no contact details).
 // { open: true } is a recruiting slot. Replace it with a name when someone joins.
 const ROSTER = [

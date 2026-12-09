@@ -1,5 +1,5 @@
 // Season record. Add one line per game, oldest first. The page works out
-// the W-L-T record, the dive log and the next game from this list.
+// the W-L-T record, the results list and the next game from this list.
 //
 //   date:    'YYYY-MM-DD'
 //   time:    optional, shown as written, e.g. '11:30 AM'
