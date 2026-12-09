@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balls Deep · Pickleball</title>
+  <meta name="description" content="Balls Deep: a pickleball team in the PrideSports Fort Lauderdale Winter 2027 league. Two spots open.">
+  <meta name="theme-color" content="#2e7d4a">
+  <meta property="og:title" content="Balls Deep">
+  <meta property="og:description" content="Pickleball in the PrideSports Fort Lauderdale Winter 2027 league. Two spots open.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ballsdeep.men/">
+  <meta property="og:image" content="https://ballsdeep.men/logo.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Logo fallback chain: animation, then static logo.png, then the built-in badge.
+    function logoFail(img) {
+      const src = img.currentSrc || img.src;
+      if (!/logo\.png(\?|$)/.test(src)) { img.src = 'logo.png'; return; }
+      img.closest('picture').hidden = true;
+      document.getElementById('logo-badge').hidden = false;
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+  <style>
+    /* Pickleball court: green surround, blue court, white lines, rainbow baseline, lime and hot pink accents. */
+    :root {
+      --grass: #2e7d4a; --court: #1d5fa6; --court-dark: #164c86; --line: #ffffff; --soft-line: #ffffff59;
+      --lime: #d7f03a; --pink: #ff3fa4; --text: #ffffff; --muted: #d6e4f5;
+      --rainbow: linear-gradient(90deg, #e40303 0 16.6%, #ff8c00 0 33.3%, #ffed00 0 50%, #008026 0 66.6%, #24408e 0 83.3%, #732982 0);
+      --head: Bungee, "Arial Black", Impact, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--grass); }
+    body {
+      margin: 0; color: var(--text); -webkit-text-size-adjust: 100%;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh;
+      background: var(--grass);
+    }
+    .stripe { height: 8px; background: var(--rainbow); }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 18px 12px 40px; }
+    /* the court: blue with a white outline, rainbow baseline at the bottom */
+    main { background: var(--court); border: 4px solid var(--line); border-bottom: 0; padding: 22px 16px 32px; }
+    .baseline { height: 14px; background: var(--rainbow); border: 4px solid var(--line); border-top: 0; }
+
+    /* hero */
+    .hero { text-align: center; }
+    .logo { width: 100%; margin: 0 auto 14px; }
+    .logo picture, .logo img { display: block; width: 100%; height: auto; }
+    .logo img { max-height: 70vh; object-fit: contain; border-radius: 10px; box-shadow: 0 6px 0 #0003; }
+    .logo svg { display: block; width: min(64vw, 240px); height: auto; margin: 0 auto; }
+    h1 { font-family: var(--head); font-weight: 400; font-size: clamp(2.6rem, 13vw, 4.2rem); line-height: 1; margin: 0;
+      color: var(--lime); text-shadow: 0 4px 0 #0006; }
+    .leagueline { margin: 10px 0 4px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .85rem; }
+    .tag { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    /* white court lines between sections */
+    section { border-top: 3px solid var(--line); margin-top: 28px; padding-top: 22px; }
+    h2 { font-family: var(--head); font-weight: 400; font-size: 1.35rem; margin: 0 0 4px; }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
+
+    /* record */
+    .record { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .record div { background: var(--court-dark); border: 2px solid var(--soft-line); border-radius: 10px; padding: 14px 6px 10px; }
+    .record b { display: block; font-family: var(--head); font-weight: 400; font-size: 2.6rem; line-height: 1; }
+    .record .w b { color: var(--lime); }
+    .record .l b { color: var(--pink); }
+    .record span { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .next { margin-top: 12px; padding: 14px 16px; border-radius: 10px; border: 2px solid var(--lime); background: #d7f03a1a; text-align: center; }
+    .next small { display: block; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; color: var(--lime); }
+    .next span { display: block; font-weight: 700; font-size: 1.1rem; margin-top: 2px; }
+
+    .log { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .log li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 12px;
+      border-radius: 10px; background: var(--court-dark); border: 2px solid var(--soft-line); }
+    .log .n { font-family: var(--head); color: var(--muted); font-size: .9rem; }
+    .log b { display: block; line-height: 1.25; }
+    .log small { color: var(--muted); font-size: .8rem; }
+    .log .score { font-family: var(--head); font-size: 1.1rem; white-space: nowrap; }
+    .log .r-w .score { color: var(--lime); }
+    .log .r-l .score { color: var(--pink); }
+    .log .upcoming { opacity: .75; }
+    .empty { margin: 12px 0 0; padding: 14px 16px; border-radius: 10px; border: 2px dashed var(--soft-line); color: var(--muted); text-align: center; }
+
+    /* roster */
+    .roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .roster { grid-template-columns: repeat(3, 1fr); } }
+    .roster li { padding: 16px 10px 14px; border-radius: 12px; background: var(--court-dark); border: 2px solid var(--soft-line); text-align: center; }
+    .roster .av { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center;
+      font-family: var(--head); font-size: 1.6rem; color: var(--court-dark); background: var(--lime); box-shadow: inset 0 -6px 0 #0002; }
+    .roster b { display: block; font-size: 1.1rem; }
+    .roster small { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+    .roster .open { border: 2px dashed var(--pink); background: #ff3fa414; }
+    .roster .open .av { background: none; border: 2px dashed var(--pink); color: var(--pink); }
+    .roster .open b { color: var(--pink); }
+    .roster .open a { display: inline-block; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--pink); }
+
+    /* recruiting */
+    .join { padding: 22px 18px; border: 3px solid var(--pink); border-radius: 14px; text-align: center; background: #ff3fa41f; }
+    section.join { margin-top: 28px; }
+    .join h2 { color: var(--pink); }
+    .join p { margin: 6px 0 16px; }
+    .join .email { margin: 12px 0 0; font-weight: 700; color: var(--muted); word-break: break-all; }
+    .btn { display: inline-block; padding: 14px 30px; border-radius: 999px; background: var(--pink); color: #fff;
+      font-weight: 800; text-decoration: none; font-size: 1.15rem; box-shadow: 0 4px 0 #0003; }
+
+    /* PrideSports league link (footer) */
+    .ps-logo { flex: none; width: 56px; height: 56px; border-radius: 12px; background: #fff; display: grid; place-items: center; }
+    .ps-logo img { width: 48px; height: 48px; }
+
+    footer { margin-top: 26px; text-align: center; color: #e8f3ea; font-size: .85rem; }
+    .ps { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 14px;
+      background: #0000002e; border: 2px solid #ffffff66; color: #fff; text-decoration: none; text-align: left; }
+    .ps:hover, .ps:focus-visible { border-color: var(--lime); }
+    .ps b { font-size: 1rem; color: var(--lime); }
+  </style>
+</head>
+<body>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap">
+  <main>
+    <header class="hero">
+      <div class="logo">
+        <!-- logo-anim.gif plays normally. With reduced motion on, logo.png (the last frame) shows instead.
+             If the animation fails to load, logo.png is tried; if that fails too, the badge below shows. -->
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="logo.png">
+          <img src="logo-anim.gif" alt="Balls Deep: we keep 'em deep" width="560" height="315" onerror="logoFail(this)">
+        </picture>
+        <svg id="logo-badge" hidden viewBox="0 0 200 200" role="img" aria-label="Balls Deep">
+          <defs>
+            <radialGradient id="ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#f1ff8a"/><stop offset="1" stop-color="#b9d61c"/></radialGradient>
+          </defs>
+          <rect x="8" y="8" width="184" height="184" rx="18" fill="#1d5fa6" stroke="#fff" stroke-width="5"/>
+          <line x1="100" y1="8" x2="100" y2="60" stroke="#fff" stroke-width="4"/>
+          <line x1="8" y1="60" x2="192" y2="60" stroke="#fff" stroke-width="4"/>
+          <circle cx="100" cy="104" r="44" fill="url(#ball)"/>
+          <g fill="#8ca50e">
+            <circle cx="84" cy="86" r="5"/><circle cx="108" cy="82" r="5"/><circle cx="124" cy="100" r="5"/>
+            <circle cx="78" cy="110" r="5"/><circle cx="102" cy="106" r="5"/><circle cx="118" cy="124" r="5"/><circle cx="92" cy="130" r="5"/>
+          </g>
+          <text x="100" y="176" text-anchor="middle" font-family="Bungee, Arial Black, sans-serif" font-size="22" fill="#fff">LOGO SOON</text>
+        </svg>
+      </div>
+      <h1>Balls Deep</h1>
+      <p class="leagueline">PrideSports Fort Lauderdale · Winter 2027 Pickleball</p>
+      <p class="tag">Deep returns. Soft hands. Zero shame.</p>
+    </header>
+
+    <section>
+      <h2>Results</h2>
+      <div class="record">
+        <div class="w"><b data-w>0</b><span>Wins</span></div>
+        <div class="l"><b data-l>0</b><span>Losses</span></div>
+        <div><b data-t>0</b><span>Ties</span></div>
+      </div>
+      <div class="next" data-next-box hidden><small>Next game</small><span data-next></span></div>
+      <ol class="log" data-log></ol>
+      <p class="empty" data-empty hidden>No games yet. The season hasn't started, so technically we're undefeated.</p>
+    </section>
+
+    <section>
+      <h2>The roster</h2>
+      <p class="sub" data-roster-sub></p>
+      <ul class="roster" data-roster></ul>
+    </section>
+
+    <section class="join" id="join" data-join-box>
+      <h2>Wanna go deep with us?</h2>
+      <p>Bring a paddle and a sense of humor. We'll bring the puns.</p>
+      <a class="btn" data-contact>Contact us</a>
+      <p class="email" data-email></p>
+    </section>
+  </main>
+  <div class="baseline" aria-hidden="true"></div>
+
+  <footer>
+    <a class="ps" href="https://pridesportsusa.com/register/fort-lauderdale/pickleball" target="_blank" rel="noopener">
+      <span class="ps-logo"><img src="pridesports-logo.png" alt="PrideSports" width="56" height="56"></span>
+      <b>About the league</b>
+    </a>
+  </footer>
+  </div>
+  <script src="roster.js"></script>
+  <script src="season.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
