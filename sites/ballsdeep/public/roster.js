@@ -2,9 +2,9 @@
 // note: optional short line under a name (keep it fun, no contact details).
 // { open: true } is a recruiting slot. Replace it with a name when someone joins.
 const ROSTER = [
-  { name: 'Rich', note: '' },
   { name: 'Karl', note: '' },
-  { open: true },
+  { name: 'Jim', note: '' },
+  { name: 'Rich', note: '' },
   { open: true },
   { open: true },
 ];
