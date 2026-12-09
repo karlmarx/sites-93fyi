@@ -46,12 +46,16 @@ if (games.length === 0) {
 
 // ---- roster -------------------------------------------------------------
 
+// assembled here so simple scrapers don't harvest the address
+const address = `${CONTACT.user}@${CONTACT.domain}`;
+const mailto = `mailto:${address}?subject=${encodeURIComponent(CONTACT.subject)}`;
+
 const roster = $('[data-roster]');
 ROSTER.forEach(p => {
   const li = document.createElement('li');
   if (p.open) {
     li.className = 'open';
-    li.innerHTML = '<div class="av">?</div><b>This could be you</b><small>Open spot</small><a href="#join">Join us</a>';
+    li.innerHTML = '<div class="av">?</div><b>This could be you</b><small>Open spot</small><a data-mail>Join us</a>';
   } else {
     li.innerHTML = '<div class="av"></div><b></b><small></small>';
     li.querySelector('.av').textContent = p.name.trim().charAt(0).toUpperCase();
@@ -68,10 +72,9 @@ $('[data-roster-sub]').textContent = open
   : `Full roster of ${named}. Ready to play.`;
 
 if (open) {
-  const btn = $('[data-contact]');
-  btn.textContent = CONTACT.label || 'Contact us';
-  btn.href = CONTACT.url || '#contact'; // TODO: placeholder until a contact method is picked
-  if (/^https?:/.test(CONTACT.url)) { btn.target = '_blank'; btn.rel = 'noopener'; }
+  $('[data-contact]').textContent = CONTACT.label || 'Contact us';
+  $('[data-email]').textContent = address;
 } else {
   $('[data-join-box]').hidden = true;
 }
+document.querySelectorAll('[data-contact], [data-mail]').forEach(a => { a.href = mailto; });

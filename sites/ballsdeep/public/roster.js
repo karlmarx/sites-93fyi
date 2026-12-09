@@ -9,11 +9,12 @@ const ROSTER = [
   { open: true },
 ];
 
-// The "Contact us" button in the recruiting box. Recruits use it to reach the team.
-// TODO: set url once the contact method is picked (a form link, a mailto: address,
-// a group chat invite...). Keep personal phone numbers and emails off the page.
-// While url is empty the button points at #contact and goes nowhere.
+// The "Contact us" button in the recruiting box (and the "Join us" links on open cards).
+// The address is split in two so simple spam scrapers don't pick it up from the page.
+// Keep personal phone numbers and emails off the page.
 const CONTACT = {
-  url: '',
+  user: 'team',
+  domain: 'ballsdeep.men',
+  subject: 'I want to play for Balls Deep',
   label: 'Contact us',
 };
