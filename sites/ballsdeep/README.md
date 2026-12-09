@@ -7,9 +7,10 @@ Team site for Balls Deep, PrideSports Fort Lauderdale Winter 2027 pickleball lea
 - **Recruiting contact:** `public/roster.js`, `JOIN.joinUrl`. While it's empty, the buttons say the join link is coming soon.
 - **Record:** `public/season.js`. Add one line per game to `GAMES`. The page works out W-L-T, the dive log and the next game.
 - **Logo:** two files in `public/`:
-  - `logo-anim.gif`: the animated logo. Plays normally. Keep it small (aim for under 1.5 MB, about 640 px wide).
+  - `logo-anim.gif`: the animated logo (now: the "we keep 'em deep" placeholder, 560 x 315, 16:9). Plays normally. Keep it under about 1.5 MB.
   - `logo.png`: a still of its last frame, same size. Shows when the visitor has reduced motion turned on, if the animation fails to load, and as the link preview image.
-  - Until they're added, a placeholder badge shows.
+  - If both are missing, a built-in badge shows.
+  - To shrink a new GIF: `gifsicle -O3 --lossy=50 in.gif -o logo-anim.gif` (scale to 560 px wide first if it's still too big).
   - Later, to use WebM/MP4 instead of the GIF: swap the `<picture>` in `index.html` for `<video autoplay muted loop playsinline poster="logo.png">` and hide it under `prefers-reduced-motion: reduce`, showing `logo.png` there instead.
 
 ## Deploy
