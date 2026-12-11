@@ -4,7 +4,7 @@ Team site for Balls Deep, PrideSports Fort Lauderdale Winter 2027 pickleball lea
 
 ## Edit the site
 - **Roster:** `public/roster.js`. Names in `ROSTER`; `{ open: true }` is a recruiting card. Replace one with a name when someone joins.
-- **Contact us button:** `public/roster.js`, `CONTACT`. Opens an email to karl@picklepeek.com with the subject "I want to play for Balls Deep"; the address also shows as text. The open roster cards use the same link.
+- **Contact us button:** `public/roster.js`, `CONTACT`. Opens an email to team@ballsdeep.men with the subject "I want to play for Balls Deep"; the address also shows as text. The open roster cards use the same link. Mail to ballsdeep.men is forwarded by Karl's Cloudflare catch-all.
 - **Record:** `public/season.js`. Add one line per game to `GAMES`. The page works out W-L-T, the results list and the next game.
 - **Logo:** two files in `public/`:
   - `logo-anim.gif`: the animated logo (now: the "we keep 'em deep" placeholder, 560 x 315, 16:9). Plays normally. Keep it under about 1.5 MB.
