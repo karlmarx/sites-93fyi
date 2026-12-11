@@ -5,7 +5,7 @@ const ROSTER = [
   { name: 'Karl', note: '' },
   { name: 'Jim', note: '' },
   { name: 'Rich', note: '' },
-  { open: true },
+  { name: 'Mark', note: '' },
   { open: true },
 ];
 
