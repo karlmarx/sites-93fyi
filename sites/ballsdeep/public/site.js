@@ -71,10 +71,8 @@ $('[data-roster-sub]').textContent = open
   ? `${named} signed up, ${open} ${open === 1 ? 'spot' : 'spots'} open.`
   : `Full roster of ${named}. Ready to play.`;
 
-if (open) {
-  $('[data-contact]').textContent = CONTACT.label || 'Contact us';
-  $('[data-email]').textContent = address;
-} else {
-  $('[data-join-box]').hidden = true;
-}
+// With no open spots the box stays, for subs and next season.
+if (!open) $('[data-join-text]').textContent = "The roster's full for now. Want to sub or play next season? Get in touch.";
+$('[data-contact]').textContent = CONTACT.label || 'Contact us';
+$('[data-email]').textContent = address;
 document.querySelectorAll('[data-contact], [data-mail]').forEach(a => { a.href = mailto; });
