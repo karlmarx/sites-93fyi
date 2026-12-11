@@ -13,8 +13,8 @@ const ROSTER = [
 // The address is split in two so simple spam scrapers don't pick it up from the page.
 // Keep personal phone numbers and emails off the page.
 const CONTACT = {
-  user: 'team',
-  domain: 'ballsdeep.men',
+  user: 'karl',
+  domain: 'picklepeek.com',
   subject: 'I want to play for Balls Deep',
   label: 'Contact us',
 };
