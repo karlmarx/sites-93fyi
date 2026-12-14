@@ -48,7 +48,12 @@ jobs:
           wranglerVersion: "4"
           workingDirectory: sites/${{ matrix.site }}
           command: deploy
-      - name: Make the site public (Access bypass for its hostname)
+      - name: Set Access for its hostname (public bypass, or owner-only if .access-allow exists)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: scripts/ensure-public.sh sites/${{ matrix.site }}
+        run: |
+          if [ -f "sites/${{ matrix.site }}/.access-allow" ]; then
+            scripts/ensure-private.sh sites/${{ matrix.site }}
+          else
+            scripts/ensure-public.sh sites/${{ matrix.site }}
+          fi
