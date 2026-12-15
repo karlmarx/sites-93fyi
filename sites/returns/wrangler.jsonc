@@ -11,8 +11,8 @@
   "preview_urls": false,
   "d1_databases": [{ "binding": "DB", "database_name": "returns-93fyi", "database_id": "2d5b2dd8-d97a-4bfa-8009-4c8f14066425" }],
   "vars": {
-    // Cloudflare Access team domain, filled in after the first deploy. Until set, /api/* refuses every request.
-    "ACCESS_TEAM_DOMAIN": "",
+    // Cloudflare Access team domain. If emptied, /api/* refuses every request.
+    "ACCESS_TEAM_DOMAIN": "9193.cloudflareaccess.com",
     "ALLOWED_EMAILS": "karlmarx9193@gmail.com"
   }
 }
