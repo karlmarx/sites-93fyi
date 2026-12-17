@@ -19,6 +19,7 @@ Repo secret `CLOUDFLARE_API_TOKEN`: a scoped API token (not the Global API Key) 
 - `mummy` -> mummy.93.fyi: Every Seat, an in-browser ride photo stacker (Revenge of the Mummy, Forbidden Journey): put people from several ride photos into every seat, or clone one person across the row. No photos are stored in the repo or on the site.
 - `ontoobig` -> ontoobig.93.fyi: On items returned before (with sizes and reasons) and items kept, to check before buying again.
 - `returns` -> returns.93.fyi: PRIVATE purchase and return tracker (send back soon, sizes, Amex Return Protection backup dates). Owner-only Access login. A Worker serves `/api/*` from a D1 database; no purchase data is in this repo.
+- `plexhowto` -> plexhowto.93.fyi: step-by-step guide for a guest to play a title from the Plex server on the Apple TV (one question per screen, common fixes).
 - `ballsdeep` -> ballsdeep.men (its own domain, not a 93.fyi subdomain): Balls Deep pickleball team site, roster and record. See `sites/ballsdeep/README.md`.
 
 ## Sites are public by default
