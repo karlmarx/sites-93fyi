@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171c">
+<title>Joe's Plex guide</title>
+<style>
+  :root {
+    --bg: #14171c; --card: #1f242c; --line: #3a4350; --text: #f4f5f7; --muted: #b6bdc8;
+    --accent: #f2b824; --accent-text: #1a1400; --good: #7ee2a8; --focus: #8ec5ff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 20px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 18px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-bottom: 8px; }
+  .top button {
+    background: none; border: 0; color: var(--muted); font: inherit; font-size: 18px;
+    padding: 10px 6px; min-height: 48px; cursor: pointer;
+  }
+  .top button[hidden] { visibility: hidden; display: block; }
+  .where { color: var(--muted); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; }
+  h1:focus { outline: none; }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 26px; }
+  li { margin: 0 0 10px; }
+  b { color: #fff; }
+  .tip { background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; font-size: 18px; color: var(--text); margin: 0 0 14px; }
+  .ask { font-weight: 700; font-size: 22px; margin: 22px 0 12px; }
+  .opts { display: grid; gap: 12px; margin: 0 0 8px; }
+  .opt, .go {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    min-height: 68px; padding: 14px 18px; border-radius: 14px; font: inherit; font-weight: 600;
+    text-align: left; cursor: pointer; text-decoration: none;
+  }
+  .opt { background: var(--card); color: var(--text); border: 2px solid var(--line); }
+  .opt::after { content: "\203A"; font-size: 30px; line-height: 1; color: var(--accent); }
+  .go { background: var(--accent); color: var(--accent-text); border: 2px solid var(--accent); justify-content: center; text-align: center; font-size: 22px; }
+  .opt:active, .go:active { transform: scale(.985); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .art { margin: 4px 0 18px; display: flex; justify-content: center; }
+  .tv { width: 240px; background: #000; border: 6px solid #2c323c; border-radius: 12px; padding: 22px 10px 18px; text-align: center; }
+  .tv small { display: block; color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .tv .code { font: 700 40px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .25em; color: var(--accent); padding-left: .25em; }
+  .tv .note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .tv .who { display: flex; justify-content: center; gap: 14px; }
+  .tv .who span { display: block; font-size: 13px; color: var(--muted); }
+  .tv .who i { display: block; width: 52px; height: 52px; border-radius: 50%; background: #2c323c; margin: 0 auto 6px; }
+  .tv .who .pick i { background: var(--accent); }
+  .tv .who .pick span { color: #fff; font-weight: 700; }
+  .glass { width: 96px; height: 96px; }
+  .msg { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; font-size: 18px; margin: 0 0 14px; white-space: pre-wrap; }
+  .copied { color: var(--good); font-size: 18px; min-height: 26px; margin: 8px 0 0; }
+  .spacer { flex: 1; }
+  .foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+  .foot button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 18px; text-decoration: underline; padding: 12px; min-height: 48px; cursor: pointer; }
+  .done { font-size: 64px; text-align: center; margin: 12px 0 0; }
+  noscript ol { padding-left: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <button id="back" type="button" hidden>&lsaquo; Back</button>
+    <button id="restart" type="button" hidden>Start over</button>
+  </div>
+
+  <div id="step" aria-live="polite"></div>
+
+  <noscript>
+    <h1>Hi Joe. Here's how to watch on Plex.</h1>
+    <ol>
+      <li>Open the <b>Plex</b> app on the Apple TV.</li>
+      <li>If it shows a list of names, pick <b>Andrew</b>. His account is already set up on this TV.</li>
+      <li>Open <b>Search</b> (the magnifying glass) and type <b>jonbenet</b>.</li>
+      <li>Select <b>The Murder of JonBenet</b> (the one on the server called <b>Tofino</b>) and press Play.</li>
+      <li>Stuck? Take a photo of the TV screen and text it to Karl.</li>
+    </ol>
+  </noscript>
+
+  <div class="spacer"></div>
+  <div class="foot" id="foot" hidden>
+    <button id="help" type="button">Stuck? Get help from Karl</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var TITLE = "The Murder of JonBenet";
+  var SERVER = "Tofino";
+
+  var ART = {
+    tv: '<div class="art" aria-hidden="true"><div class="tv"><small>Your TV will show something like</small><div class="code">7K2M</div><p class="note">Example only. Your code will be different.</p></div></div>',
+    who: '<div class="art" aria-hidden="true"><div class="tv"><small>Pick this one</small><div class="who"><div><i></i><span>Someone</span></div><div class="pick"><i></i><span>Andrew</span></div><div><i></i><span>Someone</span></div></div></div></div>',
+    glass: '<div class="art" aria-hidden="true"><svg class="glass" viewBox="0 0 96 96" fill="none" stroke="#f2b824" stroke-width="8" stroke-linecap="round"><circle cx="40" cy="40" r="26"/><path d="M60 60l26 26"/></svg></div>'
+  };
+
+  // Each step: where (small label), h (heading), body (html), ask (question), opts [label, next step],
+  // go [label, next step] for a single big button, text (message Joe can send Karl).
+  var STEPS = {
+    start: {
+      where: "Plex on Apple TV",
+      h: "Hi Joe. Let's get your movie playing.",
+      body: "<p>You're going to watch <b>" + TITLE + "</b> on Plex. It's on Karl's server, which is called <b>" + SERVER + "</b>.</p>" +
+            "<p>You'll use <b>Andrew's</b> Plex account. It's already set up on the Apple TV, so there's no password to type.</p>" +
+            "<p>I'll show one step at a time. Do the step, then tap the answer that matches your TV.</p>" +
+            "<div class='tip'>All you need is the <b>Apple TV remote</b>.</div>",
+      go: ["Let's go", "open"]
+    },
+
+    open: {
+      where: "Step 1",
+      h: "Open Plex on the Apple TV",
+      body: "<p>Turn on the TV. On the Apple TV home screen, find the app named <b>Plex</b> and open it.</p>",
+      ask: "What do you see on the TV?",
+      opts: [
+        ["A list of names or faces to pick from", "pick"],
+        ["Movies and shows, with a menu", "who"],
+        ["A welcome screen or a Sign In button", "signedout"],
+        ["I can't find a Plex app", "install1"],
+        ["Something else", "unsure"]
+      ]
+    },
+
+    pick: {
+      where: "Step 2",
+      h: "Pick Andrew",
+      art: "who",
+      body: "<p>Move to <b>Andrew</b> with the remote and press the middle button to select.</p>",
+      ask: "What happened?",
+      opts: [
+        ["I'm in. I see movies and shows", "search1"],
+        ["It asks for a PIN", "pin"],
+        ["There's no Andrew in the list", "noandrew"]
+      ]
+    },
+    who: {
+      where: "Step 2",
+      h: "Check it's Andrew's account",
+      body: "<p>Plex has a menu. It's down the <b>left side</b> or across the <b>top</b> of the TV.</p>" +
+            "<p>Look in that menu for a small round picture with a name. That's who is signed in.</p>" +
+            "<div class='tip'>Can't see the menu? Press the <b>Back</b> button on the remote (&lt; or MENU) once.</div>",
+      ask: "Whose name is it?",
+      opts: [
+        ["Andrew", "search1"],
+        ["A different name", "switch"],
+        ["I can't tell", "search1"]
+      ]
+    },
+    switch: {
+      where: "Step 2",
+      h: "Switch to Andrew",
+      body: "<ol><li>In the Plex menu, select the round picture or the name.</li>" +
+            "<li>Choose the option to <b>switch user</b> or <b>switch profile</b>.</li>" +
+            "<li>Pick <b>Andrew</b>.</li></ol>",
+      ask: "Did it work?",
+      opts: [
+        ["Yes, I'm on Andrew now", "search1"],
+        ["It asks for a PIN", "pin"],
+        ["There's no Andrew to pick", "noandrew"]
+      ]
+    },
+    pin: {
+      where: "Ask Karl",
+      h: "Andrew's profile has a PIN",
+      body: "<p>Don't guess. Ask Karl for help with it.</p>",
+      text: "Hi Karl, Plex on the Apple TV is asking for a PIN for Andrew's profile. Can you help me get in?",
+      go: ["I'm in now", "search1"]
+    },
+    noandrew: {
+      where: "Ask Karl",
+      h: "Andrew isn't showing on this TV",
+      body: "<p>That's not something you can fix from the couch. Let Karl know what you see.</p>",
+      text: "Hi Karl, Plex on the Apple TV doesn't show Andrew's account. It shows a different name. What should I do?",
+      go: ["Karl answered. Start again", "open"]
+    },
+
+    signedout: {
+      where: "Sign in",
+      h: "Plex got signed out",
+      art: "tv",
+      body: "<p>No problem. You don't need Andrew's password.</p>" +
+            "<ol><li>On the TV, choose <b>Sign In</b>. The TV shows a short code: <b>4 letters and numbers</b>.</li>" +
+            "<li>Text that code to Karl <b>right away</b>.</li>" +
+            "<li>Leave the code on the TV. Karl or Andrew types it in on their end, and the TV signs in by itself.</li></ol>",
+      text: "Hi Karl, Plex on the Apple TV is signed out. Can you or Andrew sign it in to Andrew's account? Enter this code at plex.tv/link. The code on the TV is: ",
+      ask: "What happened?",
+      opts: [
+        ["The TV changed. I'm in", "aftersign"],
+        ["The code stopped working", "badcode"]
+      ]
+    },
+    badcode: {
+      where: "Sign in",
+      h: "Get a fresh code",
+      body: "<p>Codes stop working after a while.</p>" +
+            "<ol><li>On the TV, go back and choose <b>Sign In</b> again. You get a new code.</li>" +
+            "<li>Text the new code to Karl right away.</li></ol>" +
+            "<div class='tip'>Watch out for look-alikes: <b>0</b> (zero) and <b>O</b>, <b>1</b> and <b>I</b>.</div>",
+      go: ["I have a new code", "signedout"]
+    },
+    aftersign: {
+      where: "Step 2",
+      h: "Nice. One quick check",
+      body: "<p>If the TV now shows a list of names, pick <b>Andrew</b>.</p>" +
+            "<p>If it goes straight to movies and shows, you're good.</p>",
+      go: ["I see movies and shows", "search1"]
+    },
+
+    install1: {
+      where: "Get the app",
+      h: "Find Plex in the App Store",
+      body: "<ol><li>On the Apple TV home screen, open the <b>App Store</b>.</li>" +
+            "<li>Go to <b>Search</b> and type <b>plex</b>.</li>" +
+            "<li>Select the app named <b>Plex</b>.</li></ol>",
+      go: ["I found it", "install2"]
+    },
+    install2: {
+      where: "Get the app",
+      h: "Install it, then open it",
+      body: "<p>Choose <b>Get</b>. The app is free. The TV may ask you to confirm.</p>" +
+            "<p>When it finishes, choose <b>Open</b>.</p>",
+      go: ["Plex is open", "signedout"]
+    },
+
+    search1: {
+      where: "Find it",
+      h: "Open Search in Plex",
+      art: "glass",
+      body: "<p>In the Plex menu (left side or top of the TV), choose <b>Search</b>. It looks like a magnifying glass.</p>" +
+            "<div class='tip'>Can't see the menu? Press the <b>Back</b> button on the remote (&lt; or MENU) once or twice.</div>",
+      opts: [
+        ["I'm on the Search screen", "search2"],
+        ["I can't find Search", "lib1"]
+      ]
+    },
+    search2: {
+      where: "Find it",
+      h: "Type: jonbenet",
+      body: "<p>Use the keyboard on the TV. One word, no capitals needed: <b>jonbenet</b></p>" +
+            "<div class='tip'>Your iPhone may offer a keyboard for the TV. If it pops up, tap it and type on the phone. It's easier.</div>",
+      ask: "Do you see " + TITLE + "?",
+      note: "The right one says <b>" + SERVER + "</b> under it.",
+      opts: [
+        ["Yes, I see it", "play1"],
+        ["No, it's not in the results", "lib1"]
+      ]
+    },
+    play1: {
+      where: "Watch",
+      h: "Select it and press Play",
+      body: "<ul><li>If it's a series, choose <b>Season 1</b>, then <b>Episode 1</b>.</li>" +
+            "<li>If Plex asks where to watch, choose <b>" + SERVER + "</b>. Not another app, and not a rental.</li></ul>",
+      ask: "Is it playing?",
+      opts: [
+        ["Yes, it's playing", "done"],
+        ["No. An error, or it just spins", "fixplay"],
+        ["It asks me to pay or buy a pass", "pass"]
+      ]
+    },
+
+    lib1: {
+      where: "Another way",
+      h: "Browse the library instead",
+      body: "<ol><li>In the Plex menu, choose <b>Libraries</b>.</li>" +
+            "<li>If you see <b>More</b>, choose that too.</li></ol>" +
+            "<p>You should get a list with things like <b>Movies</b> and <b>TV Shows</b>. Look for the ones marked <b>" + SERVER + "</b>.</p>",
+      ask: "Do you see " + SERVER + "?",
+      opts: [
+        ["Yes, I see " + SERVER, "browse"],
+        ["No " + SERVER + ", or the list is empty", "nolib"],
+        ["I can't find Libraries", "unsure"]
+      ]
+    },
+    browse: {
+      where: "Find it",
+      h: "Look under M",
+      body: "<ol><li>Open <b>Movies</b> on " + SERVER + ".</li>" +
+            "<li>Look under <b>M</b> for <b>" + TITLE + "</b>.</li>" +
+            "<li>Not there? Check <b>TV Shows</b> on " + SERVER + " the same way.</li></ol>" +
+            "<div class='tip'>If you only see a few rows of suggestions, choose <b>Browse</b> or <b>Library</b> at the top to see everything.</div>",
+      opts: [
+        ["Found it", "play1"],
+        ["It's not there", "notitle"]
+      ]
+    },
+    notitle: {
+      where: "Ask Karl",
+      h: "Karl needs to check his end",
+      body: "<p>You're in the right place, so your part is done.</p>" +
+            "<p>It may be listed under a slightly different name.</p>",
+      text: "Hi Karl, I'm in Plex on the Apple TV on Andrew's account and I can see " + SERVER + ", but I can't find " + TITLE + ". What's it called, and is it under Movies or TV Shows?",
+      go: ["Karl answered. Search again", "search1"]
+    },
+    nolib: {
+      where: "Check",
+      h: "Make sure you're on Andrew",
+      body: "<p>If " + SERVER + " isn't there, the TV is usually on a different person's account.</p>" +
+            "<p>Look in the Plex menu for the small round picture with a name.</p>",
+      ask: "Whose name is it?",
+      opts: [
+        ["A different name, not Andrew", "switch"],
+        ["It's Andrew, and still no " + SERVER, "empty"]
+      ]
+    },
+    empty: {
+      where: "Ask Karl",
+      h: "Karl needs to check his end",
+      body: "<p>You're on the right account, so your part is done. " + SERVER + " may be off, or Andrew's account can't see it right now.</p>",
+      text: "Hi Karl, I'm in Plex on the Apple TV on Andrew's account, but " + SERVER + " isn't showing. Is the server on?",
+      go: ["Karl fixed it. Try again", "search1"]
+    },
+
+    fixplay: {
+      where: "Fix it",
+      h: "Try these, in order",
+      body: "<ol><li>Go back and press <b>Play</b> again.</li>" +
+            "<li>Close Plex and open it again: press the <b>TV button</b> on the remote twice (the one with a screen on it), swipe <b>up</b> on Plex, then reopen it.</li>" +
+            "<li>Open another app, like YouTube, to check the TV's internet is working.</li></ol>",
+      ask: "Is it playing now?",
+      opts: [
+        ["Yes, it's playing", "done"],
+        ["Still not working", "serverdown"]
+      ]
+    },
+    serverdown: {
+      where: "Ask Karl",
+      h: SERVER + " may be off",
+      body: "<p>You did everything right. If it still won't play, the computer that holds the movie may be off or offline. Only Karl can fix that.</p>",
+      text: "Hi Karl, I found " + TITLE + " on " + SERVER + " but it won't play on the Apple TV. Is the server on and reachable?",
+      go: ["Karl fixed it. Try again", "search1"]
+    },
+    pass: {
+      where: "Ask Karl",
+      h: "Don't buy anything",
+      body: "<p>Plex can ask for a <b>Remote Watch Pass</b> or <b>Plex Pass</b> when you watch from outside the owner's home.</p>" +
+            "<p>Check with Karl first. He may be able to sort it out on his end.</p>",
+      text: "Hi Karl, Plex on the Apple TV is asking me to pay for a pass before it will play " + TITLE + ". Is that something you can fix on your end?",
+      go: ["Karl sorted it. Try again", "search1"]
+    },
+
+    unsure: {
+      where: "Reset",
+      h: "Let's start from a clean spot",
+      body: "<ol><li>Press the <b>TV button</b> on the remote. It's the one with a screen on it. That takes you to the Apple TV home screen.</li>" +
+            "<li>Open <b>Plex</b> again.</li></ol>" +
+            "<p>Then pick the answer that's closest to what you see.</p>",
+      opts: [
+        ["OK, try again", "open"],
+        ["I'm still stuck", "help"]
+      ]
+    },
+    help: {
+      where: "Help",
+      h: "Send Karl a photo of the TV",
+      body: "<p>The fastest way to get unstuck: take a photo of the TV screen and text it to Karl.</p>" +
+            "<p>You can send him this with it:</p>",
+      text: "Hi Karl, I'm stuck getting Plex going on the Apple TV. Here's a photo of what the TV shows.",
+      go: ["Back to the guide", "open"]
+    },
+
+    done: {
+      where: "Done",
+      h: "You're all set. Enjoy.",
+      body: "<p class='done' aria-hidden='true'>&#127871;</p>" +
+            "<p>To stop, press <b>Back</b> on the remote. Plex remembers where you left off, so you can pick it up later.</p>",
+      go: ["Start over", "start"]
+    }
+  };
+
+  var el = document.getElementById("step");
+  var backBtn = document.getElementById("back");
+  var restartBtn = document.getElementById("restart");
+  var foot = document.getElementById("foot");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function current() {
+    var id = location.hash.replace(/^#/, "");
+    return Object.prototype.hasOwnProperty.call(STEPS, id) ? id : "start";
+  }
+
+  function render(focus) {
+    var id = current();
+    var s = STEPS[id];
+    var html = "";
+    if (s.where) html += '<p class="where">' + esc(s.where) + "</p>";
+    html += '<h1 id="h" tabindex="-1">' + esc(s.h) + "</h1>";
+    if (s.art) html += ART[s.art];
+    html += s.body || "";
+    if (s.text) {
+      html += '<div class="msg" id="msg">' + esc(s.text) + "</div>";
+      html += '<div class="opts"><button class="go" type="button" id="send">Send this to Karl</button></div>';
+      html += '<p class="copied" id="copied" role="status"></p>';
+    }
+    if (s.ask) html += '<p class="ask">' + esc(s.ask) + "</p>";
+    if (s.note) html += "<p>" + s.note + "</p>";
+    if (s.opts) {
+      html += '<div class="opts">';
+      s.opts.forEach(function (o) {
+        html += '<button class="opt" type="button" data-to="' + esc(o[1]) + '"><span>' + esc(o[0]) + "</span></button>";
+      });
+      html += "</div>";
+    }
+    if (s.go) {
+      var cls = s.text ? "opt" : "go";
+      html += '<div class="opts"><button class="' + cls + '" type="button" data-to="' + esc(s.go[1]) + '"><span>' + esc(s.go[0]) + "</span></button></div>";
+    }
+    el.innerHTML = html;
+
+    backBtn.hidden = id === "start";
+    restartBtn.hidden = id === "start";
+    foot.hidden = id === "start" || id === "help" || id === "done";
+    document.title = s.h + " | Joe's Plex guide";
+    window.scrollTo(0, 0);
+    if (focus) {
+      var h = document.getElementById("h");
+      if (h) h.focus({ preventScroll: true });
+    }
+  }
+
+  function go(id) {
+    if (id === "start") {
+      if (current() === "start") { render(true); return; }
+      location.hash = "";
+      return;
+    }
+    location.hash = id;
+  }
+
+  function send(text) {
+    var note = document.getElementById("copied");
+    function copied() { if (note) note.textContent = "Copied. Paste it into a text to Karl."; }
+    function failed() { if (note) note.textContent = "Press and hold the message above to copy it."; }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, failed);
+      else failed();
+    }
+    if (navigator.share) {
+      navigator.share({ text: text }).catch(function (e) {
+        if (e && e.name === "AbortError") return;
+        copy();
+      });
+    } else {
+      copy();
+    }
+  }
+
+  el.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-to], #send") : null;
+    if (!t) return;
+    if (t.id === "send") { send(STEPS[current()].text); return; }
+    go(t.getAttribute("data-to"));
+  });
+  backBtn.addEventListener("click", function () {
+    if (history.length > 1) history.back(); else go("start");
+  });
+  restartBtn.addEventListener("click", function () { go("start"); });
+  document.getElementById("help").addEventListener("click", function () { go("help"); });
+  window.addEventListener("hashchange", function () { render(true); });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
