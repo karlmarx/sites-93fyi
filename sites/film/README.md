@@ -18,6 +18,9 @@ Pickleball clips with timed coaching notes. Static site; all data is JSON.
 ```
 `verdict` is `good`, `bad` or `mixed`. Times are seconds from the start of the clip.
 
+## YouTube video
+Set `"youtube": "<https url>"` in the session JSON; the intro links it (it says "coming soon" while it is null).
+
 ## Visuals
 Put infographics in `public/media/<session>/` and list them under `visuals` in the session JSON. For a PDF comic: `uv run scripts/film_pdf.py <file.pdf> --session <session> --slug comic` writes page images and `pages.json`.
 

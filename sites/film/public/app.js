@@ -62,6 +62,7 @@
         <strong>What this is:</strong> short clips from pickleball games, each paired with coaching notes that pop up at the right second.
         <br><span class="ai">AI generated</span> Google Gemini watched the clips and wrote the notes, drills, infographic and comic. No human coach reviewed them.
         <br><strong>How to use it:</strong> open a clip, then tap a note to replay that moment in slow motion. Compare puts two moments side by side, and Themes shows which habits keep coming up.
+        <br><strong>Also here:</strong> a comic book and an infographic on the <a href="#/visuals">Visuals</a> tab, and ${s.youtube ? `a <a href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTube coaching video</a>` : "a YouTube coaching video (coming soon)"}.
         <br>"You" in the notes means the player in white shorts and a light blue cap.
       </div>
       <h1>${esc(s.title)}</h1>
