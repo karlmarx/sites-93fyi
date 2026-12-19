@@ -65,3 +65,4 @@ button:disabled{opacity:.4}
 .card .thumb .novid{color:var(--muted)}
 .guessline{color:var(--mixed);margin:2px 0 8px}
 .player video{object-fit:contain}
+#pl,#pa,#pb{scroll-margin-top:96px}
