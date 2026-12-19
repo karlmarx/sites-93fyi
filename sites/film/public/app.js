@@ -58,18 +58,22 @@
     const missing = s.clips.filter((c) => !c.src).length;
     const guesses = s.clips.filter((c) => c.match === "guess").length;
     const extras = s.extras || [];
+    const withVid = s.clips.filter((c) => c.src).length;
     app.innerHTML = `
-      <div class="panel intro">
-        <strong>What this is:</strong> short clips from pickleball games, each paired with coaching notes that pop up at the right second.
-        <br><span class="ai">AI generated</span> Google Gemini watched the clips and wrote the notes, drills, infographic and comic. No human coach reviewed them.
-        <br><strong>How to use it:</strong> open a clip, then tap a note to replay that moment in slow motion. Compare puts two moments side by side, and Themes shows which habits keep coming up.
-        <br><strong>Also here:</strong> a comic book and an infographic on the <a href="#/visuals">Visuals</a> tab, and ${s.youtube ? `a <a href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTube coaching video</a>` : "a YouTube coaching video (coming soon)"}.
-        <br>"You" in the notes means the player in white shorts and a light blue cap.
-      </div>
+      <section class="hero">
+        <div class="eyebrow">Pickleball film room</div>
+        <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
+        <p class="hsub">${s.clips.length} short clips from ${esc(s.title.replace(/ session$/, ""))}${s.conditions ? ", " + esc(s.conditions.toLowerCase()) : ""}. Each clip plays with coaching notes that pop up at the exact moment they happen.</p>
+        <ol class="steps">
+          <li><strong>Filmed</strong><span>Phone clips of real doubles games, 12 to 26 seconds each.</span></li>
+          <li><strong>Reviewed by AI</strong><span>Google Gemini watched every clip and wrote the timed notes, drills, quiz, comic and infographic.</span></li>
+          <li><strong>Study it here</strong><span>Open a clip and tap a note to replay that moment in slow motion.</span></li>
+        </ol>
+        <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this. "You" in the notes means the player in white shorts and a light blue cap.</p>
+      </section>
       ${features(s)}
-      <h1>${esc(s.title)}</h1>
-      <p class="muted small">${esc(s.conditions || "")}${s.source ? " · " + esc(s.source) : ""}</p>
-      ${s.summary ? `<div class="panel small">${esc(s.summary)}</div>` : ""}
+      ${s.summary ? `<h2>The big themes</h2><div class="panel small">${esc(s.summary)}</div>
+        <p class="small"><a href="#/themes">See every theme →</a> · <a href="#/compare">Compare two moments →</a> · <a href="#/drills">Practice plan →</a></p>` : ""}
       ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses === 1 ? "1 video is a likely match" : guesses + " videos are likely matches"} (marked). ` : ""}${missing ? `${missing === 1 ? "1 clip has" : missing + " clips have"} notes but no video yet.` : ""}</p>` : ""}
       <h2>Clips</h2>
       <div class="grid">${s.clips.map((c) => {
