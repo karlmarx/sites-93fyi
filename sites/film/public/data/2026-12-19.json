@@ -671,5 +671,23 @@
    "duration": 10.33,
    "note": "Filmed Dec 18 on another court, so likely not part of Gemini's review."
   }
+ ],
+ "visuals": [
+  {
+   "title": "5 High-ROI Pickleball Fixes",
+   "kind": "Infographic",
+   "images": [
+    {
+     "src": "media/2026-12-19/high-roi-fixes.jpg",
+     "width": 1530,
+     "height": 2720
+    }
+   ]
+  },
+  {
+   "title": "Why Folding at the Waist Ruins Pickleball",
+   "kind": "Comic",
+   "pages": "media/2026-12-19/comic/pages.json"
+  }
  ]
 }

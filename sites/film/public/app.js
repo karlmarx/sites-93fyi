@@ -47,6 +47,7 @@
     if (view === "themes") return viewThemes();
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
+    if (view === "visuals") return viewVisuals();
     return viewClips();
   }
 
@@ -354,6 +355,27 @@
         <div class="chips">${(d.clips || []).map((n) => { const c = s.clips.find((x) => x.n === n); return c ? `<a class="chip" href="${clipLink(s.id, c)}">Clip ${n}</a>` : ""; }).join("")}
         ${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}</div>
       </div>`).join("") || `<p class="muted">No drills for this session.</p>`}`;
+  }
+
+  // ---------- Visuals (infographics, comics) ----------
+  function viewVisuals() {
+    const s = S.byId[S.cur];
+    const vs = s.visuals || [];
+    app.innerHTML = `<h1>Visuals</h1><p class="muted small">From ${esc(s.title)}. Tap a picture to open it full size.</p>
+      ${vs.map((v, i) => `<h2>${esc(v.title)} <span class="muted small">${esc(v.kind || "")}</span></h2><div class="visual" id="v${i}"></div>`).join("") ||
+        `<p class="muted">No visuals for this session.</p>`}`;
+    const show = (el, imgs) => {
+      el.innerHTML = imgs.map((im) => `<a href="${esc(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(im.src)}"${
+        im.width ? ` width="${im.width}" height="${im.height}"` : ""} alt=""></a>`).join("");
+    };
+    vs.forEach((v, i) => {
+      const el = document.getElementById("v" + i);
+      if (v.images) return show(el, v.images);
+      el.innerHTML = `<p class="muted small">Loading...</p>`;
+      fetch(v.pages).then((r) => { if (!r.ok) throw 0; return r.json(); })
+        .then((j) => show(el, j.pages))
+        .catch(() => { el.innerHTML = `<p class="muted small">The pages aren't added yet.</p>`; });
+    });
   }
 
   load().catch((e) => { app.innerHTML = `<p class="b">Couldn't load the data: ${esc(e.message)}</p>`; });

@@ -66,3 +66,5 @@ button:disabled{opacity:.4}
 .guessline{color:var(--mixed);margin:2px 0 8px}
 .player video{object-fit:contain}
 #pl,#pa,#pb{scroll-margin-top:96px}
+.visual img{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 10px;background:var(--panel)}
+.visual{max-width:760px}
