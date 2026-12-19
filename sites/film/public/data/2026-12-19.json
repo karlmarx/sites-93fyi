@@ -155,7 +155,7 @@
    "n": 3,
    "title": "NVZ ready position",
    "file_hint": "video_2.mp4 (zoomed)",
-   "focus": "You at the kitchen line",
+   "focus": "You at the far kitchen line (zoomed, slow motion)",
    "fix": "Keep the paddle out in front at chest height, not tucked by your thighs.",
    "notes": [
     {
@@ -196,8 +196,12 @@
     }
    ],
    "id": "c03",
-   "src": null,
-   "duration": null
+   "src": "clips/2026-12-19/pxl-20261219-123053073-7.mp4",
+   "duration": 20.13,
+   "file": "PXL_20261219_123053073~7.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-7.jpg",
+   "match": "guess",
+   "match_why": "zoomed slow-motion copy of you at the far kitchen line; Gemini's times may be a little off"
   },
   {
    "n": 4,
@@ -377,7 +381,7 @@
    "n": 8,
    "title": "Non-server baseline posture",
    "file_hint": "video_1.mp4 (near-left baseline)",
-   "focus": "You on the near court, partner serving (clearest 13.6 to 19.6 s)",
+   "focus": "You on the near court, partner serving (you fold at the waist at 15 to 16.6 s)",
    "fix": "Stay upright and athletic. Set your ready stance before your partner's serve crosses the net.",
    "notes": [
     {
@@ -400,10 +404,10 @@
     }
    ],
    "id": "c08",
-   "file": "PXL_20261219_123053073~6.mp4",
-   "src": "clips/2026-12-19/pxl-20261219-123053073-6.mp4",
-   "poster": "clips/2026-12-19/pxl-20261219-123053073-6.jpg",
-   "duration": 20.13,
+   "file": "PXL_20261219_124701960.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124701960.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124701960.jpg",
+   "duration": 20.07,
    "match": "sure"
   },
   {
@@ -632,7 +636,14 @@
    "src": "clips/2026-12-19/pxl-20261219-123053073-5.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-5.jpg",
    "duration": 13.57,
-   "note": "Starts the same as Clip 8's video."
+   "note": "Starts the same as the 20 s video below."
+  },
+  {
+   "file": "PXL_20261219_123053073~6.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-6.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-6.jpg",
+   "duration": 20.13,
+   "note": "Same length as Clip 8's video, but shows other players."
   },
   {
    "file": "PXL_20261219_123053073~9.mp4",
