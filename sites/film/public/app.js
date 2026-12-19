@@ -43,6 +43,7 @@
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
     window.scrollTo(0, 0);
     if (view === "clip") return viewClip(parts[1], parts[2], q);
+    if (view === "video") return viewExtra(parts[1], parseInt(parts[2], 10));
     if (view === "themes") return viewThemes();
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
@@ -53,18 +54,20 @@
   function viewClips() {
     const s = S.byId[S.cur];
     const missing = s.clips.filter((c) => !c.src).length;
+    const guesses = s.clips.filter((c) => c.match === "guess").length;
+    const extras = s.extras || [];
     app.innerHTML = `
       <h1>${esc(s.title)}</h1>
       <p class="muted small">${esc(s.conditions || "")}${s.source ? " · " + esc(s.source) : ""}</p>
       ${s.summary ? `<div class="panel small">${esc(s.summary)}</div>` : ""}
-      ${missing ? `<p class="muted small">${missing} of ${s.clips.length} clips have notes but no video yet.</p>` : ""}
+      ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses} videos are best-guess matches (marked). ` : ""}${missing ? `${missing} clips have notes but no matched video yet.` : ""}</p>` : ""}
       <h2>Clips</h2>
       <div class="grid">${s.clips.map((c) => {
         const k = counts(c.notes);
         const tags = [...new Set(c.notes.filter((n) => n.verdict !== "good").map((n) => n.tag))];
         return `<a class="card" href="${clipLink(s.id, c)}">
           <div class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}">
-            <span class="num">${c.n}</span>${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
+            <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">best guess</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
           </div>
           <div class="body">
             <div class="title">${esc(c.title)}</div>
@@ -72,7 +75,25 @@
             <div class="counts"><span class="g">${k.good} good</span><span class="b">${k.bad} to fix</span></div>
             <div class="chips">${tags.map((t) => `<span class="chip bad">${esc(tagName(t))}</span>`).join("")}</div>
           </div></a>`;
-      }).join("")}</div>`;
+      }).join("")}</div>
+      ${extras.length ? `<h2>Videos not matched to notes yet</h2>
+      <p class="muted small">Tell Claude which clip number one of these is and it gets its notes.</p>
+      <div class="grid">${extras.map((e, i) => `<a class="card" href="#/video/${s.id}/${i}">
+        <div class="thumb" style="background-image:url('${esc(e.poster)}')">${e.duration ? `<span class="dur">${fmt(e.duration)}</span>` : ""}</div>
+        <div class="body"><div class="title small">${esc(e.file)}</div>${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div></a>`).join("")}</div>` : ""}`;
+  }
+
+  // ---------- Unmatched video ----------
+  function viewExtra(sid, i) {
+    const s = S.byId[sid] || S.byId[S.cur];
+    const e = (s.extras || [])[i];
+    if (!e) return viewClips();
+    app.innerHTML = `<p class="small"><a href="#/" class="muted">All clips</a></p>
+      <h1 class="small">${esc(e.file)}</h1>
+      <p class="muted small">${fmt(e.duration)}${e.note ? " · " + esc(e.note) : ""}</p>
+      <div id="pl"></div><div class="controls" id="ctl"></div>`;
+    const ctl = makePlayer(document.getElementById("pl"), { n: "", src: e.src, poster: e.poster, duration: e.duration, notes: [] });
+    if (ctl.video) document.getElementById("ctl").appendChild(rateButtons([ctl], 1));
   }
 
   // ---------- Player ----------
@@ -80,7 +101,7 @@
   function makePlayer(el, clip, onTick) {
     el.innerHTML = clip.src
       ? `<div class="player"><video playsinline preload="auto" src="${esc(clip.src)}"${clip.poster ? ` poster="${esc(clip.poster)}"` : ""}></video><div class="cap"></div></div><div class="timeline"></div>`
-      : `<div class="player"><div class="empty">Video for Clip ${clip.n} isn't added yet.<br>The notes below still work.</div></div>`;
+      : `<div class="player"><div class="empty">No video is matched to Clip ${clip.n} yet.<br>The notes below still work.</div></div>`;
     const ctl = { video: null, loop: null, setLoop() {}, play() {}, seek() {}, rate: 1, setRate() {} };
     if (!clip.src) return ctl;
     const v = el.querySelector("video");
@@ -172,6 +193,7 @@
       <p class="small"><a href="#/" class="muted">All clips</a></p>
       <h1>Clip ${c.n}: ${esc(c.title)}</h1>
       <p class="muted small">${esc(c.focus || "")}${c.duration ? " · " + fmt(c.duration) : ""}${c.file ? " · " + esc(c.file) : ""}</p>
+      ${c.match === "guess" ? `<p class="small guessline">Best-guess video (${esc(c.match_why || "")}). If it's the wrong one, tell Claude.</p>` : ""}
       <div class="layout">
         <div>
           <div id="pl"></div>
@@ -236,8 +258,18 @@
     const ms = allMoments();
     const find = (k) => ms.find((m) => m.key === k);
     // Default: the big kitchen swing (Clip 9) next to the model compact volley (Clip 10)
-    const defA = ms.find((m) => m.c.n === 9 && m.n.tag === "compact-volley") || ms[0];
-    const defB = ms.find((m) => m.c.n === 10 && m.n.tag === "compact-volley" && m.n.verdict === "good") || ms[1];
+    const vid = ms.filter((m) => m.c.src);
+    let defA = ms.find((m) => m.c.n === 9 && m.n.tag === "compact-volley" && m.c.src);
+    let defB = ms.find((m) => m.c.n === 10 && m.n.tag === "compact-volley" && m.n.verdict === "good" && m.c.src);
+    if (!defA || !defB) {
+      // Otherwise pair a flaw with a good example of the same tag from another clip
+      for (const a of vid.filter((m) => m.n.verdict !== "good")) {
+        const b = vid.find((m) => m.n.verdict === "good" && m.n.tag === a.n.tag && m.c !== a.c);
+        if (b) { defA = a; defB = b; break; }
+      }
+    }
+    defA = defA || vid[0] || ms[0];
+    defB = defB || vid.find((m) => m.c !== defA.c) || ms[1];
     let A = find(q.get("a")) || defA, B = find(q.get("b")) || defB;
     const opts = (sel) => S.sessions.map((s) => `<optgroup label="${esc(s.title)}">${ms.filter((m) => m.s === s).map((m) =>
       `<option value="${m.key}" ${m.key === sel.key ? "selected" : ""}>${m.n.verdict === "good" ? "✓" : "✗"} Clip ${m.c.n} ${fmt(m.n.start)}: ${esc(m.n.label)}</option>`).join("")}</optgroup>`).join("");

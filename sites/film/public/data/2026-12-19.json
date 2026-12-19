@@ -94,9 +94,12 @@
     }
    ],
    "id": "c01",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_123053073~3.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-3.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-3.jpg",
+   "duration": 14.18,
+   "match": "sure",
+   "match_why": "Gemini's own file name for Clip 1"
   },
   {
    "n": 2,
@@ -143,9 +146,12 @@
     }
    ],
    "id": "c02",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_123053073~4.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-4.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-4.jpg",
+   "duration": 13.3,
+   "match": "guess",
+   "match_why": "volley serve at 6 to 8 s"
   },
   {
    "n": 3,
@@ -192,9 +198,12 @@
     }
    ],
    "id": "c03",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_124847694~2.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-2.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-2.jpg",
+   "duration": 15.15,
+   "match": "guess",
+   "match_why": "player holds the kitchen line in a wide stance the whole clip"
   },
   {
    "n": 4,
@@ -224,8 +233,7 @@
    ],
    "id": "c04",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 5,
@@ -273,8 +281,7 @@
    ],
    "id": "c05",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 6,
@@ -304,8 +311,7 @@
    ],
    "id": "c06",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 7,
@@ -362,8 +368,7 @@
    ],
    "id": "c07",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 8,
@@ -392,9 +397,12 @@
     }
    ],
    "id": "c08",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_124847694~6.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-6.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-6.jpg",
+   "duration": 26.16,
+   "match": "guess",
+   "match_why": "only other clip long enough for notes at 17 s"
   },
   {
    "n": 9,
@@ -424,8 +432,7 @@
    ],
    "id": "c09",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 10,
@@ -482,8 +489,7 @@
    ],
    "id": "c10",
    "src": null,
-   "duration": null,
-   "file": null
+   "duration": null
   },
   {
    "n": 11,
@@ -521,9 +527,12 @@
     }
    ],
    "id": "c11",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_124847694~4.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-4.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-4.jpg",
+   "duration": 12.84,
+   "match": "guess",
+   "match_why": "starts at the baseline, then sprints to the kitchen"
   },
   {
    "n": 12,
@@ -570,9 +579,12 @@
     }
    ],
    "id": "c12",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_124847694~5.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-5.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-5.jpg",
+   "duration": 17.45,
+   "match": "guess",
+   "match_why": "two near players move up together at 13 to 15 s"
   },
   {
    "n": 13,
@@ -601,9 +613,63 @@
     }
    ],
    "id": "c13",
-   "src": null,
-   "duration": null,
-   "file": null
+   "file": "PXL_20261219_123053073~6.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-6.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-6.jpg",
+   "duration": 20.13,
+   "match": "guess",
+   "match_why": "one of two clips over 19 s, serve just before 8 s"
+  }
+ ],
+ "extras": [
+  {
+   "file": "PXL_20261219_123053073~10.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-10.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-10.jpg",
+   "duration": 15.02,
+   "note": ""
+  },
+  {
+   "file": "PXL_20261219_123053073~11.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-11.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-11.jpg",
+   "duration": 14.26,
+   "note": ""
+  },
+  {
+   "file": "PXL_20261219_123053073~12.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-12.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-12.jpg",
+   "duration": 13.32,
+   "note": ""
+  },
+  {
+   "file": "PXL_20261219_123053073~5.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-5.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-5.jpg",
+   "duration": 13.57,
+   "note": "Starts the same as the 20 s video matched to Clip 13."
+  },
+  {
+   "file": "PXL_20261219_123053073~9.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-123053073-9.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-9.jpg",
+   "duration": 4.36,
+   "note": "Too short for any of Gemini's timestamps."
+  },
+  {
+   "file": "PXL_20261219_124847694~3.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-3.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-3.jpg",
+   "duration": 14.88,
+   "note": ""
+  },
+  {
+   "file": "VID_20261218_164705255.mp4",
+   "src": "clips/2026-12-19/vid-20261218-164705255.mp4",
+   "poster": "clips/2026-12-19/vid-20261218-164705255.jpg",
+   "duration": 10.33,
+   "note": "Filmed Dec 18 on another court, so likely not part of Gemini's review."
   }
  ]
 }
