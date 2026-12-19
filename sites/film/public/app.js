@@ -58,6 +58,12 @@
     const guesses = s.clips.filter((c) => c.match === "guess").length;
     const extras = s.extras || [];
     app.innerHTML = `
+      <div class="panel intro">
+        <strong>What this is:</strong> short clips from pickleball games, each paired with coaching notes that pop up at the right second.
+        <span class="ai">AI generated</span> Google Gemini watched the clips and wrote the notes, drills, infographic and comic. No human coach reviewed them.
+        <br><strong>How to use it:</strong> open a clip, then tap a note to replay that moment in slow motion. Compare puts two moments side by side, and Themes shows which habits keep coming up.
+        <br>"You" in the notes means the player in white shorts and a light blue cap.
+      </div>
       <h1>${esc(s.title)}</h1>
       <p class="muted small">${esc(s.conditions || "")}${s.source ? " · " + esc(s.source) : ""}</p>
       ${s.summary ? `<div class="panel small">${esc(s.summary)}</div>` : ""}
@@ -220,7 +226,7 @@
             <div class="small">${esc(n.note)}</div>
             ${n.fix ? `<div class="fx">${esc(n.fix)}</div>` : ""}
           </div>`).join("")}
-          <p class="muted small">Tap a note to loop that moment in slow motion.</p>
+          <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this clip. Tap a note to loop that moment in slow motion.</p>
         </div>
       </div>
       <div class="pager">
@@ -348,7 +354,7 @@
     const ds = s.drills || [];
     app.innerHTML = `
       <h1>Practice plan</h1>
-      <p class="muted small">From ${esc(s.title)}. Watch the linked clips first so you know the habit you're replacing.</p>
+      <p class="muted small"><span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}. Watch the linked clips first so you know the habit you're replacing.</p>
       ${ds.map((d, i) => `<div class="panel theme">
         <div class="head"><strong>${i + 1}. ${esc(d.name)}</strong><span class="small muted">${d.minutes} min</span></div>
         <div class="small">${esc(d.how)}</div>
@@ -361,7 +367,7 @@
   function viewVisuals() {
     const s = S.byId[S.cur];
     const vs = s.visuals || [];
-    app.innerHTML = `<h1>Visuals</h1><p class="muted small">From ${esc(s.title)}. Tap a picture to open it full size.</p>
+    app.innerHTML = `<h1>Visuals</h1><p class="muted small"><span class="ai">AI generated</span> Made by Google Gemini from the ${esc(s.title)} clips. Tap a picture to open it full size.</p>
       ${vs.map((v, i) => `<h2>${esc(v.title)} <span class="muted small">${esc(v.kind || "")}</span></h2><div class="visual" id="v${i}"></div>`).join("") ||
         `<p class="muted">No visuals for this session.</p>`}`;
     const show = (el, imgs) => {
