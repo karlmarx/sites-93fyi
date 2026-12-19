@@ -15,7 +15,7 @@ h1{font-size:20px;margin:6px 0 4px}h2{font-size:17px;margin:18px 0 8px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.card .thumb{aspect-ratio:16/9;background:#0b0e12 center/cover no-repeat;position:relative}
+.card .thumb{aspect-ratio:16/9;background:#0b0e12 center 62%/cover no-repeat;position:relative}
 .card .thumb .num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:6px;font-weight:700}
 .card .thumb .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);padding:1px 6px;border-radius:6px;font-size:12px}
 .card .body{padding:10px}
@@ -61,3 +61,7 @@ button:disabled{opacity:.4}
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel2);margin-top:6px}
 .bar .g{background:var(--good)}.bar .b{background:var(--bad)}
 .trend{font-size:12px;color:var(--muted);margin-top:4px}
+.card .thumb .guess,.card .thumb .novid{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.7);color:var(--mixed);padding:1px 6px;border-radius:6px;font-size:12px}
+.card .thumb .novid{color:var(--muted)}
+.guessline{color:var(--mixed);margin:2px 0 8px}
+.player video{object-fit:contain}
