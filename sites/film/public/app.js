@@ -60,21 +60,21 @@
     app.innerHTML = `
       <div class="panel intro">
         <strong>What this is:</strong> short clips from pickleball games, each paired with coaching notes that pop up at the right second.
-        <span class="ai">AI generated</span> Google Gemini watched the clips and wrote the notes, drills, infographic and comic. No human coach reviewed them.
+        <br><span class="ai">AI generated</span> Google Gemini watched the clips and wrote the notes, drills, infographic and comic. No human coach reviewed them.
         <br><strong>How to use it:</strong> open a clip, then tap a note to replay that moment in slow motion. Compare puts two moments side by side, and Themes shows which habits keep coming up.
         <br>"You" in the notes means the player in white shorts and a light blue cap.
       </div>
       <h1>${esc(s.title)}</h1>
       <p class="muted small">${esc(s.conditions || "")}${s.source ? " · " + esc(s.source) : ""}</p>
       ${s.summary ? `<div class="panel small">${esc(s.summary)}</div>` : ""}
-      ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses} videos are best-guess matches (marked). ` : ""}${missing ? `${missing} clips have notes but no matched video yet.` : ""}</p>` : ""}
+      ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses === 1 ? "1 video is a likely match" : guesses + " videos are likely matches"} (marked). ` : ""}${missing ? `${missing === 1 ? "1 clip has" : missing + " clips have"} notes but no video yet.` : ""}</p>` : ""}
       <h2>Clips</h2>
       <div class="grid">${s.clips.map((c) => {
         const k = counts(c.notes);
         const tags = [...new Set(c.notes.filter((n) => n.verdict !== "good").map((n) => n.tag))];
         return `<a class="card" href="${clipLink(s.id, c)}">
           <div class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}">
-            <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">best guess</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
+            <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">likely match</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
           </div>
           <div class="body">
             <div class="title">${esc(c.title)}</div>
@@ -212,7 +212,7 @@
       <p class="small"><a href="#/" class="muted">All clips</a></p>
       <h1>Clip ${c.n}: ${esc(c.title)}</h1>
       <p class="muted small">${esc(c.focus || "")}${c.duration ? " · " + fmt(c.duration) : ""}${c.file ? " · " + esc(c.file) : ""}</p>
-      ${c.match === "guess" ? `<p class="small guessline">Best-guess video (${esc(c.match_why || "")}). If it's the wrong one, tell Claude.</p>` : ""}
+      ${c.match === "guess" ? `<p class="small guessline">Likely match (${esc(c.match_why || "")}). If it's the wrong one, tell Claude.</p>` : ""}
       <div class="layout">
         <div>
           <div id="pl"></div>
