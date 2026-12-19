@@ -646,7 +646,7 @@
    "src": "clips/2026-12-19/pxl-20261219-123053073-6.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-6.jpg",
    "duration": 20.13,
-   "note": "Same length as Clip 8's video, but shows other players."
+   "note": "Unzoomed copy of Clip 3's footage."
   },
   {
    "file": "PXL_20261219_123053073~9.mp4",
@@ -683,7 +683,7 @@
    "thumb": "media/2026-12-19/comic-cover.jpg"
   }
  ],
- "youtube": null,
+ "youtube": "https://youtu.be/c0GtZAVlwUk",
  "quiz": [
   {
    "q": "After serving, momentum carries you 3 to 4 feet inside the baseline before the return. What's the risk?",
