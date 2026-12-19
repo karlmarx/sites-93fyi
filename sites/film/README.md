@@ -19,6 +19,7 @@ Pickleball clips with timed coaching notes. Static site; all data is JSON.
 `verdict` is `good`, `bad` or `mixed`. Times are seconds from the start of the clip.
 
 ## Add a session
-1. Run the Gemini prompt (kept in the pickleball-video-review channel) with the new clips; it returns JSON in this shape.
-2. Compress clips: `ffmpeg -i in.mp4 -vf "scale=-2:720" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart cNN.mp4`
-3. Add the session file, add a line to `sessions.json`, push to main.
+1. Give Gemini the clips with `GEMINI_PROMPT.md` (fill in what you're wearing). It returns JSON in the session shape.
+2. From the repo root: `uv run scripts/film_ingest.py <folder-with-clips> --session YYYY-MM-DD`.
+   It compresses each clip to `public/clips/<session>/`, saves posters, contact sheets and a manifest with exact durations in `ingest/<session>/`.
+3. Save Gemini's JSON as `public/data/<session>.json` with `id`, `src` and `poster` filled from the manifest (match on file name), add a line to `sessions.json`, push to main.
