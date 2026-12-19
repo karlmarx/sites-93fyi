@@ -100,7 +100,7 @@
   // Builds a video + caption + timeline. onTick(t, activeIdx[]) lets the caller highlight notes.
   function makePlayer(el, clip, onTick) {
     el.innerHTML = clip.src
-      ? `<div class="player"><video playsinline preload="auto" src="${esc(clip.src)}"${clip.poster ? ` poster="${esc(clip.poster)}"` : ""}></video><div class="cap"></div></div><div class="timeline"></div>`
+      ? `<div class="player"><video playsinline preload="auto"${clip.poster ? ` poster="${esc(clip.poster)}"` : ""}></video><div class="cap"></div></div><div class="timeline"></div>`
       : `<div class="player"><div class="empty">No video is matched to Clip ${clip.n} yet.<br>The notes below still work.</div></div>`;
     const ctl = { video: null, loop: null, setLoop() {}, play() {}, seek() {}, rate: 1, setRate() {} };
     if (!clip.src) return ctl;
@@ -110,6 +110,18 @@
     ctl.video = v;
     v.muted = true; // autoplay-safe; user can unmute with native controls
     v.controls = true;
+    // Cloudflare static assets ignore Range requests, which breaks seeking (and Safari playback).
+    // Clips are 1 to 3 MB, so load each one whole into memory and play it from there.
+    let pending = null, wantPlay = false, blobUrl = null, gone = false;
+    fetch(clip.src).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+      if (gone) return;
+      blobUrl = URL.createObjectURL(b);
+      v.src = blobUrl;
+    }).catch(() => { cap.innerHTML = `<div class="bad">Couldn't load this video</div>`; });
+    v.addEventListener("loadedmetadata", () => {
+      if (pending != null) { v.currentTime = pending; pending = null; }
+      if (wantPlay) { wantPlay = false; v.play().catch(() => {}); }
+    });
     let dur = clip.duration || 0;
     const drawTimeline = () => {
       if (!dur) return;
@@ -157,13 +169,13 @@
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    stopFns.push(() => { cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); });
+    stopFns.push(() => { gone = true; cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); if (blobUrl) URL.revokeObjectURL(blobUrl); });
 
     ctl.setLoop = (a, b) => { ctl.loop = a == null ? null : [Math.max(0, a), Math.min(b, dur || b)]; drawLoop(); };
     ctl.setRate = (r) => { ctl.rate = r; v.playbackRate = r; };
     v.addEventListener("play", () => (v.playbackRate = ctl.rate));
-    ctl.seek = (t) => { v.currentTime = Math.max(0, t); };
-    ctl.play = () => v.play().catch(() => {});
+    ctl.seek = (t) => { t = Math.max(0, t); if (v.readyState >= 1) v.currentTime = t; else pending = t; };
+    ctl.play = () => { if (v.readyState >= 1) v.play().catch(() => {}); else wantPlay = true; };
     return ctl;
   }
 
