@@ -86,3 +86,8 @@ button:disabled{opacity:.4}
 .feat.soon{opacity:.75}
 .vh{scroll-margin-top:96px}
 @media(min-width:800px){.feats{grid-template-columns:2fr 1fr 1fr}.feat-big{grid-column:auto;flex-direction:column}.feat-big .fimg{aspect-ratio:4/3;flex:none}}
+.qq{font-size:18px;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.opt{text-align:left;padding:12px;font-size:15px}
+.opt.right{border-color:var(--good);background:rgba(62,207,142,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.15)}

@@ -48,6 +48,7 @@
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
     if (view === "visuals") return viewVisuals(q);
+    if (view === "quiz") return viewQuiz();
     return viewClips();
   }
 
@@ -103,10 +104,44 @@
     vs.forEach((v, i) => { if (i !== comic) cards.push(`<a class="feat" href="#/visuals?show=${i}">
       <div class="fimg" style="background-image:url('${esc(v.thumb || (v.images && v.images[0].src) || "")}')"></div>
       <div class="fbody"><span class="kicker">${esc(v.kind || "Graphic")}</span><div class="ftitle">${esc(v.title)}</div><div class="small muted">Open →</div></div></a>`); });
+    if ((s.quiz || []).length) cards.push(`<a class="feat" href="#/quiz"><div class="fimg yt">?</div>
+      <div class="fbody"><span class="kicker">Quiz</span><div class="ftitle">${s.quiz.length} questions on your clips</div><div class="small muted">Take the quiz →</div></div></a>`);
     cards.push(s.youtube
       ? `<a class="feat" href="${esc(s.youtube)}" target="_blank" rel="noopener"><div class="fimg yt">▶</div><div class="fbody"><span class="kicker">YouTube</span><div class="ftitle">Coaching video</div><div class="small muted">Watch →</div></div></a>`
       : `<div class="feat soon"><div class="fimg yt">▶</div><div class="fbody"><span class="kicker">YouTube</span><div class="ftitle">Coaching video</div><div class="small muted">Coming soon</div></div></div>`);
     return `<div class="feats">${cards.join("")}</div>`;
+  }
+
+  // ---------- Quiz ----------
+  function viewQuiz() {
+    const s = S.byId[S.cur];
+    const qs = s.quiz || [];
+    let i = 0, score = 0;
+    const draw = () => {
+      if (i >= qs.length) {
+        app.innerHTML = `<h1>Quiz done</h1><p class="panel">You got <strong>${score} of ${qs.length}</strong>.</p>
+          <p><button id="again">Try again</button> <a class="btn" href="#/">Back to clips</a></p>`;
+        document.getElementById("again").onclick = () => { i = 0; score = 0; draw(); };
+        return;
+      }
+      const x = qs[i];
+      const c = s.clips.find((k) => k.n === x.clip);
+      app.innerHTML = `<p class="muted small"><span class="ai">AI generated</span> Question ${i + 1} of ${qs.length} · score ${score}</p>
+        <h1 class="qq">${esc(x.q)}</h1>
+        <div class="opts">${x.options.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>
+        <div id="res"></div>`;
+      const opts = app.querySelectorAll(".opt");
+      opts.forEach((b) => (b.onclick = () => {
+        const j = +b.dataset.j;
+        if (j === x.answer) score++;
+        opts.forEach((o) => { o.disabled = true; const k = +o.dataset.j; if (k === x.answer) o.classList.add("right"); else if (k === j) o.classList.add("wrong"); });
+        document.getElementById("res").innerHTML = `<div class="panel small"><strong class="${j === x.answer ? "g" : "b"}">${j === x.answer ? "Right." : "Not quite."}</strong> ${esc(x.why)}
+          ${c ? `<br><a href="${clipLink(s.id, c, c.notes.some((n) => n.start === x.t) ? x.t : undefined)}">See it in Clip ${c.n} →</a>` : ""}</div>
+          <p><button id="next" class="on">${i + 1 < qs.length ? "Next question" : "See score"}</button></p>`;
+        document.getElementById("next").onclick = () => { i++; draw(); window.scrollTo(0, 0); };
+      }));
+    };
+    draw();
   }
 
   // ---------- Unmatched video ----------
