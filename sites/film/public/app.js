@@ -47,7 +47,7 @@
     if (view === "themes") return viewThemes();
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
-    if (view === "visuals") return viewVisuals();
+    if (view === "visuals") return viewVisuals(q);
     return viewClips();
   }
 
@@ -65,6 +65,7 @@
         <br><strong>Also here:</strong> a comic book and an infographic on the <a href="#/visuals">Visuals</a> tab, and ${s.youtube ? `a <a href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTube coaching video</a>` : "a YouTube coaching video (coming soon)"}.
         <br>"You" in the notes means the player in white shorts and a light blue cap.
       </div>
+      ${features(s)}
       <h1>${esc(s.title)}</h1>
       <p class="muted small">${esc(s.conditions || "")}${s.source ? " · " + esc(s.source) : ""}</p>
       ${s.summary ? `<div class="panel small">${esc(s.summary)}</div>` : ""}
@@ -89,6 +90,23 @@
       <div class="grid">${extras.map((e, i) => `<a class="card" href="#/video/${s.id}/${i}">
         <div class="thumb" style="background-image:url('${esc(e.poster)}')">${e.duration ? `<span class="dur">${fmt(e.duration)}</span>` : ""}</div>
         <div class="body"><div class="title small">${esc(e.file)}</div>${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div></a>`).join("")}</div>` : ""}`;
+  }
+
+  // Big tappable cards for the comic, infographic and YouTube video
+  function features(s) {
+    const vs = s.visuals || [];
+    const comic = vs.findIndex((v) => /comic/i.test(v.kind || ""));
+    const cards = [];
+    if (comic >= 0) cards.push(`<a class="feat feat-big" href="#/visuals?show=${comic}">
+      <div class="fimg" style="background-image:url('${esc(vs[comic].thumb || "")}')"></div>
+      <div class="fbody"><span class="kicker">Comic book</span><div class="ftitle">${esc(vs[comic].title)}</div><div class="small muted">Read the comic →</div></div></a>`);
+    vs.forEach((v, i) => { if (i !== comic) cards.push(`<a class="feat" href="#/visuals?show=${i}">
+      <div class="fimg" style="background-image:url('${esc(v.thumb || (v.images && v.images[0].src) || "")}')"></div>
+      <div class="fbody"><span class="kicker">${esc(v.kind || "Graphic")}</span><div class="ftitle">${esc(v.title)}</div><div class="small muted">Open →</div></div></a>`); });
+    cards.push(s.youtube
+      ? `<a class="feat" href="${esc(s.youtube)}" target="_blank" rel="noopener"><div class="fimg yt">▶</div><div class="fbody"><span class="kicker">YouTube</span><div class="ftitle">Coaching video</div><div class="small muted">Watch →</div></div></a>`
+      : `<div class="feat soon"><div class="fimg yt">▶</div><div class="fbody"><span class="kicker">YouTube</span><div class="ftitle">Coaching video</div><div class="small muted">Coming soon</div></div></div>`);
+    return `<div class="feats">${cards.join("")}</div>`;
   }
 
   // ---------- Unmatched video ----------
@@ -365,11 +383,11 @@
   }
 
   // ---------- Visuals (infographics, comics) ----------
-  function viewVisuals() {
+  function viewVisuals(q) {
     const s = S.byId[S.cur];
     const vs = s.visuals || [];
     app.innerHTML = `<h1>Visuals</h1><p class="muted small"><span class="ai">AI generated</span> Made by Google Gemini from the ${esc(s.title)} clips. Tap a picture to open it full size.</p>
-      ${vs.map((v, i) => `<h2>${esc(v.title)} <span class="muted small">${esc(v.kind || "")}</span></h2><div class="visual" id="v${i}"></div>`).join("") ||
+      ${vs.map((v, i) => `<h2 id="vh${i}" class="vh">${esc(v.title)} <span class="muted small">${esc(v.kind || "")}</span></h2><div class="visual" id="v${i}"></div>`).join("") ||
         `<p class="muted">No visuals for this session.</p>`}`;
     const show = (el, imgs) => {
       el.innerHTML = imgs.map((im) => `<a href="${esc(im.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(im.src)}"${
@@ -383,6 +401,8 @@
         .then((j) => show(el, j.pages))
         .catch(() => { el.innerHTML = `<p class="muted small">The pages aren't added yet.</p>`; });
     });
+    const want = q && q.get("show");
+    if (want != null) { const h = document.getElementById("vh" + want); if (h) h.scrollIntoView({ block: "start" }); }
   }
 
   load().catch((e) => { app.innerHTML = `<p class="b">Couldn't load the data: ${esc(e.message)}</p>`; });

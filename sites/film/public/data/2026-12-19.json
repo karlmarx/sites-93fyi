@@ -670,12 +670,14 @@
      "width": 1530,
      "height": 2720
     }
-   ]
+   ],
+   "thumb": "media/2026-12-19/high-roi-fixes-thumb.jpg"
   },
   {
    "title": "Why Folding at the Waist Ruins Pickleball",
    "kind": "Comic",
-   "pages": "media/2026-12-19/comic/pages.json"
+   "pages": "media/2026-12-19/comic/pages.json",
+   "thumb": "media/2026-12-19/comic-cover.jpg"
   }
  ],
  "youtube": null
