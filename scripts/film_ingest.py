@@ -112,6 +112,8 @@ def main() -> int:
                 "-y",
                 "-i",
                 str(src),
+                "-map_metadata",
+                "-1",
                 "-vf",
                 "scale='if(gt(iw,ih),-2,min(720,iw))':'if(gt(iw,ih),min(720,ih),-2)'",
                 "-c:v",
@@ -162,10 +164,17 @@ def main() -> int:
                 "web_bytes": out.stat().st_size,
             }
         )
-    (ing / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    total = sum(m["web_bytes"] for m in manifest) / 1e6
+    mpath = ing / "manifest.json"
+    if mpath.exists():
+        new = {m["file"] for m in manifest}
+        old = [m for m in json.loads(mpath.read_text()) if m["file"] not in new]
+        for n, m in enumerate(manifest, len(old) + 1):
+            m["order"] = n
+        manifest = old + manifest
+    mpath.write_text(json.dumps(manifest, indent=1))
+    total = sum(m.get("web_bytes", 0) for m in manifest) / 1e6
     print(f"Done: {len(manifest)} clips, {total:.1f} MB for the web. Manifest: {ing / 'manifest.json'}")
-    big = [m["file"] for m in manifest if m["web_bytes"] > 24e6]
+    big = [m["file"] for m in manifest if m.get("web_bytes", 0) > 24e6]
     if big:
         print("Too big for Cloudflare (25 MB per file):", ", ".join(big))
     return 0
