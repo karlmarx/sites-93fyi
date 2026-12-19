@@ -1,0 +1,609 @@
+{
+ "id": "2026-12-19",
+ "date": "2026-12-19",
+ "title": "Dec 19 session",
+ "conditions": "Wind gusts around 20 mph",
+ "source": "Gemini (NotebookLM) review of 13 clips",
+ "summary": "Biggest themes: deep waist hinge and wide stance, missing split-steps at the baseline, kitchen overswings (compare Clip 9 with Clip 10), backpedaling on lobs, and spin serves in wind.",
+ "drills": [
+  {
+   "name": "Ball-in-armpit volley drill",
+   "minutes": 7,
+   "tag": "compact-volley",
+   "how": "Volley at the kitchen holding a spare ball under your paddle arm. If it drops, your backswing was too big.",
+   "clips": [
+    9,
+    10
+   ]
+  },
+  {
+   "name": "Stop and split-step returns",
+   "minutes": 8,
+   "tag": "split-step",
+   "how": "Partner serves mixed depths. Hop at their contact, 2 to 3 stutter steps, high-arc deep-middle return, split before the third shot.",
+   "clips": [
+    1,
+    4,
+    7
+   ]
+  },
+  {
+   "name": "Read and reset ladder",
+   "minutes": 8,
+   "tag": "transition",
+   "how": "Start mid-court while partner volleys down. Loose grip, reset into the kitchen, one step forward per good reset.",
+   "clips": [
+    6,
+    11
+   ]
+  },
+  {
+   "name": "Drop-step lob and point",
+   "minutes": 7,
+   "tag": "lob-footwork",
+   "how": "Partner mixes dinks and lobs. Drop-step sideways, point the free hand up, or let deep lobs bounce and reset.",
+   "clips": [
+    5,
+    11
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "n": 1,
+   "title": "Serve and windy third-shot drive",
+   "file_hint": "PXL_20261219_123053073~3.mp4",
+   "focus": "You serving",
+   "fix": "In wind, use 2 to 3 quick stutter steps to get behind the ball. Trade power for 65 to 70% topspin at the returner's feet.",
+   "notes": [
+    {
+     "start": 7.5,
+     "end": 8.5,
+     "tag": "baseline-hold",
+     "verdict": "bad",
+     "label": "Post-serve creep",
+     "note": "Momentum carries you 3 to 4 ft inside the baseline before the return.",
+     "fix": "Hold 1 to 2 ft behind the baseline after serving."
+    },
+    {
+     "start": 8.5,
+     "end": 9.5,
+     "tag": "split-step",
+     "verdict": "bad",
+     "label": "Flat feet",
+     "note": "Standing tall and flat delays the first step and forces one wide lunge.",
+     "fix": "Split-step as the returner hits, then 2 to 3 quick steps."
+    },
+    {
+     "start": 9.6,
+     "end": 10.6,
+     "tag": "third-shot",
+     "verdict": "bad",
+     "label": "Windy third-shot drive",
+     "note": "Caught low with an open face, scooped and sailed long.",
+     "fix": "Set up behind the ball at waist height, brush up for dipping topspin."
+    },
+    {
+     "start": 10.5,
+     "end": 11.5,
+     "tag": "split-step",
+     "verdict": "bad",
+     "label": "Transition split-step",
+     "note": "Get balanced in a split-step before the opponent hits the fourth shot.",
+     "fix": ""
+    }
+   ],
+   "id": "c01",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 2,
+   "title": "Volley serve mechanics",
+   "file_hint": "4477.mp4",
+   "focus": "You serving",
+   "fix": "Keep your head and spine angle level. Pivot on the ball of your back foot instead of kicking it up.",
+   "notes": [
+    {
+     "start": 6.5,
+     "end": 7.8,
+     "tag": "serve",
+     "verdict": "good",
+     "label": "Good coil",
+     "note": "Solid shoulder coil, fast paddle speed, legal contact below the waist.",
+     "fix": ""
+    },
+    {
+     "start": 7.0,
+     "end": 7.8,
+     "tag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Torso dip",
+     "note": "Chest drops low then rises sharply at contact, which opens the paddle face. Ball climbs and sails long.",
+     "fix": "Keep a steady head, load with the knees."
+    },
+    {
+     "start": 7.5,
+     "end": 7.6,
+     "tag": "serve",
+     "verdict": "bad",
+     "label": "Ball release",
+     "note": "Toss arm reaches too far forward and pulls you into a dive.",
+     "fix": "Drop the ball about a foot in front of the lead toe."
+    },
+    {
+     "start": 8.0,
+     "end": 8.3,
+     "tag": "serve",
+     "verdict": "bad",
+     "label": "Back leg kick",
+     "note": "Rear leg kicks high behind you and leaves you splayed.",
+     "fix": "Pivot on the ball of the back foot, toe on the ground."
+    }
+   ],
+   "id": "c02",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 3,
+   "title": "NVZ ready position",
+   "file_hint": "video_2.mp4 (zoomed)",
+   "focus": "You at the kitchen line",
+   "fix": "Keep the paddle out in front at chest height, not tucked by your thighs.",
+   "notes": [
+    {
+     "start": 6.0,
+     "end": 7.6,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "Head on a swivel",
+     "note": "Good tracking of your partner's return.",
+     "fix": ""
+    },
+    {
+     "start": 7.3,
+     "end": 14.0,
+     "tag": "stance-width",
+     "verdict": "bad",
+     "label": "Base too wide",
+     "note": "Feet planted flat and spread way too wide, locking the hips.",
+     "fix": "Narrow to just outside shoulder width, weight on the balls of the feet."
+    },
+    {
+     "start": 11.3,
+     "end": 13.0,
+     "tag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Deep waist hinge",
+     "note": "Chest nearly parallel to the court. Low eyes make out-balls look attackable.",
+     "fix": "Bend the knees, keep the chest proud."
+    },
+    {
+     "start": 11.3,
+     "end": 13.0,
+     "tag": "paddle-ready",
+     "verdict": "bad",
+     "label": "Low paddle",
+     "note": "Paddle tucked down by the thighs.",
+     "fix": "Paddle up at chest height."
+    }
+   ],
+   "id": "c03",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 4,
+   "title": "Return of serve and transition rush",
+   "file_hint": "video_2.mp4 (far right focus)",
+   "focus": "You returning",
+   "fix": "Add 2 to 3 ft of extra arc on returns. Aim deep middle to shrink their angles.",
+   "notes": [
+    {
+     "start": 8.2,
+     "end": 8.6,
+     "tag": "return",
+     "verdict": "good",
+     "label": "Clean return",
+     "note": "Clean low return and an immediate push forward.",
+     "fix": ""
+    },
+    {
+     "start": 9.0,
+     "end": 9.6,
+     "tag": "return",
+     "verdict": "bad",
+     "label": "Return too flat",
+     "note": "The flat, fast return reached them while you were still striding, so no split-step.",
+     "fix": "More arc buys about half a second to stop and split."
+    }
+   ],
+   "id": "c04",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 5,
+   "title": "Third-shot drop and overhead putaway",
+   "file_hint": "video_3.mp4 (far left focus)",
+   "focus": "You serving side",
+   "fix": "Turn sideways and point your non-paddle hand up to snap the overhead down.",
+   "notes": [
+    {
+     "start": 7.6,
+     "end": 8.2,
+     "tag": "baseline-hold",
+     "verdict": "good",
+     "label": "Patient baseline hold",
+     "note": "No early creep after the serve.",
+     "fix": ""
+    },
+    {
+     "start": 8.2,
+     "end": 8.8,
+     "tag": "third-shot",
+     "verdict": "good",
+     "label": "Great drop",
+     "note": "Drop forces a pop-up.",
+     "fix": ""
+    },
+    {
+     "start": 8.2,
+     "end": 8.8,
+     "tag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Chest still hinges low",
+     "note": "On the drop, the chest folds low.",
+     "fix": "Bend the knees for touch instead."
+    },
+    {
+     "start": 11.0,
+     "end": 12.4,
+     "tag": "overhead",
+     "verdict": "bad",
+     "label": "Square overhead",
+     "note": "Tracked the ball well but stayed square to the net.",
+     "fix": "Turn sideways, point the non-paddle hand up."
+    }
+   ],
+   "id": "c05",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 6,
+   "title": "Transition fifth-shot dig",
+   "file_hint": "video_4.mp4 (enter at 0:05.2)",
+   "focus": "You in the transition zone",
+   "fix": "Split-step one stride earlier. Keep your head steady and paddle face quiet on low digs.",
+   "notes": [
+    {
+     "start": 5.2,
+     "end": 5.8,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "The dig",
+     "note": "Great athletic save scooping a low fourth shot. Won the rally.",
+     "fix": ""
+    },
+    {
+     "start": 5.3,
+     "end": 5.6,
+     "tag": "split-step",
+     "verdict": "bad",
+     "label": "Lunge with dropped head",
+     "note": "Lunging low with the head dropping lifted the ball a bit high.",
+     "fix": "Arrive early in a split-step so you don't lunge."
+    }
+   ],
+   "id": "c06",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 7,
+   "title": "Backhand return and NVZ sprint",
+   "file_hint": "video_5.mp4 (near left focus)",
+   "focus": "You returning",
+   "fix": "Light split-step as the server hits, then stutter steps instead of lunging. Paddle 4 to 6 in higher at the kitchen.",
+   "notes": [
+    {
+     "start": 5.0,
+     "end": 10.0,
+     "tag": "return",
+     "verdict": "good",
+     "label": "Good starting depth",
+     "note": "About 2 ft behind the baseline.",
+     "fix": ""
+    },
+    {
+     "start": 9.4,
+     "end": 10.0,
+     "tag": "split-step",
+     "verdict": "bad",
+     "label": "Missed split-step",
+     "note": "Flat-footed at the serve, causing a wide lunge.",
+     "fix": "Micro split-step right as the server makes contact."
+    },
+    {
+     "start": 11.4,
+     "end": 13.4,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "The sprint",
+     "note": "Decisive, direct sprint to the kitchen, arriving balanced.",
+     "fix": ""
+    },
+    {
+     "start": 13.2,
+     "end": 13.8,
+     "tag": "waist-hinge",
+     "verdict": "good",
+     "label": "Posture upgrade",
+     "note": "Big improvement over Clip 3.",
+     "fix": ""
+    },
+    {
+     "start": 13.2,
+     "end": 13.8,
+     "tag": "paddle-ready",
+     "verdict": "bad",
+     "label": "Paddle a bit low",
+     "note": "Nudge it 4 to 6 in higher to true chest height.",
+     "fix": ""
+    }
+   ],
+   "id": "c07",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 8,
+   "title": "Non-server baseline posture",
+   "file_hint": "video_1.mp4 (near-left baseline)",
+   "focus": "You, partner serving",
+   "fix": "Stay upright and athletic. Set your ready stance before your partner's serve crosses the net.",
+   "notes": [
+    {
+     "start": 15.0,
+     "end": 16.6,
+     "tag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Flat waist fold",
+     "note": "Bent completely horizontal, hands near shins, while partner serves.",
+     "fix": "Upright and athletic before the serve."
+    },
+    {
+     "start": 16.8,
+     "end": 17.2,
+     "tag": "stance-width",
+     "verdict": "bad",
+     "label": "Late pop-up",
+     "note": "Snapping up late forces an ultra-wide locked squat right as the opponent hits.",
+     "fix": "Set the stance early."
+    }
+   ],
+   "id": "c08",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 9,
+   "title": "Overswinging at the NVZ",
+   "file_hint": "video_2.mp4 (near-left NVZ)",
+   "focus": "You at the kitchen line",
+   "fix": "Shrink the kitchen backswing. Narrow the stance 4 to 6 in. Reset the paddle to chest right after contact.",
+   "notes": [
+    {
+     "start": 6.2,
+     "end": 6.8,
+     "tag": "compact-volley",
+     "verdict": "bad",
+     "label": "Volley 1: baseline swing",
+     "note": "Full backswing at the kitchen line, finishing behind the head.",
+     "fix": "Compare with Clip 10 at 8.0 s."
+    },
+    {
+     "start": 8.4,
+     "end": 9.6,
+     "tag": "compact-volley",
+     "verdict": "bad",
+     "label": "Volley 2: jumping swat",
+     "note": "Both heels off the ground to swat a head-high ball, then collapsing into a deep squat.",
+     "fix": "Let fast head-high balls go out. Punch soft floaters down without jumping."
+    }
+   ],
+   "id": "c09",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 10,
+   "title": "The model rep: serve, drop, volley",
+   "file_hint": "video_3.mp4 (near-left server)",
+   "focus": "You serving",
+   "fix": "Minor polish: narrow the kitchen stance a little and snap the paddle back to chest after reaching low at 9.0 s.",
+   "notes": [
+    {
+     "start": 2.0,
+     "end": 4.6,
+     "tag": "baseline-hold",
+     "verdict": "good",
+     "label": "Clean serve and hold",
+     "note": "Textbook baseline hold.",
+     "fix": ""
+    },
+    {
+     "start": 5.0,
+     "end": 7.3,
+     "tag": "third-shot",
+     "verdict": "good",
+     "label": "Soft drop",
+     "note": "Soft third-shot drop.",
+     "fix": ""
+    },
+    {
+     "start": 6.3,
+     "end": 7.3,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "Team advance",
+     "note": "Moving up side by side with your partner.",
+     "fix": ""
+    },
+    {
+     "start": 8.0,
+     "end": 8.4,
+     "tag": "compact-volley",
+     "verdict": "good",
+     "label": "Model volley",
+     "note": "Compact, chest-high punch with almost no backswing.",
+     "fix": ""
+    },
+    {
+     "start": 9.0,
+     "end": 9.4,
+     "tag": "paddle-ready",
+     "verdict": "bad",
+     "label": "Paddle stays low",
+     "note": "After reaching low, snap back to chest height.",
+     "fix": ""
+    }
+   ],
+   "id": "c10",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 11,
+   "title": "Lobs and clutch resets",
+   "file_hint": "video_4.mp4 (near-left returner)",
+   "focus": "You returning",
+   "fix": "Never backpedal straight back on deep lobs. Drop-step sideways. If you can't get behind it, let it bounce and reset.",
+   "notes": [
+    {
+     "start": 0.0,
+     "end": 3.6,
+     "tag": "return",
+     "verdict": "good",
+     "label": "The setup",
+     "note": "Taller receiving stance and aggressive sprint to the kitchen.",
+     "fix": ""
+    },
+    {
+     "start": 6.75,
+     "end": 8.0,
+     "tag": "lob-footwork",
+     "verdict": "bad",
+     "label": "Backpedaling",
+     "note": "Straight back on the heels, jumping into a fading overhead. Fall risk.",
+     "fix": "Drop-step sideways and run parallel to the sideline."
+    },
+    {
+     "start": 9.0,
+     "end": 10.0,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "The reset",
+     "note": "Mid-court split-step and a soft reset to win back the kitchen.",
+     "fix": ""
+    }
+   ],
+   "id": "c11",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 12,
+   "title": "Non-server team transition",
+   "file_hint": "4481.mp4 (far-left baseline)",
+   "focus": "You, partner serving",
+   "fix": "Textbook move forward. Stay slightly taller with soft knees at 11.0 s instead of dipping at the waist.",
+   "notes": [
+    {
+     "start": 8.0,
+     "end": 11.0,
+     "tag": "baseline-hold",
+     "verdict": "good",
+     "label": "Baseline discipline",
+     "note": "Holding behind the line while partner serves. No creep.",
+     "fix": ""
+    },
+    {
+     "start": 10.5,
+     "end": 12.5,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "Tracking",
+     "note": "Reading the cross-court return well.",
+     "fix": ""
+    },
+    {
+     "start": 10.8,
+     "end": 11.3,
+     "tag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Small waist dip",
+     "note": "Dipped at the waist instead of soft knees.",
+     "fix": ""
+    },
+    {
+     "start": 13.0,
+     "end": 15.0,
+     "tag": "transition",
+     "verdict": "good",
+     "label": "Moving together",
+     "note": "Smooth move into the transition zone with your partner.",
+     "fix": ""
+    }
+   ],
+   "id": "c12",
+   "src": null,
+   "duration": null,
+   "file": null
+  },
+  {
+   "n": 13,
+   "title": "Wind, serve choice and etiquette",
+   "file_hint": "4482.mp4 (accidental body hit)",
+   "focus": "You serving",
+   "fix": "In 20 mph wind, shelf low-margin screwball serves. Use a controlled cross-court topspin serve.",
+   "notes": [
+    {
+     "start": 7.6,
+     "end": 8.6,
+     "tag": "wind",
+     "verdict": "bad",
+     "label": "The shank",
+     "note": "Closed face on a screwball serve in 20 mph wind went straight into the non-returner.",
+     "fix": "Cross-court topspin serve in wind."
+    },
+    {
+     "start": 18.5,
+     "end": 19.5,
+     "tag": "etiquette",
+     "verdict": "bad",
+     "label": "Late apology",
+     "note": "Waiting 10+ seconds to apologize can look intentional.",
+     "fix": "Hand up within 2 seconds: \"My bad, total shank. Let's replay it.\""
+    }
+   ],
+   "id": "c13",
+   "src": null,
+   "duration": null,
+   "file": null
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "waist-hinge",
+  "name": "Waist hinge",
+  "cue": "Proud chest, soft knees. Bend at the knees, not the waist."
+ },
+ {
+  "id": "stance-width",
+  "name": "Stance width",
+  "cue": "Feet just outside shoulder width, on the balls of the feet."
+ },
+ {
+  "id": "split-step",
+  "name": "Split-step",
+  "cue": "Hop as they hit, then 2 to 3 quick stutter steps behind the ball."
+ },
+ {
+  "id": "baseline-hold",
+  "name": "Baseline hold",
+  "cue": "After the serve, stay 1 to 2 ft behind the baseline until the return lands."
+ },
+ {
+  "id": "paddle-ready",
+  "name": "Paddle ready height",
+  "cue": "Paddle up at chest, 11 o'clock backhand bias."
+ },
+ {
+  "id": "compact-volley",
+  "name": "Compact volley",
+  "cue": "No backswing. Short punch out in front."
+ },
+ {
+  "id": "lob-footwork",
+  "name": "Lob footwork",
+  "cue": "Drop-step sideways. Never backpedal."
+ },
+ {
+  "id": "overhead",
+  "name": "Overhead",
+  "cue": "Turn sideways, point the non-paddle hand at the ball, snap down."
+ },
+ {
+  "id": "serve",
+  "name": "Serve mechanics",
+  "cue": "Level head and spine. Pivot on the back foot, don't kick it up."
+ },
+ {
+  "id": "third-shot",
+  "name": "Third shot",
+  "cue": "Drop: soft arc into the kitchen. Drive in wind: 65 to 70% with topspin."
+ },
+ {
+  "id": "return",
+  "name": "Return of serve",
+  "cue": "Extra 2 to 3 ft of arc, deep middle. Buys time to get to the line."
+ },
+ {
+  "id": "transition",
+  "name": "Transition and resets",
+  "cue": "Move up with your partner. Loose grip, quiet paddle, reset into the kitchen."
+ },
+ {
+  "id": "wind",
+  "name": "Wind choices",
+  "cue": "In wind, shelf spin serves. Cross-court topspin with margin."
+ },
+ {
+  "id": "etiquette",
+  "name": "Etiquette",
+  "cue": "Hit someone? Hand up and apologize within 2 seconds, offer a replay."
+ }
+]
