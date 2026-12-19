@@ -683,5 +683,163 @@
    "thumb": "media/2026-12-19/comic-cover.jpg"
   }
  ],
- "youtube": null
+ "youtube": null,
+ "quiz": [
+  {
+   "q": "After serving, momentum carries you 3 to 4 feet inside the baseline before the return. What's the risk?",
+   "options": [
+    "A deep return jams you off your back foot",
+    "You reach the kitchen sooner",
+    "You break the two-bounce rule",
+    "Nothing, it saves steps"
+   ],
+   "answer": 0,
+   "why": "Stay 1 to 2 ft behind the baseline so you can step in on short returns or absorb deep ones.",
+   "clip": 1,
+   "t": 7.5
+  },
+  {
+   "q": "What makes a volley serve climb steeply and sail long?",
+   "options": [
+    "Tossing the ball too high",
+    "Dropping the chest low, then popping up at contact",
+    "Hitting below the waist",
+    "Too much topspin"
+   ],
+   "answer": 1,
+   "why": "The torso dip opens the paddle face. Keep your head and spine level and load with your knees.",
+   "clip": 2,
+   "t": 7.0
+  },
+  {
+   "q": "At the kitchen line, why is a deep waist hinge a problem?",
+   "options": [
+    "It tires your back",
+    "It hides the paddle from opponents",
+    "Low eyes make out-balls look attackable",
+    "It slows your serve"
+   ],
+   "answer": 2,
+   "why": "Bend the knees and keep a proud chest so you judge height correctly.",
+   "clip": 3,
+   "t": 11.3
+  },
+  {
+   "q": "Your fast, flat return reaches the opponents while you're still running in. What helps?",
+   "options": [
+    "Hit it even harder",
+    "Add 2 to 3 ft of arc, aimed deep middle",
+    "Stay back at the baseline",
+    "Return cross-court short"
+   ],
+   "answer": 1,
+   "why": "A higher, deeper return buys about half a second to stop and split-step.",
+   "clip": 4,
+   "t": 9.0
+  },
+  {
+   "q": "A lob is coming for an overhead. What should your body do?",
+   "options": [
+    "Stay square to the net",
+    "Turn sideways and point the non-paddle hand at the ball",
+    "Backpedal straight back",
+    "Jump early"
+   ],
+   "answer": 1,
+   "why": "Pointing tracks the ball and sets up a downward snap.",
+   "clip": 5,
+   "t": 11.0
+  },
+  {
+   "q": "On a low dig in the transition zone, what keeps the ball from floating high?",
+   "options": [
+    "A big swing",
+    "Lunging with your head down",
+    "Split-step a stride earlier, steady head, quiet paddle",
+    "Hitting harder"
+   ],
+   "answer": 2,
+   "why": "Arriving early means you don't lunge, so the paddle face stays quiet.",
+   "clip": 6,
+   "t": 5.3
+  },
+  {
+   "q": "You stand flat-footed as the server hits and end up lunging wide. What's the fix?",
+   "options": [
+    "Stand closer to the baseline",
+    "Micro split-step at their contact, then 2 to 3 quick steps",
+    "Guess the direction early",
+    "Use two hands"
+   ],
+   "answer": 1,
+   "why": "The hop as they hit lets you adjust with small steps instead of one big lunge.",
+   "clip": 7,
+   "t": 9.4
+  },
+  {
+   "q": "While your partner serves, you fold flat at the waist. What happens next?",
+   "options": [
+    "Nothing, it's a rest",
+    "You pop up late into a wide locked squat as they hit",
+    "You see the ball better",
+    "It helps your partner"
+   ],
+   "answer": 1,
+   "why": "Set an upright, athletic stance before the serve crosses the net.",
+   "clip": 8,
+   "t": 15.0
+  },
+  {
+   "q": "What went wrong on the first kitchen volley in Clip 9?",
+   "options": [
+    "Paddle too high",
+    "A full baseline-style backswing finishing behind the head",
+    "Too soft",
+    "Wrong grip"
+   ],
+   "answer": 1,
+   "why": "At the kitchen, no backswing: a short punch out in front, like Clip 10.",
+   "clip": 9,
+   "t": 6.2
+  },
+  {
+   "q": "What makes the Clip 10 volley a model rep?",
+   "options": [
+    "A big topspin swing",
+    "Compact, chest-high punch with almost no backswing",
+    "Jumping into it",
+    "A two-handed swing"
+   ],
+   "answer": 1,
+   "why": "Short and out in front means good timing and a fast reset.",
+   "clip": 10,
+   "t": 8.0
+  },
+  {
+   "q": "A deep lob goes over your head. How should you get back?",
+   "options": [
+    "Backpedal on your heels",
+    "Drop-step sideways and run parallel to the sideline",
+    "Stand still and reach",
+    "Turn your back and sprint"
+   ],
+   "answer": 1,
+   "why": "Backpedaling risks a fall. If you can't get behind it, let it bounce and reset.",
+   "clip": 11,
+   "t": 6.75
+  },
+  {
+   "q": "In 20 mph wind, which serve is the safer choice?",
+   "options": [
+    "A screwball spin serve",
+    "A controlled cross-court topspin serve",
+    "A flat power serve down the line",
+    "A lob serve"
+   ],
+   "answer": 1,
+   "why": "Low-margin spin serves go wild in gusts. And if you hit someone, apologize right away.",
+   "clip": 13,
+   "t": 7.6
+  }
+ ]
 }
