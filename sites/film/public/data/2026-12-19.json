@@ -324,7 +324,7 @@
    "n": 7,
    "title": "Backhand return and NVZ sprint",
    "file_hint": "video_5.mp4 (near left focus)",
-   "focus": "You returning",
+   "focus": "You returning from near left, then sprinting to the kitchen",
    "fix": "Light split-step as the server hits, then stutter steps instead of lunging. Paddle 4 to 6 in higher at the kitchen.",
    "notes": [
     {
@@ -374,8 +374,11 @@
     }
    ],
    "id": "c07",
-   "src": null,
-   "duration": null
+   "src": "clips/2026-12-19/pxl-20261219-123053073-13.mp4",
+   "duration": 16.77,
+   "file": "PXL_20261219_123053073~13.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-123053073-13.jpg",
+   "match": "sure"
   },
   {
    "n": 8,

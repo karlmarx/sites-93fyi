@@ -206,5 +206,19 @@
   "rotation": "-90.00",
   "created": "2026-12-19T12:48:43.000000Z",
   "web_bytes": 1528108
+ },
+ {
+  "order": 17,
+  "file": "PXL_20261219_123053073~13.mp4",
+  "slug": "pxl-20261219-123053073-13",
+  "src": "clips/2026-12-19/pxl-20261219-123053073-13.mp4",
+  "poster": "clips/2026-12-19/pxl-20261219-123053073-13.jpg",
+  "duration": 16.77,
+  "width": 1920,
+  "height": 1080,
+  "rotation": null,
+  "created": null,
+  "web_bytes": 1455476,
+  "note": "uploaded in chat as PXL_20261219_12305307313.mp4; metadata stripped"
  }
 ]
