@@ -18,6 +18,9 @@ Pickleball clips with timed coaching notes. Static site; all data is JSON.
 ```
 `verdict` is `good`, `bad` or `mixed`. Times are seconds from the start of the clip.
 
+## Visuals
+Put infographics in `public/media/<session>/` and list them under `visuals` in the session JSON. For a PDF comic: `uv run scripts/film_pdf.py <file.pdf> --session <session> --slug comic` writes page images and `pages.json`.
+
 ## Add a session
 1. Give Gemini the clips with `GEMINI_PROMPT.md` (fill in what you're wearing). It returns JSON in the session shape.
 2. From the repo root: `uv run scripts/film_ingest.py <folder-with-clips> --session YYYY-MM-DD`.
