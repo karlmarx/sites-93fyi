@@ -15,12 +15,27 @@
   const vis = (n) => !S.player || pOf(n) === S.player;
   const pName = (s, p) => (s.players && s.players[p] ? s.players[p].name : p === "karl" ? "Karl" : p);
   const shareLink = (s, p) => `${location.origin}/#/?s=${s.id}&player=${p}`;
+  function viewLink(s, p) {
+    const { parts } = parse();
+    return `${location.origin}/#/${parts.join("/")}?s=${s.id}&player=${p}`;
+  }
   function playerBar(s) {
     if (!s.players) return "";
-    const opts = [[null, "Both"], ...Object.keys(s.players).map((k) => [k, pName(s, k)])];
-    return `<div class="pbar"><span class="small muted">Show notes for</span>${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}">${esc(l)}</button>`).join("")}
-      ${S.player ? `<div class="small muted plink">Link to this view: <a href="${esc(shareLink(s, S.player))}">${esc(shareLink(s, S.player))}</a></div>` : ""}</div>`;
+    const opts = [[null, "Both of us"], ...Object.keys(s.players).map((k) => [k, pName(s, k)])];
+    return `<div class="pbar${S.player ? " pl-on pl-" + S.player : ""}"><span class="small"><strong>Whose notes?</strong></span>${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(l)}</button>`).join("")}
+      ${S.player ? `<div class="small plink">Showing only ${esc(pName(s, S.player))}'s notes and drills. <button class="linkbtn" data-copy="${esc(viewLink(s, S.player))}">Copy link to this view</button></div>` : ""}</div>`;
   }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-copy]");
+    if (c) {
+      const done = () => { c.textContent = "Link copied"; setTimeout(() => (c.textContent = "Copy link to this view"), 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(done, () => prompt("Copy this link", c.dataset.copy));
+      else prompt("Copy this link", c.dataset.copy);
+      return;
+    }
+    const sc = e.target.closest("[data-scroll]");
+    if (sc) { const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+  });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-player]");
     if (!b) return;
@@ -39,7 +54,7 @@
     const hs = S.howto.filter((h) => h.tags.some((t) => fixTags.has(t)));
     if (!hs.length) return "";
     const who = (h) => s.players ? Object.keys(s.players).filter((p) => (!S.player || p === S.player) && s.clips.some((c) => c.notes.some((n) => pOf(n) === p && n.verdict !== "good" && h.tags.includes(n.tag)))) : [];
-    return `<h2>${title}</h2><p class="small muted">Short lessons from well-known coaching channels, one for each habit in the notes. They open on YouTube.</p>
+    return `<h2 id="howto">${title}</h2><p class="small muted">Short lessons from well-known coaching channels, one for each habit in the notes. They open on YouTube.</p>
       <div class="howto">${hs.map((h) => `<div class="panel hw"><div class="tt">${esc(h.habit)}</div>
         ${s.players && !S.player ? `<div class="chips">${who(h).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
         <ul class="small">${h.videos.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a> <span class="muted">· ${esc(v.channel)}</span></li>`).join("")}</ul></div>`).join("")}</div>`;
@@ -84,6 +99,64 @@
       <h2>Rally by rally <span class="muted small">${ds.length} decisions</span></h2>
       ${ds.map((e) => lensCard(s, e, true)).join("")}`;
   }
+  const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v) => `<figure class="pvis"><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
+
+  // ---------- Next session checklist ----------
+  function viewNext() {
+    const s = S.byId[S.cur];
+    const N = s.next;
+    if (!N) { app.innerHTML = `<h1>Next time</h1><p class="muted">This session has no checklist. Pick the Dec 20 session at the top.</p>`; return; }
+    const key = `film.next.${s.id}`;
+    const got = JSON.parse(localStorage.getItem(key) || "[]");
+    const groups = [...Object.keys(s.players).filter((k) => !S.player || k === S.player).map((k) => [k, pName(s, k)]), ["team", "Together"]];
+    app.innerHTML = `<div class="hero noprint-bg"><div class="eyebrow">Next session</div><h1 class="htitle">Three things each to focus on</h1>
+      <p class="hsub">From the Dec 20 review. Read it before you play, tick each one when it felt right on court. Ticks stay on this phone.</p></div>
+      <div class="noprint">${playerBar(s)}</div>
+      ${groups.map(([k, label]) => `<section class="panel nx nx-${k}"><h2>${esc(label)}</h2>
+        ${N[k].map(([t, d], i) => { const id = `${k}-${i}`; return `<label class="nxi"><input type="checkbox" data-nx="${id}" ${got.includes(id) ? "checked" : ""}><span><strong>${i + 1}. ${esc(t)}</strong><br><span class="small">${esc(d)}</span></span></label>`; }).join("")}
+        ${k !== "team" ? `<div class="noprint">${pvis(s, k)}</div>` : ""}
+      </section>`).join("")}
+      <p class="controls noprint"><button id="nprint" class="on">Print or save as PDF</button><a class="btn" href="#/drills">Drills for these →</a></p>`;
+    document.querySelectorAll("[data-nx]").forEach((cb) => (cb.onchange = () => {
+      const cur = JSON.parse(localStorage.getItem(key) || "[]").filter((x) => x !== cb.dataset.nx);
+      if (cb.checked) cur.push(cb.dataset.nx);
+      localStorage.setItem(key, JSON.stringify(cur));
+    }));
+    document.getElementById("nprint").onclick = () => window.print();
+  }
+
+  // ---------- Team spacing map and win rate ----------
+  function halfCourt(sp) {
+    const dot = (p, cls, l) => `<g class="ac ac-${cls}" transform="translate(${p[0]} ${p[1]})"><circle r="1.5"/><text y="0.55">${l}</text></g>`;
+    return `<svg viewBox="-1 -1 25 22" class="hc2" role="img" aria-label="Approximate positions of Karl and Afonso">
+      <rect class="ct" x="0" y="0" width="22" height="20"/><rect class="kz" x="15" y="0" width="7" height="20"/>
+      <line class="cl" x1="0" y1="10" x2="15" y2="10"/><line class="nt" x1="22" y1="-0.6" x2="22" y2="20.6"/>
+      <text class="lbl" x="1" y="21.6">Baseline</text><text class="lbl" x="15.2" y="21.6">Kitchen</text>
+      ${dot(sp.karl, "karl", "K")}${dot(sp.afonso, "afonso", "A")}</svg>`;
+  }
+  function viewTeam() {
+    const s = S.byId[S.cur];
+    const sp = s.spacing;
+    if (!sp) { app.innerHTML = `<h1>Team spacing</h1><p class="muted">This session has no spacing notes. Pick the Dec 20 session at the top.</p>`; return; }
+    const FORM = { together: "Side by side at the kitchen", staggered: "Staggered (one up, one back)", back: "Both back at the baseline" };
+    const used = sp.filter((x) => x.outcome && x.form !== "back");
+    const stat = (f) => { const r = used.filter((x) => x.form === f); const w = r.filter((x) => x.outcome === "won").length; return { n: r.length, w, pct: r.length ? Math.round((w * 100) / r.length) : 0 }; };
+    const T = stat("together"), G = stat("staggered");
+    app.innerHTML = `<div class="hero"><div class="eyebrow">Team spacing</div><h1 class="htitle">Where you both stood</h1>
+      <p class="hsub">A top-down sketch of the court for one key moment in each rally, placed from the AI notes. Positions are approximate. Rallies where the notes don't say where both of you were are left out. <span class="ai">AI generated</span></p></div>
+      <h2>Points won by spacing</h2>
+      <div class="columns2">
+        <div class="panel stat2 g"><div class="sv">${T.w} of ${T.n}</div><div class="small"><strong>${T.pct}% won</strong> when you were side by side at the kitchen</div></div>
+        <div class="panel stat2 b"><div class="sv">${G.w} of ${G.n}</div><div class="small"><strong>${G.pct}% won</strong> when you were staggered</div></div>
+      </div>
+      <p class="small muted">Counted from ${used.length} of ${s.clips.length} rallies: only the ones where the notes say where you both were and both AI reviews agree on who won the point. That's a small sample, so read it as a hint, not proof.</p>
+      <h2>Rally by rally <span class="muted small">${sp.length} rallies</span></h2>
+      <div class="grid sp">${sp.map((x) => { const c = s.clips.find((y) => y.id === x.clip); return `<div class="panel spc">
+        <div class="lh"><a href="${clipLink(s.id, c, x.start)}"><strong>Rally ${c.n}</strong></a> <span class="chip ${x.form === "together" ? "good" : x.form === "staggered" ? "bad" : ""}">${esc(FORM[x.form])}</span> <span class="small muted">${x.outcome ? "Point " + x.outcome : "Result unclear"}</span></div>
+        ${halfCourt(x)}<div class="small muted">${esc(x.what)}</div></div>`; }).join("")}</div>
+      <p class="small"><span class="dot2 ac-karl"></span>K is Karl, <span class="dot2 ac-afonso"></span>A is Afonso. The net is on the right.</p>`;
+  }
+
   // Looping top-down court sketch for a drill. Court is 44 ft long (x) and 20 ft wide (y).
   function drillAnim(a) {
     if (!a) return "";
@@ -131,6 +204,10 @@
     if (S.player && parts[0] !== "progress" && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
     const view = parts[0] || "clips";
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
+    const cn = document.querySelector('[data-nav="clips"]');
+    if (cn) cn.textContent = S.byId[S.cur].players ? "Rallies" : "Clips";
+    const more = document.querySelector(".more");
+    if (more) { more.open = false; more.classList.toggle("on", !!more.querySelector("a.on")); }
     if (keepScroll !== true) window.scrollTo(0, 0);
     if (view === "clip") return viewClip(parts[1], parts[2], q);
     if (view === "video") return viewExtra(parts[1], parseInt(parts[2], 10));
@@ -138,6 +215,8 @@
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
     if (view === "lenses") return viewLenses();
+    if (view === "team") return viewTeam();
+    if (view === "next") return viewNext();
     if (view === "coach") return viewCoach();
     if (view === "progress") return viewProgress();
     if (view === "visuals") return viewVisuals(q);
@@ -167,6 +246,13 @@
         <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this.${s.players ? " " + Object.keys(s.players).map((k) => `${esc(pName(s, k))}: ${esc(s.players[k].look)}.`).join(" ") : ""}</p>
       </section>
       ${playerBar(s)}
+      ${s.players ? `<div class="start">
+        <a class="panel tile" href="#/next"><strong>Next time</strong><span class="small muted">3 things each to focus on. Printable.</span></a>
+        <a class="panel tile" href="#/drills"><strong>Drills</strong><span class="small muted">With court animations and videos.</span></a>
+        <a class="panel tile" href="#/team"><strong>Team spacing</strong><span class="small muted">Where you both stood, and what it won.</span></a>
+        <button class="panel tile" data-scroll="howto"><strong>How to do it right</strong><span class="small muted">Short lessons from pro coaches.</span></button>
+      </div>` : ""}
+      ${S.player ? pvis(s, S.player) : ""}
       ${psKeys.length ? `<h2>Top wins and fixes</h2><div class="two">${psKeys.map((k) => `<div class="panel"><div class="tt">${esc(pName(s, k))}</div>
         <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -476,7 +562,7 @@
     defB = defB || vid.find((m) => m.c !== defA.c) || ms[1];
     let A = find(q.get("a")) || defA, B = find(q.get("b")) || defB;
     const opts = (sel) => S.sessions.map((s) => `<optgroup label="${esc(s.title)}">${ms.filter((m) => m.s === s).map((m) =>
-      `<option value="${m.key}" ${m.key === sel.key ? "selected" : ""}>${m.n.verdict === "good" ? "✓" : "✗"} Clip ${m.c.n} ${fmt(m.n.start)}: ${esc(m.n.label)}</option>`).join("")}</optgroup>`).join("");
+      `<option value="${m.key}" ${m.key === sel.key ? "selected" : ""}>${m.n.verdict === "good" ? "✓" : "✗"} ${s.players ? "Rally" : "Clip"} ${m.c.n} ${fmt(m.n.start)}: ${esc(m.n.label)}</option>`).join("")}</optgroup>`).join("");
     app.innerHTML = `
       <h1>Compare</h1>
       <p class="muted small">Pick any two moments. Both loop in slow motion side by side.</p>
@@ -742,9 +828,30 @@
       ${tags.map((t) => `<div class="panel prow"><div class="head"><strong>${esc(tagName(t))}</strong>${trend(t)}</div>
         ${per.map((x) => { const r = rate(x, t), f = (x.by[t] || {}).fix || 0, g = (x.by[t] || {}).good || 0; return `<div class="pr"><span class="small pl">${esc(x.s.title.replace(/ session$/, ""))}</span>
           <span class="pbarw"><span class="pfill" style="width:${(r / max) * 100}%"></span></span><span class="small pv">${f} to fix · ${g} good</span></div>`; }).join("")}</div>`).join("") || `<p class="muted">No problem tags for ${esc(names[who])} yet.</p>`}
+      ${who === "karl" ? beforeAfter() : ""}
       <p class="small muted">The sessions were reviewed differently (Dec 19 as short clips, Dec 20 as one long video split into rallies), so treat early trends as rough.</p>
       <h2>Ask your own questions</h2>
       <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>`;
+  }
+
+  function beforeAfter() {
+    const src = S.sessions.find((s) => s.before_after);
+    if (!src) return "";
+    const RES = { better: ["Better", "good"], mixed: ["Mixed", "mixed"], same: ["Still there", "bad"] };
+    const mom = ([sid, cid, t]) => {
+      const s = S.byId[sid], c = s && s.clips.find((x) => x.id === cid);
+      if (!c) return null;
+      const j = c.notes.findIndex((n) => pOf(n) === "karl" && Math.abs(n.start - t) < 0.05);
+      return { s, c, j, n: c.notes[j], key: `${sid}:${cid}:${j}` };
+    };
+    const card = (m, lbl) => `<a class="bacard" href="${clipLink(m.s.id, m.c, m.n.start)}"><span class="thumb" style="${m.c.poster ? `background-image:url('${esc(m.c.poster)}')` : ""}"></span>
+      <span class="small"><strong>${lbl}</strong> · ${m.s.players ? "Rally" : "Clip"} ${m.c.n}<br>${m.n.verdict === "good" ? "✓ " : ""}${esc(m.n.label)}</span></a>`;
+    return `<h2>Before and after</h2><p class="small muted">The same habit for Karl on Dec 19 and Dec 20. Tap a picture to watch, or watch both side by side.</p>
+      ${src.before_after.map((b) => { const A = mom(b.a), B = mom(b.b); if (!A || !B || A.j < 0 || B.j < 0) return ""; const [rl, rc] = RES[b.result];
+        return `<div class="panel ba"><div class="head"><strong>${esc(tagName(b.tag))}</strong><span class="chip ${rc}">${rl}</span></div>
+          <div class="bapair">${card(A, "Dec 19")}${card(B, "Dec 20")}</div>
+          <div class="small">${esc(b.note)}</div>
+          <a class="small" href="#/compare?a=${encodeURIComponent(A.key)}&b=${encodeURIComponent(B.key)}&player=karl&s=${src.id}">Watch side by side →</a></div>`; }).join("")}`;
   }
 
   // ---------- Drills ----------

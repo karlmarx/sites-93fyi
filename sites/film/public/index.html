@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Figtree:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <header class="top">
@@ -18,17 +18,23 @@
   <select id="session" aria-label="Session"></select>
   <nav>
     <a href="#/" data-nav="clips">Clips</a>
-    <a href="#/coach" data-nav="coach">Coach</a>
-    <a href="#/themes" data-nav="themes">Themes</a>
-    <a href="#/compare" data-nav="compare">Compare</a>
+    <a href="#/next" data-nav="next">Next time</a>
     <a href="#/drills" data-nav="drills">Drills</a>
+    <a href="#/team" data-nav="team">Team</a>
     <a href="#/lenses" data-nav="lenses">Styles</a>
     <a href="#/progress" data-nav="progress">Progress</a>
-    <a href="#/visuals" data-nav="visuals">Visuals</a>
+    <details class="more"><summary>More</summary>
+      <div class="menu">
+        <a href="#/coach" data-nav="coach">Coach</a>
+        <a href="#/themes" data-nav="themes">Themes</a>
+        <a href="#/compare" data-nav="compare">Compare</a>
+        <a href="#/visuals" data-nav="visuals">Visuals</a>
+      </div>
+    </details>
   </nav>
 </header>
 <main id="app"><p class="muted">Loading...</p></main>
 <footer class="foot">All coaching notes, drills, the quiz, the infographic, the comic and the YouTube video are AI generated (Google Gemini and Claude) from these clips. They can be wrong.</footer>
-<script src="app.js?v=46"></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>

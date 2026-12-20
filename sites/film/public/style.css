@@ -232,3 +232,52 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .anim .bl circle, .dot.bl { fill: #d4e157; stroke: #5d6b00; stroke-width: 0.15; background: #d4e157; }
 .lg2 { white-space: nowrap; margin-left: 4px; }
 .lg2 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 3px 0 6px; vertical-align: middle; }
+
+/* Nav: wraps on phones, extra pages under More */
+.top nav{flex-wrap:wrap;overflow:visible}
+.more{position:relative}
+.more summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:999px;color:var(--muted);white-space:nowrap}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:" ▾"}
+.more.on summary{background:var(--panel2);color:var(--accent-ink);font-weight:600}
+.more .menu{position:absolute;right:0;top:110%;z-index:20;display:flex;flex-direction:column;min-width:150px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift)}
+.more .menu a{border-radius:8px}
+
+/* Filter bar */
+.pbar.pl-on{border-width:2px}
+.pbar.pl-karl{border-color:#c0392b}
+.pbar.pl-afonso{border-color:#2e5fb8}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent-ink);text-decoration:underline;font:inherit;cursor:pointer}
+
+/* Home start tiles */
+.start{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:12px 0}
+.tile{display:block;text-align:left;text-decoration:none;color:inherit;font:inherit;cursor:pointer}
+.tile strong{display:block;color:var(--accent-ink)}
+.pvis{margin:12px auto;max-width:420px}
+.pvis img{width:100%;height:auto;border-radius:12px;display:block}
+.pvis figcaption{margin-top:6px;padding:8px 10px;background:var(--panel2);border-radius:8px}
+
+/* Next time checklist */
+.nx h2{margin-top:0}
+.nxi{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.nxi input{width:22px;height:22px;margin-top:2px;flex:none}
+.nx-karl{border-left:4px solid #c0392b}.nx-afonso{border-left:4px solid #2e5fb8}
+@media print{.top,.foot,.noprint,.pbar{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}.hero{background:none;padding:0}}
+
+/* Team spacing */
+.columns2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat2 .sv{font:800 28px Figtree,sans-serif}
+.stat2.g .sv{color:var(--good)}.stat2.b .sv{color:var(--bad)}
+.grid.sp{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.spc .lh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-bottom:6px}
+.hc2{width:100%;height:auto;display:block;margin:4px 0 6px}
+.hc2 .ct{fill:#e6f3f5;stroke:#8fb6bd;stroke-width:.2}.hc2 .kz{fill:#d3eaee}.hc2 .cl{stroke:#8fb6bd;stroke-width:.15}.hc2 .nt{stroke:#1b2b33;stroke-width:.45}
+.hc2 text{font:700 1.5px sans-serif;fill:#fff;text-anchor:middle}.hc2 .lbl{fill:var(--muted);text-anchor:start;font-weight:400;font-size:1.2px}
+.dot2{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px;vertical-align:middle}
+
+/* Before and after */
+.ba .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bapair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bacard{display:block;text-decoration:none;color:inherit}
+.bacard .thumb{display:block;aspect-ratio:16/9;background:#cfe3e6 center/cover;border-radius:8px;margin-bottom:4px}
+.dot2.ac-karl{background:#c0392b}.dot2.ac-afonso{background:#2e5fb8}
