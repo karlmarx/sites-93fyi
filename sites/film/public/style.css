@@ -308,3 +308,4 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .tour .htitle{margin:6px 0 4px}
 .back{margin:0 0 8px}
 .back a{text-decoration:none;font-weight:600;color:var(--accent-ink)}
+.tile.off{opacity:.55;cursor:not-allowed;border-style:dashed}.tile.off strong{color:var(--muted)}

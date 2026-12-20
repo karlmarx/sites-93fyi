@@ -112,6 +112,7 @@
     const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
     const you = p ? "you" : "you both";
     const cards = [
+      s.recap ? null : null,
       p && ((s.player_visuals || {})[p] || []).length ? { scroll: "pvis", t: "Your top 3 fixes", d: "The three most important changes, in one picture." } : null,
       s.report && (!p || p === s.report.player) ? { href: "#/report", t: p ? "Your full report" : `${pName(s, s.report.player)}'s report`, d: "What works, three fixes, team play and drills, explained." } : null,
       s.comic && (!p || p === s.comic.player) ? { href: s.comic.href, t: s.comic.title, d: s.comic.line } : null,
@@ -122,12 +123,12 @@
       { scroll: "howto", t: "How to do it right", d: "Short videos from pro coaches for each habit." },
       s.spacing ? { href: "#/team", t: "Team spacing", d: `Where ${p ? "you and " + other : "you both"} stood, and when ${you} won more.` } : null,
       s.next ? { href: "#/next", t: "Next time", d: "Three things to focus on next time. You can print it." } : null,
-      s.recap ? { href: s.recap.url, ext: 1, t: "Video recap", d: s.recap.line } : null,
+      s.recap ? (s.recap.url ? { href: s.recap.url, ext: 1, t: "Video recap ▶", d: s.recap.line } : { off: 1, t: "Video recap", d: "Coming soon. The video is being finished." }) : null,
     ].filter(Boolean);
     return `<section class="tour"><h1 class="htitle">${p ? `Hi ${esc(pName(s, p))}` : "What's on this site"}</h1>
       <p class="small">${p ? `This page is your pickleball review from ${esc(s.title.replace(/ session$/, ""))}, with ${esc(other)}. Tap any card.` : "Tap any card to jump there."}</p>
       ${playerBar(s)}
-      <div class="start">${cards.map((c) => c.href ? `<a class="panel tile" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></a>`
+      <div class="start">${cards.map((c) => c.off ? `<div class="panel tile off" aria-disabled="true"><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></div>` : c.href ? `<a class="panel tile" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></a>`
         : `<button class="panel tile" data-scroll="${c.scroll}"${c.open ? ' data-open="1"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></button>`).join("")}</div></section>`;
   }
 
