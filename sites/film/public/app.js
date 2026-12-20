@@ -12,7 +12,7 @@
   const tagName = (id) => (S.tagById[id] ? S.tagById[id].name : id);
   const clipLink = (sid, c, t) => `#/clip/${sid}/${c.id}` + (t != null ? `?t=${t}` : "");
   const pOf = (n) => n.player || "karl";
-  const vis = (n) => !S.player || pOf(n) === S.player;
+  const vis = (n) => !n.hidden && (!S.player || pOf(n) === S.player);
   const pName = (s, p) => (s.players && s.players[p] ? s.players[p].name : p === "karl" ? "Karl" : p);
   const shareLink = (s, p) => `${location.origin}/#/?s=${s.id}&player=${p}`;
   function viewLink(s, p) {
@@ -58,7 +58,7 @@
     const fixTags = new Set(s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").map((n) => n.tag)));
     const hs = S.howto.filter((h) => h.tags.some((t) => fixTags.has(t)));
     if (!hs.length) return "";
-    const who = (h) => s.players ? Object.keys(s.players).filter((p) => (!S.player || p === S.player) && s.clips.some((c) => c.notes.some((n) => pOf(n) === p && n.verdict !== "good" && h.tags.includes(n.tag)))) : [];
+    const who = (h) => s.players ? Object.keys(s.players).filter((p) => (!S.player || p === S.player) && s.clips.some((c) => c.notes.some((n) => !n.hidden && pOf(n) === p && n.verdict !== "good" && h.tags.includes(n.tag)))) : [];
     return `<h2 id="howto">${title}</h2><p class="small muted">Short lessons from well-known coaching channels, one for each habit in the notes. They open on YouTube.</p>
       <div class="howto">${hs.map((h) => `<div class="panel hw"><div class="tt">${esc(h.habit)}</div>
         ${s.players && !S.player ? `<div class="chips">${who(h).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
@@ -186,7 +186,7 @@
   }
   function viewTeam() {
     const s = S.byId[S.cur];
-    const sp = s.spacing;
+    const sp = s.spacing && s.spacing.filter((x) => !x.hidden);
     if (!sp) { app.innerHTML = `<h1>Team spacing</h1><p class="muted">This session has no spacing notes. Pick the Dec 20 session at the top.</p>`; return; }
     const FORM = { together: "Side by side at the kitchen", staggered: "Staggered (one up, one back)", back: "Both back at the baseline" };
     const used = sp.filter((x) => x.outcome && x.form !== "back");
@@ -642,7 +642,7 @@
   function allMoments() {
     const out = [];
     const who = S.player || "karl";
-    S.sessions.forEach((s) => s.clips.forEach((c) => c.notes.forEach((n, j) => { if (pOf(n) === who) out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }); })));
+    S.sessions.forEach((s) => s.clips.forEach((c) => c.notes.forEach((n, j) => { if (!n.hidden && pOf(n) === who) out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }); })));
     return out;
   }
   function viewCompare(q) {
@@ -696,7 +696,7 @@
     const rows = S.tags.map((t) => {
       const per = S.sessions.map((s) => {
         const items = [];
-        s.clips.forEach((c) => c.notes.forEach((n) => { if (n.tag === t.id && pOf(n) === (S.player || "karl")) items.push({ s, c, n }); }));
+        s.clips.forEach((c) => c.notes.forEach((n) => { if (!n.hidden && n.tag === t.id && pOf(n) === (S.player || "karl")) items.push({ s, c, n }); }));
         return { s, items, ...counts(items.map((x) => x.n)) };
       });
       const all = per.flatMap((p) => p.items);
@@ -901,7 +901,7 @@
     const per = sess.map((s) => {
       const clips = s.clips.filter((c) => c.notes.some((n) => pOf(n) === who));
       const by = {};
-      clips.forEach((c) => c.notes.filter((n) => pOf(n) === who).forEach((n) => {
+      clips.forEach((c) => c.notes.filter((n) => !n.hidden && pOf(n) === who).forEach((n) => {
         const r = (by[n.tag] = by[n.tag] || { fix: 0, good: 0 });
         n.verdict === "good" ? r.good++ : r.fix++;
       }));
