@@ -446,9 +446,9 @@
       mod: { title: "Target: dipping topspin at 65 to 70%", you: [5, 43], ptr: [15, 43], drive: "dip", text: "Take some pace off and add topspin so the ball dips at the returner's feet." },
       cue: "About 65 to 70% pace with topspin, aimed at the returner's feet." },
     { name: "Wind serve", clips: [13],
-      obs: { title: "Clip 13: screwball serve into 20 mph gusts", you: [14, 45], ptr: [6, 45], serve: "wild", text: "The screwball serve with a closed face caught the wind and hit the non-returner: a Nasty Nelson." },
-      mod: { title: "Target: a serve with more margin", you: [14, 45], ptr: [6, 45], serve: "safe", text: "In strong gusts, pick a serve that stays in the court even if the wind pushes it." },
-      cue: "In strong wind, choose margin over spin." },
+      obs: { title: "Clip 13: screwball serve into 20 mph gusts", you: [14, 45], ptr: [6, 45], serve: "wild", text: "You went for a screwball serve but forgot to open the paddle face. With the wind, it hit the non-returner: a Nasty Nelson." },
+      mod: { title: "Target: open the face, or pick more margin", you: [14, 45], ptr: [6, 45], serve: "safe", text: "Open the paddle face on the screwball serve. In strong gusts, a serve with more margin is the safer pick." },
+      cue: "Screwball serve: open the paddle face." },
   ];
   function courtSvg(v) {
     const p = (x, y) => `${CX(x)},${CY(y)}`;
