@@ -34,12 +34,17 @@
       return;
     }
     const sc = e.target.closest("[data-scroll]");
-    if (sc) { const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); }
+    if (sc) {
+      const el = document.getElementById(sc.dataset.scroll);
+      if (sc.dataset.open) document.querySelectorAll("details.allr").forEach((d) => (d.open = true));
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-player]");
     if (!b) return;
     S.player = b.dataset.player === "all" ? null : b.dataset.player;
+    localStorage.setItem("film.player", S.player || "");
     const { parts, q } = parse();
     q.delete("player"); q.delete("s");
     if (S.player) { q.set("s", S.cur); q.set("player", S.player); }
@@ -99,7 +104,32 @@
       <h2>Rally by rally <span class="muted small">${ds.length} decisions</span></h2>
       ${ds.map((e) => lensCard(s, e, true)).join("")}`;
   }
-  const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v) => `<figure class="pvis"><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
+  const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v, i) => `<figure class="pvis"${i ? "" : ' id="pvis"'}><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
+
+  // ---------- Tour: one card per feature, the first thing a shared link shows ----------
+  function tour(s) {
+    const p = S.player;
+    const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
+    const you = p ? "you" : "you both";
+    const cards = [
+      p && ((s.player_visuals || {})[p] || []).length ? { scroll: "pvis", t: "Your top 3 fixes", d: "The three most important changes, in one picture." } : null,
+      s.report && (!p || p === s.report.player) ? { href: "#/report", t: p ? "Your full report" : `${pName(s, s.report.player)}'s report`, d: "What works, three fixes, team play and drills, explained." } : null,
+      s.comic && (!p || p === s.comic.player) ? { href: s.comic.href, t: s.comic.title, d: s.comic.line } : null,
+      s.highlights ? { scroll: "start-here", t: "Start here", d: "A few rallies to watch first, and why each one matters." } : null,
+      { scroll: "rallies", open: 1, t: p ? "All your rallies" : "All rallies", d: "Tap a rally to watch it. Notes appear at the right moment." },
+      s.lenses ? { href: "#/lenses", t: "Coaching styles", d: "Five kinds of coach say if they agree with each choice." } : null,
+      s.drills ? { href: "#/drills", t: "Drills", d: "Practice drills with a moving court picture and a video." } : null,
+      { scroll: "howto", t: "How to do it right", d: "Short videos from pro coaches for each habit." },
+      s.spacing ? { href: "#/team", t: "Team spacing", d: `Where ${p ? "you and " + other : "you both"} stood, and when ${you} won more.` } : null,
+      s.next ? { href: "#/next", t: "Next time", d: "Three things to focus on next time. You can print it." } : null,
+      s.recap ? { href: s.recap.url, ext: 1, t: "Video recap", d: s.recap.line } : null,
+    ].filter(Boolean);
+    return `<section class="tour"><h1 class="htitle">${p ? `Hi ${esc(pName(s, p))}` : "What's on this site"}</h1>
+      <p class="small">${p ? `This page is your pickleball review from ${esc(s.title.replace(/ session$/, ""))}, with ${esc(other)}. Tap any card.` : "Tap any card to jump there."}</p>
+      ${playerBar(s)}
+      <div class="start">${cards.map((c) => c.href ? `<a class="panel tile" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></a>`
+        : `<button class="panel tile" data-scroll="${c.scroll}"${c.open ? ' data-open="1"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></button>`).join("")}</div></section>`;
+  }
 
   // ---------- Player report (Gemini in-depth report, edited) ----------
   const rallyRefs = (s, txt) => esc(txt).replace(/\{r:(\d+)@([\d.]+)\}/g, (m, n, t) => {
@@ -205,6 +235,7 @@
     sessSel.value = S.cur;
     sessSel.onchange = () => { S.cur = sessSel.value; S.player = null; localStorage.setItem("film.session", S.cur); location.hash = "#/"; route(); };
     window.addEventListener("hashchange", () => route());
+    if (!/player=/.test(location.hash)) S.player = localStorage.getItem("film.player") || null;
     route();
   }
 
@@ -219,7 +250,7 @@
     stopFns = [];
     const { parts, q } = parse();
     if (q.get("s") && S.byId[q.get("s")] && q.get("s") !== S.cur) { S.cur = q.get("s"); sessSel.value = S.cur; localStorage.setItem("film.session", S.cur); }
-    if (q.has("player")) S.player = q.get("player") === "all" ? null : q.get("player");
+    if (q.has("player")) { S.player = q.get("player") === "all" ? null : q.get("player"); localStorage.setItem("film.player", S.player || ""); }
     if (S.player && parts[0] !== "progress" && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
     const view = parts[0] || "clips";
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
@@ -228,6 +259,13 @@
     const more = document.querySelector(".more");
     if (more) { more.open = false; more.classList.toggle("on", !!more.querySelector("a.on")); }
     if (keepScroll !== true) window.scrollTo(0, 0);
+    dispatch(view, parts, q);
+    if (view !== "clips" && view !== "clip") {
+      const who = S.player && (S.byId[S.cur].players || {})[S.player] ? pName(S.byId[S.cur], S.player) + "'s" : "the";
+      app.insertAdjacentHTML("afterbegin", `<p class="back small"><a href="#/">← Back to ${esc(who)} start page</a></p>`);
+    }
+  }
+  function dispatch(view, parts, q) {
     if (view === "clip") return viewClip(parts[1], parts[2], q);
     if (view === "video") return viewExtra(parts[1], parseInt(parts[2], 10));
     if (view === "themes") return viewThemes();
@@ -265,7 +303,7 @@
       ${s.lenses ? `<a class="panel lenslink" href="#/lenses"><strong>Style lenses</strong><span class="small muted">Five coaching styles judge one decision in every rally, plus a playing-style profile for each of you.</span></a>` : ""}
       ${s.players ? howtoSection(s, "How to do it right") : ""}
 ` : "";
-    app.innerHTML = (I ? `
+    app.innerHTML = (I ? `${S.player ? tour(s) : ""}
       <section class="hero">
         <div class="eyebrow">${esc(I.eyebrow)}</div>
         <h1 class="htitle">${esc(I.title)}</h1>
@@ -273,15 +311,9 @@
         <details class="how"><summary>How this was made</summary><ol class="steps">${I.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></details>
         <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this.${s.players ? " " + Object.keys(s.players).map((k) => `${esc(pName(s, k))}: ${esc(s.players[k].look)}.`).join(" ") : ""}</p>
       </section>
-      ${playerBar(s)}
-      ${s.players ? `<div class="start">
-        <a class="panel tile" href="#/next"><strong>Next time</strong><span class="small muted">3 things each to focus on. Printable.</span></a>
-        <a class="panel tile" href="#/drills"><strong>Drills</strong><span class="small muted">With court animations and videos.</span></a>
-        <a class="panel tile" href="#/team"><strong>Team spacing</strong><span class="small muted">Where you both stood, and what it won.</span></a>
-        ${!S.player || (s.report && S.player === s.report.player) ? reportCard(s) : ""}
-        <button class="panel tile" data-scroll="howto"><strong>How to do it right</strong><span class="small muted">Short lessons from pro coaches.</span></button>
-      </div>` : ""}
-      ${S.player ? pvis(s, S.player) : ""}
+      ${s.players ? "" : playerBar(s)}
+      ${s.players && !S.player ? tour(s) : ""}
+      ${S.player && pvis(s, S.player) ? `<h2>Your top 3 fixes</h2>${pvis(s, S.player)}` : ""}
       ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
       ${rallyIntro(s, shown)}` : `
       <section class="hero">
@@ -349,7 +381,7 @@
     if (S.rsort === "useful") list.sort((a, b) => fixes(b) - fixes(a) || a.n - b.n);
     const bar = `<div class="rsort" role="group" aria-label="Sort rallies">${sorts.map(([k, l]) => `<button class="pb${S.rsort === k ? " on" : ""}" data-rsort="${k}">${l}</button>`).join("")}</div>
       ${S.rsort === "habit" ? `<div class="rsort">${tags.map((t) => `<button class="chip${S.rtag === t ? " on" : ""}" data-rtag="${esc(t)}">${esc(tagName(t))}</button>`).join("")}</div>` : ""}`;
-    const start = S.rsort === "useful" && picks.length ? `<h2>Start here <span class="muted small">${picks.length} rallies worth watching first</span></h2>
+    const start = S.rsort === "useful" && picks.length ? `<h2 id="start-here">Start here <span class="muted small">${picks.length} rallies worth watching first</span></h2>
       <div class="picks">${picks.map((p) => { const c = s.clips.find((x) => x.id === p.clip); return `<a class="panel pick" href="${clipLink(s.id, c)}">
         <span class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}"><span class="num">${c.n}</span></span>
         <span><strong>Rally ${c.n}</strong> <span class="chip ${outcome(c) === "won" ? "good" : outcome(c) === "lost" ? "bad" : ""}">${outcome(c) === "unclear" ? "Result unclear" : "Point " + outcome(c)}</span><br><span class="small">${esc(p.why)}</span></span></a>`; }).join("")}</div>` : "";
