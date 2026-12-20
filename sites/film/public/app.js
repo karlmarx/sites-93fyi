@@ -62,7 +62,7 @@
     const { parts, q } = parse();
     if (q.get("s") && S.byId[q.get("s")] && q.get("s") !== S.cur) { S.cur = q.get("s"); sessSel.value = S.cur; localStorage.setItem("film.session", S.cur); }
     if (q.has("player")) S.player = q.get("player") === "all" ? null : q.get("player");
-    if (S.player && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
+    if (S.player && parts[0] !== "progress" && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
     const view = parts[0] || "clips";
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
     if (keepScroll !== true) window.scrollTo(0, 0);
@@ -72,6 +72,7 @@
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
     if (view === "coach") return viewCoach();
+    if (view === "progress") return viewProgress();
     if (view === "visuals") return viewVisuals(q);
     if (view === "quiz") return viewQuiz();
     return viewClips();
@@ -469,7 +470,7 @@
     ["Kitchen compact", ["compact-volley", "paddle-ready"]],
     ["Lob and wind", ["lob-footwork", "overhead", "wind"]],
   ];
-  const clipChips = (s, ns) => ns.map((n) => { const c = s.clips.find((x) => x.n === n); return c ? `<a class="chip" href="${clipLink(s.id, c)}">Clip ${n}</a>` : ""; }).join("");
+  const clipChips = (s, ns) => ns.map((n) => { const c = s.clips.find((x) => x.n === n); return c ? `<a class="chip" href="${clipLink(s.id, c)}">${s.players ? "Rally" : "Clip"} ${n}</a>` : ""; }).join("");
   const today = () => new Date().toLocaleDateString("en-CA");
   const drillKey = (s) => `film.drills.${s.id}.${today()}`;
   const getDone = (s) => { try { return JSON.parse(localStorage.getItem(drillKey(s)) || "[]"); } catch { return []; } };
@@ -633,6 +634,48 @@
     drawLog();
   }
 
+  // ---------- Progress across sessions ----------
+  function viewProgress() {
+    const sess = S.sessions.slice().sort((a, b) => a.date.localeCompare(b.date));
+    const names = {};
+    sess.forEach((s) => Object.entries(s.players || { karl: { name: "Karl" } }).forEach(([k, v]) => (names[k] = v.name)));
+    const who = S.player && names[S.player] ? S.player : "karl";
+    const per = sess.map((s) => {
+      const clips = s.clips.filter((c) => c.notes.some((n) => pOf(n) === who));
+      const by = {};
+      clips.forEach((c) => c.notes.filter((n) => pOf(n) === who).forEach((n) => {
+        const r = (by[n.tag] = by[n.tag] || { fix: 0, good: 0 });
+        n.verdict === "good" ? r.good++ : r.fix++;
+      }));
+      return { s, n: clips.length, by };
+    }).filter((x) => x.n);
+    const tags = [...new Set(per.flatMap((x) => Object.keys(x.by)))].filter((t) => per.some((x) => (x.by[t] || {}).fix));
+    const rate = (x, t) => (x.n ? ((x.by[t] || {}).fix || 0) * 10 / x.n : 0);
+    const max = Math.max(1, ...tags.flatMap((t) => per.map((x) => rate(x, t))));
+    const last = per[per.length - 1];
+    tags.sort((a, b) => rate(last, b) - rate(last, a));
+    const trend = (t) => {
+      const seen = per.filter((x) => x.by[t]);
+      if (per.length < 2) return "";
+      const a = rate(per[per.length - 2], t), b = rate(last, t);
+      if (!per[per.length - 2].by[t]) return `<span class="chip">New this session</span>`;
+      if (b < a - 0.3) return `<span class="chip good">Dropping</span>`;
+      if (b > a + 0.3) return `<span class="chip bad">Rising</span>`;
+      return seen.length ? `<span class="chip mixed">About the same</span>` : "";
+    };
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Progress</div><h1 class="htitle">Are ${esc(names[who])}'s habits fading?</h1>
+      <p class="hsub">Each bar counts the problems Gemini flagged for a habit, per 10 ${per.length > 1 ? "clips or rallies" : "clips"} that ${esc(names[who])} is in. Shorter bars over time mean the drills are working. <span class="ai">AI generated</span></p></div>
+      <div class="pbar"><span class="small muted">Player</span>${Object.entries(names).map(([k, l]) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(l)}</button>`).join("")}</div>
+      ${per.length < 2 ? `<p class="small muted">Only one session has notes for ${esc(names[who])} so far. The trend starts with the next one.</p>` : ""}
+      ${tags.map((t) => `<div class="panel prow"><div class="head"><strong>${esc(tagName(t))}</strong>${trend(t)}</div>
+        ${per.map((x) => { const r = rate(x, t), f = (x.by[t] || {}).fix || 0, g = (x.by[t] || {}).good || 0; return `<div class="pr"><span class="small pl">${esc(x.s.title.replace(/ session$/, ""))}</span>
+          <span class="pbarw"><span class="pfill" style="width:${(r / max) * 100}%"></span></span><span class="small pv">${f} to fix · ${g} good</span></div>`; }).join("")}</div>`).join("") || `<p class="muted">No problem tags for ${esc(names[who])} yet.</p>`}
+      <p class="small muted">The sessions were reviewed differently (Dec 19 as short clips, Dec 20 as one long video split into rallies), so treat early trends as rough.</p>
+      <h2>Ask your own questions</h2>
+      <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>`;
+  }
+
   // ---------- Drills ----------
   function viewDrills() {
     const s = S.byId[S.cur];
@@ -662,7 +705,7 @@
         ${d.source && d.source !== "Gemini" && d.source !== "Claude" ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
         <div class="chips">${clipChips(s, d.clips || [])}${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}<button class="chip ld" data-i="${i}">Load in timer</button></div>
       </div>`).join("") || `<p class="muted">No drills for this session.</p>`}
-      <h2>Court notes</h2><textarea id="dnotes" rows="5" placeholder="How did the armpit drill or the split-step timing feel today?"></textarea>
+      <h2>Court notes</h2><textarea id="dnotes" rows="5" placeholder="How did the drills feel today? What clicked, what didn't?"></textarea>
       <p class="controls"><button id="dexp">Download summary (.txt)</button><button id="dclr">Clear today's ticks</button></p>`;
     const ta = document.getElementById("dnotes");
     ta.value = localStorage.getItem(nk) || "";
