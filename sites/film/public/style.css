@@ -302,3 +302,9 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .rsec p{margin:4px 0}
 .ri + .ri{border-top:1px solid var(--line);padding-top:6px}
 .rcard{border-left:4px solid #2e5fb8}
+
+/* Tour and back link */
+.tour{margin:4px 0 18px}
+.tour .htitle{margin:6px 0 4px}
+.back{margin:0 0 8px}
+.back a{text-decoration:none;font-weight:600;color:var(--accent-ink)}
