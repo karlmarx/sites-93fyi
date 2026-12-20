@@ -86,7 +86,111 @@
    ],
    "source": "Gemini",
    "card": "media/2026-12-20/drills/drill-1.jpg",
-   "card_note": "The card says \"wide stance\". The target is feet just outside shoulder width, not wide."
+   "card_note": "The card says \"wide stance\". The target is feet just outside shoulder width, not wide.",
+   "anim": {
+    "dur": 4,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      14.5,
+      5
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      29.5,
+      15
+     ],
+     [
+      29.5,
+      15
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      14.5,
+      5
+     ],
+     [
+      14.5,
+      5
+     ]
+    ],
+    "caption": "Cross-court dinks from the kitchen line. Knees bent, chest up."
+   }
   },
   {
    "who": "karl",
@@ -101,7 +205,116 @@
     30
    ],
    "source": "Gemini",
-   "card": "media/2026-12-20/drills/drill-2.jpg"
+   "card": "media/2026-12-20/drills/drill-2.jpg",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        7
+       ],
+       [
+        14.5,
+        9
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        3
+       ],
+       [
+        14.5,
+        1.5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      22,
+      9.5
+     ],
+     [
+      14.5,
+      9.5
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      14.5,
+      1.5
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Two quick side steps to get behind each wide dink, then back to the middle."
+   },
+   "video": {
+    "title": "Footwork for the Dink",
+    "channel": "Deb Harrison (PicklePongDeb)",
+    "url": "https://www.youtube.com/watch?v=0NVpEx7THYg"
+   }
   },
   {
    "who": "karl",
@@ -117,7 +330,104 @@
     30
    ],
    "source": "Gemini",
-   "card": "media/2026-12-20/drills/drill-3.jpg"
+   "card": "media/2026-12-20/drills/drill-3.jpg",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        12.5,
+        10.5
+       ],
+       [
+        10.5,
+        11
+       ],
+       [
+        14.5,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      15.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      10,
+      10.5
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Chest-high ball: short punch. Lob: turn sideways and step back."
+   },
+   "video": {
+    "title": "Defend Against the Pickleball Lob",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=tPD4rbFK-fE"
+   }
   },
   {
    "who": "afonso",
@@ -132,7 +442,116 @@
     25
    ],
    "source": "Gemini",
-   "card": "media/2026-12-20/drills/drill-4.jpg"
+   "card": "media/2026-12-20/drills/drill-4.jpg",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        1,
+        15
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        5,
+        14.5
+       ],
+       [
+        10,
+        14
+       ],
+       [
+        14.5,
+        14
+       ],
+       [
+        14.5,
+        14
+       ],
+       [
+        1,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      43,
+      5
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      42,
+      6
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      43,
+      5
+     ]
+    ],
+    "caption": "Return, sprint to the kitchen line, split-step before the third shot arrives."
+   },
+   "video": {
+    "title": "Your Moving Return of Serve: Get to the Kitchen Line Before the 3rd Shot",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=akXbBEfhBeI"
+   }
   },
   {
    "who": "afonso",
@@ -147,7 +566,92 @@
     32
    ],
    "source": "Gemini",
-   "card": "media/2026-12-20/drills/drill-5.jpg"
+   "card": "media/2026-12-20/drills/drill-5.jpg",
+   "anim": {
+    "dur": 4,
+    "actors": [
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        9,
+        10
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        9,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      25,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Stop and split-step as the feeder swings, then block a soft reset into the kitchen."
+   },
+   "video": {
+    "title": "Read & Reset Drill: How to Utilize the Pickleball Transition Zone",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=QoPGqL6kKbU"
+   }
   },
   {
    "who": "afonso",
@@ -164,7 +668,164 @@
    ],
    "source": "Gemini",
    "card": "media/2026-12-20/drills/drill-6.jpg",
-   "card_note": "Drawn for Afonso, but the rule applies to both of you."
+   "card_note": "Drawn for Afonso, but the rule applies to both of you.",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "opp",
+      "label": "",
+      "pts": [
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "opp",
+      "label": "",
+      "pts": [
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      14.5,
+      5
+     ],
+     [
+      29.5,
+      15
+     ],
+     [
+      14.5,
+      15
+     ],
+     [
+      29.5,
+      5
+     ],
+     [
+      14.5,
+      10
+     ],
+     [
+      14.5,
+      5
+     ]
+    ],
+    "caption": "Normal points. Paddles stay at chest height between every shot."
+   },
+   "video": {
+    "title": "The Perfect Drill To Master Your Ready Position",
+    "channel": "Tyson McGuffin Pickleball",
+    "url": "https://www.youtube.com/watch?v=YMGw7785SsE"
+   }
   },
   {
    "who": "both",
@@ -179,7 +840,150 @@
     21
    ],
    "source": "Claude",
-   "card": "media/2026-12-20/drills/drill-7.jpg"
+   "card": "media/2026-12-20/drills/drill-7.jpg",
+   "anim": {
+    "dur": 6,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        1,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        1,
+        15
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        11,
+        15
+       ],
+       [
+        11,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ],
+       [
+        35,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      35,
+      10
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      35,
+      10
+     ],
+     [
+      13,
+      12
+     ],
+     [
+      35,
+      10
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      35,
+      10
+     ]
+    ],
+    "caption": "Move up side by side. Both split-step each time the feeder hits."
+   },
+   "video": {
+    "title": "Pickleball Split-Step 101",
+    "channel": "Scott Fliegelman Pickleball",
+    "url": "https://www.youtube.com/watch?v=ZcGCsxBvmpM"
+   }
   },
   {
    "who": "both",
@@ -195,7 +999,113 @@
    ],
    "source": "Claude",
    "card": "media/2026-12-20/drills/drill-8.jpg",
-   "card_note": "The card shows Karl taking the middle with his forehand from the left side, which only works if he's left-handed. Go by whoever's forehand is in the middle."
+   "card_note": "The card shows Karl taking the middle with his forehand from the left side, which only works if he's left-handed. Go by whoever's forehand is in the middle.",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        8
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        12
+       ],
+       [
+        14.5,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      15,
+      11
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Balls fed to the middle. Call \"mine\" or \"yours\" early, every time."
+   }
   },
   {
    "who": "both",
@@ -210,7 +1120,113 @@
     24
    ],
    "source": "Claude",
-   "card": "media/2026-12-20/drills/drill-9.jpg"
+   "card": "media/2026-12-20/drills/drill-9.jpg",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        6
+       ],
+       [
+        14.5,
+        3.5
+       ],
+       [
+        14.5,
+        6
+       ],
+       [
+        14.5,
+        8.5
+       ],
+       [
+        14.5,
+        6
+       ]
+      ]
+     },
+     {
+      "who": "afonso",
+      "label": "A",
+      "pts": [
+       [
+        14.5,
+        14
+       ],
+       [
+        14.5,
+        11.5
+       ],
+       [
+        14.5,
+        14
+       ],
+       [
+        14.5,
+        16.5
+       ],
+       [
+        14.5,
+        14
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        30,
+        10
+       ],
+       [
+        30,
+        10
+       ],
+       [
+        30,
+        10
+       ],
+       [
+        30,
+        10
+       ],
+       [
+        30,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      30,
+      10
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      15,
+      17
+     ],
+     [
+      30,
+      10
+     ]
+    ],
+    "caption": "Both shift together, as if tied with a rope. Paddles up, toes on the line."
+   }
   }
  ],
  "clips": [
@@ -2125,5 +3141,1082 @@
   }
  ],
  "extras": [],
- "visuals": []
+ "visuals": [],
+ "lenses": {
+  "profiles": {
+   "karl": {
+    "closest_style": "Aggressive banger / hands-battle hybrid, explosive return-to-kitchen sprints, eager to jump on high balls and cover middle aggressively, with solid baseline hold discipline.",
+    "borrow": "Soft-game purist patience and footwork: take small lateral shuffle steps behind dinks and use compact, grounded resets instead of folding at the waist or reaching across your centerline.",
+    "stop": "Jumping straight up, taking big over-the-shoulder swings at the kitchen line, and diving across into Afonso's middle lane when off-balance."
+   },
+   "afonso": {
+    "closest_style": "Hands-battle specialist with selective soft-game touch, decisive overhead and high-volley putaways from the left kitchen and patient cross-court dinking once established.",
+    "borrow": "Team strategist urgency: sprint to the kitchen line immediately after every return and advance in sync with Karl on third shots instead of jogging or lagging in mid-court.",
+    "stop": "Standing upright with your paddle dropped down by your hip whenever the ball crosses to Karl's side, and running straight through the transition zone without a split-step."
+   },
+   "team": {
+    "closest_style": "Opportunistic kitchen-rush and hands-battle pair, highly effective whenever both players arrive at the kitchen together so Afonso can finish high balls on the left while Karl covers pace and middle angles.",
+    "borrow": "Team strategist synchronization: move up and back as a tethered pair on returns and third shots, with clear middle ownership (forehand takes middle) and active middle shading whenever one partner is pulled wide.",
+    "stop": "Playing staggered one-up/one-back transition points, Afonso lingering back after returns/serves while Karl rushes the kitchen forces Karl to over-reach or dive across the middle."
+   }
+  },
+  "decisions": [
+   {
+    "clip": "r01",
+    "t": 6.0,
+    "start": 3.5,
+    "player": "afonso",
+    "what": "Afonso returns from the left baseline and charges immediately to the kitchen line alongside Karl, winning the point quickly (exact final contact obscured by fence; can't tell if opponent missed third or Afonso finished a volley).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep advancing behind a deep, controlled return so you reach the kitchen before neutralizing their third shot."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep rushing the net right off contact so you can punish any floating third shot immediately."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep closing to the line fast and get your paddle up at chest height ready to counter their drive."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep claiming the kitchen quickly so you force the servers to hit a low-margin third shot under pressure."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep moving up immediately so you and Karl form a flat wall at the kitchen with Karl shading middle."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Afonso's fast transition paired with Karl pinching the middle closed all passing lanes and forced a quick win."
+   },
+   {
+    "clip": "r02",
+    "t": 34.0,
+    "start": 13.5,
+    "player": "afonso",
+    "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Hold your toes on the kitchen line to keep pressure on the opponents' cross-court dinks."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Stay tight on the line ready to poach any floating cross-court dink toward the middle."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Stay planted at the kitchen line with paddle up so you can jump in if the opponents speed up at Karl."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Stay forward at the line unless a lob is actually in the air; retreating early concedes free court."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Slide left toward the center line while staying on the kitchen line to shrink the gap behind Karl."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Afonso's drift off the line left Karl isolated on the left half of the court for the next 12 seconds."
+   },
+   {
+    "clip": "r02",
+    "t": 46.0,
+    "start": 25.5,
+    "player": "karl",
+    "what": "After a long cross-court dink exchange, Karl reaches across his body toward the middle for a forehand dink without moving his feet, losing the rally (exact net vs. out error obscured; can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Take a small shuffle step to get behind the dink and lift a calm, unattackable ball back cross-court."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "If the ball sat up high enough to reach for, step in and roll a firm speed-up at the opponent's right hip instead of reaching passively."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Keep your paddle out in front and take a short adjustment step so you can counter cleanly if they attack."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Take one quick step to absorb the angle softly and reset to the middle to extend the rally."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Communicate with Afonso on middle balls and step behind the shot so you don't lunge out of position."
+     }
+    },
+    "best_fit": "soft_game",
+    "why": "Patience and footwork broke down at the end of a 25-second dink rally, handing the point away on an unforced reach."
+   },
+   {
+    "clip": "r03",
+    "t": 60.0,
+    "start": 4.0,
+    "player": "karl",
+    "what": "Karl charges into the left transition zone off his return and tries to scoop a low ball on the run without stopping to split-step, ending the rally (outcome can't tell clearly from camera angle).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Hit a deeper, loftier return to buy time, then stop and softly drop the low ball into the kitchen."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Drive the return deeper to pin them back rather than rushing into a low half-volley while still sprinting."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Pause on contact with a compact paddle out in front instead of swinging through mid-court while moving."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Freeze your feet in the transition zone with a split-step and absorb the low ball with a soft reset."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Stop wherever you are when the opponent strikes the third shot so you don't get caught mid-stride."
+     }
+    },
+    "best_fit": "counterpuncher",
+    "why": "Getting caught moving through the transition zone without pausing to reset turned a routine fourth shot into a scramble."
+   },
+   {
+    "clip": "r04",
+    "t": 82.0,
+    "start": 6.0,
+    "player": "karl",
+    "what": "At the left kitchen line while Afonso is still arriving on the right, Karl lunges toward the middle and takes a big swing at a high ball, extending the rally until their team wins around 87 s.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Drop or roll the ball softly at the opponent's feet rather than taking a huge swing before your partner is set."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep attacking high middle balls aggressively to take time away from the servers."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Punch the high volley compactly out in front so your paddle recovers instantly if they counter."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Direct a controlled medium-pace volley deep to the moving opponent instead of risking an off-balance over-swing."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep taking the middle ball with your forehand while Afonso finishes closing in, just stay balanced on the line."
+     }
+    },
+    "best_fit": "split",
+    "why": null,
+    "best_fit_note": "Split call: the banger and the team strategist agree, the other three disagree."
+   },
+   {
+    "clip": "r05",
+    "t": 101.0,
+    "start": 4.5,
+    "player": "karl",
+    "what": "Karl waits flat-footed on the left baseline, reacts late to the serve, and lunges low to lift a deep return that still forces a quick opponent error for the sideout.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep prioritizing deep, high-margin return placement over pace when stretched out."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Split-step early so you can load into the return and drive it hard instead of lunging defensively."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Start moving on the server's toss so you finish your return balanced and sprint straight into a kitchen battle."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep lifting a deep, forgiving return when jammed so you buy time to recover."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Add a baseline split-step so your return momentum carries you immediately to the kitchen next to Afonso."
+     }
+    },
+    "best_fit": "counterpuncher",
+    "why": "Even off a late first step, choosing height and depth on the return kept the ball in play and forced the server's miss."
+   },
+   {
+    "clip": "r06",
+    "t": 118.0,
+    "start": 8.0,
+    "player": "afonso",
+    "what": "After serving and hitting a third shot, Afonso runs straight through the transition zone without stopping and swings at a volley on the run near mid-court, losing the point.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Check the quality of your third shot first, and pause to hit a fifth-shot drop if it sits up."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Only sprint behind a low, dipping drive; if the third pops up, plant your feet before countering."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Stop and set your paddle out in front before volleying, you can't win a firefight while sprinting forward."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Split-step in mid-court as the opponent strikes and absorb the fourth shot with a soft transition reset."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Advance only as far as your third shot earns and pause in sync with Karl before entering the kitchen."
+     }
+    },
+    "best_fit": "counterpuncher",
+    "why": "Running straight through the transition zone without pausing to reset handed the opponents an easy putaway at Afonso's feet."
+   },
+   {
+    "clip": "r07",
+    "t": 132.0,
+    "start": 4.5,
+    "player": "afonso",
+    "what": "After Karl returns from the left baseline, Afonso reaches low in the right transition/kitchen area to dig a low ball back over (exact rally finish obscured by fence; can't tell who won).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep softening low balls back into the kitchen rather than trying to flick them hard from below net height."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "If you have room, roll topspin firmly at the server's feet instead of just poking the ball back."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Stay lower with your knees and paddle tip ready so you don't have to reach down late on low drives."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep absorbing low third shots softly to keep the ball unattackable until Karl arrives at the line."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Hold tighter to the kitchen line as the non-returner so you cut off the opponent's drive before it drops to your ankles."
+     }
+    },
+    "best_fit": "can't tell",
+    "why": "The final ball flight after 132 s is blocked by the fence mesh, so the deciding shot can't be verified."
+   },
+   {
+    "clip": "r08",
+    "t": 155.0,
+    "start": 5.5,
+    "player": "karl",
+    "what": "Karl holds behind the left baseline after serving, hits a controlled third shot, and advances in lockstep with Afonso straight to the kitchen line to win the point.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep hitting a patient third shot from behind the baseline and walking in behind its arc."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep following a quality third shot immediately forward to suffocate the returners at the line."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep arriving at the kitchen balanced and ready to finish any weak fourth shot."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep waiting behind the baseline to read return depth so you never get jammed on the third shot."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep moving up side-by-side with Afonso so you take the kitchen as a single unit with zero middle gap."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Karl's baseline hold and synchronized team advance with Afonso neutralized the serving disadvantage cleanly."
+   },
+   {
+    "clip": "r09",
+    "t": 190.0,
+    "start": 4.0,
+    "player": "karl",
+    "what": "Karl sprints straight to the right kitchen line off an off-camera return, establishing a wall next to Afonso and setting up Afonso's overhead putaway at 192 s for the win.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep closing to the kitchen line quickly so you force the opponents to attempt low-margin drops or lobs."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep rushing the net immediately so your team gets the first attackable ball."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep arriving early and low at the line so you and Afonso dominate every volley above net height."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep claiming the kitchen fast so opponents feel forced to lob over you."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep sprinting to align level with Afonso so both halves of the kitchen are locked down before the third shot."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Getting both players to the kitchen line immediately forced a high ball that Afonso cleanly put away."
+   },
+   {
+    "clip": "r10",
+    "t": 207.0,
+    "start": 5.5,
+    "player": "afonso",
+    "what": "After returning from the left baseline, Afonso walks slowly into mid-court instead of sprinting to the kitchen, leaving a big staggered gap while Karl shades middle (they still win the point at 210 s).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Jog straight to the kitchen line behind your return so you don't give up free transition territory."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Sprint to the line right after contact so you can punish any weak third shot instead of watching from mid-court."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Close all the way to the kitchen immediately so you're in position to counter drives at the net."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Claim the kitchen when you have the return advantage rather than volunteering to defend from the transition zone."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Never leave your partner alone at the kitchen; rush up to match Karl's line and seal the middle gap."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "They won despite the staggered gap because Karl shaded middle well, but stronger opponents would hammer Afonso's feet."
+   },
+   {
+    "clip": "r11",
+    "t": 225.5,
+    "start": 8.0,
+    "player": "afonso",
+    "what": "During an active kitchen exchange, Afonso straightens up and drops his paddle to hip height while watching the ball go to Karl's side; their team loses the point right after.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Stay loaded and low at the line so you're ready to dink or reset the very next ball smoothly."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Keep your paddle poised up at chest height so you can ambush any stray ball near the middle."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Never drop your paddle to your hip at the kitchen line, keep it chest-high out in front to counter fast hands."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Stay compact and ready to absorb a sudden speed-up even when the ball is on your partner's side."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Stay actively engaged and track the ball with Karl so you can cover the middle line on the next shot."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Relaxing the ready position mid-rally at the kitchen line leaves zero reaction time if a fast ball redirects to you."
+   },
+   {
+    "clip": "r12",
+    "t": 238.0,
+    "start": 5.5,
+    "player": "afonso",
+    "what": "Caught in the left transition zone off his return, Afonso lunges forward with a deep waist fold to dig a low ball, pops upright off-balance, and relies on Karl's right-side recovery to win at 242 s.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Hit a loftier return to reach the kitchen before their third shot, or drop softly from mid-court with bent knees."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Drive the return deeper to buy time so you aren't pinned in mid-court defending at your shins."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Keep a quiet paddle face out in front instead of jabbing off-balance in transition."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Split-step earlier in the transition zone with a tall chest and soft knees so you reset low balls cleanly."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Sprint harder out of your return so you aren't stranded half a court behind Karl."
+     }
+    },
+    "best_fit": "counterpuncher",
+    "why": "Getting caught mid-court required two gritty saves to stay alive long enough for Karl to close out the rally."
+   },
+   {
+    "clip": "r13",
+    "t": 254.0,
+    "start": 4.0,
+    "player": "afonso",
+    "what": "While Karl serves from off-right, Afonso holds behind the baseline, advances into the kitchen, and anchors a 20-second patient dink rally with strong middle coverage (266 s) before their team eventually loses at 276 s (final miss obscured; can't tell who erred).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep dinking with patience and waiting for a genuinely attackable ball instead of forcing pace."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Look to speed up one of the higher cross-court dinks at the opponent's paddle hip instead of dinking passively for 20 seconds."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep holding the line with a solid base so you're primed to counter the moment they pull the trigger."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep extending the rally with low-risk dinks until the opponents make a mistake or float one up."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep sliding to protect the middle seam during long dink exchanges while Karl covers the right angle."
+     }
+    },
+    "best_fit": "soft_game",
+    "why": "Afonso's calm dinking and middle shading neutralized the opponents for over 20 seconds, matching textbook soft-game play.",
+    "clash": "The first review flagged a fix at 257 s (waist hinge). This review praises the same stretch. They disagree, so check the video."
+   },
+   {
+    "clip": "r14",
+    "t": 284.0,
+    "start": 5.0,
+    "player": "afonso",
+    "what": "After Karl sprints to the right kitchen line, Afonso leans far outside his left base reaching for a wide ball without shuffling his feet (outcome obscured at 288 s; can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Take one quick side-step toward the sideline so you can place a controlled dink back cross-court in balance."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Move your feet outside the ball so you can roll an aggressive counter down the line instead of poking off-balance."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Slide your feet with the ball so your paddle stays in front of your torso for the quick counter."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Take a shuffle step to absorb the wide angle softly back to the middle rather than lunging."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Slide laterally toward the sideline while Karl shifts left to cover the middle gap behind you."
+     }
+    },
+    "best_fit": "can't tell",
+    "why": "The final shot after 286 s isn't cleanly visible through the fence, though Afonso's wide reach ceded balance."
+   },
+   {
+    "clip": "r15",
+    "t": 300.0,
+    "start": 4.5,
+    "player": "afonso",
+    "what": "After returning from the left baseline, Afonso lingers near the baseline instead of advancing, leaving Karl alone at the right kitchen to dig a low ball folded at the waist (302 s), and they lose the point.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Move straight to the kitchen behind your return so you can establish a two-person soft game at the line."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Follow your return right to the net to pressure the server instead of surrendering the front court."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Get up beside Karl immediately so opponents can't isolate one of you at the net."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Take the free kitchen real estate on the return instead of hanging back on the baseline."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Sprint immediately to the kitchen after every return; staying back breaks the pair apart and exposes Karl."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Afonso staying near the baseline created a massive one-up/one-back split that forced Karl into a desperate low dig."
+   },
+   {
+    "clip": "r16",
+    "t": 316.0,
+    "start": 4.0,
+    "player": "karl",
+    "what": "Karl sprints straight to the right kitchen line after an off-camera return to align with Afonso, though their team loses the short volley exchange right after (exact miss obscured; can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep establishing the kitchen line quickly off the return, then prioritize soft blocks on hard third shots."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep rushing the net fast to take away the server's time and look to punch the fourth shot deep."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep sprinting to the line, and make sure your split-step finishes with paddle high before the third shot arrives."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep claiming the kitchen quickly so you can redirect hard drives back at the servers' feet."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep closing in beside Afonso so both halves of the kitchen are covered before the third shot."
+     }
+    },
+    "best_fit": "can't tell",
+    "why": "Karl's positioning decision was textbook, but the exact fourth-shot miss that lost the point is obscured by the fence."
+   },
+   {
+    "clip": "r17",
+    "t": 330.0,
+    "start": 6.0,
+    "player": "afonso",
+    "what": "Afonso returns from the left baseline and reaches the kitchen line, but finishes standing upright with narrow feet and a low paddle; their team loses the point immediately.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Settle into a low, balanced kitchen stance as you arrive so you can cushion the third shot softly."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Arrive loaded and ready to attack any high third shot instead of standing tall with your paddle down."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Snap your paddle up to chest height and land a wide split-step the instant you hit the kitchen line."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Drop your center of gravity early so you can absorb a hard drive aimed at your body or feet."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Finish your sprint with an athletic split-step timed to opponent contact rather than coasting upright into the line."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Arriving at the kitchen upright with a dropped paddle left Afonso unprepared for a fast third-shot ball."
+   },
+   {
+    "clip": "r18",
+    "t": 350.0,
+    "start": 12.0,
+    "player": "afonso",
+    "what": "After surviving a low wide dig at 344 s and holding the line alongside Karl, Afonso stays balanced on the left kitchen and steps into an overhead/high-volley putaway to win the rally.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep staying patient through the low ball and only pulling the trigger once they finally pop one up."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep punishing every floaty ball above net height decisively to end the point."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep your paddle active after a tough low dig so you can immediately crush the next sitter."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep absorbing the tough fourth shot first and letting the rally open up an easy winner."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep holding the kitchen as a united pair, Afonso taking high balls on the left while Karl locks down the right."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Recovering quickly from the low dig to stay pinned at the line let Afonso put away the first high ball cleanly."
+   },
+   {
+    "clip": "r19",
+    "t": 370.0,
+    "start": 8.0,
+    "player": "karl",
+    "what": "On a high ball to the right kitchen, Karl reaches straight up facing the net instead of drop-stepping sideways, keeping the rally alive until Afonso puts away a high ball at 372 s.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "If the high ball is pushing you back off balance, let it bounce and reset cleanly into the kitchen."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Turn sideways immediately so you can load your shoulder and crush the overhead downward instead of swatting flat-footed."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Stay compact or take one step sideways so you keep control of the ball rather than stretching upward off balance."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Drop-step sideways to get behind the lob safely so you don't feed a short pop-up back to the opponents."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Turn sideways to handle high balls on your half cleanly, or call switch if a deep lob goes over your backhand."
+     }
+    },
+    "best_fit": "hands",
+    "why": "All five coaches want Karl to turn sideways on high balls instead of reaching up while facing the net."
+   },
+   {
+    "clip": "r20",
+    "t": 396.0,
+    "start": 6.0,
+    "player": "karl",
+    "what": "After Afonso hits a third shot from the left baseline, Karl dives horizontally across the middle of mid-court on a low ball while Afonso is still back, losing the point.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Stay balanced in your lane and hit a calm reset drop instead of diving across the court."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Don't lunge across your partner's side out of balance, wait for a ball on your hip you can actually drive."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Stay grounded with a split-step in mid-court; diving kills any chance of recovering for the next shot."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Hold your ground in the transition zone and let the deeper player cover the middle reset on balance."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Respect middle ownership, Afonso has the forehand in the middle from the left side, so hold the right lane."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Karl over-committing into Afonso's middle lane while off-balance left the entire right court empty and ended the rally."
+   },
+   {
+    "clip": "r21",
+    "t": 415.0,
+    "start": 5.0,
+    "player": "afonso",
+    "what": "After serving from the left baseline, Afonso lags back in mid-court while Karl sprints all the way to the right kitchen line, creating a massive staggered gap that costs them the rally by 419 s.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Hit a soft third-shot drop and move up together at the same pace instead of splitting the court."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "If you drove the third shot, either both hold mid-court for the fifth-shot drop or both crash together."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Don't leave Karl stranded in a 1-on-2 firefight at the net while you watch from the back."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Keep Karl back in the transition zone with you until a clean reset earns the kitchen for both of you."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Stay tethered on an imaginary rope, never let one partner rush the kitchen while the other hangs back in mid-court."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "The staggered gap down the middle gave opponents an effortless target and forced Karl to lunge wide off balance."
+   },
+   {
+    "clip": "r22",
+    "t": 433.0,
+    "start": 7.0,
+    "player": "karl",
+    "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen, though they lose the point shortly after (exact finish obscured; can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep turning sideways early on lobs so you can either control the overhead or let deep ones bounce for a drop."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep turning your shoulders early on high balls so you can drive the overhead decisively."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep getting behind high balls smoothly so you recover quickly back to the kitchen line."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep using the sideways drop-step rather than backpedaling, and let deep lobs bounce to reset safely."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep calling the middle lob clearly while Afonso holds his half and shades slightly back for protection."
+     }
+    },
+    "best_fit": "can't tell",
+    "why": "Karl's sideways lob turn was a clear improvement, but the final contact that lost the rally isn't visible through the fence."
+   },
+   {
+    "clip": "r23",
+    "t": 449.0,
+    "start": 5.0,
+    "player": "afonso",
+    "what": "Afonso hits a firm forehand return from the left baseline, sprints straight to the kitchen line, lands a low split-step, and helps win the quick kitchen exchange (paddle tap at 452 s).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep following your deep return immediately to the kitchen line to control the pace of the rally."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep driving the return and rushing the line to take away the opponents' third-shot comfort."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep landing low with paddle up at chest height to punch the fourth shot cleanly out in front."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep arriving early and grounded so you can redirect any pace right back at their feet."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep matching Karl's line right off the return, every time you both reach the kitchen together, you dominate."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Afonso's fast transition and compact, grounded ready position at the kitchen line produced an immediate point win."
+   },
+   {
+    "clip": "r24",
+    "t": 464.0,
+    "start": 4.0,
+    "player": "afonso",
+    "what": "Afonso drops into an overly wide straddle on a low ball at the left kitchen, and by 470 s stands straight up with his paddle down while Karl scrambles wide right (final outcome obscured; can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Use a narrower base with softer knees on low dinks so you recover smoothly for the next ball."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Keep your paddle high and active when Karl is stretched wide so you can poach a middle counter."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Never stand upright with a dangling paddle during an active kitchen rally, keep it at chest height until the ball is dead."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Stay light on the balls of your feet after digging a low ball so you can cover the follow-up angle."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Slide right toward the middle when Karl gets pulled wide to the right sideline so opponents can't pass up the seam."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "When Karl got pulled wide right, Afonso's passive upright stance left the middle unprotected."
+   },
+   {
+    "clip": "r25",
+    "t": 486.0,
+    "start": 4.0,
+    "player": "afonso",
+    "what": "Afonso hits a deep forehand return from the left baseline that forces a quick third-shot error to win the sideout, though he jogs slowly into mid-court instead of rushing the line.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep hitting deep, controlled returns, and pair them with a brisk move all the way to the kitchen."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Sprint straight to the line after hitting a good return so you don't waste the advantage if they make the third shot."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Close to the kitchen immediately so you're ready to attack a weak third shot out of the air."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep targeting deep returns that make the server miss on their own, while still getting closer to the line."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Build the automatic habit of rushing to align with Karl even when your return looks like a winner."
+     }
+    },
+    "best_fit": "soft_game",
+    "why": "Return depth won the point outright before Afonso's slow advance could be punished."
+   },
+   {
+    "clip": "r26",
+    "t": 502.0,
+    "start": 9.5,
+    "player": "afonso",
+    "what": "Afonso serves cleanly, holds behind the baseline, hits a controlled third shot, and advances together with Karl through mid-court to claim the kitchen by 504 s (rally end off right edge; can't tell outcome).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep trusting a patient third-shot drop and walking in calmly behind it."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep following a quality third shot forward to pressure the returners right away."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep arriving at the kitchen balanced with paddle out in front ready to engage."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep staying behind the baseline on the serve so you never have to dig a deep return off your back foot."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep moving up side-by-side with Karl, this synchronized transition is your team's best blueprint."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Moving up together behind a controlled third shot eliminated staggered gaps and got both players to the kitchen safely."
+   },
+   {
+    "clip": "r27",
+    "t": 538.0,
+    "start": 6.0,
+    "player": "karl",
+    "what": "After switching to the left side, Karl returns cleanly and sprints to the kitchen line, then folds completely flat at the waist to dig a low ball (rally ends around 540 s; outcome can't tell).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Drop your hips and keep a proud chest so you can softly lift low kitchen balls without popping them up."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Stay lower in your legs with chest up so you can roll topspin through low balls instead of scooping from the waist."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Keep your head up and paddle out in front; folding flat hides your hands and slows your counter."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep rushing the line and softening low balls back over, just bend your knees instead of your back."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep sprinting straight to the left kitchen line off your return to match Afonso's position."
+     }
+    },
+    "best_fit": "can't tell",
+    "why": "Karl's return-and-rush timing was great, but the low dig's outcome across the net isn't clearly visible."
+   },
+   {
+    "clip": "r28",
+    "t": 554.0,
+    "start": 9.0,
+    "player": "karl",
+    "what": "After reaching across from a wide locked stance at the left kitchen (551 s), Karl takes a big over-the-shoulder swing at a high ball at 554 s and they lose the rally.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Take pace off off-balance balls and place a controlled shot at the opponent's feet instead of over-swinging."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Still attack high balls, but shorten the backswing so you strike out in front with control rather than spraying it."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Use a compact chest-high punch volley with zero big backswing so you keep accuracy and instant recovery."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Let fast head-high balls sail out instead of swinging big at shoulder-height attacks."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Keep your kitchen volleys compact and targeted down the middle seam rather than taking a wild cut."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Over-swinging at the kitchen line ruined contact control and ended a point where both players were already at the net."
+   },
+   {
+    "clip": "r29",
+    "t": 570.0,
+    "start": 7.0,
+    "player": "karl",
+    "what": "Karl hits a clean return, sprints to the left kitchen, and hits a compact volley (570 s) before reaching straight up facing the net on a high ball at 572 s (outcome can't tell clearly).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep using that controlled 570 s volley, and let deep high balls bounce to reset if you're jammed."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Turn sideways on the 572 s high ball so you can drive it downward aggressively instead of poking upward."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep trusting the compact punch volley from 570 s, that is your winning kitchen stroke."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Drop-step sideways on the 572 s lob instead of reaching flat-footed facing the net."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep sprinting up behind your return to lock down the left kitchen, and turn sideways cleanly on lobs."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Karl's compact 570 s volley held the line well, while failing to turn sideways at 572 s gave up leverage on the high ball."
+   },
+   {
+    "clip": "r30",
+    "t": 584.0,
+    "start": 4.0,
+    "player": "karl",
+    "what": "On a high ball at the left kitchen line, Karl jumps straight up with both feet off the ground to swat at it, lands off-balance folding at the waist, and then reaches across his body on a dink at 588 s, losing the point.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Stay grounded, let questionable high balls go out or bounce, and keep your feet moving for the next dink."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Plant your feet and punch downward rather than jumping straight up and losing all balance for the next shot."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Keep both feet on the court and use a short punch volley, jumping ruins your recovery for the counter."
+     },
+     "counterpuncher": {
+      "verdict": "disagree",
+      "instead": "Read the pace on head-high balls to let fast ones sail out, and take one step back on floaters."
+     },
+     "strategist": {
+      "verdict": "disagree",
+      "instead": "Stay grounded on the left line so you stay ready to own the middle forehand on the very next ball."
+     }
+    },
+    "best_fit": "hands",
+    "why": "Jumping at a high kitchen ball set off a chain reaction, off-balance landing, waist fold, and a reaching dink miss."
+   },
+   {
+    "clip": "r31",
+    "t": 604.0,
+    "start": 3.0,
+    "player": "karl",
+    "what": "Karl drives a clean deep return from the left baseline and immediately sprints all the way to the left kitchen line, winning the point quickly (paddle tap at 606 s).",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep pairing deep returns with an immediate sprint to claim the kitchen line first."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep driving returns deep and crashing the net to force rushed third-shot errors."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep arriving early at the line with a crisp split-step ready to smother any fourth shot."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep pushing the servers deep behind their baseline so they beat themselves on the third shot."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep closing straight to the line next to Afonso, zero staggered gap leaves the servers nowhere to go."
+     }
+    },
+    "best_fit": "banger",
+    "why": "A firm, deep return combined with an immediate sprint to the kitchen pressured the servers into an instant mistake."
+   },
+   {
+    "clip": "r32",
+    "t": 624.0,
+    "start": 8.0,
+    "player": "afonso",
+    "what": "After serving and moving up on the left, Afonso gets caught lunging low in the transition zone to dig a ball and then stands upright with a low paddle watching Karl cover the right kitchen; they win at 628 s.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "disagree",
+      "instead": "Hit a softer third-shot drop so you aren't forced to lunge at your shoelaces in mid-court."
+     },
+     "banger": {
+      "verdict": "disagree",
+      "instead": "Keep your paddle up after the mid-court dig so you can jump on the next ball instead of relaxing."
+     },
+     "hands": {
+      "verdict": "disagree",
+      "instead": "Snap your paddle straight back to chest height right after the reset, never stand upright with it by your hip."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep digging out tough transition balls softly to stay alive, just split-step one beat earlier so you don't lunge."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep moving forward after the serve in sync with Karl, and stay active on the left while Karl closes the middle."
+     }
+    },
+    "best_fit": "counterpuncher",
+    "why": "Afonso's gritty mid-court dig kept the rally alive long enough for Karl to close out the point at the right kitchen."
+   },
+   {
+    "clip": "r33",
+    "t": 640.0,
+    "start": 1.5,
+    "player": "karl",
+    "what": "Karl holds patiently behind the left baseline respecting the two-bounce rule while Afonso delivers a clean right-side serve that forces a quick return error to end the match.",
+    "coaches": {
+     "soft_game": {
+      "verdict": "agree",
+      "instead": "Keep holding behind the baseline on your partner's serve so you never get trapped by a deep return."
+     },
+     "banger": {
+      "verdict": "agree",
+      "instead": "Keep letting a clean, aggressive serve earn a free point without creeping in prematurely."
+     },
+     "hands": {
+      "verdict": "agree",
+      "instead": "Keep staying poised behind the line until the return bounces so you enter the rally on balance."
+     },
+     "counterpuncher": {
+      "verdict": "agree",
+      "instead": "Keep respecting the two-bounce rule with calm spacing so every deep return is easy to handle."
+     },
+     "strategist": {
+      "verdict": "agree",
+      "instead": "Keep holding your baseline alignment with Afonso on match point so there are no easy openings."
+     }
+    },
+    "best_fit": "strategist",
+    "why": "Disciplined baseline spacing and a high-percentage clutch serve from Afonso sealed the final point with zero risk."
+   }
+  ]
+ }
 }
