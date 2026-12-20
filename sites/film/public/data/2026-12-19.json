@@ -612,7 +612,7 @@
    "title": "Nasty Nelson: screwball serve in the wind",
    "file_hint": "4482.mp4",
    "focus": "You serving in 20 mph wind",
-   "fix": "In 20 mph wind, a screwball serve has little margin. Pick a serve that stays in the court when the gusts push it.",
+   "fix": "You went for a screwball serve and forgot to open the paddle face. Open the face on that serve, and in 20 mph wind pick a serve with more margin.",
    "notes": [
     {
      "start": 7.6,
@@ -620,8 +620,8 @@
      "tag": "wind",
      "verdict": "bad",
      "label": "Nasty Nelson",
-     "note": "You went for a screwball serve with a closed face in 20 mph wind, and it went straight into the non-returner.",
-     "fix": "In strong gusts, pick a serve with more margin."
+     "note": "You went for a screwball serve but forgot to open the paddle face. In 20 mph wind it went straight into the non-returner.",
+     "fix": "On a screwball serve, open the paddle face. In strong gusts, pick a serve with more margin."
     }
    ],
    "id": "c13",
@@ -841,15 +841,15 @@
    "t": 9.6
   },
   {
-   "q": "Clip 13's screwball serve became a Nasty Nelson. Why was it a risky choice that day?",
+   "q": "Clip 13's screwball serve became a Nasty Nelson. What went wrong?",
    "options": [
     "Screwball serves are illegal",
-    "20 mph gusts leave a low-margin spin serve little room for error",
+    "You forgot to open the paddle face, and the 20 mph wind added to the miss",
     "The non-returner was standing in the kitchen",
     "It was served from the wrong side"
    ],
    "answer": 1,
-   "why": "A screwball serve needs precise spin and a closed face. In strong gusts, a small miss sends it far off line.",
+   "why": "A screwball serve needs an open paddle face. With the face closed in strong gusts, the ball went far off line.",
    "clip": 13,
    "t": 7.6
   }
@@ -972,7 +972,7 @@
    },
    {
     "title": "Safe shots in the wind",
-    "text": "In 20 mph gusts, the screwball serve in Clip 13 turned into a Nasty Nelson. Keep your torso level on volley serves, and trade power for dipping topspin on windy drives so the ball stays in the court.",
+    "text": "In 20 mph gusts, a screwball serve with a closed paddle face turned into a Nasty Nelson (Clip 13). Keep your torso level on volley serves, and trade power for dipping topspin on windy drives so the ball stays in the court.",
     "cue": "About 65 to 70% pace with topspin, aimed at the returner's feet.",
     "tags": [
      "wind",
