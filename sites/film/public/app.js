@@ -66,7 +66,7 @@
         <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
         <p class="hsub">${s.clips.length} short clips from ${esc(s.title.replace(/ session$/, ""))}${s.conditions ? ", " + esc(s.conditions.toLowerCase()) : ""}. Each clip plays with coaching notes that pop up at the exact moment they happen.</p>
         <ol class="steps">
-          <li><strong>Filmed</strong><span>Phone clips of real doubles games, 12 to 26 seconds each.</span></li>
+          <li><strong>Filmed</strong><span>Phone clips of real doubles games, 12 to 20 seconds each.</span></li>
           <li><strong>Reviewed by AI</strong><span>Google Gemini watched every clip and wrote the timed notes, drills, comic and infographic. Claude built this site, the quiz and the video from those notes.</span></li>
           <li><strong>Study it here</strong><span>Open a clip and tap a note to replay that moment in slow motion.</span></li>
         </ol>
@@ -441,10 +441,10 @@
       obs: { title: "Clip 11 at 0:07.5: backpedaling straight back", you: [8, 30], ptr: [14, 30], arrows: [[8, 30, 8, 38]], text: "Backpedaling makes the overhead fade and risks a fall." },
       mod: { title: "Model: drop-step sideways, then turn and run", you: [8, 30], ptr: [14, 30], arrows: [[8, 30, 5, 32], [5, 32, 5, 39]], text: "Turn sideways right away, point your free hand up, or let a deep lob bounce and reset." },
       cue: "Drop-step sideways, never backpedal, point your free hand up." },
-    { name: "Wind serve", clips: [13],
-      obs: { title: "Clip 13: screwball serve into 20 mph gusts", you: [14, 45], ptr: [6, 45], serve: "wild", text: "A low-margin spin serve in strong wind is a coin flip." },
-      mod: { title: "Model: controlled cross-court topspin serve", you: [14, 45], ptr: [6, 45], serve: "safe", text: "Trade power for a safe, dipping cross-court serve. If a ball hits someone by accident, react fast and offer a replay." },
-      cue: "Controlled cross-court topspin serve in the wind." },
+    { name: "Drive in the wind", clips: [1],
+      obs: { title: "Clip 1: full-power drive into 20 mph gusts", you: [5, 43], ptr: [15, 43], drive: "long", text: "A flat, full-power third-shot drive rides the wind and sails long." },
+      mod: { title: "Target: dipping topspin at 65 to 70%", you: [5, 43], ptr: [15, 43], drive: "dip", text: "Take some pace off and add topspin so the ball dips at the returner's feet." },
+      cue: "About 65 to 70% pace with topspin, aimed at the returner's feet." },
   ];
   function courtSvg(v) {
     const p = (x, y) => `${CX(x)},${CY(y)}`;
@@ -453,8 +453,8 @@
     if (v.feet) { const [x, y] = v.you, w = v.feet * 4; g += `<rect x="${CX(x) - w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/><rect x="${CX(x) + w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/>`; }
     if (v.swing === "big") g += `<path d="M ${CX(v.you[0]) + 10} ${CY(v.you[1]) + 26} A 34 34 0 1 1 ${CX(v.you[0]) + 4} ${CY(v.you[1]) - 22}" class="arw bad" marker-end="url(#ah)"/>`;
     if (v.swing === "short") g += `<line x1="${CX(v.you[0]) + 8}" y1="${CY(v.you[1]) - 6}" x2="${CX(v.you[0]) + 8}" y2="${CY(v.you[1]) - 26}" class="arw good" marker-end="url(#ah)"/>`;
-    if (v.serve === "wild") g += `<path d="M ${p(14, 44.5)} Q ${p(19, 24)} ${p(1, 6)}" class="arw bad" marker-end="url(#ah)"/><text x="${CX(15)}" y="${CY(21)}" class="lbl">gusts</text>`;
-    if (v.serve === "safe") g += `<path d="M ${p(14, 44.5)} Q ${p(10, 20)} ${p(6, 8)}" class="arw good" marker-end="url(#ah)"/>`;
+    if (v.drive === "long") g += `<path d="M ${p(5, 42)} Q ${p(8, 16)} ${p(9, -1.5)}" class="arw bad" marker-end="url(#ah)"/><text x="${CX(15)}" y="${CY(8)}" class="lbl">sails long</text>`;
+    if (v.drive === "dip") g += `<path d="M ${p(5, 42)} Q ${p(8, 22)} ${p(9, 9)}" class="arw good" marker-end="url(#ah)"/><circle cx="${CX(9)}" cy="${CY(9)}" r="4" class="ball"/>`;
     const dot = ([x, y], t, cls) => `<circle cx="${CX(x)}" cy="${CY(y)}" r="11" class="${cls}"/><text x="${CX(x)}" y="${CY(y) + 4}" class="dl">${t}</text>`;
     return `<svg viewBox="0 0 200 400" class="court" role="img" aria-label="${esc(v.title)}">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
@@ -492,7 +492,7 @@
 
       <h2 id="cpat">Habits across the session</h2>
       <p class="small muted">Each square is a clip. <span class="g">Green</span> means the notes praise it, <span class="b">red</span> means they flag it, <span class="mx">yellow</span> means both. Tap a square to jump to that moment.</p>
-      <div class="panel hm">${HABITS.map(([name, tags]) => `<div class="hr"><div class="hn">${name}</div><div class="hcs">${s.clips.map((c) => cell(c, tags)).join("")}</div></div>`).join("")}</div>
+      <div class="panel hm">${HABITS.map(([name, tags]) => `<div class="hr"><div class="hn">${name}</div><div class="hcs" style="--n:${s.clips.length}">${s.clips.map((c) => cell(c, tags)).join("")}</div></div>`).join("")}</div>
 
       <h2 id="ctop">Top 5</h2>
       <div class="two">
