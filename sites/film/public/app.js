@@ -598,8 +598,8 @@
             ${n.verdict !== "good" && howFor(n.tag) ? `<a class="howl small" href="${esc(howFor(n.tag).videos[0].url)}" target="_blank" rel="noopener">How to do it right: ${esc(howFor(n.tag).videos[0].channel)} video ↗</a>` : ""}
             ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Measured hip and knee angles at this moment" onerror="this.parentNode.remove()"><span class="small muted">Hip and knee angles measured by pose tracking (180 is straight). If they disagree with the note, trust the video.</span></a>` : ""}
           </div>`).join("")}
-          ${c.notes.length ? "" : `<p class="muted small">No notes for ${esc(pName(s, S.player))} in this rally.</p>`}
-          <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this ${s.players ? "rally" : "clip"}. Tap a note to loop that moment in slow motion.</p>
+          ${c.notes.length ? "" : `<p class="muted small">${S.player ? `No notes for ${esc(pName(s, S.player))} in this rally.` : "No notes for this rally. The AI notes for it couldn't be confirmed on the video, so they're hidden."}</p>`}
+          <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this ${s.players ? "rally" : "clip"}${s.players ? ", checked by Claude against the video" : ""}. Tap a note to loop that moment in slow motion.</p>
           ${s.lenses ? s.lenses.decisions.filter((e) => e.clip === c.id && vis(e)).map((e) => `<h3 class="small">Style lenses <a class="muted" href="#/lenses">all rallies →</a></h3>${lensCard(s, e, false)}`).join("") : ""}
         </div>
       </div>
