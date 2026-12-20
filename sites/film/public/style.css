@@ -197,3 +197,9 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .pv{color:var(--muted);white-space:nowrap}
 .dcard{display:block;margin:8px 0 4px}.dcard img{width:100%;max-width:420px;height:auto;border-radius:10px;border:1px solid var(--line)}
 .ovl{text-decoration:none}.ovl span{display:block;margin-top:2px}
+
+/* How-to videos */
+.howto { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.howto .hw ul { margin: 6px 0 0; padding-left: 18px; }
+.howto .hw li { margin: 4px 0; }
+.howl { display: inline-block; margin-top: 6px; color: var(--accent-ink); }
