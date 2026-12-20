@@ -336,7 +336,7 @@
             <div class="l">${n.verdict === "good" ? "✓ " : ""}${esc(n.label)}</div>
             <div class="small">${esc(n.note)}</div>
             ${n.fix ? `<div class="fx">${esc(n.fix)}</div>` : ""}
-            ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Body angles at this moment" onerror="this.parentNode.remove()"></a>` : ""}
+            ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Measured hip and knee angles at this moment" onerror="this.parentNode.remove()"><span class="small muted">Hip and knee angles measured by pose tracking (180 is straight). If they disagree with the note, trust the video.</span></a>` : ""}
           </div>`).join("")}
           ${c.notes.length ? "" : `<p class="muted small">No notes for ${esc(pName(s, S.player))} in this rally.</p>`}
           <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this ${s.players ? "rally" : "clip"}. Tap a note to loop that moment in slow motion.</p>

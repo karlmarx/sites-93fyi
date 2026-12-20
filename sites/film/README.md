@@ -40,6 +40,6 @@ Put infographics in `public/media/<session>/` and list them under `visuals` in t
 
 - `players` maps a key (`karl`, `afonso`) to a display name and what they wore. Each note has `player`.
 - Filter links: `#/?s=2026-12-20&player=afonso` (also works on `#/drills`, `#/coach` and rally pages). `player=all` clears it.
-- Rallies keep `orig` (seconds in the full video) and `cut_start`; each note keeps `t` (seconds in the full video) and `start` (seconds in the rally clip, `t - cut_start`). If the cuts use different start times, update `cut_start` and recompute `start`/`end`.
-- Videos go in `clips/2026-12-20/dec20-rNN.mp4` (posters `.jpg`); set `src`/`poster` once they exist. `src_planned` holds the expected path.
+- Rallies keep `orig` (seconds in the full video) and `cut_start`; each note keeps `t` (seconds in the full video) and `start` (seconds in the rally clip, `t - cut_start`). The Dec 20 cuts start 0.5 s before each rally, so `cut_start = start_s - 0.5`.
+- Videos go in `clips/2026-12-20/dec20-rNN.mp4` (posters `.jpg`), wired in as `src`/`poster`.
 - Pose stills: `clips/2026-12-20/overlays/overlay-<player>-<t:05.1f>.jpg`, shown under the note when the file exists.
