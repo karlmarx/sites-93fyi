@@ -179,3 +179,4 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .card .thumb,.feat .fimg{background-color:#dfe9eb}
 .g{color:var(--good)}.b{color:var(--bad)}.mx{color:#7a4800}
 .court .ball{fill:#c8d400;stroke:#1b2b33;stroke-width:1}
+.court .opp{fill:#b8c7ca;stroke:#fff;stroke-width:2}
