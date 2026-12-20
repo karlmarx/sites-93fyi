@@ -3,8 +3,8 @@
  "date": "2026-12-19",
  "title": "Dec 19 session",
  "conditions": "Wind gusts around 20 mph",
- "source": "Gemini (NotebookLM) review of 12 clips",
- "summary": "Biggest themes: deep waist hinge and wide stance, missing split-steps at the baseline, kitchen overswings (compare Clip 9 with Clip 10), backpedaling on lobs, and power drives in the wind.",
+ "source": "Gemini (NotebookLM) review of 13 clips",
+ "summary": "Biggest themes: deep waist hinge and wide stance, missing split-steps at the baseline, kitchen overswings (compare Clip 9 with Clip 10), backpedaling on lobs, and screwball serves and power drives in the wind.",
  "drills": [
   {
    "name": "Ball-in-armpit volley drill",
@@ -606,6 +606,30 @@
    "poster": "clips/2026-12-19/pxl-20261219-124847694-5.jpg",
    "duration": 17.45,
    "match": "sure"
+  },
+  {
+   "n": 13,
+   "title": "Nasty Nelson: screwball serve in the wind",
+   "file_hint": "4482.mp4",
+   "focus": "You serving in 20 mph wind",
+   "fix": "In 20 mph wind, a screwball serve has little margin. Pick a serve that stays in the court when the gusts push it.",
+   "notes": [
+    {
+     "start": 7.6,
+     "end": 8.6,
+     "tag": "wind",
+     "verdict": "bad",
+     "label": "Nasty Nelson",
+     "note": "You went for a screwball serve with a closed face in 20 mph wind, and it went straight into the non-returner.",
+     "fix": "In strong gusts, pick a serve with more margin."
+    }
+   ],
+   "id": "c13",
+   "file": "PXL_20261219_124847694~6.mp4",
+   "src": "clips/2026-12-19/pxl-20261219-124847694-6.mp4",
+   "poster": "clips/2026-12-19/pxl-20261219-124847694-6.jpg",
+   "duration": 16.5,
+   "match": "sure"
   }
  ],
  "extras": [
@@ -815,6 +839,19 @@
    "why": "Full-power drives sail long in gusts. Topspin pulls the ball down into the court.",
    "clip": 1,
    "t": 9.6
+  },
+  {
+   "q": "Clip 13's screwball serve became a Nasty Nelson. Why was it a risky choice that day?",
+   "options": [
+    "Screwball serves are illegal",
+    "20 mph gusts leave a low-margin spin serve little room for error",
+    "The non-returner was standing in the kitchen",
+    "It was served from the wrong side"
+   ],
+   "answer": 1,
+   "why": "A screwball serve needs precise spin and a closed face. In strong gusts, a small miss sends it far off line.",
+   "clip": 13,
+   "t": 7.6
   }
  ],
  "dossier": {
@@ -935,7 +972,7 @@
    },
    {
     "title": "Safe shots in the wind",
-    "text": "Keep your torso level on volley serves, and trade power for dipping topspin on windy drives so the ball stays in the court.",
+    "text": "In 20 mph gusts, the screwball serve in Clip 13 turned into a Nasty Nelson. Keep your torso level on volley serves, and trade power for dipping topspin on windy drives so the ball stays in the court.",
     "cue": "About 65 to 70% pace with topspin, aimed at the returner's feet.",
     "tags": [
      "wind",
@@ -944,7 +981,8 @@
     ],
     "clips": [
      1,
-     2
+     2,
+     13
     ]
    }
   ],
@@ -1008,6 +1046,11 @@
     "Return and transition",
     "Major win",
     "Non-server at the baseline"
+   ],
+   "13": [
+    "Serve and third shot",
+    "Key fix",
+    "Server, 20 mph wind"
    ]
   },
   "endcards": {

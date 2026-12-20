@@ -445,6 +445,10 @@
       obs: { title: "Clip 1: full-power drive into 20 mph gusts", you: [5, 43], ptr: [15, 43], drive: "long", text: "A flat, full-power third-shot drive rides the wind and sails long." },
       mod: { title: "Target: dipping topspin at 65 to 70%", you: [5, 43], ptr: [15, 43], drive: "dip", text: "Take some pace off and add topspin so the ball dips at the returner's feet." },
       cue: "About 65 to 70% pace with topspin, aimed at the returner's feet." },
+    { name: "Wind serve", clips: [13],
+      obs: { title: "Clip 13: screwball serve into 20 mph gusts", you: [14, 45], ptr: [6, 45], serve: "wild", text: "The screwball serve with a closed face caught the wind and hit the non-returner: a Nasty Nelson." },
+      mod: { title: "Target: a serve with more margin", you: [14, 45], ptr: [6, 45], serve: "safe", text: "In strong gusts, pick a serve that stays in the court even if the wind pushes it." },
+      cue: "In strong wind, choose margin over spin." },
   ];
   function courtSvg(v) {
     const p = (x, y) => `${CX(x)},${CY(y)}`;
@@ -453,6 +457,8 @@
     if (v.feet) { const [x, y] = v.you, w = v.feet * 4; g += `<rect x="${CX(x) - w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/><rect x="${CX(x) + w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/>`; }
     if (v.swing === "big") g += `<path d="M ${CX(v.you[0]) + 10} ${CY(v.you[1]) + 26} A 34 34 0 1 1 ${CX(v.you[0]) + 4} ${CY(v.you[1]) - 22}" class="arw bad" marker-end="url(#ah)"/>`;
     if (v.swing === "short") g += `<line x1="${CX(v.you[0]) + 8}" y1="${CY(v.you[1]) - 6}" x2="${CX(v.you[0]) + 8}" y2="${CY(v.you[1]) - 26}" class="arw good" marker-end="url(#ah)"/>`;
+    if (v.serve === "wild") g += `<path d="M ${p(14, 44.5)} Q ${p(16, 24)} ${p(6.5, 15.5)}" class="arw bad" marker-end="url(#ah)"/><circle cx="${CX(6)}" cy="${CY(14.5)}" r="9" class="opp"/><text x="${CX(15)}" y="${CY(21)}" class="lbl">gusts</text>`;
+    if (v.serve === "safe") g += `<path d="M ${p(14, 44.5)} Q ${p(10, 20)} ${p(5, 6)}" class="arw good" marker-end="url(#ah)"/>`;
     if (v.drive === "long") g += `<path d="M ${p(5, 42)} Q ${p(8, 16)} ${p(9, -1.5)}" class="arw bad" marker-end="url(#ah)"/><text x="${CX(15)}" y="${CY(8)}" class="lbl">sails long</text>`;
     if (v.drive === "dip") g += `<path d="M ${p(5, 42)} Q ${p(8, 22)} ${p(9, 9)}" class="arw good" marker-end="url(#ah)"/><circle cx="${CX(9)}" cy="${CY(9)}" r="4" class="ball"/>`;
     const dot = ([x, y], t, cls) => `<circle cx="${CX(x)}" cy="${CY(y)}" r="11" class="${cls}"/><text x="${CX(x)}" y="${CY(y) + 4}" class="dl">${t}</text>`;
