@@ -58,8 +58,8 @@ video{width:100%;border-radius:12px;background:#000;display:block}
 .timeline{width:100%;height:auto;display:block;margin:8px 0}
 ul.tips{padding-left:20px;margin:0}
 ul.tips li{margin:0 0 8px}
-.tabs{display:flex;gap:6px;margin:0 0 10px}
-.tabs button{flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tabs button{flex:1 1 45%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--accent);color:#1b1b1b;border-color:var(--accent)}
 .slot{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
 .ratio{position:relative;padding-top:56.25%}
@@ -99,14 +99,15 @@ footer{margin-top:40px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <section id="video">
   <h2>Watch it</h2>
   <div class="tabs" role="group" aria-label="Choose a video">
-    <button type="button" data-src="media/roger-serve-review.mp4" data-poster="media/poster.jpg" aria-pressed="true">Review (26 s)</button>
+    <button type="button" data-src="media/roger-serve-plain.mp4" data-poster="media/poster-plain.jpg" aria-pressed="true">For Roger (50 s)</button>
+    <button type="button" data-src="media/roger-serve-review.mp4" data-poster="media/poster.jpg" aria-pressed="false">Detailed (26 s)</button>
     <button type="button" data-src="media/dec19-1x.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">Full speed</button>
     <button type="button" data-src="media/dec19-slow.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">1/8 speed</button>
   </div>
   <div class="vid-portrait">
-    <video id="player" src="media/roger-serve-review.mp4" poster="media/poster.jpg" controls playsinline muted preload="metadata"></video>
+    <video id="player" src="media/roger-serve-plain.mp4" poster="media/poster-plain.jpg" controls playsinline muted preload="metadata"></video>
   </div>
-  <p class="small muted" style="text-align:center;margin-top:8px">Dec 19 serve, left court, filmed through the fence at 30 fps. The review cut adds captions and freeze frames at contact.</p>
+  <p class="small muted" style="text-align:center;margin-top:8px">Dec 19 serve, left court, filmed through the fence at 30 fps. "For Roger" is the plain-words version. "Detailed" adds the rule checks.</p>
 
   <div class="card" id="more-video" data-youtube="">
     <h3>Full review video</h3>
