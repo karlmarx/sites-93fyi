@@ -295,3 +295,10 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .rsort .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .allr summary{cursor:pointer;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:600;color:var(--accent-ink);margin:8px 0}
 .allr[open] summary{margin-bottom:12px}
+
+/* Player report */
+.rsec h2{margin-top:0}
+.rsec h3{font-size:16px;margin:14px 0 4px}
+.rsec p{margin:4px 0}
+.ri + .ri{border-top:1px solid var(--line);padding-top:6px}
+.rcard{border-left:4px solid #2e5fb8}
