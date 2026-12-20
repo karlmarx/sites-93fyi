@@ -3821,7 +3821,7 @@
     "t": 396.0,
     "start": 6.0,
     "player": "karl",
-    "what": "After Afonso hits a third shot from the left baseline, Karl dives horizontally across the middle of mid-court on a low ball while Afonso is still back, losing the point.",
+    "what": "After Afonso hits a third shot from the left baseline, Karl lunges sideways in mid-court on a low ball while Afonso is still back. The result isn't visible.",
     "coaches": {
      "soft_game": {
       "verdict": "disagree",
@@ -3845,7 +3845,7 @@
      }
     },
     "best_fit": "strategist",
-    "why": "Karl over-committing into Afonso's middle lane while off-balance left the entire right court empty and ended the rally."
+    "why": "Karl over-committing into Afonso's middle lane while off-balance left the right side of the court open."
    },
    {
     "clip": "r21",
@@ -3883,7 +3883,7 @@
     "t": 433.0,
     "start": 7.0,
     "player": "karl",
-    "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen, though they lose the point shortly after (exact finish obscured; can't tell).",
+    "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen. The end of the rally isn't visible.",
     "coaches": {
      "soft_game": {
       "verdict": "agree",
@@ -4481,7 +4481,7 @@
    ],
    "form": "staggered",
    "outcome": null,
-   "what": "After Afonso hits a third shot from the left baseline, Karl dives horizontally across the middle of mid-court on a low ball while Afonso is still back, losing the point."
+   "what": "After Afonso hits a third shot from the left baseline, Karl lunges sideways in mid-court on a low ball while Afonso is still back. The result isn't visible."
   },
   {
    "clip": "r21",
@@ -4513,7 +4513,7 @@
    ],
    "form": "together",
    "outcome": null,
-   "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen, though they lose the point shortly after (exact finish obscured; can't tell)."
+   "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen. The end of the rally isn't visible."
   },
   {
    "clip": "r24",
