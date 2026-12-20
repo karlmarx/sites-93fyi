@@ -22,6 +22,7 @@ Repo secret `CLOUDFLARE_API_TOKEN`: a scoped API token (not the Global API Key) 
 - `plexhowto` -> plexhowto.93.fyi: step-by-step guide for a guest to play a title from the Plex server on the Apple TV (one question per screen, common fixes).
 - `id4` -> id4.93.fyi: VW ID.4 tips and tricks for friends (warnings, charging resets, recalls, Tesla Supercharger adapter).
 - `film` -> film.93.fyi: pickleball Film Room. Clips play with timed coaching notes, slow-mo loops, side-by-side compare, and themes tracked across sessions. See `sites/film/README.md`.
+- `roger` -> roger.93.fyi: Roger's serve legality review (Section 7 checks, clip by clip, review video, filming tips). See `sites/roger/README.md`.
 - `ballsdeep` -> ballsdeep.men (its own domain, not a 93.fyi subdomain): Balls Deep pickleball team site, roster and record. See `sites/ballsdeep/README.md`.
 
 ## Sites are public by default

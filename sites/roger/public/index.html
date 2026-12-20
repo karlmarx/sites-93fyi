@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10241c">
+<title>Roger's serve review</title>
+<meta name="description" content="Is Roger's serve legal? Every check against the 2026 USA Pickleball rules, Section 7.">
+<meta property="og:title" content="Roger's serve review">
+<meta property="og:description" content="0 faults found. One check can't be proven on 30 fps video.">
+<meta property="og:image" content="/media/frame-45.jpg">
+<style>
+:root{
+  --bg:#0d1f18;--panel:#14302a;--panel2:#1b3b33;--line:#2b5248;
+  --text:#eef6f2;--muted:#a9c4b9;--accent:#f4d35e;--pass:#7fdc9c;--warn:#f4b860;--unk:#9fb4ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header.hero{padding:28px 0 8px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin:0}
+h1{font-size:2rem;line-height:1.15;margin:6px 0 8px}
+h2{font-size:1.35rem;margin:36px 0 10px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+nav.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 6px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem}
+section{scroll-margin-top:56px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{background:linear-gradient(160deg,#1d4a3a,#14302a);border-color:#3c7a64}
+.verdict .big{font-size:1.6rem;font-weight:800;line-height:1.2;margin:0 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:rgba(0,0,0,.22);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted)}
+video{width:100%;border-radius:12px;background:#000;display:block}
+.vid-portrait{max-width:380px;margin:0 auto}
+.pill{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;margin:2px 0}
+.pass{background:rgba(127,220,156,.16);color:var(--pass)}
+.warn{background:rgba(244,184,96,.16);color:var(--warn)}
+.unk{background:rgba(159,180,255,.16);color:var(--unk)}
+.na{background:rgba(255,255,255,.08);color:var(--muted)}
+.rules{display:grid;gap:10px}
+.rule{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;margin:0}
+.rule .num{background:var(--panel2);border-radius:10px;text-align:center;font-weight:800;padding:8px 0;font-size:.85rem;color:var(--accent)}
+.rule p{margin:2px 0 6px}
+.clip-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.frames figure{margin:0}
+.frames img{width:100%;border-radius:8px;display:block}
+.frames figcaption{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.35}
+.timeline{width:100%;height:auto;display:block;margin:8px 0}
+ul.tips{padding-left:20px;margin:0}
+ul.tips li{margin:0 0 8px}
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+.tabs button{flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#1b1b1b;border-color:var(--accent)}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+.ratio{position:relative;padding-top:56.25%}
+.ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px}
+footer{margin-top:40px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Serve legality review</p>
+  <h1>Is Roger's serve legal?</h1>
+  <p class="muted">Every serve we have on video, checked against the 2026 USA Pickleball rules, Section 7.</p>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#verdict">Verdict</a>
+  <a href="#video">Video</a>
+  <a href="#rules">The 5 checks</a>
+  <a href="#clips">Clip by clip</a>
+  <a href="#whip">Why it looks illegal</a>
+  <a href="#fps">The 30 fps gap</a>
+  <a href="#filming">How to film it</a>
+</nav>
+
+<section id="verdict" class="card verdict">
+  <p class="big">No faults found.</p>
+  <p>Roger's feet, ball drop, swing path and contact height pass in every serve that could be reviewed. The one check that keeps coming back "can't tell" is whether the paddle head was below his wrist at the exact moment of contact, because normal phone video skips that instant. The clearest side-view serve passes that check too.</p>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>faults</span></div>
+    <div class="stat"><b>4</b><span>serves reviewed</span></div>
+    <div class="stat"><b>1</b><span>proven fully legal</span></div>
+  </div>
+</section>
+
+<section id="video">
+  <h2>Watch it</h2>
+  <div class="tabs" role="group" aria-label="Choose a video">
+    <button type="button" data-src="media/roger-serve-review.mp4" data-poster="media/poster.jpg" aria-pressed="true">Review (26 s)</button>
+    <button type="button" data-src="media/dec19-1x.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">Full speed</button>
+    <button type="button" data-src="media/dec19-slow.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">1/8 speed</button>
+  </div>
+  <div class="vid-portrait">
+    <video id="player" src="media/roger-serve-review.mp4" poster="media/poster.jpg" controls playsinline muted preload="metadata"></video>
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:8px">Dec 19 serve, left court, filmed through the fence at 30 fps. The review cut adds captions and freeze frames at contact.</p>
+
+  <div class="card" id="more-video" data-youtube="">
+    <h3>Full review video</h3>
+    <div class="slot" id="more-video-slot">Coming soon, with the older side-view serves.</div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>The 5 checks, in plain words</h2>
+  <p class="muted">For a volley serve (ball hit out of the air), all of these have to be true when the paddle meets the ball.</p>
+  <div class="rules">
+    <div class="card rule"><div class="num">7.A</div><div>
+      <h3>Feet</h3>
+      <p>At least one foot on the ground behind the baseline. Neither foot touching the line or the court, and both inside the imaginary extensions of the sideline and centerline.</p>
+      <span class="pill pass">Roger: pass</span> <span class="pill warn">Very close to the line in side clip 2</span>
+    </div></div>
+    <div class="card rule"><div class="num">7.B</div><div>
+      <h3>Ball release</h3>
+      <p>Let go of the ball with one hand, with no spin from the fingers or hand. Spin from the paddle is fine.</p>
+      <span class="pill pass">Roger: pass every time</span>
+    </div></div>
+    <div class="card rule"><div class="num">7.C.1</div><div>
+      <h3>Upward swing</h3>
+      <p>The paddle has to be moving in a clear low-to-high arc at contact.</p>
+      <span class="pill pass">Roger: pass</span> <span class="pill warn">Flatter in side clip 1</span>
+    </div></div>
+    <div class="card rule"><div class="num">7.C.2</div><div>
+      <h3>Paddle head below the wrist</h3>
+      <p>The top of the paddle head can't be above the top of the wrist joint at contact. This is the one people argue about.</p>
+      <span class="pill pass">Pass in side clip 2</span> <span class="pill unk">Can't tell on the others (30 fps)</span>
+    </div></div>
+    <div class="card rule"><div class="num">7.C.3</div><div>
+      <h3>Below the waist</h3>
+      <p>The ball has to be no higher than the waist (navel level) at contact.</p>
+      <span class="pill pass">Roger: pass, usually mid-thigh</span>
+    </div></div>
+  </div>
+  <p class="small muted">A drop serve (drop the ball, let it bounce, then hit it) skips checks 7.C.1 to 7.C.3 entirely. Only the drop itself is checked.</p>
+</section>
+
+<section id="clips">
+  <h2>Clip by clip</h2>
+
+  <article class="card">
+    <div class="clip-head"><h3>Dec 19, left court (rear view, through the fence)</h3><span class="pill unk">0 faults, not fully provable</span></div>
+    <div class="checks">
+      <span class="pill pass">Feet</span><span class="pill pass">Release</span><span class="pill pass">Arc</span><span class="pill pass">Waist</span><span class="pill unk">Paddle vs wrist: can't tell</span><span class="pill unk">Landed in box: net hides it</span>
+    </div>
+    <p>Contact falls between two frames, 1.50 s and 1.53 s into the clip. The frame before shows the paddle head pointing down, below the wrist, with the ball at thigh height. The next frame shows the paddle already flat at the hip, with the ball hidden behind it.</p>
+    <div class="frames">
+      <figure><img src="media/frame-45.jpg" alt="Frame at 1.50 seconds: paddle head below the wrist, ball at thigh height" loading="lazy"><figcaption>1.50 s: paddle down, below the wrist</figcaption></figure>
+      <figure><img src="media/frame-46.jpg" alt="Frame at 1.53 seconds: paddle flat at the hip" loading="lazy"><figcaption>1.53 s: paddle already flat</figcaption></figure>
+      <figure><img src="media/frame-47.jpg" alt="Frame at 1.57 seconds: paddle swinging across the body" loading="lazy"><figcaption>1.57 s: fast finish across</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="clip-head"><h3>Side view, clip 2</h3><span class="pill pass">Fully legal</span></div>
+    <div class="checks">
+      <span class="pill pass">Feet</span><span class="pill pass">Release</span><span class="pill pass">Arc</span><span class="pill pass">Waist</span><span class="pill pass">Paddle below wrist</span>
+    </div>
+    <p>A deep crouch puts contact at mid-thigh to knee height. At contact (about 0:03.25) the wrist is near the hip and the paddle blade points clearly down below it. The swing climbs from thigh to waist to shoulder over the next tenth of a second. The toe is razor-close to the baseline, but a thin strip of court still shows.</p>
+    <p class="small muted">Video for this clip isn't on the page yet.</p>
+  </article>
+
+  <article class="card">
+    <div class="clip-head"><h3>Side view, clip 1</h3><span class="pill pass">No fault</span></div>
+    <div class="checks">
+      <span class="pill pass">Feet</span><span class="pill pass">Release</span><span class="pill warn">Arc: flatter</span><span class="pill pass">Waist</span>
+    </div>
+    <p>Contact at mid-thigh, well below the waist, with the left toe a couple of inches behind the baseline. The paddle travels fairly flat across the body right after contact before it lifts, so a strict referee would look harder at the upward arc.</p>
+    <p class="small muted">Video for this clip isn't on the page yet.</p>
+  </article>
+
+  <article class="card">
+    <div class="clip-head"><h3>Earlier rear view, through the fence</h3><span class="pill unk">Looks legal, can't verify all</span></div>
+    <div class="checks">
+      <span class="pill pass">Release</span><span class="pill pass">Arc</span><span class="pill warn">Waist: close</span><span class="pill unk">Paddle vs wrist: can't tell</span><span class="pill unk">Feet: can't tell</span>
+    </div>
+    <p>Clean drop with no finger spin and a low-to-high swing. Contact was near hip level, close enough that an official would look twice. The fence, motion blur and angle hide the paddle-to-wrist angle and whether a toe brushed the line. Not blatantly illegal.</p>
+    <p class="small muted">Video for this clip isn't on the page yet.</p>
+  </article>
+
+  <article class="card">
+    <div class="clip-head"><h3>Side view, clip 3</h3><span class="pill na">Not reviewable</span></div>
+    <p>Roger was off camera to the left, so only the paddle tip and the ball leaving were visible.</p>
+  </article>
+</section>
+
+<section id="whip">
+  <h2>Why a legal serve looks illegal</h2>
+  <div class="card">
+    <p><b>The whip.</b> On a spin serve the paddle cuts across the ball. About 50 milliseconds after contact it snaps flat, right at wrist height. That finish is fast and eye-catching, so it's what people remember seeing, even though the paddle was pointing down at the actual moment of contact.</p>
+    <p><b>The baseline.</b> A deep crouch plus a lunge forward puts the front toe millimeters from the line. It's legal as long as court shows between shoe and paint, but there's no margin for error.</p>
+    <p class="muted small">The Dec 19 frames above show the same thing: down at 1.50 s, flat at 1.53 s, across the body at 1.57 s.</p>
+  </div>
+</section>
+
+<section id="fps">
+  <h2>The 30 fps gap</h2>
+  <div class="card">
+    <p>Normal phone video takes a picture about every 33 milliseconds. Contact lasts only a few milliseconds, so it usually lands between two pictures, and the exact paddle angle at contact is never recorded.</p>
+    <svg class="timeline" viewBox="0 0 640 120" role="img" aria-label="Timeline: frame at 1.50 seconds, contact in the unrecorded gap, frame at 1.53 seconds">
+      <line x1="30" y1="60" x2="610" y2="60" stroke="#2b5248" stroke-width="4"/>
+      <rect x="190" y="38" width="260" height="44" rx="8" fill="rgba(159,180,255,.15)" stroke="#9fb4ff" stroke-dasharray="6 5"/>
+      <text x="320" y="65" fill="#9fb4ff" font-size="16" text-anchor="middle" font-weight="700">contact happens here</text>
+      <circle cx="190" cy="60" r="12" fill="#7fdc9c"/><circle cx="450" cy="60" r="12" fill="#f4d35e"/>
+      <text x="190" y="108" fill="#eef6f2" font-size="15" text-anchor="middle">1.50 s frame</text>
+      <text x="450" y="108" fill="#eef6f2" font-size="15" text-anchor="middle">1.53 s frame</text>
+      <text x="190" y="24" fill="#a9c4b9" font-size="13" text-anchor="middle">paddle down</text>
+      <text x="450" y="24" fill="#a9c4b9" font-size="13" text-anchor="middle">paddle flat</text>
+      <text x="320" y="24" fill="#a9c4b9" font-size="13" text-anchor="middle">about 33 ms, not recorded</text>
+    </svg>
+    <p>Slowing a 30 fps video down in an editing app doesn't help. It repeats the same pictures, so the gap stays exactly as wide. Only video shot at a higher frame rate in the first place fills it in.</p>
+  </div>
+</section>
+
+<section id="filming">
+  <h2>How to film the next one</h2>
+  <div class="card">
+    <ul class="tips">
+      <li><b>Slow-motion mode:</b> shoot in the phone's slow-mo setting at 120 or 240 fps, not normal video slowed down later.</li>
+      <li><b>Side-on:</b> stand level with the baseline, looking straight across it, about 6 to 10 feet from the server.</li>
+      <li><b>Hip height:</b> hold the phone at about the server's hip so the paddle, wrist and waist line up in the shot.</li>
+      <li><b>Frame it:</b> landscape, phone still, both feet and the baseline in view the whole time.</li>
+      <li><b>Clear view:</b> film from inside the court or through a gap, not through the fence. The wire hid key moments here.</li>
+      <li><b>Good light:</b> daylight or bright court lights, so slow-mo stays sharp instead of blurry.</li>
+    </ul>
+  </div>
+  <h2>If Roger wants zero arguments</h2>
+  <div class="card">
+    <ul class="tips">
+      <li><b>Finish up, not across:</b> a steeper upward follow-through makes the low-to-high path obvious at full speed.</li>
+      <li><b>Give the line room:</b> start a few inches further behind the baseline so a lunge can't reach the paint.</li>
+      <li><b>Or drop serve it:</b> in officiated play, a drop serve removes the arc, wrist and waist checks altogether.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>Built from a Gemini (NotebookLM) analysis of Karl's clips, plus a frame-by-frame check of the Dec 19 video. Rule references are to the 2026 USA Pickleball Official Rulebook, Section 7. This is a friendly review, not an official ruling.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var player=document.getElementById('player');
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      player.poster=b.dataset.poster; player.src=b.dataset.src; player.load(); player.play().catch(function(){});
+    });
+  });
+  // To add the full review video, put its YouTube link in data-youtube on #more-video.
+  var box=document.getElementById('more-video'), url=box.dataset.youtube;
+  var m=url && url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+  if(m){
+    document.getElementById('more-video-slot').outerHTML='<div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" title="Full review video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+  }
+})();
+</script>
+</body>
+</html>
