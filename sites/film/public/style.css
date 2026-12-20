@@ -102,3 +102,53 @@ button:disabled{opacity:.4}
 .steps span{color:var(--muted)}
 .hnote{font-size:13px;color:var(--muted);margin:0 0 16px}
 @media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}.htitle{font-size:32px}}
+/* Coach page */
+.jump{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.jump a{font-size:13px;text-decoration:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);white-space:nowrap}
+.stats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:10px 0}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat .sv{font-size:26px;font-weight:800;color:var(--accent);line-height:1.1}.stat .sk{font-size:13px;color:var(--muted)}
+.mx{color:var(--mixed)}
+.hm{display:flex;flex-direction:column;gap:8px;overflow-x:auto}
+.hr{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center}
+.hn{font-size:13px;font-weight:600}
+.hcs{display:grid;grid-template-columns:repeat(13,minmax(22px,1fr));gap:3px;min-width:320px}
+.hc{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-decoration:none;color:#111}
+.hc.good{background:var(--good)}.hc.bad{background:var(--bad)}.hc.mixed{background:var(--mixed)}.hc.none{background:var(--panel2);border:1px dashed var(--line)}
+@media(max-width:560px){.hr{grid-template-columns:1fr}}
+.two{display:grid;gap:12px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+h3{font-size:15px;margin:4px 0 8px}
+.tp{margin-bottom:8px;border-left:4px solid var(--line)}.tp.good{border-left-color:var(--good)}.tp.bad{border-left-color:var(--bad)}
+.tt{font-weight:700;margin-bottom:3px}
+.cue{color:var(--accent);margin-top:4px}
+.scen{margin-bottom:8px}.sc{font-size:13px;padding:5px 11px;border-radius:999px}
+.cv .tog{display:flex;gap:6px;margin-bottom:10px}
+.cvb{display:grid;gap:14px;grid-template-columns:150px 1fr;align-items:start}
+@media(max-width:420px){.cvb{grid-template-columns:120px 1fr}}
+.court{width:100%;height:auto;color:var(--text)}
+.court .cr{fill:#1f5e46;stroke:#fff;stroke-width:2}.court .kz{fill:#2a7458;stroke:#fff;stroke-width:1.5}
+.court .net{stroke:#fff;stroke-width:4}.court .ln{stroke:#fff;stroke-width:1.5}
+.court .lbl{fill:#fff;font-size:10px;text-anchor:middle;font-weight:700;opacity:.85}
+.court .you{fill:var(--accent);stroke:#111;stroke-width:1.5}.court .ptr{fill:#7cb8ff;stroke:#111;stroke-width:1.5}
+.court .dl{font-size:7.5px;font-weight:800;text-anchor:middle;fill:#111}
+.court .arw{stroke:currentColor;stroke-width:3;fill:none}
+.cvsvg.obs .court{color:var(--bad)}.cvsvg.mod .court{color:var(--good)}
+.court .arw.bad{color:var(--bad)}.court .arw.good{color:var(--good)}
+.court .ft{fill:#fff}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.filt input,.filt select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+.filt input{flex:1 1 220px}
+textarea{width:100%}
+.loglist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.lg summary{cursor:pointer;list-style:none}.lg summary::-webkit-details-marker{display:none}
+.lg .ln2{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:13px}
+.lg[open]{border-color:var(--accent)}
+.lgb{margin-top:8px}.lgb ul{padding-left:18px}
+.cp{padding:3px 10px;font-size:12px;margin-left:6px}
+.chip.mixed{border-color:var(--mixed);color:var(--mixed)}
+.lib{margin-bottom:8px}.lib ul{margin:6px 0 0;padding-left:18px}
+.timer{position:sticky;top:96px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px;border-color:var(--accent)}
+.timer .tname{font-weight:700;flex:1 1 140px}.timer .tclock{font:800 30px ui-monospace,Menlo,monospace;color:var(--accent)}
+.drill .ck{display:flex;gap:8px;align-items:center;cursor:pointer}.drill input{width:20px;height:20px;accent-color:var(--accent)}
+button.chip{cursor:pointer;font:inherit;font-size:12px}
+.feat-coach .fimg{color:var(--accent)}
