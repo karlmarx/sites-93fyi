@@ -40,6 +40,7 @@ section{scroll-margin-top:56px}
 .stat span{font-size:.78rem;color:var(--muted)}
 video{width:100%;border-radius:12px;background:#000;display:block}
 .vid-portrait{max-width:380px;margin:0 auto}
+.vid-wide{max-width:760px;margin:0 auto}
 .pill{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;margin:2px 0}
 .pass{background:rgba(127,220,156,.16);color:var(--pass)}
 .warn{background:rgba(244,184,96,.16);color:var(--warn)}
@@ -99,20 +100,15 @@ footer{margin-top:40px;color:var(--muted);font-size:.82rem;border-top:1px solid 
 <section id="video">
   <h2>Watch it</h2>
   <div class="tabs" role="group" aria-label="Choose a video">
-    <button type="button" data-src="media/roger-serve-plain.mp4" data-poster="media/poster-plain.jpg" aria-pressed="true">For Roger (50 s)</button>
-    <button type="button" data-src="media/roger-serve-review.mp4" data-poster="media/poster.jpg" aria-pressed="false">Detailed (26 s)</button>
+    <button type="button" data-src="media/roger-serve-plain.mp4" data-poster="media/poster-plain.jpg" aria-pressed="true">For Roger (75 s)</button>
+    <button type="button" data-src="media/roger-serve-breakdown.mp4" data-poster="media/poster-breakdown.jpg" data-wide="1" aria-pressed="false">Full breakdown (8 min)</button>
     <button type="button" data-src="media/dec19-1x.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">Full speed</button>
     <button type="button" data-src="media/dec19-slow.mp4" data-poster="media/dec19-poster.jpg" aria-pressed="false">1/8 speed</button>
   </div>
-  <div class="vid-portrait">
-    <video id="player" src="media/roger-serve-plain.mp4" poster="media/poster-plain.jpg" controls playsinline muted preload="metadata"></video>
+  <div class="vid-portrait" id="vidbox">
+    <video id="player" src="media/roger-serve-plain.mp4" poster="media/poster-plain.jpg" controls playsinline preload="metadata"></video>
   </div>
-  <p class="small muted" style="text-align:center;margin-top:8px">Dec 19 serve, left court, filmed through the fence at 30 fps. "For Roger" is the plain-words version. "Detailed" adds the rule checks.</p>
-
-  <div class="card" id="more-video" data-youtube="">
-    <h3>Full review video</h3>
-    <div class="slot" id="more-video-slot">Coming soon, with the older side-view serves.</div>
-  </div>
+  <p class="small muted" style="text-align:center;margin-top:8px">"For Roger" is a short narrated version. "Full breakdown" is the longer narrated review, with Roger's Dec 19 serve shown where it talks about it. Sound on.</p>
 </section>
 
 <section id="rules">
@@ -259,15 +255,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.82rem;border-top:1px solid 
     b.addEventListener('click',function(){
       document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});
       b.setAttribute('aria-pressed','true');
-      player.poster=b.dataset.poster; player.src=b.dataset.src; player.load(); player.play().catch(function(){});
+      document.getElementById('vidbox').className=b.dataset.wide?'vid-wide':'vid-portrait'; player.poster=b.dataset.poster; player.src=b.dataset.src; player.load(); player.play().catch(function(){});
     });
   });
-  // To add the full review video, put its YouTube link in data-youtube on #more-video.
-  var box=document.getElementById('more-video'), url=box.dataset.youtube;
-  var m=url && url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-  if(m){
-    document.getElementById('more-video-slot').outerHTML='<div class="ratio"><iframe src="https://www.youtube-nocookie.com/embed/'+m[1]+'" title="Full review video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
-  }
 })();
 </script>
 </body>
