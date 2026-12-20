@@ -487,7 +487,7 @@
       <div class="hero"><div class="eyebrow">Coaching summary</div>
         <h1 class="htitle">What the ${s.clips.length} clips say about your game</h1>
         <p class="hsub">Five things to keep doing, five fixes worth the most, and where each one shows up on video. <span class="ai">AI generated</span> ${esc(D.credit)}</p></div>
-      <nav class="jump"><a href="#cpat">Habits</a><a href="#ctop">Top 5</a><a href="#ccourt">On the court</a><a href="#clog">Clip log</a><a href="#clib">Reading</a><a href="#/drills">Drills →</a></nav>
+      <nav class="jump"><a data-to="cpat">Habits</a><a data-to="ctop">Top 5</a><a data-to="ccourt">On the court</a><a data-to="clog">Clip log</a><a data-to="clib">Reading</a><a href="#/drills">Drills →</a></nav>
       <div class="stats">${stats.map(([k, v, sub]) => `<div class="stat"><div class="sv">${v}</div><div class="sk">${k}</div>${sub ? `<div class="small muted">${sub}</div>` : ""}</div>`).join("")}</div>
 
       <h2 id="cpat">Habits across the session</h2>
@@ -515,6 +515,7 @@
       <p class="small muted">Articles and videos the dossier drew on, listed by title so you can search for them.</p>
       ${D.library.map((g) => `<div class="panel lib"><div class="tt">${esc(g.topic)}</div><div class="chips">${clipChips(s, g.clips)}</div><ul class="small">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}`;
 
+    document.querySelectorAll(".jump [data-to]").forEach((a) => (a.onclick = () => document.getElementById(a.dataset.to).scrollIntoView({ behavior: "smooth" })));
     // Court visualizer
     let si = 0, mode = "obs";
     const drawCourt = () => {
