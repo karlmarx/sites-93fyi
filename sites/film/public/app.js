@@ -702,6 +702,8 @@
         <div class="head"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? "checked" : ""}> <strong>${k + 1}. ${esc(d.name)}</strong></label><span class="small muted">${d.minutes} min</span></div>
         ${d.fixes ? `<div class="small cue">${esc(d.fixes)}</div>` : ""}
         <div class="small">${esc(d.how)}</div>
+        ${d.card ? `<a class="dcard" href="${esc(d.card)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(d.card)}" width="1000" height="1000" alt="Drill card: ${esc(d.name)}"></a>` : ""}
+        ${d.card_note ? `<div class="small muted">${esc(d.card_note)}</div>` : ""}
         ${d.source && d.source !== "Gemini" && d.source !== "Claude" ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
         <div class="chips">${clipChips(s, d.clips || [])}${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}<button class="chip ld" data-i="${i}">Load in timer</button></div>
       </div>`).join("") || `<p class="muted">No drills for this session.</p>`}
