@@ -63,5 +63,20 @@
   "id": "wind",
   "name": "Wind choices",
   "cue": "In wind, take pace off and add topspin so the ball dips into the court."
+ },
+ {
+  "id": "reaching",
+  "name": "Reaching",
+  "cue": "Shuffle step to the ball instead of reaching across your body."
+ },
+ {
+  "id": "kitchen-line",
+  "name": "Kitchen line",
+  "cue": "Toes on the line, slide with your partner, cover the middle."
+ },
+ {
+  "id": "dinking",
+  "name": "Dinking",
+  "cue": "Patient, low, unattackable. Reset if in doubt."
  }
 ]
