@@ -1356,7 +1356,8 @@
      "note": "Afonso backs off the right NVZ line while watching you dink cross-court, giving up court space.",
      "fix": "Hold your toes on the kitchen line and shift laterally with your partner instead of drifting backward.",
      "t": 33.5,
-     "overlay": "clips/2026-12-20/overlays/overlay-afonso-033.5.jpg"
+     "overlay": "clips/2026-12-20/overlays/overlay-afonso-033.5.jpg",
+     "hidden": "between points (Karl)"
     },
     {
      "start": 20.5,
@@ -3221,7 +3222,8 @@
      }
     },
     "best_fit": "strategist",
-    "why": "Afonso's drift off the line left Karl isolated on the left half of the court for the next 12 seconds."
+    "why": "Afonso's drift off the line left Karl isolated on the left half of the court for the next 12 seconds.",
+    "hidden": "between points (Karl)"
    },
    {
     "clip": "r02",
@@ -4250,7 +4252,8 @@
    ],
    "form": "staggered",
    "outcome": "lost",
-   "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle."
+   "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle.",
+   "hidden": "between points (Karl)"
   },
   {
    "clip": "r04",
