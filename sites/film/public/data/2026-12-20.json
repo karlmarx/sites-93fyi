@@ -17,7 +17,7 @@
  "intro": {
   "eyebrow": "Pickleball film room",
   "title": "Dec 20: Karl and Afonso, rally by rally",
-  "sub": "33 rallies from one 10:54 video of doubles, Karl and Afonso as partners. Every note says who it's about, so you can look at both players or just one. Notes written for Karl say \"you\".",
+  "sub": "33 rallies from one 10:54 video of doubles, Karl and Afonso as partners. Every note says who it's about, so you can look at both players or just one.",
   "steps": [
    [
     "Filmed",
@@ -4666,5 +4666,88 @@
    ],
    "note": "Still there: a base that is too wide to move from."
   }
- ]
+ ],
+ "highlights": {
+  "label": "Patterns from Gemini's notes. Claude checked each count against the notes.",
+  "callouts": [
+   {
+    "player": "karl",
+    "title": "Karl: high balls at the kitchen line",
+    "text": "5 of Karl's 16 key moments were trouble with a high ball at the kitchen: jumping, a big swing, or reaching up while facing the net. In Rally 22 he turned sideways instead, and all five coaches agreed with it.",
+    "clips": [
+     "r04",
+     "r19",
+     "r28",
+     "r29",
+     "r30",
+     "r22"
+    ]
+   },
+   {
+    "player": "afonso",
+    "title": "Afonso: staying back after the return or serve",
+    "text": "5 times Afonso stayed back in the middle of the court after his return or serve while Karl was already at the kitchen. His paddle also dropped to hip height 4 times.",
+    "clips": [
+     "r10",
+     "r12",
+     "r15",
+     "r21",
+     "r25",
+     "r11",
+     "r17",
+     "r24",
+     "r32"
+    ]
+   },
+   {
+    "player": "team",
+    "title": "Both: side by side wins more",
+    "text": "When you were both at the kitchen side by side, you won 5 of 7 rallies. When one was up and one was back, you won 3 of 7. It's a small sample.",
+    "link": "#/team"
+   },
+   {
+    "player": "team",
+    "title": "Both: your returns are a strength",
+    "text": "Gemini marked all 22 of your returns as good (13 for Karl, 9 for Afonso). The points went wrong after the return, not on it."
+   }
+  ],
+  "picks": [
+   {
+    "clip": "r23",
+    "players": [
+     "afonso"
+    ],
+    "why": "Afonso's model rally: deep return, sprint to the kitchen, low split-step, paddle up. Point won."
+   },
+   {
+    "clip": "r17",
+    "players": [
+     "afonso"
+    ],
+    "why": "Afonso reaches the kitchen standing tall with the paddle low, and the point is lost right away."
+   },
+   {
+    "clip": "r21",
+    "players": [
+     "afonso",
+     "karl"
+    ],
+    "why": "The staggered gap: Afonso stays back after serving, Karl is alone at the kitchen. Point lost."
+   },
+   {
+    "clip": "r19",
+    "players": [
+     "karl"
+    ],
+    "why": "Karl reaches up for a high ball while facing the net. All five coaches say turn sideways."
+   },
+   {
+    "clip": "r22",
+    "players": [
+     "karl"
+    ],
+    "why": "Karl turns sideways on a lob, the fix from Dec 19 working. All five coaches agree."
+   }
+  ]
+ }
 }
