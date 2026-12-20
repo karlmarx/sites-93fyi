@@ -4,13 +4,34 @@
   const PAD = 0.4; // seconds of lead-in and lead-out around a flagged moment
   const app = document.getElementById("app");
   const sessSel = document.getElementById("session");
-  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null };
+  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null };
   let stopFns = [];
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (t) => (t == null ? "" : (t < 60 ? t.toFixed(1) + "s" : Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0")));
   const tagName = (id) => (S.tagById[id] ? S.tagById[id].name : id);
   const clipLink = (sid, c, t) => `#/clip/${sid}/${c.id}` + (t != null ? `?t=${t}` : "");
+  const pOf = (n) => n.player || "karl";
+  const vis = (n) => !S.player || pOf(n) === S.player;
+  const pName = (s, p) => (s.players && s.players[p] ? s.players[p].name : p === "karl" ? "Karl" : p);
+  const shareLink = (s, p) => `${location.origin}/#/?s=${s.id}&player=${p}`;
+  function playerBar(s) {
+    if (!s.players) return "";
+    const opts = [[null, "Both"], ...Object.keys(s.players).map((k) => [k, pName(s, k)])];
+    return `<div class="pbar"><span class="small muted">Show notes for</span>${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}">${esc(l)}</button>`).join("")}
+      ${S.player ? `<div class="small muted plink">Link to this view: <a href="${esc(shareLink(s, S.player))}">${esc(shareLink(s, S.player))}</a></div>` : ""}</div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-player]");
+    if (!b) return;
+    S.player = b.dataset.player === "all" ? null : b.dataset.player;
+    const { parts, q } = parse();
+    q.delete("player"); q.delete("s");
+    if (S.player) { q.set("s", S.cur); q.set("player", S.player); }
+    const qs = q.toString();
+    history.replaceState(null, "", "#/" + parts.join("/") + (qs ? "?" + qs : ""));
+    route(true);
+  });
   const counts = (notes) => ({ good: notes.filter((n) => n.verdict === "good").length, bad: notes.filter((n) => n.verdict !== "good").length });
 
   async function load() {
@@ -24,8 +45,8 @@
     S.cur = S.byId[saved] ? saved : S.sessions[0].id;
     sessSel.innerHTML = S.sessions.map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("");
     sessSel.value = S.cur;
-    sessSel.onchange = () => { S.cur = sessSel.value; localStorage.setItem("film.session", S.cur); location.hash = "#/"; route(); };
-    window.addEventListener("hashchange", route);
+    sessSel.onchange = () => { S.cur = sessSel.value; S.player = null; localStorage.setItem("film.session", S.cur); location.hash = "#/"; route(); };
+    window.addEventListener("hashchange", () => route());
     route();
   }
 
@@ -35,13 +56,16 @@
     return { parts: path.split("/").filter(Boolean), q: new URLSearchParams(qs || "") };
   }
 
-  function route() {
+  function route(keepScroll) {
     stopFns.forEach((f) => f());
     stopFns = [];
     const { parts, q } = parse();
+    if (q.get("s") && S.byId[q.get("s")] && q.get("s") !== S.cur) { S.cur = q.get("s"); sessSel.value = S.cur; localStorage.setItem("film.session", S.cur); }
+    if (q.has("player")) S.player = q.get("player") === "all" ? null : q.get("player");
+    if (S.player && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
     const view = parts[0] || "clips";
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
-    window.scrollTo(0, 0);
+    if (keepScroll !== true) window.scrollTo(0, 0);
     if (view === "clip") return viewClip(parts[1], parts[2], q);
     if (view === "video") return viewExtra(parts[1], parseInt(parts[2], 10));
     if (view === "themes") return viewThemes();
@@ -60,7 +84,27 @@
     const guesses = s.clips.filter((c) => c.match === "guess").length;
     const extras = s.extras || [];
     const withVid = s.clips.filter((c) => c.src).length;
-    app.innerHTML = `
+    const I = s.intro;
+    const shown = s.players ? s.clips.filter((c) => c.notes.some(vis)) : s.clips;
+    const unit = s.players ? "Rally" : "Clip";
+    const ps = s.player_summary || {};
+    const psKeys = Object.keys(ps).filter((k) => !S.player || k === S.player);
+    const hasFeat = (s.visuals || []).length || (s.quiz || []).length || s.youtube || s.dossier;
+    app.innerHTML = (I ? `
+      <section class="hero">
+        <div class="eyebrow">${esc(I.eyebrow)}</div>
+        <h1 class="htitle">${esc(I.title)}</h1>
+        <p class="hsub">${esc(I.sub)}</p>
+        <ol class="steps">${I.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
+        <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this.${s.players ? " " + Object.keys(s.players).map((k) => `${esc(pName(s, k))}: ${esc(s.players[k].look)}.`).join(" ") : ""}</p>
+      </section>
+      ${playerBar(s)}
+      ${psKeys.length ? `<h2>Top wins and fixes</h2><div class="two">${psKeys.map((k) => `<div class="panel"><div class="tt">${esc(pName(s, k))}</div>
+        <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
+      ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
+      <h2>Rallies${S.player ? ` with ${esc(pName(s, S.player))}` : ""} <span class="muted small">${shown.length} of ${s.clips.length}</span></h2>` : `
       <section class="hero">
         <div class="eyebrow">Pickleball film room</div>
         <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
@@ -72,14 +116,15 @@
         </ol>
         <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this. "You" in the notes means the player in white shorts and a light blue cap.</p>
       </section>
-      ${features(s)}
+      ${hasFeat ? features(s) : ""}
       ${s.summary ? `<h2>The big themes</h2><div class="panel small">${esc(s.summary)}</div>
         <p class="small"><a href="#/themes">See every theme →</a> · <a href="#/compare">Compare two moments →</a> · <a href="#/drills">Practice plan →</a></p>` : ""}
       ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses === 1 ? "1 video is a likely match" : guesses + " videos are likely matches"} (marked). ` : ""}${missing ? `${missing === 1 ? "1 clip has" : missing + " clips have"} notes but no video yet.` : ""}</p>` : ""}
-      <h2>Clips</h2>
-      <div class="grid">${s.clips.map((c) => {
-        const k = counts(c.notes);
-        const tags = [...new Set(c.notes.filter((n) => n.verdict !== "good").map((n) => n.tag))];
+      <h2>Clips</h2>`) + `
+      <div class="grid">${shown.map((c) => {
+        const vn = c.notes.filter(vis);
+        const k = counts(vn);
+        const tags = [...new Set(vn.filter((n) => n.verdict !== "good").map((n) => n.tag))];
         return `<a class="card" href="${clipLink(s.id, c)}">
           <div class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}">
             <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">likely match</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
@@ -87,6 +132,7 @@
           <div class="body">
             <div class="title">${esc(c.title)}</div>
             <div class="muted small">${esc(c.focus || "")}</div>
+            ${s.players ? `<div class="chips">${(c.players || []).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
             <div class="counts"><span class="g">${k.good} good</span><span class="b">${k.bad} to fix</span></div>
             <div class="chips">${tags.map((t) => `<span class="chip bad">${esc(tagName(t))}</span>`).join("")}</div>
           </div></a>`;
@@ -267,32 +313,37 @@
     const s = S.byId[sid] || S.byId[S.cur];
     const i = s.clips.findIndex((c) => c.id === cid);
     if (i < 0) return viewClips();
-    const c = s.clips[i];
+    const c0 = s.clips[i];
+    const c = s.players ? { ...c0, notes: c0.notes.filter(vis) } : c0;
+    const U = s.players ? "Rally" : "Clip";
     const prev = s.clips[i - 1], next = s.clips[i + 1];
     app.innerHTML = `
-      <p class="small"><a href="#/" class="muted">All clips</a></p>
-      <h1>Clip ${c.n}: ${esc(c.title)}</h1>
+      <p class="small"><a href="#/" class="muted">All ${s.players ? "rallies" : "clips"}</a></p>
+      <h1>${s.players ? "" : `Clip ${c.n}: `}${esc(c.title)}</h1>
+      ${playerBar(s)}
       <p class="muted small">${esc(c.focus || "")}${c.duration ? " · " + fmt(c.duration) : ""}${c.file ? " · " + esc(c.file) : ""}</p>
       ${c.match === "guess" ? `<p class="small guessline">Likely match (${esc(c.match_why || "")}). If it's the wrong one, tell Claude.</p>` : ""}
       <div class="layout">
         <div>
           <div id="pl"></div>
           <div class="controls" id="ctl"></div>
-          <div class="panel fix small"><strong>Fix:</strong> ${esc(c.fix || "")}</div>
+          ${c.fix ? `<div class="panel fix small"><strong>Fix:</strong> ${esc(c.fix)}</div>` : ""}
         </div>
         <div class="notes" id="notes">${c.notes.map((n, j) => `
           <div class="note ${n.verdict}" data-j="${j}">
-            <div class="t">${fmt(n.start)} to ${fmt(n.end)} · ${esc(tagName(n.tag))}</div>
+            <div class="t">${fmt(n.start)} to ${fmt(n.end)} · ${esc(tagName(n.tag))}${s.players ? ` · <span class="pn pl-${pOf(n)}">${esc(pName(s, pOf(n)))}</span>` : ""}</div>
             <div class="l">${n.verdict === "good" ? "✓ " : ""}${esc(n.label)}</div>
             <div class="small">${esc(n.note)}</div>
             ${n.fix ? `<div class="fx">${esc(n.fix)}</div>` : ""}
+            ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Body angles at this moment" onerror="this.parentNode.remove()"></a>` : ""}
           </div>`).join("")}
-          <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this clip. Tap a note to loop that moment in slow motion.</p>
+          ${c.notes.length ? "" : `<p class="muted small">No notes for ${esc(pName(s, S.player))} in this rally.</p>`}
+          <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this ${s.players ? "rally" : "clip"}. Tap a note to loop that moment in slow motion.</p>
         </div>
       </div>
       <div class="pager">
-        ${prev ? `<a class="btn" href="${clipLink(s.id, prev)}">← Clip ${prev.n}</a>` : "<span></span>"}
-        ${next ? `<a class="btn" href="${clipLink(s.id, next)}">Clip ${next.n} →</a>` : "<span></span>"}
+        ${prev ? `<a class="btn" href="${clipLink(s.id, prev)}">← ${U} ${prev.n}</a>` : "<span></span>"}
+        ${next ? `<a class="btn" href="${clipLink(s.id, next)}">${U} ${next.n} →</a>` : "<span></span>"}
       </div>`;
     const notesEl = document.getElementById("notes");
     const ctl = makePlayer(document.getElementById("pl"), c, (t, act) => {
@@ -331,7 +382,8 @@
   // ---------- Compare ----------
   function allMoments() {
     const out = [];
-    S.sessions.forEach((s) => s.clips.forEach((c) => c.notes.forEach((n, j) => out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }))));
+    const who = S.player || "karl";
+    S.sessions.forEach((s) => s.clips.forEach((c) => c.notes.forEach((n, j) => { if (pOf(n) === who) out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }); })));
     return out;
   }
   function viewCompare(q) {
@@ -385,7 +437,7 @@
     const rows = S.tags.map((t) => {
       const per = S.sessions.map((s) => {
         const items = [];
-        s.clips.forEach((c) => c.notes.forEach((n) => { if (n.tag === t.id) items.push({ s, c, n }); }));
+        s.clips.forEach((c) => c.notes.forEach((n) => { if (n.tag === t.id && pOf(n) === (S.player || "karl")) items.push({ s, c, n }); }));
         return { s, items, ...counts(items.map((x) => x.n)) };
       });
       const all = per.flatMap((p) => p.items);
@@ -394,7 +446,7 @@
     const cur = S.byId[S.cur];
     app.innerHTML = `
       <h1>Themes</h1>
-      <p class="muted small">Every note is tagged. Problems that keep showing up rise to the top. Each new session adds a line to the trend.</p>
+      <p class="muted small">Every note is tagged. Problems that keep showing up rise to the top. Each new session adds a line to the trend.${S.player && S.player !== "karl" ? ` Showing ${esc(pName(cur, S.player))}'s notes.` : " Showing Karl's notes."}</p>
       ${rows.map((r) => {
         const tot = r.good + r.bad || 1;
         const trend = r.per.length > 1 ? `<div class="trend">${r.per.slice().reverse().map((p) => `${esc(p.s.title)}: ${p.bad} to fix, ${p.good} good`).join(" → ")}</div>` : "";
@@ -475,7 +527,16 @@
   function viewCoach() {
     const s = S.byId[S.cur];
     const D = s.dossier;
-    if (!D) { app.innerHTML = `<h1>Coach</h1><p class="muted">No coaching summary for this session yet.</p>`; return; }
+    if (!D) {
+      const ps = s.player_summary || {};
+      const ks = Object.keys(ps).filter((k) => !S.player || k === S.player);
+      app.innerHTML = `<div class="hero"><div class="eyebrow">Coaching summary</div><h1 class="htitle">${esc(s.title)}: what Gemini saw</h1>
+        <p class="hsub"><span class="ai">AI generated</span> Top wins and fixes from Google Gemini's review of the whole video.</p></div>${playerBar(s)}
+        ${ks.length ? ks.map((k) => `<div class="panel tp good"><div class="tt">${esc(pName(s, k))}: keep doing</div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="panel tp bad"><div class="tt">${esc(pName(s, k))}: fix first</div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("") : `<p class="muted">No coaching summary for this session yet.</p>`}
+        <p><a class="btn" href="#/drills">See the drills →</a></p>`;
+      return;
+    }
     const done = getDone(s);
     const mins = (s.drills || []).filter((d, i) => done.includes(i)).reduce((a, d) => a + d.minutes, 0);
     const totMin = (s.drills || []).reduce((a, d) => a + d.minutes, 0);
@@ -580,18 +641,25 @@
     let done = getDone(s), cur = 0, left = (ds[0] ? ds[0].minutes * 60 : 0), tick = null;
     const save = () => localStorage.setItem(drillKey(s), JSON.stringify(done));
     const mm = (x) => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
-    const tot = ds.reduce((a, d) => a + d.minutes, 0);
+    const show = (d) => !S.player || !d.who || d.who === "both" || d.who === S.player;
+    const idx = ds.map((d, i) => i).filter((i) => show(ds[i]));
+    if (idx.length) { cur = idx[0]; left = ds[cur].minutes * 60; }
+    const tot = idx.reduce((a, i) => a + ds[i].minutes, 0);
+    const whoL = (w) => (w === "both" ? "Together" : "For " + pName(s, w));
+    const byClaude = ds.some((d) => d.source === "Claude");
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Practice plan</div><h1 class="htitle">${tot} minutes, ${ds.length} drills</h1>
-      <p class="hsub">Each drill targets a habit from the clips. Tick them off, run the timer, and jot how it felt. Ticks and notes stay on this device. <span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}.</p></div>
+      <div class="hero"><div class="eyebrow">Practice plan${S.player ? " for " + esc(pName(s, S.player)) : ""}</div><h1 class="htitle">${tot} minutes, ${idx.length} drills</h1>
+      <p class="hsub">Each drill targets a habit from the ${s.players ? "rallies" : "clips"}. Tick them off, run the timer, and jot how it felt. Ticks and notes stay on this device. <span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}${byClaude ? ", plus drills for doing together from Claude" : ""}.</p></div>
+      ${playerBar(s)}
       <div class="stats"><div class="stat"><div class="sv" id="dcount"></div><div class="sk">Done today</div><div class="small muted" id="dmin"></div></div></div>
       <div class="panel timer"><div class="small muted">Timer</div><div class="tname" id="tname"></div><div class="tclock" id="tclock"></div>
         <div class="controls"><button id="tgo" class="on">Start</button><button id="treset">Reset</button></div></div>
-      ${ds.map((d, i) => `<div class="panel theme drill" id="dr${i}">
-        <div class="head"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? "checked" : ""}> <strong>${i + 1}. ${esc(d.name)}</strong></label><span class="small muted">${d.minutes} min</span></div>
+      ${idx.map((i, k) => [ds[i], i, k]).map(([d, i, k]) => `<div class="panel theme drill${d.who ? " who-" + d.who : ""}" id="dr${i}">
+        ${d.who ? `<div class="small whol">${esc(whoL(d.who))}</div>` : ""}
+        <div class="head"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? "checked" : ""}> <strong>${k + 1}. ${esc(d.name)}</strong></label><span class="small muted">${d.minutes} min</span></div>
         ${d.fixes ? `<div class="small cue">${esc(d.fixes)}</div>` : ""}
         <div class="small">${esc(d.how)}</div>
-        ${d.source ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
+        ${d.source && d.source !== "Gemini" && d.source !== "Claude" ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
         <div class="chips">${clipChips(s, d.clips || [])}${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}<button class="chip ld" data-i="${i}">Load in timer</button></div>
       </div>`).join("") || `<p class="muted">No drills for this session.</p>`}
       <h2>Court notes</h2><textarea id="dnotes" rows="5" placeholder="How did the armpit drill or the split-step timing feel today?"></textarea>
@@ -600,8 +668,9 @@
     ta.value = localStorage.getItem(nk) || "";
     ta.oninput = () => localStorage.setItem(nk, ta.value);
     const drawCount = () => {
-      document.getElementById("dcount").textContent = `${done.length}/${ds.length}`;
-      document.getElementById("dmin").textContent = `${ds.filter((d, i) => done.includes(i)).reduce((a, d) => a + d.minutes, 0)} of ${tot} min`;
+      const dv = idx.filter((i) => done.includes(i));
+      document.getElementById("dcount").textContent = `${dv.length}/${idx.length}`;
+      document.getElementById("dmin").textContent = `${dv.reduce((a, i) => a + ds[i].minutes, 0)} of ${tot} min`;
     };
     const drawT = () => {
       document.getElementById("tname").textContent = ds[cur] ? ds[cur].name : "";
@@ -626,7 +695,7 @@
     document.querySelectorAll(".drill input").forEach((cb) => (cb.onchange = () => { const i = +cb.dataset.i; done = cb.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i); save(); drawCount(); }));
     document.getElementById("dclr").onclick = () => { done = []; save(); document.querySelectorAll(".drill input").forEach((cb) => (cb.checked = false)); drawCount(); };
     document.getElementById("dexp").onclick = () => {
-      const txt = `Film Room practice: ${s.title} (${today()})\n\n` + ds.map((d, i) => `[${done.includes(i) ? "x" : " "}] ${d.name} (${d.minutes} min)`).join("\n") + `\n\nNotes:\n${ta.value}\n`;
+      const txt = `Film Room practice: ${s.title} (${today()})\n\n` + idx.map((i) => `[${done.includes(i) ? "x" : " "}] ${ds[i].name} (${ds[i].minutes} min)`).join("\n") + `\n\nNotes:\n${ta.value}\n`;
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.download = `practice-${today()}.txt`; a.click();
     };
     stopFns.push(stop);

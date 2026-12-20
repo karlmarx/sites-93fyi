@@ -35,3 +35,11 @@ Put infographics in `public/media/<session>/` and list them under `visuals` in t
 - `dossier` in a session file feeds the Coach tab (`#/coach`): `wins`, `fixes` (with `cue` and `clips`), `log` (clip number to `[shot type, result, role]`), `endcards` (optional hand-written bullets per clip; otherwise built from the notes) and `library` (source titles only).
 - The habit grid is computed from each clip's timed notes, so it updates when notes change.
 - Drills take optional `source` and `fixes`. Ticks and court notes are saved in the browser (localStorage), per session and per day.
+
+## Sessions with more than one player (Dec 20)
+
+- `players` maps a key (`karl`, `afonso`) to a display name and what they wore. Each note has `player`.
+- Filter links: `#/?s=2026-12-20&player=afonso` (also works on `#/drills`, `#/coach` and rally pages). `player=all` clears it.
+- Rallies keep `orig` (seconds in the full video) and `cut_start`; each note keeps `t` (seconds in the full video) and `start` (seconds in the rally clip, `t - cut_start`). If the cuts use different start times, update `cut_start` and recompute `start`/`end`.
+- Videos go in `clips/2026-12-20/dec20-rNN.mp4` (posters `.jpg`); set `src`/`poster` once they exist. `src_planned` holds the expected path.
+- Pose stills: `clips/2026-12-20/overlays/overlay-<player>-<t:05.1f>.jpg`, shown under the note when the file exists.
