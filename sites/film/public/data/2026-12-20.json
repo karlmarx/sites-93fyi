@@ -4749,5 +4749,114 @@
     "why": "Karl turns sideways on a lob, the fix from Dec 19 working. All five coaches agree."
    }
   ]
+ },
+ "report": {
+  "player": "afonso",
+  "title": "Afonso's report",
+  "source": "Google Gemini in-depth report on the Dec 20 session, edited by Claude for accuracy.",
+  "intro": "What separates a good player from a great one is not arm speed. It is moving with your partner, staying calm in the middle of the court, and keeping the paddle ready. This report looks at Afonso's game from the Dec 20 film: what already works, three fixes, how he and Karl work as a team, and three drills.",
+  "sections": [
+   {
+    "h": "What already works",
+    "items": [
+     {
+      "t": "Clutch serves and baseline patience",
+      "p": "Afonso's serve is reliable under pressure. In {r:33@640.5}, a clean serve won match point. He also holds his ground 1 to 2 feet behind the baseline after serving instead of creeping in early ({r:6@112}, {r:13@254}, {r:20@394}, {r:26@495}, {r:32@618})."
+     },
+     {
+      "t": "Putaways from the left kitchen",
+      "p": "When Afonso is set at the left kitchen line, high balls rarely come back. He punishes floaters and loose lobs with overheads and high volleys out in front ({r:9@192}, {r:18@351}, {r:19@372}, {r:23@450})."
+     },
+     {
+      "t": "Calm dinking and gritty saves",
+      "p": "In long kitchen exchanges he dinks patiently cross-court and covers the middle. In {r:13@254} he held a 20-second dink rally. His low digs keep rallies alive, like the save in {r:32@624.5}."
+     },
+     {
+      "note": "The first review flagged a fix at 257 s in Rally 13 (a waist bend). The reviews disagree there, so check the video."
+     }
+    ]
+   },
+   {
+    "h": "Three fixes",
+    "items": [
+     {
+      "t": "1. Move up together (the invisible rope)",
+      "p": "After a return or a good third shot, Afonso sometimes jogged slowly or stayed in the middle of the court while Karl was already at the kitchen ({r:10@207.5}, {r:15@298}, {r:21@415.5}, {r:25@487}). That one up, one back position leaves the middle open.",
+      "img": "Picture a rope tying you and Karl together at the waist. When one moves up, both move up.",
+      "cue": "Hit the return, sprint to the line, move up as a pair."
+     },
+     {
+      "t": "2. Stop and reset in the middle of the court (the freeze button)",
+      "p": "In the middle of the court, Afonso sometimes swung while still running ({r:6@118}) or lunged and folded at the waist to reach low balls ({r:12@237.5}, {r:32@624.5}).",
+      "img": "Press an imaginary freeze button the moment the other team hits. Land a split-step, bend the knees with the chest up, and catch the ball softly like an egg.",
+      "cue": "Hop as they hit, bend your knees, soft hands to reset."
+     },
+     {
+      "t": "3. Paddle at chest height (the chest shield)",
+      "p": "At the kitchen line, or while watching the ball go to Karl, Afonso often stood upright with narrow feet and the paddle down by his hip ({r:11@225.5}, {r:17@330}, {r:24@470}, {r:32@626}). Against fast hands, a low paddle leaves no time to react.",
+      "img": "Treat the paddle like a shield in front of your chest, just under the beard, until the rally is over.",
+      "cue": "Paddle up at chest height, even when Karl is hitting."
+     }
+    ]
+   },
+   {
+    "h": "Playing as a team",
+    "items": [
+     {
+      "p": "Afonso and Karl play best when both reach the kitchen line together. Then Afonso can finish high balls on the left while Karl handles pace and the middle."
+     },
+     {
+      "t": "Who takes the middle",
+      "p": "If Afonso is right-handed, his forehand covers the middle from the left side. When Karl is pulled wide to the right, Afonso slides right toward the middle and stays ready ({r:24@470})."
+     },
+     {
+      "t": "Slide together",
+      "p": "If one of you is pulled wide, both slide the same way and keep the same gap, so the other team can't hit through the middle."
+     },
+     {
+      "t": "Hold the kitchen line",
+      "p": "Don't drift back off the line while Karl dinks cross-court ({r:2@33.5}). Keep your toes on the line and lean toward the middle."
+     },
+     {
+      "t": "Step to wide dinks",
+      "p": "On wide balls to the left, take one quick side step instead of reaching far outside your feet ({r:14@284})."
+     }
+    ]
+   },
+   {
+    "h": "Three drills for next session (30 minutes)",
+    "items": [
+     {
+      "t": "1. Return and sprint (10 minutes)",
+      "p": "Hit 20 returns from the left baseline. After each one, sprint to the kitchen line and land a split-step with the paddle at chest height before the feeder hits the third shot.",
+      "cue": "Goal: move up fast after every return."
+     },
+     {
+      "t": "2. Freeze and reset (10 minutes)",
+      "p": "Start in the middle of the court. Split-step as the feeder swings, bend your knees with your chest up, and block 25 soft resets into the kitchen.",
+      "cue": "Goal: replace running swings and lunges with calm, soft blocks."
+     },
+     {
+      "t": "3. Paddle up points (10 minutes)",
+      "p": "Play doubles points to 11 with Karl. If either of you lets the paddle drop below chest height between shots, your team loses the point.",
+      "cue": "Goal: keep the paddle ready at the net all the time."
+     }
+    ]
+   },
+   {
+    "h": "Summary",
+    "items": [
+     {
+      "list": [
+       "Keep doing: steady serves, patient baseline holds and left-side putaways.",
+       "Move up as a pair: use the invisible rope to stop staggered gaps with Karl.",
+       "Freeze in the middle: split-step and reset instead of swinging on the run or folding at the waist.",
+       "Chest shield: paddle at chest height the whole rally, even when the ball goes to Karl.",
+       "Do the three drills: 30 minutes next session."
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

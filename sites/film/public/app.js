@@ -101,6 +101,25 @@
   }
   const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v) => `<figure class="pvis"><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
 
+  // ---------- Player report (Gemini in-depth report, edited) ----------
+  const rallyRefs = (s, txt) => esc(txt).replace(/\{r:(\d+)@([\d.]+)\}/g, (m, n, t) => {
+    const c = s.clips.find((x) => x.n === +n);
+    return c ? `<a href="${clipLink(s.id, c, +(t - c.cut_start).toFixed(1))}">Rally ${n} at ${fmt(+(t - c.cut_start).toFixed(1))}</a>` : `Rally ${n}`;
+  });
+  const reportCard = (s) => s.report ? `<a class="panel tile rcard" href="#/report"><strong>${esc(s.report.title)}</strong><span class="small muted">What works, three fixes, team play and three drills, in plain English.</span></a>` : "";
+  function viewReport() {
+    const s = S.byId[S.cur];
+    const R = s.report;
+    if (!R) { app.innerHTML = `<h1>Report</h1><p class="muted">This session has no report. Pick the Dec 20 session at the top.</p>`; return; }
+    const item = (x) => x.note ? `<div class="small cue">${esc(x.note)}</div>` : x.list ? `<ul>${x.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` :
+      `<div class="ri">${x.t ? `<h3>${esc(x.t)}</h3>` : ""}<p>${rallyRefs(s, x.p)}</p>${x.img ? `<p class="small"><strong>Picture it:</strong> ${esc(x.img)}</p>` : ""}${x.cue ? `<p class="small cue">${esc(x.cue)}</p>` : ""}</div>`;
+    app.innerHTML = `<div class="hero"><div class="eyebrow">In-depth report</div><h1 class="htitle">${esc(R.title)}</h1>
+      <p class="hsub">${esc(R.intro)} <span class="ai">AI generated</span> ${esc(R.source)}</p></div>
+      <p class="small">Tap a rally to watch that moment. <a href="#/next?s=${s.id}&player=afonso">Afonso's checklist for next time →</a></p>
+      ${R.sections.map((sec) => `<section class="panel rsec"><h2>${esc(sec.h)}</h2>${sec.items.map(item).join("")}</section>`).join("")}
+      ${pvis(s, R.player)}`;
+  }
+
   // ---------- Next session checklist ----------
   function viewNext() {
     const s = S.byId[S.cur];
@@ -114,7 +133,7 @@
       <div class="noprint">${playerBar(s)}</div>
       ${groups.map(([k, label]) => `<section class="panel nx nx-${k}"><h2>${esc(label)}</h2>
         ${N[k].map(([t, d], i) => { const id = `${k}-${i}`; return `<label class="nxi"><input type="checkbox" data-nx="${id}" ${got.includes(id) ? "checked" : ""}><span><strong>${i + 1}. ${esc(t)}</strong><br><span class="small">${esc(d)}</span></span></label>`; }).join("")}
-        ${k !== "team" ? `<div class="noprint">${pvis(s, k)}</div>` : ""}
+        ${k !== "team" ? `<div class="noprint">${s.report && s.report.player === k ? reportCard(s) : ""}${pvis(s, k)}</div>` : ""}
       </section>`).join("")}
       <p class="controls noprint"><button id="nprint" class="on">Print or save as PDF</button><a class="btn" href="#/drills">Drills for these →</a></p>`;
     document.querySelectorAll("[data-nx]").forEach((cb) => (cb.onchange = () => {
@@ -217,6 +236,7 @@
     if (view === "lenses") return viewLenses();
     if (view === "team") return viewTeam();
     if (view === "next") return viewNext();
+    if (view === "report") return viewReport();
     if (view === "coach") return viewCoach();
     if (view === "progress") return viewProgress();
     if (view === "visuals") return viewVisuals(q);
@@ -258,6 +278,7 @@
         <a class="panel tile" href="#/next"><strong>Next time</strong><span class="small muted">3 things each to focus on. Printable.</span></a>
         <a class="panel tile" href="#/drills"><strong>Drills</strong><span class="small muted">With court animations and videos.</span></a>
         <a class="panel tile" href="#/team"><strong>Team spacing</strong><span class="small muted">Where you both stood, and what it won.</span></a>
+        ${!S.player || (s.report && S.player === s.report.player) ? reportCard(s) : ""}
         <button class="panel tile" data-scroll="howto"><strong>How to do it right</strong><span class="small muted">Short lessons from pro coaches.</span></button>
       </div>` : ""}
       ${S.player ? pvis(s, S.player) : ""}
