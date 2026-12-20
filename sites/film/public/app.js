@@ -121,7 +121,7 @@
       s.lenses ? { href: "#/lenses", t: "Coaching styles", d: "Five kinds of coach say if they agree with each choice." } : null,
       s.drills ? { href: "#/drills", t: "Drills", d: "Practice drills with a moving court picture and a video." } : null,
       { scroll: "howto", t: "How to do it right", d: "Short videos from pro coaches for each habit." },
-      s.spacing ? { href: "#/team", t: "Team spacing", d: `Where ${p ? "you and " + other : "you both"} stood, and when ${you} won more.` } : null,
+      s.spacing ? { href: "#/team", t: "Team spacing", d: `Where ${p ? "you and " + other : "you both"} stood in each rally.` } : null,
       s.next ? { href: "#/next", t: "Next time", d: "Three things to focus on next time. You can print it." } : null,
       s.recap ? (s.recap.url ? { href: s.recap.url, ext: 1, t: "Video recap ▶", d: s.recap.line } : { off: 1, t: "Video recap", d: "Coming soon. The video is being finished." }) : null,
     ].filter(Boolean);
@@ -192,17 +192,18 @@
     const used = sp.filter((x) => x.outcome && x.form !== "back");
     const stat = (f) => { const r = used.filter((x) => x.form === f); const w = r.filter((x) => x.outcome === "won").length; return { n: r.length, w, pct: r.length ? Math.round((w * 100) / r.length) : 0 }; };
     const T = stat("together"), G = stat("staggered");
+    const enough = T.n >= 5 && G.n >= 5;
     app.innerHTML = `<div class="hero"><div class="eyebrow">Team spacing</div><h1 class="htitle">Where you both stood</h1>
       <p class="hsub">A top-down sketch of the court for one key moment in each rally, placed from the AI notes. Positions are approximate. Rallies where the notes don't say where both of you were are left out. <span class="ai">AI generated</span></p></div>
-      <h2>Points won by spacing</h2>
+      ${enough ? `<h2>Points won by spacing</h2>
       <div class="columns2">
         <div class="panel stat2 g"><div class="sv">${T.w} of ${T.n}</div><div class="small"><strong>${T.pct}% won</strong> when you were side by side at the kitchen</div></div>
         <div class="panel stat2 b"><div class="sv">${G.w} of ${G.n}</div><div class="small"><strong>${G.pct}% won</strong> when you were staggered</div></div>
       </div>
-      <p class="small muted">Counted from ${used.length} of ${s.clips.length} rallies: only the ones where the notes say where you both were and both AI reviews agree on who won the point. That's a small sample, so read it as a hint, not proof.</p>
+      <p class="small muted">Counted from ${used.length} of ${s.clips.length} rallies where the video shows who won the point. That's a small sample, so read it as a hint, not proof.</p>` : `<p class="small muted">The camera rarely shows how a point ends, so there aren't enough confirmed results to compare spacing. A result is shown only where the video makes it clear, like a paddle tap.</p>`}
       <h2>Rally by rally <span class="muted small">${sp.length} rallies</span></h2>
       <div class="grid sp">${sp.map((x) => { const c = s.clips.find((y) => y.id === x.clip); return `<div class="panel spc">
-        <div class="lh"><a href="${clipLink(s.id, c, x.start)}"><strong>Rally ${c.n}</strong></a> <span class="chip ${x.form === "together" ? "good" : x.form === "staggered" ? "bad" : ""}">${esc(FORM[x.form])}</span> <span class="small muted">${x.outcome ? "Point " + x.outcome : "Result unclear"}</span></div>
+        <div class="lh"><a href="${clipLink(s.id, c, x.start)}"><strong>Rally ${c.n}</strong></a> <span class="chip ${x.form === "together" ? "good" : x.form === "staggered" ? "bad" : ""}">${esc(FORM[x.form])}</span> <span class="small muted">${x.outcome ? "Point " + x.outcome : "Result not shown"}</span></div>
         ${halfCourt(x)}<div class="small muted">${esc(x.what)}</div></div>`; }).join("")}</div>
       <p class="small"><span class="dot2 ac-karl"></span>K is Karl, <span class="dot2 ac-afonso"></span>A is Afonso. The net is on the right.</p>`;
   }
@@ -229,6 +230,8 @@
     tags.forEach((t) => (S.tagById[t.id] = t));
     const full = await Promise.all(idx.map((s) => fetch("data/" + s.file).then((r) => r.json())));
     S.sessions = full.sort((a, b) => b.date.localeCompare(a.date));
+    // Notes the audit hid stay in the data file for the record, but never reach any view.
+    S.sessions.forEach((s) => s.clips.forEach((c) => (c.notes = c.notes.filter((n) => !n.hidden))));
     S.sessions.forEach((s) => (S.byId[s.id] = s));
     const saved = localStorage.getItem("film.session");
     S.cur = S.byId[saved] ? saved : S.sessions[0].id;
@@ -373,7 +376,7 @@
     const H = s.highlights || { picks: [] };
     const picks = H.picks.filter((p) => !S.player || p.players.includes(S.player));
     const fixes = (c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").length;
-    const sorts = [["useful", "Most useful"], ["won", "Wins"], ["lost", "Losses"], ["habit", "By habit"], ["time", "Time order"]];
+    const sorts = [["useful", "Most useful"], ["won", "Wins"], ["lost", "Losses"], ["habit", "By habit"], ["time", "Time order"]].filter(([k]) => (k !== "won" && k !== "lost") || shown.some((c) => outcome(c) === k));
     const tags = [...new Set(shown.flatMap((c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").map((n) => n.tag)))];
     if (S.rsort === "habit" && !tags.includes(S.rtag)) S.rtag = tags[0] || "";
     let list = shown.slice();
@@ -385,7 +388,7 @@
     const start = S.rsort === "useful" && picks.length ? `<h2 id="start-here">Start here <span class="muted small">${picks.length} rallies worth watching first</span></h2>
       <div class="picks">${picks.map((p) => { const c = s.clips.find((x) => x.id === p.clip); return `<a class="panel pick" href="${clipLink(s.id, c)}">
         <span class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}"><span class="num">${c.n}</span></span>
-        <span><strong>Rally ${c.n}</strong> <span class="chip ${outcome(c) === "won" ? "good" : outcome(c) === "lost" ? "bad" : ""}">${outcome(c) === "unclear" ? "Result unclear" : "Point " + outcome(c)}</span><br><span class="small">${esc(p.why)}</span></span></a>`; }).join("")}</div>` : "";
+        <span><strong>Rally ${c.n}</strong> <span class="chip ${outcome(c) === "won" ? "good" : outcome(c) === "lost" ? "bad" : ""}">${outcome(c) === "unclear" ? "Result not shown" : "Point " + outcome(c)}</span><br><span class="small">${esc(p.why)}</span></span></a>`; }).join("")}</div>` : "";
     const grid = `<div class="grid">${list.map(card).join("") || `<p class="muted">No rallies match.</p>`}</div>`;
     const heading = `${S.player ? `Rallies with ${esc(pName(s, S.player))}` : "All rallies"} <span class="muted small">${list.length} of ${s.clips.length}</span>`;
     return `${start}<h2 id="rallies">${S.rsort === "useful" ? "Every rally" : heading}</h2>${bar}
@@ -942,7 +945,7 @@
     const mom = ([sid, cid, t]) => {
       const s = S.byId[sid], c = s && s.clips.find((x) => x.id === cid);
       if (!c) return null;
-      const j = c.notes.findIndex((n) => pOf(n) === "karl" && Math.abs(n.start - t) < 0.05);
+      const j = c.notes.findIndex((n) => !n.hidden && pOf(n) === "karl" && Math.abs(n.start - t) < 0.05);
       return { s, c, j, n: c.notes[j], key: `${sid}:${cid}:${j}` };
     };
     const card = (m, lbl) => `<a class="bacard" href="${clipLink(m.s.id, m.c, m.n.start)}"><span class="thumb" style="${m.c.poster ? `background-image:url('${esc(m.c.poster)}')` : ""}"></span>
