@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ready",
+    "habit": "Ready stance: bend the knees, not the waist, feet apart, paddle up",
+    "tags": ["waist-hinge", "stance-width", "paddle-ready"],
+    "videos": [
+      { "title": "Ready Position: Unlock Your Pickleball Game with Mark Price", "channel": "Selkirk TV", "url": "https://www.youtube.com/watch?v=0_-sOr9tTB0" },
+      { "title": "The Perfect Drill To Master Your Ready Position", "channel": "Tyson McGuffin Pickleball", "url": "https://www.youtube.com/watch?v=YMGw7785SsE" }
+    ]
+  },
+  {
+    "id": "split-step",
+    "habit": "Split-step: a small hop to land balanced as the other side hits",
+    "tags": ["split-step"],
+    "videos": [
+      { "title": "Pickleball Split-Step 101", "channel": "Scott Fliegelman Pickleball", "url": "https://www.youtube.com/watch?v=ZcGCsxBvmpM" }
+    ]
+  },
+  {
+    "id": "transition",
+    "habit": "Moving up to the kitchen line and resetting on the way",
+    "tags": ["transition", "return", "kitchen-line"],
+    "videos": [
+      { "title": "Your Moving Return of Serve: Get to the Kitchen Line Before the 3rd Shot", "channel": "Selkirk TV", "url": "https://www.youtube.com/watch?v=akXbBEfhBeI" },
+      { "title": "Read & Reset Drill: How to Utilize the Pickleball Transition Zone", "channel": "Selkirk TV", "url": "https://www.youtube.com/watch?v=QoPGqL6kKbU" }
+    ]
+  },
+  {
+    "id": "dink-footwork",
+    "habit": "Move your feet to the dink instead of reaching",
+    "tags": ["reaching", "dinking"],
+    "videos": [
+      { "title": "Footwork for the Dink", "channel": "Deb Harrison (PicklePongDeb)", "url": "https://www.youtube.com/watch?v=0NVpEx7THYg" }
+    ]
+  },
+  {
+    "id": "volley",
+    "habit": "Short, compact punch volleys",
+    "tags": ["compact-volley"],
+    "videos": [
+      { "title": "Punch Volley: Offensive Pickleball Shots at the Kitchen Line", "channel": "Selkirk TV", "url": "https://www.youtube.com/watch?v=8hCKpElKD6g" }
+    ]
+  },
+  {
+    "id": "lob",
+    "habit": "Turning and moving back for a lob",
+    "tags": ["lob-footwork", "overhead"],
+    "videos": [
+      { "title": "Defend Against the Pickleball Lob", "channel": "Selkirk TV", "url": "https://www.youtube.com/watch?v=tPD4rbFK-fE" },
+      { "title": "Defending Against a Pickleball Lob (Aerial Footage)", "channel": "ProKennex Pickleball", "url": "https://www.youtube.com/watch?v=PHSEJ_HvWv8" }
+    ]
+  }
+]

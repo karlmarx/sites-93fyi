@@ -4,7 +4,7 @@
   const PAD = 0.4; // seconds of lead-in and lead-out around a flagged moment
   const app = document.getElementById("app");
   const sessSel = document.getElementById("session");
-  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null };
+  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null, howto: [] };
   let stopFns = [];
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -32,10 +32,23 @@
     history.replaceState(null, "", "#/" + parts.join("/") + (qs ? "?" + qs : ""));
     route(true);
   });
+  // How-to videos: groups whose tags match the visible player's fix notes in this session
+  const howFor = (tag) => S.howto.find((h) => h.tags.includes(tag));
+  function howtoSection(s, title) {
+    const fixTags = new Set(s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").map((n) => n.tag)));
+    const hs = S.howto.filter((h) => h.tags.some((t) => fixTags.has(t)));
+    if (!hs.length) return "";
+    const who = (h) => s.players ? Object.keys(s.players).filter((p) => (!S.player || p === S.player) && s.clips.some((c) => c.notes.some((n) => pOf(n) === p && n.verdict !== "good" && h.tags.includes(n.tag)))) : [];
+    return `<h2>${title}</h2><p class="small muted">Short lessons from well-known coaching channels, one for each habit in the notes. They open on YouTube.</p>
+      <div class="howto">${hs.map((h) => `<div class="panel hw"><div class="tt">${esc(h.habit)}</div>
+        ${s.players && !S.player ? `<div class="chips">${who(h).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
+        <ul class="small">${h.videos.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a> <span class="muted">· ${esc(v.channel)}</span></li>`).join("")}</ul></div>`).join("")}</div>`;
+  }
   const counts = (notes) => ({ good: notes.filter((n) => n.verdict === "good").length, bad: notes.filter((n) => n.verdict !== "good").length });
 
   async function load() {
-    const [idx, tags] = await Promise.all([fetch("data/sessions.json").then((r) => r.json()), fetch("data/tags.json").then((r) => r.json())]);
+    const [idx, tags, howto] = await Promise.all([fetch("data/sessions.json").then((r) => r.json()), fetch("data/tags.json").then((r) => r.json()), fetch("data/howto.json").then((r) => r.json()).catch(() => [])]);
+    S.howto = howto;
     S.tags = tags;
     tags.forEach((t) => (S.tagById[t.id] = t));
     const full = await Promise.all(idx.map((s) => fetch("data/" + s.file).then((r) => r.json())));
@@ -104,6 +117,7 @@
         <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
         <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
+      ${s.players ? howtoSection(s, "How to do it right") : ""}
       ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
       <h2>Rallies${S.player ? ` with ${esc(pName(s, S.player))}` : ""} <span class="muted small">${shown.length} of ${s.clips.length}</span></h2>` : `
       <section class="hero">
@@ -336,6 +350,7 @@
             <div class="l">${n.verdict === "good" ? "✓ " : ""}${esc(n.label)}</div>
             <div class="small">${esc(n.note)}</div>
             ${n.fix ? `<div class="fx">${esc(n.fix)}</div>` : ""}
+            ${n.verdict !== "good" && howFor(n.tag) ? `<a class="howl small" href="${esc(howFor(n.tag).videos[0].url)}" target="_blank" rel="noopener">How to do it right: ${esc(howFor(n.tag).videos[0].channel)} video ↗</a>` : ""}
             ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Measured hip and knee angles at this moment" onerror="this.parentNode.remove()"><span class="small muted">Hip and knee angles measured by pose tracking (180 is straight). If they disagree with the note, trust the video.</span></a>` : ""}
           </div>`).join("")}
           ${c.notes.length ? "" : `<p class="muted small">No notes for ${esc(pName(s, S.player))} in this rally.</p>`}
@@ -371,7 +386,7 @@
       if (autoplay) ctl.play();
       if (window.innerWidth < 900) document.getElementById("pl").scrollIntoView({ behavior: "smooth", block: "start" });
     };
-    notesEl.onclick = (e) => { const el = e.target.closest(".note"); if (el) focusNote(+el.dataset.j); };
+    notesEl.onclick = (e) => { if (e.target.closest("a")) return; const el = e.target.closest(".note"); if (el) focusNote(+el.dataset.j); };
     const t = parseFloat(q.get("t"));
     if (!isNaN(t)) {
       const j = c.notes.findIndex((n) => Math.abs(n.start - t) < 0.05);
@@ -707,6 +722,7 @@
         ${d.source && d.source !== "Gemini" && d.source !== "Claude" ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
         <div class="chips">${clipChips(s, d.clips || [])}${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}<button class="chip ld" data-i="${i}">Load in timer</button></div>
       </div>`).join("") || `<p class="muted">No drills for this session.</p>`}
+      ${howtoSection(s, "How-to videos")}
       <h2>Court notes</h2><textarea id="dnotes" rows="5" placeholder="How did the drills feel today? What clicked, what didn't?"></textarea>
       <p class="controls"><button id="dexp">Download summary (.txt)</button><button id="dclr">Clear today's ticks</button></p>`;
     const ta = document.getElementById("dnotes");
