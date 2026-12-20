@@ -3,8 +3,8 @@
  "date": "2026-12-19",
  "title": "Dec 19 session",
  "conditions": "Wind gusts around 20 mph",
- "source": "Gemini (NotebookLM) review of 13 clips",
- "summary": "Biggest themes: deep waist hinge and wide stance, missing split-steps at the baseline, kitchen overswings (compare Clip 9 with Clip 10), backpedaling on lobs, and spin serves in wind.",
+ "source": "Gemini (NotebookLM) review of 12 clips",
+ "summary": "Biggest themes: deep waist hinge and wide stance, missing split-steps at the baseline, kitchen overswings (compare Clip 9 with Clip 10), backpedaling on lobs, and power drives in the wind.",
  "drills": [
   {
    "name": "Ball-in-armpit volley drill",
@@ -606,39 +606,6 @@
    "poster": "clips/2026-12-19/pxl-20261219-124847694-5.jpg",
    "duration": 17.45,
    "match": "sure"
-  },
-  {
-   "n": 13,
-   "title": "Wind, serve choice and etiquette",
-   "file_hint": "4482.mp4 (accidental body hit)",
-   "focus": "You serving in 20 mph wind",
-   "fix": "In 20 mph wind, shelf low-margin screwball serves. Use a controlled cross-court topspin serve.",
-   "notes": [
-    {
-     "start": 7.6,
-     "end": 8.6,
-     "tag": "wind",
-     "verdict": "bad",
-     "label": "The shank",
-     "note": "Closed face on a screwball serve in 20 mph wind went straight into the non-returner.",
-     "fix": "Cross-court topspin serve in wind."
-    },
-    {
-     "start": 18.5,
-     "end": 19.5,
-     "tag": "etiquette",
-     "verdict": "bad",
-     "label": "Late apology",
-     "note": "Waiting 10+ seconds to apologize can look intentional.",
-     "fix": "Hand up within 2 seconds: \"My bad, total shank. Let's replay it.\""
-    }
-   ],
-   "id": "c13",
-   "file": "PXL_20261219_124847694~6.mp4",
-   "src": "clips/2026-12-19/pxl-20261219-124847694-6.mp4",
-   "poster": "clips/2026-12-19/pxl-20261219-124847694-6.jpg",
-   "duration": 26.16,
-   "match": "sure"
   }
  ],
  "extras": [
@@ -837,17 +804,17 @@
    "t": 6.75
   },
   {
-   "q": "In 20 mph wind, which serve is the safer choice?",
+   "q": "In 20 mph wind, what should your third-shot drive trade power for?",
    "options": [
-    "A screwball spin serve",
-    "A controlled cross-court topspin serve",
-    "A flat power serve down the line",
-    "A lob serve"
+    "More pace so the wind can't push it",
+    "Dipping topspin at about 65 to 70% pace, aimed at the returner's feet",
+    "A flat drive straight down the line",
+    "A high lob over the kitchen"
    ],
    "answer": 1,
-   "why": "Low-margin spin serves go wild in gusts. And if you hit someone, apologize right away.",
-   "clip": 13,
-   "t": 7.6
+   "why": "Full-power drives sail long in gusts. Topspin pulls the ball down into the court.",
+   "clip": 1,
+   "t": 9.6
   }
  ],
  "dossier": {
@@ -967,18 +934,17 @@
     ]
    },
    {
-    "title": "Safe shots in the wind and serve control",
-    "text": "Shelve low-margin screwball serves in 20 mph gusts (Clip 13), keep your torso level on volley serves, and trade power for dipping topspin on windy drives.",
-    "cue": "Controlled cross-court topspin serve. If an accidental Nasty Nelson happens, react within 2 seconds and offer a replay.",
+    "title": "Safe shots in the wind",
+    "text": "Keep your torso level on volley serves, and trade power for dipping topspin on windy drives so the ball stays in the court.",
+    "cue": "About 65 to 70% pace with topspin, aimed at the returner's feet.",
     "tags": [
      "wind",
      "serve",
-     "etiquette"
+     "third-shot"
     ],
     "clips": [
      1,
-     2,
-     13
+     2
     ]
    }
   ],
@@ -1042,11 +1008,6 @@
     "Return and transition",
     "Major win",
     "Non-server at the baseline"
-   ],
-   "13": [
-    "Wind and etiquette",
-    "Key fix",
-    "Server, 20 mph wind"
    ]
   },
   "endcards": {

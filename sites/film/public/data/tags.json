@@ -62,11 +62,6 @@
  {
   "id": "wind",
   "name": "Wind choices",
-  "cue": "In wind, shelf spin serves. Cross-court topspin with margin."
- },
- {
-  "id": "etiquette",
-  "name": "Etiquette",
-  "cue": "Hit someone? Hand up and apologize within 2 seconds, offer a replay."
+  "cue": "In wind, take pace off and add topspin so the ball dips into the court."
  }
 ]
