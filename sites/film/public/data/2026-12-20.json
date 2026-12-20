@@ -4218,5 +4218,453 @@
     "why": "Disciplined baseline spacing and a high-percentage clutch serve from Afonso sealed the final point with zero risk."
    }
   ]
- }
+ },
+ "spacing": [
+  {
+   "clip": "r01",
+   "t": 6,
+   "start": 3.5,
+   "karl": [
+    14,
+    12.5
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "won",
+   "what": "Afonso returns from the left baseline and charges immediately to the kitchen line alongside Karl, winning the point quickly (exact final contact obscured by fence; can't tell if opponent missed third or Afonso finished a volley)."
+  },
+  {
+   "clip": "r02",
+   "t": 34,
+   "start": 13.5,
+   "karl": [
+    14,
+    5
+   ],
+   "afonso": [
+    11,
+    17
+   ],
+   "form": "staggered",
+   "outcome": "lost",
+   "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle."
+  },
+  {
+   "clip": "r04",
+   "t": 82,
+   "start": 6.0,
+   "karl": [
+    14,
+    7
+   ],
+   "afonso": [
+    9,
+    15
+   ],
+   "form": "staggered",
+   "outcome": "won",
+   "what": "At the left kitchen line while Afonso is still arriving on the right, Karl lunges toward the middle and takes a big swing at a high ball, extending the rally until their team wins around 87 s."
+  },
+  {
+   "clip": "r07",
+   "t": 132,
+   "start": 4.5,
+   "karl": [
+    3,
+    5
+   ],
+   "afonso": [
+    11,
+    15
+   ],
+   "form": "staggered",
+   "outcome": null,
+   "what": "After Karl returns from the left baseline, Afonso reaches low in the right transition/kitchen area to dig a low ball back over (exact rally finish obscured by fence; can't tell who won)."
+  },
+  {
+   "clip": "r08",
+   "t": 155,
+   "start": 5.5,
+   "karl": [
+    14,
+    5
+   ],
+   "afonso": [
+    14,
+    15
+   ],
+   "form": "together",
+   "outcome": "won",
+   "what": "Karl holds behind the left baseline after serving, hits a controlled third shot, and advances in lockstep with Afonso straight to the kitchen line to win the point."
+  },
+  {
+   "clip": "r09",
+   "t": 190,
+   "start": 4.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "won",
+   "what": "Karl sprints straight to the right kitchen line off an off-camera return, establishing a wall next to Afonso and setting up Afonso's overhead putaway at 192 s for the win."
+  },
+  {
+   "clip": "r10",
+   "t": 207,
+   "start": 5.5,
+   "karl": [
+    14,
+    12.5
+   ],
+   "afonso": [
+    8,
+    5
+   ],
+   "form": "staggered",
+   "outcome": null,
+   "what": "After returning from the left baseline, Afonso walks slowly into mid-court instead of sprinting to the kitchen, leaving a big staggered gap while Karl shades middle (they still win the point at 210 s)."
+  },
+  {
+   "clip": "r12",
+   "t": 238,
+   "start": 5.5,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    9,
+    5
+   ],
+   "form": "staggered",
+   "outcome": "won",
+   "what": "Caught in the left transition zone off his return, Afonso lunges forward with a deep waist fold to dig a low ball, pops upright off-balance, and relies on Karl's right-side recovery to win at 242 s."
+  },
+  {
+   "clip": "r14",
+   "t": 284,
+   "start": 5.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    14,
+    2
+   ],
+   "form": "together",
+   "outcome": null,
+   "what": "After Karl sprints to the right kitchen line, Afonso leans far outside his left base reaching for a wide ball without shuffling his feet (outcome obscured at 288 s; can't tell)."
+  },
+  {
+   "clip": "r15",
+   "t": 300,
+   "start": 4.5,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    3,
+    5
+   ],
+   "form": "staggered",
+   "outcome": "lost",
+   "what": "After returning from the left baseline, Afonso lingers near the baseline instead of advancing, leaving Karl alone at the right kitchen to dig a low ball folded at the waist (302 s), and they lose the point."
+  },
+  {
+   "clip": "r16",
+   "t": 316,
+   "start": 4.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "lost",
+   "what": "Karl sprints straight to the right kitchen line after an off-camera return to align with Afonso, though their team loses the short volley exchange right after (exact miss obscured; can't tell)."
+  },
+  {
+   "clip": "r18",
+   "t": 350,
+   "start": 12.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "won",
+   "what": "After surviving a low wide dig at 344 s and holding the line alongside Karl, Afonso stays balanced on the left kitchen and steps into an overhead/high-volley putaway to win the rally."
+  },
+  {
+   "clip": "r19",
+   "t": 370,
+   "start": 8.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "won",
+   "what": "On a high ball to the right kitchen, Karl reaches straight up facing the net instead of drop-stepping sideways, keeping the rally alive until Afonso puts away a high ball at 372 s."
+  },
+  {
+   "clip": "r20",
+   "t": 396,
+   "start": 6.0,
+   "karl": [
+    9,
+    11
+   ],
+   "afonso": [
+    2,
+    5
+   ],
+   "form": "staggered",
+   "outcome": "lost",
+   "what": "After Afonso hits a third shot from the left baseline, Karl dives horizontally across the middle of mid-court on a low ball while Afonso is still back, losing the point."
+  },
+  {
+   "clip": "r21",
+   "t": 415,
+   "start": 5.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    8,
+    5
+   ],
+   "form": "staggered",
+   "outcome": "lost",
+   "what": "After serving from the left baseline, Afonso lags back in mid-court while Karl sprints all the way to the right kitchen line, creating a massive staggered gap that costs them the rally by 419 s."
+  },
+  {
+   "clip": "r22",
+   "t": 433,
+   "start": 7.0,
+   "karl": [
+    14,
+    14
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": "lost",
+   "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen, though they lose the point shortly after (exact finish obscured; can't tell)."
+  },
+  {
+   "clip": "r24",
+   "t": 464,
+   "start": 4.0,
+   "karl": [
+    14,
+    18.5
+   ],
+   "afonso": [
+    14,
+    5
+   ],
+   "form": "together",
+   "outcome": null,
+   "what": "Afonso drops into an overly wide straddle on a low ball at the left kitchen, and by 470 s stands straight up with his paddle down while Karl scrambles wide right (final outcome obscured; can't tell)."
+  },
+  {
+   "clip": "r27",
+   "t": 538,
+   "start": 6.0,
+   "karl": [
+    14,
+    5
+   ],
+   "afonso": [
+    14,
+    15
+   ],
+   "form": "together",
+   "outcome": null,
+   "what": "After switching to the left side, Karl returns cleanly and sprints to the kitchen line, then folds completely flat at the waist to dig a low ball (rally ends around 540 s; outcome can't tell)."
+  },
+  {
+   "clip": "r32",
+   "t": 624,
+   "start": 8.0,
+   "karl": [
+    14,
+    15
+   ],
+   "afonso": [
+    9,
+    5
+   ],
+   "form": "staggered",
+   "outcome": "won",
+   "what": "After serving and moving up on the left, Afonso gets caught lunging low in the transition zone to dig a ball and then stands upright with a low paddle watching Karl cover the right kitchen; they win at 628 s."
+  },
+  {
+   "clip": "r33",
+   "t": 640,
+   "start": 1.5,
+   "karl": [
+    0.5,
+    5
+   ],
+   "afonso": [
+    0.5,
+    15
+   ],
+   "form": "back",
+   "outcome": "won",
+   "what": "Karl holds patiently behind the left baseline respecting the two-bounce rule while Afonso delivers a clean right-side serve that forces a quick return error to end the match."
+  }
+ ],
+ "next": {
+  "karl": [
+   [
+    "Knees, not waist",
+    "On low balls, bend your knees and keep your chest up. Do not fold forward."
+   ],
+   [
+    "Feet before the dink",
+    "Take two small side steps to get behind wide or middle dinks. Do not reach across your body."
+   ],
+   [
+    "Short punch, turn on lobs",
+    "On chest-high balls, use a short punch out in front. On lobs, turn sideways and step back."
+   ]
+  ],
+  "afonso": [
+   [
+    "Return, then all the way in",
+    "After your return, go all the way to the kitchen line. Split-step before they hit the third shot."
+   ],
+   [
+    "Paddle up, always",
+    "Keep the paddle at chest height between every shot, even when the ball goes to Karl."
+   ],
+   [
+    "Stop in mid-court",
+    "If you are caught in the middle of the court, stop and split-step when they hit. Then block a soft ball into the kitchen."
+   ]
+  ],
+  "team": [
+   [
+    "Move up side by side",
+    "Go forward together and stop together. No gap where one is at the kitchen and one is behind."
+   ],
+   [
+    "Call the middle early",
+    "Say \"mine\" or \"yours\" before the ball arrives on every middle ball."
+   ]
+  ]
+ },
+ "player_visuals": {
+  "afonso": [
+   {
+    "src": "media/2026-12-20/afonso-3-fixes.jpg",
+    "alt": "Infographic: 3 key pickleball fixes for Afonso. 1. Sprint to the kitchen as a tethered pair. 2. Freeze and reset in the transition zone. 3. Keep the paddle up at chest height.",
+    "caption": "In the picture they're staggered. The goal is side by side."
+   }
+  ]
+ },
+ "before_after": [
+  {
+   "tag": "lob-footwork",
+   "result": "better",
+   "a": [
+    "2026-12-19",
+    "c11",
+    6.75
+   ],
+   "b": [
+    "2026-12-20",
+    "r22",
+    7.0
+   ],
+   "note": "Dec 19 you backpedaled on a lob. On Dec 20 you turned sideways and tracked it cleanly."
+  },
+  {
+   "tag": "compact-volley",
+   "result": "mixed",
+   "a": [
+    "2026-12-19",
+    "c09",
+    8.4
+   ],
+   "b": [
+    "2026-12-20",
+    "r29",
+    7.5
+   ],
+   "note": "Dec 19 a jumping swat. Dec 20 shows a compact punch at the kitchen, though big swings still show up in rallies 4, 28 and 30."
+  },
+  {
+   "tag": "waist-hinge",
+   "result": "same",
+   "a": [
+    "2026-12-19",
+    "c08",
+    15.0
+   ],
+   "b": [
+    "2026-12-20",
+    "r27",
+    6.0
+   ],
+   "note": "Still there: you fold at the waist on low balls in both sessions."
+  },
+  {
+   "tag": "split-step",
+   "result": "same",
+   "a": [
+    "2026-12-19",
+    "c07",
+    9.4
+   ],
+   "b": [
+    "2026-12-20",
+    "r05",
+    4.5
+   ],
+   "note": "Still there: flat feet before the return in both sessions."
+  },
+  {
+   "tag": "stance-width",
+   "result": "same",
+   "a": [
+    "2026-12-19",
+    "c03",
+    7.3
+   ],
+   "b": [
+    "2026-12-20",
+    "r02",
+    20.5
+   ],
+   "note": "Still there: a base that is too wide to move from."
+  }
+ ]
 }
