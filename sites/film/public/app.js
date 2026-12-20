@@ -4,7 +4,7 @@
   const PAD = 0.4; // seconds of lead-in and lead-out around a flagged moment
   const app = document.getElementById("app");
   const sessSel = document.getElementById("session");
-  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null, howto: [] };
+  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null, howto: [], rsort: "useful", rtag: "" };
   let stopFns = [];
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -237,12 +237,20 @@
     const ps = s.player_summary || {};
     const psKeys = Object.keys(ps).filter((k) => !S.player || k === S.player);
     const hasFeat = (s.visuals || []).length || (s.quiz || []).length || s.youtube || s.dossier;
+    const lower = I ? `
+      ${psKeys.length ? `<h2>Top wins and fixes</h2><div class="two">${psKeys.map((k) => `<div class="panel"><div class="tt">${esc(pName(s, k))}</div>
+        <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+        <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
+      ${s.lenses ? `<a class="panel lenslink" href="#/lenses"><strong>Style lenses</strong><span class="small muted">Five coaching styles judge one decision in every rally, plus a playing-style profile for each of you.</span></a>` : ""}
+      ${s.players ? howtoSection(s, "How to do it right") : ""}
+` : "";
     app.innerHTML = (I ? `
       <section class="hero">
         <div class="eyebrow">${esc(I.eyebrow)}</div>
         <h1 class="htitle">${esc(I.title)}</h1>
         <p class="hsub">${esc(I.sub)}</p>
-        <ol class="steps">${I.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
+        <details class="how"><summary>How this was made</summary><ol class="steps">${I.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></details>
         <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this.${s.players ? " " + Object.keys(s.players).map((k) => `${esc(pName(s, k))}: ${esc(s.players[k].look)}.`).join(" ") : ""}</p>
       </section>
       ${playerBar(s)}
@@ -253,14 +261,8 @@
         <button class="panel tile" data-scroll="howto"><strong>How to do it right</strong><span class="small muted">Short lessons from pro coaches.</span></button>
       </div>` : ""}
       ${S.player ? pvis(s, S.player) : ""}
-      ${psKeys.length ? `<h2>Top wins and fixes</h2><div class="two">${psKeys.map((k) => `<div class="panel"><div class="tt">${esc(pName(s, k))}</div>
-        <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
-        <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
-      ${s.lenses ? `<a class="panel lenslink" href="#/lenses"><strong>Style lenses</strong><span class="small muted">Five coaching styles judge one decision in every rally, plus a playing-style profile for each of you.</span></a>` : ""}
-      ${s.players ? howtoSection(s, "How to do it right") : ""}
       ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
-      <h2>Rallies${S.player ? ` with ${esc(pName(s, S.player))}` : ""} <span class="muted small">${shown.length} of ${s.clips.length}</span></h2>` : `
+      ${rallyIntro(s, shown)}` : `
       <section class="hero">
         <div class="eyebrow">Pickleball film room</div>
         <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
@@ -277,7 +279,8 @@
         <p class="small"><a href="#/themes">See every theme →</a> · <a href="#/compare">Compare two moments →</a> · <a href="#/drills">Practice plan →</a></p>` : ""}
       ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses === 1 ? "1 video is a likely match" : guesses + " videos are likely matches"} (marked). ` : ""}${missing ? `${missing === 1 ? "1 clip has" : missing + " clips have"} notes but no video yet.` : ""}</p>` : ""}
       <h2>Clips</h2>`) + `
-      <div class="grid">${shown.map((c) => {
+      ${s.players ? rallyList(s, shown, card) : `<div class="grid">${shown.map(card).join("")}</div>`}`;
+    function card(c) {
         const vn = c.notes.filter(vis);
         const k = counts(vn);
         const tags = [...new Set(vn.filter((n) => n.verdict !== "good").map((n) => n.tag))];
@@ -292,13 +295,57 @@
             <div class="counts"><span class="g">${k.good} good</span><span class="b">${k.bad} to fix</span></div>
             <div class="chips">${tags.map((t) => `<span class="chip bad">${esc(tagName(t))}</span>`).join("")}</div>
           </div></a>`;
-      }).join("")}</div>
-      ${extras.length ? `<h2>Videos not matched to notes yet</h2>
+    }
+    app.innerHTML += lower + `${extras.length ? `<h2>Videos not matched to notes yet</h2>
       <p class="muted small">Tell Claude which clip number one of these is and it gets its notes.</p>
       <div class="grid">${extras.map((e, i) => `<a class="card" href="#/video/${s.id}/${i}">
         <div class="thumb" style="background-image:url('${esc(e.poster)}')">${e.duration ? `<span class="dur">${fmt(e.duration)}</span>` : ""}</div>
         <div class="body"><div class="title small">${esc(e.file)}</div>${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div></a>`).join("")}</div>` : ""}`;
   }
+
+  // ---------- Rally list: highlights, start-here picks, sorting ----------
+  const outcome = (c) => (/point won/i.test(c.title) ? "won" : /point lost/i.test(c.title) ? "lost" : "unclear");
+  function rallyIntro(s, shown) {
+    const H = s.highlights;
+    if (!H) return `<h2>Rallies <span class="muted small">${shown.length} of ${s.clips.length}</span></h2>`;
+    const cs = H.callouts.filter((x) => !S.player || x.player === S.player || x.player === "team");
+    const num = (id) => { const c = s.clips.find((x) => x.id === id); return c ? `<a href="${clipLink(s.id, c)}">${c.n}</a>` : ""; };
+    return `<h2>What stands out</h2>
+      <div class="callouts">${cs.map((x) => `<div class="panel callout co-${x.player}"><div class="tt">${esc(x.title)}</div><div class="small">${esc(x.text)}</div>
+        ${x.clips ? `<div class="small muted">Rallies ${x.clips.map(num).join(", ")}</div>` : ""}${x.link ? `<a class="small" href="${x.link}">See the team page →</a>` : ""}</div>`).join("")}</div>
+      <p class="small muted">${esc(H.label)}</p>`;
+  }
+  function rallyList(s, shown, card) {
+    const H = s.highlights || { picks: [] };
+    const picks = H.picks.filter((p) => !S.player || p.players.includes(S.player));
+    const fixes = (c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").length;
+    const sorts = [["useful", "Most useful"], ["won", "Wins"], ["lost", "Losses"], ["habit", "By habit"], ["time", "Time order"]];
+    const tags = [...new Set(shown.flatMap((c) => c.notes.filter((n) => vis(n) && n.verdict !== "good").map((n) => n.tag)))];
+    if (S.rsort === "habit" && !tags.includes(S.rtag)) S.rtag = tags[0] || "";
+    let list = shown.slice();
+    if (S.rsort === "won" || S.rsort === "lost") list = list.filter((c) => outcome(c) === S.rsort);
+    if (S.rsort === "habit") list = list.filter((c) => c.notes.some((n) => vis(n) && n.verdict !== "good" && n.tag === S.rtag));
+    if (S.rsort === "useful") list.sort((a, b) => fixes(b) - fixes(a) || a.n - b.n);
+    const bar = `<div class="rsort" role="group" aria-label="Sort rallies">${sorts.map(([k, l]) => `<button class="pb${S.rsort === k ? " on" : ""}" data-rsort="${k}">${l}</button>`).join("")}</div>
+      ${S.rsort === "habit" ? `<div class="rsort">${tags.map((t) => `<button class="chip${S.rtag === t ? " on" : ""}" data-rtag="${esc(t)}">${esc(tagName(t))}</button>`).join("")}</div>` : ""}`;
+    const start = S.rsort === "useful" && picks.length ? `<h2>Start here <span class="muted small">${picks.length} rallies worth watching first</span></h2>
+      <div class="picks">${picks.map((p) => { const c = s.clips.find((x) => x.id === p.clip); return `<a class="panel pick" href="${clipLink(s.id, c)}">
+        <span class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}"><span class="num">${c.n}</span></span>
+        <span><strong>Rally ${c.n}</strong> <span class="chip ${outcome(c) === "won" ? "good" : outcome(c) === "lost" ? "bad" : ""}">${outcome(c) === "unclear" ? "Result unclear" : "Point " + outcome(c)}</span><br><span class="small">${esc(p.why)}</span></span></a>`; }).join("")}</div>` : "";
+    const grid = `<div class="grid">${list.map(card).join("") || `<p class="muted">No rallies match.</p>`}</div>`;
+    const heading = `${S.player ? `Rallies with ${esc(pName(s, S.player))}` : "All rallies"} <span class="muted small">${list.length} of ${s.clips.length}</span>`;
+    return `${start}<h2 id="rallies">${S.rsort === "useful" ? "Every rally" : heading}</h2>${bar}
+      ${S.rsort === "useful" ? `<details class="allr"><summary>Show all ${list.length} rallies, most to fix first</summary>${grid}</details>` : grid}`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rsort],[data-rtag]");
+    if (!b) return;
+    if (b.dataset.rsort) S.rsort = b.dataset.rsort;
+    if (b.dataset.rtag) S.rtag = b.dataset.rtag;
+    route(true);
+    const h = document.getElementById("rallies");
+    if (h) h.scrollIntoView({ block: "start" });
+  });
 
   // Big tappable cards for the comic, infographic and YouTube video
   function features(s) {
