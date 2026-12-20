@@ -29,3 +29,9 @@ Put infographics in `public/media/<session>/` and list them under `visuals` in t
 2. From the repo root: `uv run scripts/film_ingest.py <folder-with-clips> --session YYYY-MM-DD`.
    It compresses each clip to `public/clips/<session>/`, saves posters, contact sheets and a manifest with exact durations in `ingest/<session>/`.
 3. Save Gemini's JSON as `public/data/<session>.json` with `id`, `src` and `poster` filled from the manifest (match on file name), add a line to `sessions.json`, push to main.
+
+## Coach page and drills
+
+- `dossier` in a session file feeds the Coach tab (`#/coach`): `wins`, `fixes` (with `cue` and `clips`), `log` (clip number to `[shot type, result, role]`), `endcards` (optional hand-written bullets per clip; otherwise built from the notes) and `library` (source titles only).
+- The habit grid is computed from each clip's timed notes, so it updates when notes change.
+- Drills take optional `source` and `fixes`. Ticks and court notes are saved in the browser (localStorage), per session and per day.

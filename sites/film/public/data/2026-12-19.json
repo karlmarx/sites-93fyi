@@ -14,7 +14,9 @@
    "clips": [
     9,
     10
-   ]
+   ],
+   "source": "The Dink: Fix Your Pickleball Overswing With One Simple Drill",
+   "fixes": "Fixes Clip 9's overswing and builds Clip 10's compact punch"
   },
   {
    "name": "Stop and split-step returns",
@@ -25,7 +27,9 @@
     1,
     4,
     7
-   ]
+   ],
+   "source": "Love Pickle: Return of Serve Drills",
+   "fixes": "Fixes the flat feet and lunges at the baseline in Clips 1, 4 and 7"
   },
   {
    "name": "Read and reset ladder",
@@ -35,7 +39,9 @@
    "clips": [
     6,
     11
-   ]
+   ],
+   "source": "The Dink and Selkirk TV: Read and Reset Drill",
+   "fixes": "Builds on the soft resets in Clips 6 and 11"
   },
   {
    "name": "Drop-step lob and point",
@@ -45,7 +51,9 @@
    "clips": [
     5,
     11
-   ]
+   ],
+   "source": "USA Pickleball and Selkirk Sport: lob defense and overhead guides",
+   "fixes": "Fixes the square overhead and backpedaling in Clips 5 and 11"
   }
  ],
  "clips": [
@@ -841,5 +849,305 @@
    "clip": 13,
    "t": 7.6
   }
- ]
+ ],
+ "dossier": {
+  "credit": "From the Coaching Dossier Karl and Jim made with Google Gemini.",
+  "wins": [
+   {
+    "title": "Baseline hold and third-shot drop",
+    "text": "You fixed the early post-serve creep from Clip 1. Now you hold behind the baseline, read the return, drop soft and walk in together.",
+    "model": "Clean hold behind the line, soft third drop, team walk-in",
+    "clips": [
+     5,
+     10,
+     12
+    ]
+   },
+   {
+    "title": "Return position and the sprint to the kitchen",
+    "text": "Starting about 2 ft behind the baseline lets your momentum flow into the return, then you sprint to the kitchen and split-step.",
+    "model": "2 ft buffer, return, sprint, split-step before the third",
+    "clips": [
+     4,
+     7,
+     11
+    ]
+   },
+   {
+    "title": "Transition grit and clutch resets",
+    "text": "You dig low balls in mid-court and lift soft resets over the net to get back to the kitchen line.",
+    "model": "Split-step at 0:09.0, soft reset at 0:10.0, back to the kitchen (Clip 11)",
+    "clips": [
+     6,
+     11
+    ]
+   },
+   {
+    "title": "Court awareness and moving as a team",
+    "text": "You track serves and your partner's returns early and move up side by side without gaps.",
+    "model": "Track the serve early and advance as a unit",
+    "clips": [
+     3,
+     8,
+     10,
+     12
+    ]
+   },
+   {
+    "title": "Serve pace and the compact volley",
+    "text": "Real paddle speed and legal topspin on serves. Clip 10 at 0:08.2 proves you already have a compact chest-high volley.",
+    "model": "Clip 10 at 0:08.2: zero backswing, out in front",
+    "clips": [
+     2,
+     10,
+     11
+    ]
+   }
+  ],
+  "fixes": [
+   {
+    "title": "Stop the deep waist hinge and narrow the stance",
+    "text": "Folding at the waist drops your eye level and opens the paddle face on pop-ups. Ultra-wide kitchen straddles lock your hips.",
+    "cue": "Proud chest, soft knees, shoulder-width plus 2 inches, weight on the balls of your feet.",
+    "tags": [
+     "waist-hinge",
+     "stance-width"
+    ],
+    "clips": [
+     2,
+     3,
+     5,
+     7,
+     8,
+     9,
+     10,
+     12
+    ]
+   },
+   {
+    "title": "Split-step and stutter-step at the baseline",
+    "text": "Your kitchen split-steps are sharp, but flat feet at the baseline force one big lunge on short balls.",
+    "cue": "Hop as they hit, then 2 to 3 quick stutter steps behind the ball.",
+    "tags": [
+     "split-step"
+    ],
+    "clips": [
+     1,
+     4,
+     6,
+     7
+    ]
+   },
+   {
+    "title": "Compact volleys with the paddle at chest height",
+    "text": "Cut the big over-the-shoulder swing at the kitchen (Clip 9) and keep the paddle up in front, not down by your thighs.",
+    "cue": "Paddle up at chest, 11 o'clock backhand, elbow tucked, short punch out in front.",
+    "tags": [
+     "compact-volley",
+     "paddle-ready"
+    ],
+    "clips": [
+     3,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "title": "Lob footwork and overheads",
+    "text": "Staying square on overheads or backpedaling on deep lobs (Clip 11 at 0:07.5) causes fading shots and a fall risk.",
+    "cue": "Drop-step sideways right away, never backpedal, point your left hand up, let deep lobs bounce and reset.",
+    "tags": [
+     "lob-footwork",
+     "overhead"
+    ],
+    "clips": [
+     5,
+     11
+    ]
+   },
+   {
+    "title": "Safe shots in the wind and serve control",
+    "text": "Shelve low-margin screwball serves in 20 mph gusts (Clip 13), keep your torso level on volley serves, and trade power for dipping topspin on windy drives.",
+    "cue": "Controlled cross-court topspin serve. If an accidental Nasty Nelson happens, react within 2 seconds and offer a replay.",
+    "tags": [
+     "wind",
+     "serve",
+     "etiquette"
+    ],
+    "clips": [
+     1,
+     2,
+     13
+    ]
+   }
+  ],
+  "log": {
+   "1": [
+    "Serve and third shot",
+    "Key fix",
+    "Server, windy"
+   ],
+   "2": [
+    "Serve and third shot",
+    "Key fix",
+    "Server"
+   ],
+   "3": [
+    "Kitchen and ready stance",
+    "Key fix",
+    "At the kitchen, not returning"
+   ],
+   "4": [
+    "Return and transition",
+    "Minor polish",
+    "Returner"
+   ],
+   "5": [
+    "Serve and third shot",
+    "Major win",
+    "Serving team"
+   ],
+   "6": [
+    "Return and transition",
+    "Minor polish",
+    "Serving team, partly off camera"
+   ],
+   "7": [
+    "Return and transition",
+    "Major win",
+    "Returner, best angle"
+   ],
+   "8": [
+    "Kitchen and ready stance",
+    "Key fix",
+    "Non-server at the baseline"
+   ],
+   "9": [
+    "Kitchen and ready stance",
+    "Key fix",
+    "At the kitchen, not returning"
+   ],
+   "10": [
+    "Kitchen and ready stance",
+    "Major win",
+    "Server, the model rep"
+   ],
+   "11": [
+    "Lob and overhead",
+    "Major win",
+    "Returner, best full rally"
+   ],
+   "12": [
+    "Return and transition",
+    "Major win",
+    "Non-server at the baseline"
+   ],
+   "13": [
+    "Wind and etiquette",
+    "Key fix",
+    "Server, 20 mph wind"
+   ]
+  },
+  "endcards": {
+   "10": [
+    "Clean serve, then a steady hold behind the baseline instead of creeping in.",
+    "Textbook third-shot drop and a synchronized move up to the kitchen with your partner.",
+    "Great compact chest-high volley (0:08.2). Keep this short punch instead of Clip 9's big swing.",
+    "Narrow your kitchen stance a little and bring the paddle back to chest height after reaching low (0:09.0)."
+   ]
+  },
+  "library": [
+   {
+    "topic": "Compact kitchen volleys and overswinging",
+    "clips": [
+     9,
+     10
+    ],
+    "items": [
+     "The Dink: Fix Your Pickleball Overswing With One Simple Drill",
+     "The Dink: Kitchen Line Dominance, 5 Secrets From Pro Tyra Black"
+    ]
+   },
+   {
+    "topic": "Lobs, overheads and transition resets",
+    "clips": [
+     5,
+     6,
+     11
+    ],
+    "items": [
+     "USA Pickleball: Pickleball Lob Shots",
+     "Selkirk Sport: How to Defend the Pickleball Lob Shot",
+     "USA Pickleball: Pickleball Overhead Shots, How to Smash with Confidence",
+     "The Dink: Pickleball Reset Drill to Master the Transition Zone",
+     "Selkirk TV (YouTube): Read and Reset Drill"
+    ]
+   },
+   {
+    "topic": "Return of serve, backhands and rushing the kitchen",
+    "clips": [
+     4,
+     7,
+     11
+    ],
+    "items": [
+     "Selkirk Sport with Catherine Parenteau: How to Hit the Best Pickleball Return of Serve",
+     "Selkirk Sport: Improve the Pickleball Return of Serve (Doubles Strategy)",
+     "The Dink: 6 Backhand Return Fixes That Make Servers Pay",
+     "Love Pickle: Return of Serve Drills (Get to the Kitchen)",
+     "USA Pickleball: Return of Serve Tips (8 Strategies)"
+    ]
+   },
+   {
+    "topic": "Ready position and paddle height",
+    "clips": [
+     3,
+     7,
+     8,
+     9,
+     10
+    ],
+    "items": [
+     "Selkirk Sport: The Best Ready Position for Pickleball"
+    ]
+   },
+   {
+    "topic": "Post-serve position and split-step footwork",
+    "clips": [
+     1,
+     2,
+     5,
+     6,
+     10
+    ],
+    "items": [
+     "USA Pickleball: Positioning, Patience and Kitchen Line Strategy",
+     "The Pickleball Directory: Baseline to Kitchen Transition",
+     "Pickleball Kitchen (YouTube): How To Split Step In Pickleball"
+    ]
+   },
+   {
+    "topic": "Third-shot drive and wind strategy",
+    "clips": [
+     1
+    ],
+    "items": [
+     "Selkirk Sport: Drop or Drive? Mastering the Pickleball Third Shot",
+     "The Dink: Third Shot Drive Fix, Keep It Low and Win More Points",
+     "USA Pickleball: Third Shot Drive, Fifth Shot Drop"
+    ]
+   },
+   {
+    "topic": "Topspin volley serve",
+    "clips": [
+     2
+    ],
+    "items": [
+     "PrimeTime Pickleball: 5 Best Pickleball Serves to Master",
+     "The Pickleball Clinic with Zane Navratil (YouTube): How to Serve BIG in Pickleball"
+    ]
+   }
+  ]
+ }
 }

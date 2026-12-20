@@ -47,6 +47,7 @@
     if (view === "themes") return viewThemes();
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
+    if (view === "coach") return viewCoach();
     if (view === "visuals") return viewVisuals(q);
     if (view === "quiz") return viewQuiz();
     return viewClips();
@@ -108,6 +109,8 @@
     vs.forEach((v, i) => { if (i !== comic) cards.push(`<a class="feat" href="#/visuals?show=${i}">
       <div class="fimg" style="background-image:url('${esc(v.thumb || (v.images && v.images[0].src) || "")}')"></div>
       <div class="fbody"><span class="kicker">${esc(v.kind || "Graphic")}</span><div class="ftitle">${esc(v.title)}</div><div class="small muted">Open →</div></div></a>`); });
+    if (s.dossier) cards.splice(comic >= 0 ? 1 : 0, 0, `<a class="feat feat-coach" href="#/coach"><div class="fimg yt">★</div>
+      <div class="fbody"><span class="kicker">Coaching summary</span><div class="ftitle">Top 5 wins, top 5 fixes, habit grid and clip log</div><div class="small muted">Open the summary →</div></div></a>`);
     if ((s.quiz || []).length) cards.push(`<a class="feat" href="#/quiz"><div class="fimg yt">?</div>
       <div class="fbody"><span class="kicker">Quiz</span><div class="ftitle">${s.quiz.length} questions on your clips</div><div class="small muted">Take the quiz →</div></div></a>`);
     cards.push(s.youtube
@@ -406,19 +409,221 @@
       <p class="muted small">Showing all sessions. Current session: ${esc(cur.title)}.</p>`;
   }
 
+  // ---------- Coach (from the Coaching Dossier) ----------
+  const HABITS = [
+    ["Baseline hold", ["baseline-hold"]],
+    ["Posture and base", ["waist-hinge", "stance-width"]],
+    ["Split-step", ["split-step"]],
+    ["Kitchen compact", ["compact-volley", "paddle-ready"]],
+    ["Lob and wind", ["lob-footwork", "overhead", "wind"]],
+  ];
+  const clipChips = (s, ns) => ns.map((n) => { const c = s.clips.find((x) => x.n === n); return c ? `<a class="chip" href="${clipLink(s.id, c)}">Clip ${n}</a>` : ""; }).join("");
+  const today = () => new Date().toLocaleDateString("en-CA");
+  const drillKey = (s) => `film.drills.${s.id}.${today()}`;
+  const getDone = (s) => { try { return JSON.parse(localStorage.getItem(drillKey(s)) || "[]"); } catch { return []; } };
+
+  // Court diagram: 20 x 44 ft court, 8 px per ft, 20 px margin. Near side (you) is at the bottom.
+  const CX = (ft) => 20 + ft * 8, CY = (ft) => 20 + ft * 8; // ft from left sideline, ft from far baseline
+  const SCEN = [
+    { name: "Baseline hold", clips: [1, 10],
+      obs: { title: "Clip 1: creeping in after the serve", you: [5, 40.5], ptr: [15, 43], arrows: [[5, 43.5, 5, 40.5]], text: "Momentum carries you 3 to 4 ft inside the baseline before the return lands." },
+      mod: { title: "Clip 10: patient hold, then walk in together", you: [5, 45.5], ptr: [15, 45.5], arrows: [[5, 45, 5, 38], [15, 45, 15, 38]], text: "Hold 1 to 2 ft behind the baseline, hit the soft drop, then advance side by side." },
+      cue: "Hold 1 to 2 ft behind the baseline, hop as they hit, drop and advance together." },
+    { name: "Ready stance", clips: [3, 8],
+      obs: { title: "Clips 3 and 8: folded at the waist, wide straddle", you: [6, 29.5], ptr: [14, 29.5], feet: 4, text: "A deep waist hinge drops your eyes and an ultra-wide stance locks your hips." },
+      mod: { title: "Model: tall chest, shoulder-width feet", you: [6, 29.5], ptr: [14, 29.5], feet: 2, text: "Proud chest, soft knees, feet shoulder-width plus 2 inches, paddle up in front." },
+      cue: "Proud chest, soft knees, shoulder-width plus 2 inches." },
+    { name: "Kitchen volley path", clips: [9, 10],
+      obs: { title: "Clip 9: big swing from behind the shoulder", you: [6, 30], ptr: [14, 30], swing: "big", text: "A long backswing makes the volley late and hard to control." },
+      mod: { title: "Clip 10 at 0:08.2: short punch out in front", you: [6, 30], ptr: [14, 30], swing: "short", text: "Almost no backswing. Contact out in front at chest height." },
+      cue: "Paddle up at chest, elbow tucked, short punch out in front." },
+    { name: "Lob footwork", clips: [5, 11],
+      obs: { title: "Clip 11 at 0:07.5: backpedaling straight back", you: [8, 30], ptr: [14, 30], arrows: [[8, 30, 8, 38]], text: "Backpedaling makes the overhead fade and risks a fall." },
+      mod: { title: "Model: drop-step sideways, then turn and run", you: [8, 30], ptr: [14, 30], arrows: [[8, 30, 5, 32], [5, 32, 5, 39]], text: "Turn sideways right away, point your free hand up, or let a deep lob bounce and reset." },
+      cue: "Drop-step sideways, never backpedal, point your free hand up." },
+    { name: "Wind serve", clips: [13],
+      obs: { title: "Clip 13: screwball serve into 20 mph gusts", you: [14, 45], ptr: [6, 45], serve: "wild", text: "A low-margin spin serve in strong wind is a coin flip." },
+      mod: { title: "Model: controlled cross-court topspin serve", you: [14, 45], ptr: [6, 45], serve: "safe", text: "Trade power for a safe, dipping cross-court serve. If a ball hits someone by accident, react fast and offer a replay." },
+      cue: "Controlled cross-court topspin serve in the wind." },
+  ];
+  function courtSvg(v) {
+    const p = (x, y) => `${CX(x)},${CY(y)}`;
+    let g = "";
+    (v.arrows || []).forEach(([x1, y1, x2, y2]) => { g += `<line x1="${CX(x1)}" y1="${CY(y1)}" x2="${CX(x2)}" y2="${CY(y2)}" class="arw" marker-end="url(#ah)"/>`; });
+    if (v.feet) { const [x, y] = v.you, w = v.feet * 4; g += `<rect x="${CX(x) - w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/><rect x="${CX(x) + w / 2 - 3}" y="${CY(y) + 12}" width="6" height="9" rx="2" class="ft"/>`; }
+    if (v.swing === "big") g += `<path d="M ${CX(v.you[0]) + 10} ${CY(v.you[1]) + 26} A 34 34 0 1 1 ${CX(v.you[0]) + 4} ${CY(v.you[1]) - 22}" class="arw bad" marker-end="url(#ah)"/>`;
+    if (v.swing === "short") g += `<line x1="${CX(v.you[0]) + 8}" y1="${CY(v.you[1]) - 6}" x2="${CX(v.you[0]) + 8}" y2="${CY(v.you[1]) - 26}" class="arw good" marker-end="url(#ah)"/>`;
+    if (v.serve === "wild") g += `<path d="M ${p(14, 44.5)} Q ${p(19, 24)} ${p(1, 6)}" class="arw bad" marker-end="url(#ah)"/><text x="${CX(15)}" y="${CY(21)}" class="lbl">gusts</text>`;
+    if (v.serve === "safe") g += `<path d="M ${p(14, 44.5)} Q ${p(10, 20)} ${p(6, 8)}" class="arw good" marker-end="url(#ah)"/>`;
+    const dot = ([x, y], t, cls) => `<circle cx="${CX(x)}" cy="${CY(y)}" r="11" class="${cls}"/><text x="${CX(x)}" y="${CY(y) + 4}" class="dl">${t}</text>`;
+    return `<svg viewBox="0 0 200 400" class="court" role="img" aria-label="${esc(v.title)}">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <rect x="${CX(0)}" y="${CY(0)}" width="160" height="352" class="cr"/>
+      <rect x="${CX(0)}" y="${CY(15)}" width="160" height="112" class="kz"/>
+      <line x1="${CX(0)}" y1="${CY(22)}" x2="${CX(20)}" y2="${CY(22)}" class="net"/>
+      <line x1="${CX(10)}" y1="${CY(0)}" x2="${CX(10)}" y2="${CY(15)}" class="ln"/><line x1="${CX(10)}" y1="${CY(29)}" x2="${CX(10)}" y2="${CY(44)}" class="ln"/>
+      <text x="${CX(10)}" y="${CY(22) - 4}" class="lbl">NET</text><text x="${CX(10)}" y="${CY(44) + 14}" class="lbl">YOUR BASELINE</text>
+      ${g}${dot(v.ptr, "P", "ptr")}${dot(v.you, "YOU", "you")}</svg>`;
+  }
+
+  function viewCoach() {
+    const s = S.byId[S.cur];
+    const D = s.dossier;
+    if (!D) { app.innerHTML = `<h1>Coach</h1><p class="muted">No coaching summary for this session yet.</p>`; return; }
+    const done = getDone(s);
+    const mins = (s.drills || []).filter((d, i) => done.includes(i)).reduce((a, d) => a + d.minutes, 0);
+    const totMin = (s.drills || []).reduce((a, d) => a + d.minutes, 0);
+    // Habit grid, built from the timed notes on each clip.
+    const cell = (c, tags) => {
+      const ns = c.notes.filter((n) => tags.includes(n.tag));
+      if (!ns.length) return `<span class="hc none" title="Not covered in Clip ${c.n}"></span>`;
+      const g = ns.some((n) => n.verdict === "good"), b = ns.some((n) => n.verdict !== "good");
+      const k = g && b ? "mixed" : g ? "good" : "bad";
+      return `<a class="hc ${k}" href="${clipLink(s.id, c, ns[0].start)}" title="Clip ${c.n}: ${esc(ns.map((n) => n.label).join(", "))}">${c.n}</a>`;
+    };
+    const cats = [...new Set(Object.values(D.log).map((x) => x[0]))];
+    const stats = [["Clips reviewed", s.clips.length], ["Strengths", D.wins.length], ["Top fixes", D.fixes.length], ["Drills today", `${done.length}/${(s.drills || []).length}`, `${mins} of ${totMin} min`]];
+    app.innerHTML = `
+      <div class="hero"><div class="eyebrow">Coaching summary</div>
+        <h1 class="htitle">What the ${s.clips.length} clips say about your game</h1>
+        <p class="hsub">Five things to keep doing, five fixes worth the most, and where each one shows up on video. <span class="ai">AI generated</span> ${esc(D.credit)}</p></div>
+      <nav class="jump"><a href="#cpat">Habits</a><a href="#ctop">Top 5</a><a href="#ccourt">On the court</a><a href="#clog">Clip log</a><a href="#clib">Reading</a><a href="#/drills">Drills →</a></nav>
+      <div class="stats">${stats.map(([k, v, sub]) => `<div class="stat"><div class="sv">${v}</div><div class="sk">${k}</div>${sub ? `<div class="small muted">${sub}</div>` : ""}</div>`).join("")}</div>
+
+      <h2 id="cpat">Habits across the session</h2>
+      <p class="small muted">Each square is a clip. <span class="g">Green</span> means the notes praise it, <span class="b">red</span> means they flag it, <span class="mx">yellow</span> means both. Tap a square to jump to that moment.</p>
+      <div class="panel hm">${HABITS.map(([name, tags]) => `<div class="hr"><div class="hn">${name}</div><div class="hcs">${s.clips.map((c) => cell(c, tags)).join("")}</div></div>`).join("")}</div>
+
+      <h2 id="ctop">Top 5</h2>
+      <div class="two">
+        <div><h3 class="g">Keep doing</h3>${D.wins.map((w, i) => `<div class="panel tp good"><div class="tt">${i + 1}. ${esc(w.title)}</div><div class="small">${esc(w.text)}</div><div class="small cue">Model rep: ${esc(w.model)}</div><div class="chips">${clipChips(s, w.clips)}</div></div>`).join("")}</div>
+        <div><h3 class="b">Fix first</h3>${D.fixes.map((w, i) => `<div class="panel tp bad"><div class="tt">${i + 1}. ${esc(w.title)}</div><div class="small">${esc(w.text)}</div><div class="small cue">Say to yourself: "${esc(w.cue)}"</div><div class="chips">${clipChips(s, w.clips)}</div></div>`).join("")}</div>
+      </div>
+
+      <h2 id="ccourt">On the court</h2>
+      <p class="small muted">Pick a situation, then flip between what the clip shows and the target. Positions are a sketch, not traced from the video.</p>
+      <div class="chips scen">${SCEN.map((x, i) => `<button class="sc" data-i="${i}">${esc(x.name)}</button>`).join("")}</div>
+      <div class="panel cv"><div class="tog"><button data-m="obs">What the clip shows</button><button data-m="mod">The target</button></div><div class="cvb" id="cvb"></div></div>
+
+      <h2 id="clog">Clip log</h2>
+      <div class="filt"><input id="lq" type="search" placeholder="Search: split-step, backpedal, wind..." aria-label="Search clips">
+        <select id="lc"><option value="">All shot types</option>${cats.map((c) => `<option>${esc(c)}</option>`).join("")}</select>
+        <select id="ls"><option value="">All results</option><option>Major win</option><option>Minor polish</option><option>Key fix</option></select></div>
+      <div id="lres" class="small muted"></div><div id="llist" class="loglist"></div>
+
+      <h2 id="clib">Further reading</h2>
+      <p class="small muted">Articles and videos the dossier drew on, listed by title so you can search for them.</p>
+      ${D.library.map((g) => `<div class="panel lib"><div class="tt">${esc(g.topic)}</div><div class="chips">${clipChips(s, g.clips)}</div><ul class="small">${g.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}`;
+
+    // Court visualizer
+    let si = 0, mode = "obs";
+    const drawCourt = () => {
+      const x = SCEN[si], v = x[mode];
+      document.querySelectorAll(".sc").forEach((b) => b.classList.toggle("on", +b.dataset.i === si));
+      document.querySelectorAll(".tog button").forEach((b) => b.classList.toggle("on", b.dataset.m === mode));
+      document.getElementById("cvb").innerHTML = `<div class="cvsvg ${mode}">${courtSvg(v)}</div><div><div class="tt ${mode === "obs" ? "b" : "g"}">${esc(v.title)}</div><p class="small">${esc(v.text)}</p><p class="small cue">"${esc(x.cue)}"</p><div class="chips">${clipChips(s, x.clips)}</div></div>`;
+    };
+    document.querySelectorAll(".sc").forEach((b) => (b.onclick = () => { si = +b.dataset.i; mode = "obs"; drawCourt(); }));
+    document.querySelectorAll(".tog button").forEach((b) => (b.onclick = () => { mode = b.dataset.m; drawCourt(); }));
+    drawCourt();
+
+    // Clip log
+    const bullets = (c) => (D.endcards && D.endcards[c.n]) || [
+      ...c.notes.filter((n) => n.verdict === "good").slice(0, 2).map((n) => `${n.label} (${fmt(n.start)}): ${n.note}`),
+      ...c.notes.filter((n) => n.verdict !== "good").slice(0, 2).map((n) => `Work on: ${n.fix || n.note} (${fmt(n.start)})`),
+    ];
+    const stCls = { "Major win": "good", "Key fix": "bad", "Minor polish": "mixed" };
+    const drawLog = () => {
+      const q = document.getElementById("lq").value.trim().toLowerCase(), fc = document.getElementById("lc").value, fs = document.getElementById("ls").value;
+      const rows = s.clips.filter((c) => {
+        const [cat, st, role] = D.log[c.n] || ["", "", ""];
+        if (fc && cat !== fc) return false;
+        if (fs && st !== fs) return false;
+        if (!q) return true;
+        const hay = [`clip ${c.n}`, c.title, c.file, role, cat, st, ...c.notes.flatMap((n) => [n.label, n.note, n.fix, tagName(n.tag), fmt(n.start)])].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      document.getElementById("lres").textContent = `Showing ${rows.length} of ${s.clips.length} clips`;
+      document.getElementById("llist").innerHTML = rows.map((c) => {
+        const [cat, st, role] = D.log[c.n] || ["", "", ""];
+        return `<details class="panel lg"><summary><span class="ln2">Clip ${c.n}</span> <strong>${esc(c.title)}</strong> <span class="chip ${stCls[st] || ""}">${esc(st)}</span><div class="small muted">${esc(cat)} · ${esc(role)} · ${fmt(c.duration)}</div></summary>
+          <div class="lgb"><div class="small"><strong>End-card bullets</strong> <button class="cp" data-n="${c.n}">Copy</button></div>
+          <ul class="small">${bullets(c).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+          <div class="small"><strong>Timestamped notes</strong></div>
+          <ul class="small">${c.notes.map((n) => `<li><a href="${clipLink(s.id, c, n.start)}"><span class="${n.verdict === "good" ? "g" : "b"}">${fmt(n.start)}</span> ${esc(n.label)}</a>: ${esc(n.note)}</li>`).join("")}</ul>
+          <a class="btn" href="${clipLink(s.id, c)}">Watch Clip ${c.n}</a></div></details>`;
+      }).join("");
+      document.querySelectorAll(".cp").forEach((b) => (b.onclick = async (e) => {
+        e.preventDefault();
+        const c = s.clips.find((x) => x.n === +b.dataset.n);
+        const txt = `Clip ${c.n}: ${c.title}\n` + bullets(c).map((x) => "- " + x).join("\n");
+        try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch { b.textContent = "Copy failed"; }
+        setTimeout(() => (b.textContent = "Copy"), 1500);
+      }));
+    };
+    ["lq", "lc", "ls"].forEach((id) => document.getElementById(id).addEventListener("input", drawLog));
+    drawLog();
+  }
+
   // ---------- Drills ----------
   function viewDrills() {
     const s = S.byId[S.cur];
     const ds = s.drills || [];
+    const nk = `film.notes.${s.id}`;
+    let done = getDone(s), cur = 0, left = (ds[0] ? ds[0].minutes * 60 : 0), tick = null;
+    const save = () => localStorage.setItem(drillKey(s), JSON.stringify(done));
+    const mm = (x) => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+    const tot = ds.reduce((a, d) => a + d.minutes, 0);
     app.innerHTML = `
-      <h1>Practice plan</h1>
-      <p class="muted small"><span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}. Watch the linked clips first so you know the habit you're replacing.</p>
-      ${ds.map((d, i) => `<div class="panel theme">
-        <div class="head"><strong>${i + 1}. ${esc(d.name)}</strong><span class="small muted">${d.minutes} min</span></div>
+      <div class="hero"><div class="eyebrow">Practice plan</div><h1 class="htitle">${tot} minutes, ${ds.length} drills</h1>
+      <p class="hsub">Each drill targets a habit from the clips. Tick them off, run the timer, and jot how it felt. Ticks and notes stay on this device. <span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}.</p></div>
+      <div class="stats"><div class="stat"><div class="sv" id="dcount"></div><div class="sk">Done today</div><div class="small muted" id="dmin"></div></div></div>
+      <div class="panel timer"><div class="small muted">Timer</div><div class="tname" id="tname"></div><div class="tclock" id="tclock"></div>
+        <div class="controls"><button id="tgo" class="on">Start</button><button id="treset">Reset</button></div></div>
+      ${ds.map((d, i) => `<div class="panel theme drill" id="dr${i}">
+        <div class="head"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? "checked" : ""}> <strong>${i + 1}. ${esc(d.name)}</strong></label><span class="small muted">${d.minutes} min</span></div>
+        ${d.fixes ? `<div class="small cue">${esc(d.fixes)}</div>` : ""}
         <div class="small">${esc(d.how)}</div>
-        <div class="chips">${(d.clips || []).map((n) => { const c = s.clips.find((x) => x.n === n); return c ? `<a class="chip" href="${clipLink(s.id, c)}">Clip ${n}</a>` : ""; }).join("")}
-        ${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}</div>
-      </div>`).join("") || `<p class="muted">No drills for this session.</p>`}`;
+        ${d.source ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}
+        <div class="chips">${clipChips(s, d.clips || [])}${d.tag ? `<a class="chip" href="#/themes">${esc(tagName(d.tag))}</a>` : ""}<button class="chip ld" data-i="${i}">Load in timer</button></div>
+      </div>`).join("") || `<p class="muted">No drills for this session.</p>`}
+      <h2>Court notes</h2><textarea id="dnotes" rows="5" placeholder="How did the armpit drill or the split-step timing feel today?"></textarea>
+      <p class="controls"><button id="dexp">Download summary (.txt)</button><button id="dclr">Clear today's ticks</button></p>`;
+    const ta = document.getElementById("dnotes");
+    ta.value = localStorage.getItem(nk) || "";
+    ta.oninput = () => localStorage.setItem(nk, ta.value);
+    const drawCount = () => {
+      document.getElementById("dcount").textContent = `${done.length}/${ds.length}`;
+      document.getElementById("dmin").textContent = `${ds.filter((d, i) => done.includes(i)).reduce((a, d) => a + d.minutes, 0)} of ${tot} min`;
+    };
+    const drawT = () => {
+      document.getElementById("tname").textContent = ds[cur] ? ds[cur].name : "";
+      document.getElementById("tclock").textContent = mm(left);
+      document.getElementById("tgo").textContent = tick ? "Pause" : (left === 0 ? "Done" : "Start");
+      document.querySelectorAll(".ld").forEach((b) => (b.textContent = +b.dataset.i === cur ? "In timer" : "Load in timer"));
+    };
+    const stop = () => { if (tick) clearInterval(tick); tick = null; };
+    const beep = () => { try { const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); o.stop(a.currentTime + 0.6); } catch {} if (navigator.vibrate) navigator.vibrate([300, 150, 300]); };
+    document.getElementById("tgo").onclick = () => {
+      if (tick) { stop(); return drawT(); }
+      if (left === 0) return;
+      tick = setInterval(() => {
+        left = Math.max(0, left - 1);
+        if (left === 0) { stop(); beep(); if (!done.includes(cur)) { done.push(cur); save(); const cb = document.querySelector(`input[data-i="${cur}"]`); if (cb) cb.checked = true; drawCount(); } }
+        drawT();
+      }, 1000);
+      drawT();
+    };
+    document.getElementById("treset").onclick = () => { stop(); left = ds[cur].minutes * 60; drawT(); };
+    document.querySelectorAll(".ld").forEach((b) => (b.onclick = () => { stop(); cur = +b.dataset.i; left = ds[cur].minutes * 60; drawT(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    document.querySelectorAll(".drill input").forEach((cb) => (cb.onchange = () => { const i = +cb.dataset.i; done = cb.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i); save(); drawCount(); }));
+    document.getElementById("dclr").onclick = () => { done = []; save(); document.querySelectorAll(".drill input").forEach((cb) => (cb.checked = false)); drawCount(); };
+    document.getElementById("dexp").onclick = () => {
+      const txt = `Film Room practice: ${s.title} (${today()})\n\n` + ds.map((d, i) => `[${done.includes(i) ? "x" : " "}] ${d.name} (${d.minutes} min)`).join("\n") + `\n\nNotes:\n${ta.value}\n`;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.download = `practice-${today()}.txt`; a.click();
+    };
+    stopFns.push(stop);
+    drawCount(); drawT();
   }
 
   // ---------- Visuals (infographics, comics) ----------
