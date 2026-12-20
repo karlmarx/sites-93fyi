@@ -44,6 +44,59 @@
         ${s.players && !S.player ? `<div class="chips">${who(h).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
         <ul class="small">${h.videos.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a> <span class="muted">· ${esc(v.channel)}</span></li>`).join("")}</ul></div>`).join("")}</div>`;
   }
+  // ---------- Style lenses (five coaching styles judging one decision per rally) ----------
+  const COACH = {
+    soft_game: ["Soft-game coach", "Patience, dinks and resets"],
+    banger: ["Banger", "Pace and attacking first"],
+    hands: ["Hands coach", "Fast volleys at the kitchen line"],
+    counterpuncher: ["Counterpuncher", "Absorb pace, make them miss"],
+    strategist: ["Team strategist", "Moving as a pair, owning the middle"],
+  };
+  const fitLabel = (e) => e.best_fit === "split" ? e.best_fit_note : e.best_fit === "can't tell" ? "Unclear (fence blocks the finish)" : (COACH[e.best_fit] || [e.best_fit])[0];
+  function lensCard(s, e, withLink) {
+    const c = s.clips.find((x) => x.id === e.clip);
+    const ag = Object.values(e.coaches).filter((x) => x.verdict === "agree").length;
+    return `<div class="panel lens" id="ln-${e.clip}-${e.t}">
+      <div class="lh">${withLink && c ? `<a href="${clipLink(s.id, c, e.start)}"><strong>${esc(c.title)}</strong></a>` : ""}
+        <span class="pn pl-${e.player}">${esc(pName(s, e.player))}</span> <span class="small muted">at ${fmt(e.start)} · ${ag} of 5 agree</span></div>
+      <div class="small">${esc(e.what)}</div>
+      <table class="lt small">${Object.entries(e.coaches).map(([k, x]) => `<tr class="${x.verdict === "agree" ? "ag" : "dg"}${e.best_fit === k ? " bf" : ""}"><th>${esc(COACH[k][0])}</th><td class="vd">${x.verdict === "agree" ? "✓ Agrees" : "✗ Instead"}</td><td>${esc(x.instead)}</td></tr>`).join("")}</table>
+      <div class="small"><strong>Best fit:</strong> ${esc(fitLabel(e))}${e.why ? `. ${esc(e.why)}` : ""}</div>
+      ${e.clash ? `<div class="small cue">${esc(e.clash)}</div>` : ""}
+    </div>`;
+  }
+  function viewLenses() {
+    const s = S.byId[S.cur];
+    const L = s.lenses;
+    if (!L) { app.innerHTML = `<h1>Style lenses</h1><p class="muted">This session has no style review. Pick the Dec 20 session at the top.</p>`; return; }
+    const ds = L.decisions.filter(vis);
+    const pk = ["karl", "afonso", "team"].filter((k) => L.profiles[k] && (!S.player || k === S.player || k === "team"));
+    const fits = {};
+    ds.forEach((e) => (fits[e.best_fit] = (fits[e.best_fit] || 0) + 1));
+    app.innerHTML = `<div class="hero"><div class="eyebrow">Style lenses</div><h1 class="htitle">Five coaching styles, one decision per rally</h1>
+      <p class="hsub">For one key moment in each rally, five coaches with different styles say if they agree and what they would do instead. Where they all agree, it is almost surely right. Where they split, it is a style choice. <span class="ai">AI generated</span> By Google Gemini.</p></div>
+      ${playerBar(s)}
+      <div class="coaches">${Object.entries(COACH).map(([k, [n, d]]) => `<div class="chip"><strong>${esc(n)}</strong> · ${esc(d)}${fits[k] ? ` · best fit ${fits[k]}×` : ""}</div>`).join("")}</div>
+      <h2>Playing style</h2><div class="two">${pk.map((k) => `<div class="panel"><div class="tt">${k === "team" ? "Both of you" : esc(pName(s, k))}</div>
+        <div class="small"><strong>Closest style:</strong> ${esc(L.profiles[k].closest_style)}</div>
+        <div class="small g"><strong>Borrow:</strong> ${esc(L.profiles[k].borrow)}</div>
+        <div class="small b"><strong>Stop:</strong> ${esc(L.profiles[k].stop)}</div></div>`).join("")}</div>
+      <h2>Rally by rally <span class="muted small">${ds.length} decisions</span></h2>
+      ${ds.map((e) => lensCard(s, e, true)).join("")}`;
+  }
+  // Looping top-down court sketch for a drill. Court is 44 ft long (x) and 20 ft wide (y).
+  function drillAnim(a) {
+    if (!a) return "";
+    const kt = (n) => Array.from({ length: n }, (_, i) => (i / (n - 1)).toFixed(3)).join(";");
+    const tr = (pts) => `<animateTransform attributeName="transform" type="translate" values="${pts.map((p) => p.join(" ")).join(";")}" keyTimes="${kt(pts.length)}" dur="${a.dur}s" repeatCount="indefinite"/>`;
+    const actor = (x) => `<g class="ac ac-${x.who}">${tr(x.pts)}<circle r="1.4"/>${x.label ? `<text y="0.55">${esc(x.label)}</text>` : ""}</g>`;
+    return `<figure class="anim"><svg viewBox="-1 -1 46 22" role="img" aria-label="${esc(a.caption)}">
+      <rect class="ct" x="0" y="0" width="44" height="20"/><rect class="kz" x="15" y="0" width="14" height="20"/>
+      <line class="cl" x1="0" y1="10" x2="15" y2="10"/><line class="cl" x1="29" y1="10" x2="44" y2="10"/>
+      <line class="nt" x1="22" y1="-0.6" x2="22" y2="20.6"/>
+      ${a.actors.map(actor).join("")}<g class="bl">${tr(a.ball)}<circle r="0.7"/></g></svg>
+      <figcaption class="small muted">${esc(a.caption)} <span class="lg2"><span class="dot ac-karl"></span>Karl <span class="dot ac-afonso"></span>Afonso <span class="dot ac-feeder"></span>Feeder <span class="dot bl"></span>Ball</span></figcaption></figure>`;
+  }
   const counts = (notes) => ({ good: notes.filter((n) => n.verdict === "good").length, bad: notes.filter((n) => n.verdict !== "good").length });
 
   async function load() {
@@ -84,6 +137,7 @@
     if (view === "themes") return viewThemes();
     if (view === "compare") return viewCompare(q);
     if (view === "drills") return viewDrills();
+    if (view === "lenses") return viewLenses();
     if (view === "coach") return viewCoach();
     if (view === "progress") return viewProgress();
     if (view === "visuals") return viewVisuals(q);
@@ -117,6 +171,7 @@
         <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
         <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
+      ${s.lenses ? `<a class="panel lenslink" href="#/lenses"><strong>Style lenses</strong><span class="small muted">Five coaching styles judge one decision in every rally, plus a playing-style profile for each of you.</span></a>` : ""}
       ${s.players ? howtoSection(s, "How to do it right") : ""}
       ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
       <h2>Rallies${S.player ? ` with ${esc(pName(s, S.player))}` : ""} <span class="muted small">${shown.length} of ${s.clips.length}</span></h2>` : `
@@ -355,6 +410,7 @@
           </div>`).join("")}
           ${c.notes.length ? "" : `<p class="muted small">No notes for ${esc(pName(s, S.player))} in this rally.</p>`}
           <p class="muted small"><span class="ai">AI generated</span> Notes by Google Gemini from this ${s.players ? "rally" : "clip"}. Tap a note to loop that moment in slow motion.</p>
+          ${s.lenses ? s.lenses.decisions.filter((e) => e.clip === c.id && vis(e)).map((e) => `<h3 class="small">Style lenses <a class="muted" href="#/lenses">all rallies →</a></h3>${lensCard(s, e, false)}`).join("") : ""}
         </div>
       </div>
       <div class="pager">
@@ -717,6 +773,8 @@
         <div class="head"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? "checked" : ""}> <strong>${k + 1}. ${esc(d.name)}</strong></label><span class="small muted">${d.minutes} min</span></div>
         ${d.fixes ? `<div class="small cue">${esc(d.fixes)}</div>` : ""}
         <div class="small">${esc(d.how)}</div>
+        ${drillAnim(d.anim)}
+        ${d.video ? `<div class="small"><a href="${esc(d.video.url)}" target="_blank" rel="noopener">▶ ${esc(d.video.title)}</a> <span class="muted">· ${esc(d.video.channel)}. Shows the skill this drill builds.</span></div>` : ""}
         ${d.card ? `<a class="dcard" href="${esc(d.card)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(d.card)}" width="1000" height="1000" alt="Drill card: ${esc(d.name)}"></a>` : ""}
         ${d.card_note ? `<div class="small muted">${esc(d.card_note)}</div>` : ""}
         ${d.source && d.source !== "Gemini" && d.source !== "Claude" ? `<div class="small muted">Source: ${esc(d.source)}</div>` : ""}

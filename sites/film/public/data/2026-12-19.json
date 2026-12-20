@@ -16,7 +16,92 @@
     10
    ],
    "source": "The Dink: Fix Your Pickleball Overswing With One Simple Drill",
-   "fixes": "Fixes Clip 9's overswing and builds Clip 10's compact punch"
+   "fixes": "Fixes Clip 9's overswing and builds Clip 10's compact punch",
+   "anim": {
+    "dur": 3,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      15.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      15.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Volley back and forth with a ball held under your paddle arm."
+   },
+   "video": {
+    "title": "Punch Volley: Offensive Pickleball Shots at the Kitchen Line",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=8hCKpElKD6g"
+   }
   },
   {
    "name": "Stop and split-step returns",
@@ -29,7 +114,116 @@
     7
    ],
    "source": "Love Pickle: Return of Serve Drills",
-   "fixes": "Fixes the flat feet and lunges at the baseline in Clips 1, 4 and 7"
+   "fixes": "Fixes the flat feet and lunges at the baseline in Clips 1, 4 and 7",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        1,
+        15
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        4,
+        14.5
+       ],
+       [
+        7,
+        14
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        8,
+        14
+       ],
+       [
+        1,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      43,
+      5
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      42,
+      6
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      10,
+      13
+     ],
+     [
+      43,
+      5
+     ]
+    ],
+    "caption": "Return high and deep, take a few steps in, split-step before the third shot."
+   },
+   "video": {
+    "title": "Your Moving Return of Serve: Get to the Kitchen Line Before the 3rd Shot",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=akXbBEfhBeI"
+   }
   },
   {
    "name": "Read and reset ladder",
@@ -41,7 +235,128 @@
     11
    ],
    "source": "The Dink and Selkirk TV: Read and Reset Drill",
-   "fixes": "Builds on the soft resets in Clips 6 and 11"
+   "fixes": "Builds on the soft resets in Clips 6 and 11",
+   "anim": {
+    "dur": 6,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        8,
+        10
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        10,
+        10
+       ],
+       [
+        10,
+        10
+       ],
+       [
+        12,
+        10
+       ],
+       [
+        12,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        8,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Reset each ball into the kitchen, then take one step forward."
+   },
+   "video": {
+    "title": "Read & Reset Drill: How to Utilize the Pickleball Transition Zone",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=QoPGqL6kKbU"
+   }
   },
   {
    "name": "Drop-step lob and point",
@@ -53,7 +368,104 @@
     11
    ],
    "source": "USA Pickleball and Selkirk Sport: lob defense and overhead guides",
-   "fixes": "Fixes the square overhead and backpedaling in Clips 5 and 11"
+   "fixes": "Fixes the square overhead and backpedaling in Clips 5 and 11",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        12,
+        10.5
+       ],
+       [
+        9.5,
+        11
+       ],
+       [
+        14.5,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      9,
+      10.5
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Dink, dink, lob. Drop-step sideways and point your free hand at the ball."
+   },
+   "video": {
+    "title": "Defend Against the Pickleball Lob",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=tPD4rbFK-fE"
+   }
   }
  ],
  "clips": [

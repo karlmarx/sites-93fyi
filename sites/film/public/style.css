@@ -203,3 +203,32 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .howto .hw ul { margin: 6px 0 0; padding-left: 18px; }
 .howto .hw li { margin: 4px 0; }
 .howl { display: inline-block; margin-top: 6px; color: var(--accent-ink); }
+
+/* Style lenses */
+.lens .lh { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin-bottom: 4px; }
+.lt { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.lt th, .lt td { text-align: left; vertical-align: top; padding: 5px 6px; border-top: 1px solid var(--line); }
+.lt th { white-space: nowrap; font-weight: 700; }
+.lt .vd { white-space: nowrap; }
+.lt tr.ag .vd { color: var(--good); }
+.lt tr.dg .vd { color: var(--bad); }
+.lt tr.bf { background: var(--panel2); }
+.coaches { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.lenslink { display: block; text-decoration: none; color: inherit; margin: 12px 0; }
+.lenslink span { display: block; }
+@media (max-width: 560px) { .lt th { white-space: normal; width: 30%; } .lt, .lt tbody, .lt tr { display: block; } .lt tr { display: grid; grid-template-columns: 1fr auto; } .lt td:last-child { grid-column: 1 / -1; border-top: 0; padding-top: 0; } }
+
+/* Drill animations */
+.anim { margin: 8px 0; max-width: 460px; }
+.anim svg { width: 100%; height: auto; display: block; }
+.anim .ct { fill: #e6f3f5; stroke: #8fb6bd; stroke-width: 0.2; }
+.anim .kz { fill: #d3eaee; }
+.anim .cl { stroke: #8fb6bd; stroke-width: 0.15; }
+.anim .nt { stroke: #1b2b33; stroke-width: 0.45; }
+.anim text { font: 700 1.5px sans-serif; fill: #fff; text-anchor: middle; }
+.ac-karl circle, .dot.ac-karl { fill: #c0392b; background: #c0392b; }
+.ac-afonso circle, .dot.ac-afonso { fill: #2e5fb8; background: #2e5fb8; }
+.ac-feeder circle, .ac-opp circle, .dot.ac-feeder { fill: #7d8c92; background: #7d8c92; }
+.anim .bl circle, .dot.bl { fill: #d4e157; stroke: #5d6b00; stroke-width: 0.15; background: #d4e157; }
+.lg2 { white-space: nowrap; margin-left: 4px; }
+.lg2 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 3px 0 6px; vertical-align: middle; }
