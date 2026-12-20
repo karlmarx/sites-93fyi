@@ -84,7 +84,9 @@
     27,
     30
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-1.jpg",
+   "card_note": "The card says \"wide stance\". The target is feet just outside shoulder width, not wide."
   },
   {
    "who": "karl",
@@ -98,7 +100,8 @@
     28,
     30
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-2.jpg"
   },
   {
    "who": "karl",
@@ -113,7 +116,8 @@
     29,
     30
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-3.jpg"
   },
   {
    "who": "afonso",
@@ -127,7 +131,8 @@
     15,
     25
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-4.jpg"
   },
   {
    "who": "afonso",
@@ -141,7 +146,8 @@
     12,
     32
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-5.jpg"
   },
   {
    "who": "afonso",
@@ -156,7 +162,9 @@
     24,
     32
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "card": "media/2026-12-20/drills/drill-6.jpg",
+   "card_note": "Drawn for Afonso, but the rule applies to both of you."
   },
   {
    "who": "both",
@@ -170,21 +178,24 @@
     20,
     21
    ],
-   "source": "Claude"
+   "source": "Claude",
+   "card": "media/2026-12-20/drills/drill-7.jpg"
   },
   {
    "who": "both",
    "name": "Middle Ball Call",
    "minutes": 7,
    "tag": "kitchen-line",
-   "how": "Cross-court dinks with balls fed to the middle. Call \"mine\" or \"yours\" on every middle ball. The forehand in the middle takes it.",
+   "how": "Cross-court dinks with balls fed to the middle. Call \"mine\" or \"yours\" early on every middle ball. The player whose forehand is in the middle takes it.",
    "fixes": "Middle coverage and reaching across",
    "clips": [
     1,
     10,
     28
    ],
-   "source": "Claude"
+   "source": "Claude",
+   "card": "media/2026-12-20/drills/drill-8.jpg",
+   "card_note": "The card shows Karl taking the middle with his forehand from the left side, which only works if he's left-handed. Go by whoever's forehand is in the middle."
   },
   {
    "who": "both",
@@ -198,7 +209,8 @@
     11,
     24
    ],
-   "source": "Claude"
+   "source": "Claude",
+   "card": "media/2026-12-20/drills/drill-9.jpg"
   }
  ],
  "clips": [
