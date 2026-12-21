@@ -320,3 +320,5 @@ details.about .steps{margin:8px 0}
 .stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px}
 .still{display:block;padding:8px;text-decoration:none;color:inherit}
 .still img{display:block;width:100%;border-radius:6px;margin-bottom:6px}
+/* Jump targets land below the sticky header */
+main [id]{scroll-margin-top:140px}
