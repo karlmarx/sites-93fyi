@@ -173,7 +173,7 @@
   // Pose-tracking stills, each linked to its moment in the rally
   function stills(s) {
     const it = s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.overlay).map((n) => ({ c, n })));
-    return it.length ? `<p class="small muted">Lines show hip and knee angles (180 is straight). If a number looks wrong, trust the video.</p>
+    return it.length ? `<p class="small muted">Yellow lines show body position from pose tracking. If they look wrong, trust the video.</p>
       <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}"><img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">
         <span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span></a>`).join("")}</div>` : "";
   }
@@ -635,7 +635,7 @@
             <div class="small">${esc(n.note)}</div>
             ${n.fix ? `<div class="fx">${esc(n.fix)}</div>` : ""}
             ${n.verdict !== "good" && howFor(n.tag) ? `<a class="howl small" href="${esc(howFor(n.tag).videos[0].url)}" target="_blank" rel="noopener">How to do it right ↗</a>` : ""}
-            ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Measured hip and knee angles at this moment" onerror="this.parentNode.remove()"><span class="small muted">Angles from pose tracking. If they look wrong, trust the video.</span></a>` : ""}
+            ${n.overlay ? `<a class="ovl" href="${esc(n.overlay)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(n.overlay)}" alt="Body position at this moment" onerror="this.parentNode.remove()"><span class="small muted">Yellow lines: body position from pose tracking.</span></a>` : ""}
           </div>`).join("")}
           ${c.notes.length ? "" : `<p class="muted small">${S.player ? `No notes for ${esc(pName(s, S.player))} in this rally.` : "No notes for this rally. The AI notes for it couldn't be confirmed on the video, so they're hidden."}</p>`}
           <p class="muted small">Tap a note to replay that moment slowly.</p>
