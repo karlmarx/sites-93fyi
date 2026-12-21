@@ -341,7 +341,7 @@ main [id]{scroll-margin-top:140px}
 .hcap{margin:8px 2px 0;color:var(--muted);font-size:15px}
 .fixes{display:grid;gap:12px}
 .hfix{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;padding:10px;border-left:4px solid var(--accent)}
-.fimg2{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--panel2)}
+.fimg2{position:relative;display:block;aspect-ratio:1.075;border-radius:10px;overflow:hidden;background:var(--panel2)}
 .fimg2 img{width:100%;height:100%;object-fit:cover;display:block}
 .fn{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--accent-ink);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Figtree,system-ui,sans-serif}
 .ft{font-family:Figtree,system-ui,sans-serif;font-weight:800;font-size:20px;line-height:1.2;margin:2px 0 10px}
