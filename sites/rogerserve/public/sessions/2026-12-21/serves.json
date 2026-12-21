@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-21",
+  "title": "Dec 21, 2026 (60 fps, front-on camera)",
+  "date": "2026-12-21",
+  "player": "Roger",
+  "camera_note": "Camera faced Roger from the front, a little to his left, at about chest height. Height up and down reads fine from here, but the paddle points partly toward the camera, so its true angle is hidden. At 60 fps the frames are 1/60 s apart and contact can fall between two frames.",
+  "summary": "Three serves on six clips. Both volley serves look legal on the paddle-head rule: the head is clearly below the wrist on the frames either side of contact. The third serve was a drop serve, where that rule does not apply.",
+  "serves": [
+    {
+      "id": "serve1",
+      "label": "Serve 1",
+      "clip": "PXL_20261221_121431998",
+      "also_in": [],
+      "kind": "drop",
+      "verdict": "not_applicable",
+      "verdict_text": "Drop serve: the ball bounced first, so the paddle-head rule does not apply.",
+      "contact_frames": [
+        120,
+        121
+      ],
+      "checks": {
+        "paddle_head": "Does not apply to a drop serve.",
+        "bounce": "Ball dropped from about head height and bounced once (frame 92) before he hit it.",
+        "feet": "Not checkable: he was on the apron off the court lines."
+      },
+      "note": "For a drop serve the ball has to be let go, not tossed up or pushed down. From this angle the release looks like a plain drop.",
+      "gif": "serve1.gif",
+      "sheet": "serve1-sheet-web.jpg",
+      "stills": [
+        {
+          "frame": 120,
+          "file": "serve1-f120.jpg"
+        }
+      ],
+      "fps": 60.0
+    },
+    {
+      "id": "serve2",
+      "label": "Serve 2",
+      "clip": "PXL_20261221_121521660",
+      "also_in": [
+        "PXL_20261221_1215216602 (extract, starts at frame 240)"
+      ],
+      "kind": "volley",
+      "verdict": "legal",
+      "verdict_text": "Legal: paddle head clearly below the wrist at contact.",
+      "contact_frames": [
+        255,
+        256
+      ],
+      "checks": {
+        "paddle_head": "Below the wrist. On frame 255, one frame before contact, the head hangs well below the wrist; on 256 the ball is already leaving and the paddle still points down.",
+        "contact_height": "About belt height. Looks just below the navel, the closest of the checks on this serve.",
+        "arc": "Upward: the paddle goes from low behind to high in front.",
+        "feet": "Not checkable: he was on the apron off the court lines."
+      },
+      "note": "",
+      "gif": "serve2.gif",
+      "sheet": "serve2-sheet-web.jpg",
+      "stills": [
+        {
+          "frame": 255,
+          "file": "serve2-f255.jpg"
+        }
+      ],
+      "fps": 60.0
+    },
+    {
+      "id": "serve3",
+      "label": "Serve 3",
+      "clip": "PXL_20261221_121533036",
+      "also_in": [
+        "PXL_20261221_1215330362 (extract, starts at frame 150)"
+      ],
+      "kind": "volley",
+      "verdict": "legal",
+      "verdict_text": "Legal: paddle head clearly below the wrist at contact.",
+      "contact_frames": [
+        153,
+        154
+      ],
+      "checks": {
+        "paddle_head": "Below the wrist on both frame 153 (just before) and 154 (ball on the paddle).",
+        "contact_height": "Mid-thigh, well below the navel.",
+        "arc": "Upward: low behind to high in front.",
+        "feet": "Not checkable: he was on the apron off the court lines."
+      },
+      "note": "",
+      "gif": "serve3.gif",
+      "sheet": "serve3-sheet-web.jpg",
+      "stills": [
+        {
+          "frame": 153,
+          "file": "serve3-f153.jpg"
+        },
+        {
+          "frame": 154,
+          "file": "serve3-f154.jpg"
+        }
+      ],
+      "fps": 60.0
+    }
+  ],
+  "no_serve_clips": [
+    {
+      "clip": "PXL_20261221_121529884",
+      "note": "Warm-up swing with the ball still in his hand. No serve."
+    }
+  ]
+}

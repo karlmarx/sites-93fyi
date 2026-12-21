@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10241c">
+<title>Roger's serve, frame by frame</title>
+<meta name="description" content="Roger's serves checked frame by frame at 60 fps: is the paddle head below the wrist at contact?">
+<meta property="og:title" content="Roger's serve, frame by frame">
+<meta property="og:description" content="Slow-motion loops of each serve with the wrist and paddle head marked at contact.">
+<style>
+:root{--bg:#0d1f18;--panel:#14302a;--line:#2b5248;--text:#eef6f2;--muted:#a9c4b9;--accent:#f4d35e;--pass:#7fdc9c;--warn:#f4b860;--fail:#ff8a7a;--na:#9fb4ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{padding:28px 0 6px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin:0}
+h1{font-size:2rem;line-height:1.15;margin:6px 0 8px}
+h2{font-size:1.35rem;margin:34px 0 8px}
+h3{font-size:1.15rem;margin:0}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.rule{background:linear-gradient(160deg,#1d4a3a,#14302a);border-color:#3c7a64}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.badge{font-weight:800;font-size:.85rem;border-radius:999px;padding:4px 12px;white-space:nowrap;color:#0d1f18}
+.legal{background:var(--pass)}.illegal{background:var(--fail)}.close{background:var(--warn)}.not_applicable{background:var(--na)}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.media figure{margin:0}
+.media img{width:100%;border-radius:10px;display:block;background:#000}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+ul.checks{margin:6px 0 8px;padding-left:20px}
+ul.checks li{margin:4px 0}
+.key span{display:inline-block;margin-right:14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid;vertical-align:-1px;margin-right:5px}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--accent)}
+details img{width:100%;border-radius:8px;margin-top:8px}
+@media (max-width:520px){.media{grid-template-columns:1fr}h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Roger's serve</p>
+  <h1>Frame by frame: is the paddle head below the wrist?</h1>
+  <p class="muted">Filmed at 60 frames a second, so each step in these loops is 1/60 of a second. The loops play about 7 times slower than real life and pause on the hit.</p>
+</header>
+
+<div class="card rule">
+  <h3>The rule in plain words</h3>
+  <p style="margin-top:6px">When you hit the serve out of the air (a <b>volley serve</b>), three things have to be true when paddle meets ball:</p>
+  <ul class="checks">
+    <li>The <b>top of the paddle is lower than your wrist</b>.</li>
+    <li>You hit the ball <b>below your belly button</b>.</li>
+    <li>The swing goes <b>upward</b>.</li>
+  </ul>
+  <p style="margin:0">If you let the ball <b>bounce first</b> (a <b>drop serve</b>), the paddle and height rules do not apply.</p>
+  <p class="key small muted" style="margin:10px 0 0"><span><i class="dot" style="border-color:#ff4646"></i>wrist (red line = wrist height)</span><span><i class="dot" style="border-color:#3cc8ff"></i>top of paddle</span><span><i class="dot" style="border-color:#ffe600"></i>ball</span></p>
+</div>
+
+<main id="sessions"><p class="muted">Loading…</p></main>
+
+<p class="small muted" style="margin-top:32px">Rules: USA Pickleball Official Rulebook, Section 4.A (the serve). This page checks what the video shows; a referee on the day has the final say.</p>
+</div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BADGE = {legal: "Legal", illegal: "Not legal", close: "Too close to call", not_applicable: "Drop serve"};
+const CHECK = {paddle_head: "Paddle top vs wrist", contact_height: "Height of the hit", arc: "Swing direction", bounce: "Bounce", feet: "Feet"};
+async function load() {
+  const root = document.getElementById("sessions");
+  const idx = await (await fetch("sessions.json", {cache: "no-cache"})).json();
+  let html = "";
+  for (const s of idx) {
+    const base = `sessions/${encodeURIComponent(s.id)}/`;
+    const d = await (await fetch(base + "serves.json", {cache: "no-cache"})).json();
+    html += `<h2>${esc(d.title)}</h2><p>${esc(d.summary)}</p><p class="small muted">${esc(d.camera_note)}</p>`;
+    for (const v of d.serves) {
+      const checks = Object.entries(v.checks || {}).map(([k, t]) => `<li><b>${esc(CHECK[k] || k)}:</b> ${esc(t)}</li>`).join("");
+      const stills = v.stills.map(st => `<figure><img loading="lazy" src="${base}${esc(st.file)}" alt="Frame ${st.frame} with wrist and paddle marked"><figcaption>Frame ${st.frame}, marked</figcaption></figure>`).join("");
+      html += `<section class="card" id="${esc(d.id)}-${esc(v.id)}">
+        <div class="head"><h3>${esc(v.label)} <span class="muted small">(${v.kind === "drop" ? "drop serve" : "volley serve"})</span></h3><span class="badge ${esc(v.verdict)}">${esc(BADGE[v.verdict] || v.verdict)}</span></div>
+        <p>${esc(v.verdict_text)}</p>
+        <div class="media"><figure><img loading="lazy" src="${base}${esc(v.gif)}" alt="${esc(v.label)} slow-motion loop"><figcaption>Slow loop, pauses at the hit (frames ${v.contact_frames.join(" and ")})</figcaption></figure>${stills}</div>
+        <ul class="checks">${checks}</ul>
+        ${v.note ? `<p class="small muted">${esc(v.note)}</p>` : ""}
+        <details><summary>All frames around the hit</summary><img loading="lazy" src="${base}${esc(v.sheet)}" alt="Frames around contact"></details>
+      </section>`;
+    }
+    if ((d.no_serve_clips || []).length) {
+      html += `<p class="small muted">Also looked at: ${d.no_serve_clips.map(c => esc(c.note)).join(" ")}</p>`;
+    }
+  }
+  root.innerHTML = html;
+}
+load().catch(e => { document.getElementById("sessions").innerHTML = `<p class="muted">Could not load the serves (${esc(e.message)}).</p>`; });
+</script>
+</body>
+</html>
