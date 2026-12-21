@@ -176,7 +176,7 @@
   // Pose-tracking stills, each linked to its moment in the rally
   function stills(s) {
     const it = s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.overlay).map((n) => ({ c, n })));
-    return it.length ? `<p class="small muted">Each one loops in slow motion. The first frame shows the body lines.</p>
+    return it.length ? `<p class="small muted">Slow-motion loops of each moment. The photos with body lines are on each rally page.</p>
       <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}">${((s.loops || {})[c.id] || {}).still && !RM ? loopVid(s.loops[c.id].still, n.overlay, `${pName(s, pOf(n))} in Rally ${c.n}: ${n.label}`) : `<img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">`}
         <span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span></a>`).join("")}</div>` : "";
   }
