@@ -22,13 +22,13 @@
   function playerBar(s) {
     if (!s.players) return "";
     const opts = [[null, "Both of us"], ...Object.keys(s.players).map((k) => [k, pName(s, k)])];
-    return `<div class="pbar${S.player ? " pl-on pl-" + S.player : ""}"><span class="small"><strong>Whose notes?</strong></span>${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(l)}</button>`).join("")}
-      ${S.player ? `<div class="small plink">Showing only ${esc(pName(s, S.player))}'s notes and drills. <button class="linkbtn" data-copy="${esc(viewLink(s, S.player))}">Copy link to this view</button></div>` : ""}</div>`;
+    return `<div class="seg" role="group" aria-label="Whose notes">${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(k ? l : "Both")}</button>`).join("")}
+      ${S.player ? `<button class="share" data-copy="${esc(viewLink(s, S.player))}" aria-label="Copy link to this view">Share</button>` : ""}</div>`;
   }
   document.addEventListener("click", (e) => {
     const c = e.target.closest("[data-copy]");
     if (c) {
-      const done = () => { c.textContent = "Link copied"; setTimeout(() => (c.textContent = "Copy link to this view"), 2000); };
+      const was = c.textContent; const done = () => { c.textContent = "Copied"; setTimeout(() => (c.textContent = was), 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.copy).then(done, () => prompt("Copy this link", c.dataset.copy));
       else prompt("Copy this link", c.dataset.copy);
       return;
@@ -93,7 +93,7 @@
     const fits = {};
     ds.forEach((e) => (fits[e.best_fit] = (fits[e.best_fit] || 0) + 1));
     app.innerHTML = `<div class="hero"><div class="eyebrow">Style lenses</div><h1 class="htitle">Five coaching styles, one decision per rally</h1>
-      <p class="hsub">For one key moment in each rally, five coaches with different styles say if they agree and what they would do instead. Where they all agree, it is almost surely right. Where they split, it is a style choice. <span class="ai">AI generated</span> By Google Gemini.</p></div>
+      <p class="hsub">All five agree: almost surely right. They split: a style choice.</p></div>
       ${playerBar(s)}
       <div class="coaches">${Object.entries(COACH).map(([k, [n, d]]) => `<div class="chip"><strong>${esc(n)}</strong> · ${esc(d)}${fits[k] ? ` · best fit ${fits[k]}×` : ""}</div>`).join("")}</div>
       <h2>Playing style</h2><div class="two">${pk.map((k) => `<div class="panel"><div class="tt">${k === "team" ? "Both of you" : esc(pName(s, k))}</div>
@@ -105,55 +105,66 @@
   }
   const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v, i) => `<figure class="pvis"${i ? "" : ' id="pvis"'}><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
 
-  // ---------- Tour: one card per feature, the first thing a shared link shows ----------
-  function tour(s) {
+  // ---------- Home: watch, top 3, explore ----------
+  const ytId = (u) => ((u || "").match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
+  function viewHome() {
+    const s = S.byId[S.cur];
     const p = S.player;
-    const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
-    const recaps = Object.keys(s.player_recaps || {}).filter((k) => !p || k === p);
-    const ps = s.player_summary || {};
-    const prev = S.sessions.filter((x) => x.id !== s.id && !x.players && (!p || p === "karl"));
-    const stillN = s.clips.reduce((a, c) => a + c.notes.filter((n) => vis(n) && n.overlay).length, 0);
-    const cards = [
-      ...recaps.map((k) => ({ scroll: "precap", t: (p ? "Your" : pName(s, k) + "'s") + " 1-minute recap ▶", d: "A short video: what to keep and what to fix, in slow motion." })),
-      p && ((s.player_visuals || {})[p] || []).length ? { scroll: "pvis", t: "Your top 3 fixes", d: "The three most important changes, in one picture." } : null,
-      s.report && (!p || p === s.report.player) ? { href: "#/report", t: p ? "Your full report" : `${pName(s, s.report.player)}'s report`, d: "What works, three fixes, team play and drills, explained." } : null,
-      Object.keys(ps).length ? { scroll: "wins", t: p ? "Your wins and fixes" : "Wins and fixes", d: p ? "What to keep doing and what to fix first." : "What each of you should keep doing and fix first." } : null,
-      s.comic && (!p || p === s.comic.player) ? (s.comic.soon ? { off: 1, t: s.comic.title, d: s.comic.line } : { href: s.comic.href, t: s.comic.title, d: s.comic.line }) : null,
-      s.highlights ? { scroll: "start-here", t: "Start here", d: "A few rallies to watch first, and why each one matters." } : null,
-      { scroll: "rallies", t: p ? "All your rallies" : "All rallies", d: "Tap a rally to watch it. Notes appear at the right moment." },
-      stillN ? { scroll: "stills", t: "Body position stills", d: `${stillN} stills with hip and knee angles drawn on.` } : null,
-      s.before_after && (!p || p === "karl") ? { href: "#/progress", t: p ? "Your progress since Dec 19" : "Karl's progress since Dec 19", d: "Before and after: the same habit on Dec 19 and Dec 20." } : null,
-      s.drills ? { href: "#/drills", t: "Drills", d: "Practice drills with a moving court picture and a video." } : null,
-      s.lenses ? { href: "#/lenses", t: "Coaching styles", d: "Five kinds of coach say if they agree with each choice." } : null,
-      { scroll: "howto", t: "How to do it right", d: "Short videos from pro coaches for each habit." },
-      s.spacing ? { href: "#/team", t: "Team spacing", d: `Where ${p ? "you and " + other : "you both"} stood in each rally.` } : null,
-      s.next ? { href: "#/next", t: "Next time", d: "Three things to focus on next time. You can print it." } : null,
-      s.recap ? (s.recap.url ? { href: s.recap.url, ext: 1, t: (s.recap.title || "Video recap") + " ▶", d: s.recap.line } : { off: 1, t: s.recap.title || "Video recap", d: "Coming soon. The video is being finished." }) : null,
-      ...prev.map((x) => ({ href: `#/?s=${x.id}`, t: `${x.title} (Karl)`, d: `${x.clips.length} clips from the day before, with notes, a quiz and a comic.` })),
+    const H = (s.home || {})[p || "all"];
+    const rec = p && (s.player_recaps || {})[p];
+    const yt = ytId(s.recap && s.recap.url);
+    const clipAt = (id, t) => { const c = s.clips.find((x) => x.id === id); return c ? clipLink(s.id, c, t) : "#/rallies"; };
+    const watch = rec
+      ? `<video class="hvid" controls playsinline preload="metadata" poster="${esc(rec.poster)}" src="${esc(rec.src)}"></video><p class="cap">Your 1-minute recap</p>`
+      : yt ? `<div class="hvid yt"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&playsinline=1" title="Full play-by-play video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="cap">All 33 rallies, with notes</p>` : "";
+    const whoTag = (w) => w ? `<span class="who w-${w}">${w === "team" ? "Together" : esc(pName(s, w))}</span>` : "";
+    const fixes = H ? H.fixes.map((f, i) => `<div class="fix panel">
+        <a class="fimg2" href="${clipAt(f.clip, f.at)}" aria-label="Watch: ${esc(f.t)}"><img loading="lazy" src="${esc(f.img)}" alt=""><span class="fn">${i + 1}</span></a>
+        <div class="fb">${whoTag(f.who)}<div class="ft">${esc(f.t)}</div>
+          <div class="fbtn"><a class="btn2" href="${clipAt(f.clip, f.at)}">▶ See it</a><a class="btn2 alt" href="${esc(f.how)}"${/^https?:/.test(f.how) ? ' target="_blank" rel="noopener"' : ""}>How to fix</a></div></div></div>`).join("") : "";
+    const keeps = H ? `<div class="keeps"><span class="kl">Keep doing</span>${H.keeps.map(([t, id, at]) => `<a class="kchip" href="${clipAt(id, at)}">✓ ${esc(t)}</a>`).join("")}</div>` : "";
+    const prev = S.sessions.filter((x) => x.id !== s.id && !x.players);
+    const karlOk = !p || p === "karl";
+    const tiles = [
+      ["🎾", "Rallies", "#/rallies"],
+      ["🏋️", "Drills", "#/drills"],
+      ["✅", "Checklist", "#/next"],
+      s.report && (!p || p === s.report.player) ? ["📄", "Report", "#/report"] : null,
+      s.comic && (!p || p === s.comic.player) ? (s.comic.soon ? ["📖", "Comic", null, "Soon"] : ["📖", "Comic", s.comic.href]) : null,
+      ["📸", "Stills", "#/stills"],
+      s.spacing ? ["👥", "Team", "#/team"] : null,
+      s.lenses ? ["🎓", "Styles", "#/lenses"] : null,
+      rec && yt ? ["▶️", "Full video", s.recap.url, null, 1] : null,
+      !p && (s.player_recaps || {}).afonso ? ["▶️", "Afonso recap", s.player_recaps.afonso.src, null, 1] : null,
+      karlOk && s.before_after ? ["📈", "Progress", "#/progress"] : null,
+      ...(karlOk ? prev.map((x) => ["📅", x.title.replace(/ session$/, ""), `#/?s=${x.id}`]) : []),
     ].filter(Boolean);
-    const I = s.intro || {};
-    return `<section class="tour"><div class="eyebrow">${esc(I.eyebrow || "Pickleball film room")}</div>
-      <h1 class="htitle">${p ? `Hi ${esc(pName(s, p))}` : esc(I.title || s.title)}</h1>
-      <p class="small">${p ? `This is your pickleball review from ${esc(s.title.replace(/ session$/, ""))}, with ${esc(other)}. Tap any card.` : "Pick whose notes to see, or tap any card."}</p>
+    const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
+    app.innerHTML = `<div class="home">
+      <div class="hhead"><h1>${p ? `Hi ${esc(pName(s, p))}` : `${Object.keys(s.players).map((k) => esc(pName(s, k))).join(" &amp; ")}`}</h1><span class="hdate">${esc(s.title.replace(/ session$/, ""))}${other ? ` · with ${esc(other)}` : ""}</span></div>
       ${playerBar(s)}
-      <div class="start">${cards.map((c) => c.off ? `<div class="panel tile off" aria-disabled="true"><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></div>` : c.href ? `<a class="panel tile" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ""}><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></a>`
-        : `<button class="panel tile" data-scroll="${c.scroll}"><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.d)}</span></button>`).join("")}</div>
-      ${I.steps ? `<details class="about panel"><summary>About this session</summary>
-        <p class="small">${esc(I.sub)}</p>
-        <ol class="steps">${I.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol>
-        <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this.${s.players ? " " + Object.keys(s.players).map((k) => `${esc(pName(s, k))}: ${esc(s.players[k].look)}.`).join(" ") : ""}</p></details>` : ""}</section>`;
+      ${watch ? `<section class="blk"><h2 class="bh">Watch</h2>${watch}</section>` : ""}
+      ${H ? `<section class="blk"><h2 class="bh">${p ? "Your top 3" : "Top 3 to fix"}</h2><div class="fixes">${fixes}</div>${keeps}</section>` : ""}
+      <section class="blk"><h2 class="bh">Explore</h2><div class="tiles">${tiles.map(([ic, l, h, soon, ext]) => h
+        ? `<a class="tl" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span></a>`
+        : `<div class="tl off" aria-disabled="true"><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span><span class="soon">${esc(soon)}</span></div>`).join("")}</div></section>
+    </div>`;
   }
-  // Player recap videos, shown near the top of the start page
-  function precap(s) {
-    const rs = Object.entries(s.player_recaps || {}).filter(([k]) => !S.player || k === S.player);
-    return rs.length ? `<h2 id="precap">${rs.length === 1 ? esc(S.player ? "Your 1-minute recap" : rs[0][1].title) : "1-minute recaps"}</h2>${rs.map(([k, r]) => `<div class="panel recap"><video controls playsinline preload="metadata" poster="${esc(r.poster)}" src="${esc(r.src)}"></video>
-      <p class="small">${S.player ? "" : `<strong>${esc(pName(s, k))}.</strong> `}${esc(r.line)}</p></div>`).join("")}` : "";
+  // ---------- Rallies page ----------
+  function viewRallies() {
+    const s = S.byId[S.cur];
+    if (!s.players) return viewClips();
+    const shown = s.clips.filter((c) => c.notes.some(vis));
+    app.innerHTML = `<div class="phead"><h1>Rallies</h1><p class="one">Tap a rally. Notes pop up while it plays.</p></div>${playerBar(s)}${rallyList(s, shown, rallyCard(s))}`;
+  }
+  function viewStills() {
+    const s = S.byId[S.cur];
+    app.innerHTML = `<div class="phead"><h1>Stills</h1><p class="one">Body position at key moments. Tap one to watch it.</p></div>${playerBar(s)}${stills(s) || `<p class="muted">No stills for this view.</p>`}`;
   }
   // Pose-tracking stills, each linked to its moment in the rally
   function stills(s) {
     const it = s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.overlay).map((n) => ({ c, n })));
-    return it.length ? `<h2 id="stills">Body position stills <span class="muted small">${it.length}</span></h2>
-      <p class="small muted">Hip and knee angles measured by pose tracking (180 is straight). Tap a still to watch that moment. If a number disagrees with the video, trust the video.</p>
+    return it.length ? `<p class="small muted">Lines show hip and knee angles (180 is straight). If a number looks wrong, trust the video.</p>
       <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}"><img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">
         <span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span></a>`).join("")}</div>` : "";
   }
@@ -171,8 +182,7 @@
     const item = (x) => x.note ? `<div class="small cue">${esc(x.note)}</div>` : x.list ? `<ul>${x.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` :
       `<div class="ri">${x.t ? `<h3>${esc(x.t)}</h3>` : ""}<p>${rallyRefs(s, x.p)}</p>${x.img ? `<p class="small"><strong>Picture it:</strong> ${esc(x.img)}</p>` : ""}${x.cue ? `<p class="small cue">${esc(x.cue)}</p>` : ""}</div>`;
     app.innerHTML = `<div class="hero"><div class="eyebrow">In-depth report</div><h1 class="htitle">${esc(R.title)}</h1>
-      <p class="hsub">${esc(R.intro)} <span class="ai">AI generated</span> ${esc(R.source)}</p></div>
-      <p class="small">Tap a rally to watch that moment. <a href="#/next?s=${s.id}&player=afonso">Afonso's checklist for next time →</a></p>
+      <p class="hsub">Tap a rally to watch that moment.</p></div>
       ${R.sections.map((sec) => `<section class="panel rsec"><h2>${esc(sec.h)}</h2>${sec.items.map(item).join("")}</section>`).join("")}
       ${pvis(s, R.player)}`;
   }
@@ -186,7 +196,7 @@
     const got = JSON.parse(localStorage.getItem(key) || "[]");
     const groups = [...Object.keys(s.players).filter((k) => !S.player || k === S.player).map((k) => [k, pName(s, k)]), ["team", "Together"]];
     app.innerHTML = `<div class="hero noprint-bg"><div class="eyebrow">Next session</div><h1 class="htitle">Three things each to focus on</h1>
-      <p class="hsub">From the Dec 20 review. Read it before you play, tick each one when it felt right on court. Ticks stay on this phone.</p></div>
+      <p class="hsub">Read before you play. Tick each one when it felt right.</p></div>
       <div class="noprint">${playerBar(s)}</div>
       ${groups.map(([k, label]) => `<section class="panel nx nx-${k}"><h2>${esc(label)}</h2>
         ${N[k].map(([t, d], i) => { const id = `${k}-${i}`; return `<label class="nxi"><input type="checkbox" data-nx="${id}" ${got.includes(id) ? "checked" : ""}><span><strong>${i + 1}. ${esc(t)}</strong><br><span class="small">${esc(d)}</span></span></label>`; }).join("")}
@@ -220,7 +230,7 @@
     const T = stat("together"), G = stat("staggered");
     const enough = T.n >= 5 && G.n >= 5;
     app.innerHTML = `<div class="hero"><div class="eyebrow">Team spacing</div><h1 class="htitle">Where you both stood</h1>
-      <p class="hsub">A top-down sketch of the court for one key moment in each rally, placed from the AI notes. Positions are approximate. Rallies where the notes don't say where both of you were are left out. <span class="ai">AI generated</span></p></div>
+      <p class="hsub">Where you stood at one key moment in each rally. A rough sketch.</p></div>
       ${enough ? `<h2>Points won by spacing</h2>
       <div class="columns2">
         <div class="panel stat2 g"><div class="sv">${T.w} of ${T.n}</div><div class="small"><strong>${T.pct}% won</strong> when you were side by side at the kitchen</div></div>
@@ -282,18 +292,23 @@
     if (q.get("s") && S.byId[q.get("s")] && q.get("s") !== S.cur) { S.cur = q.get("s"); sessSel.value = S.cur; localStorage.setItem("film.session", S.cur); }
     if (q.has("player")) { S.player = q.get("player") === "all" ? null : q.get("player"); localStorage.setItem("film.player", S.player || ""); }
     if (S.player && parts[0] !== "progress" && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
-    const view = parts[0] || "clips";
-    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === (view === "clip" ? "clips" : view)));
-    const cn = document.querySelector('[data-nav="clips"]');
+    const view = parts[0] || "home";
+    const navOn = view === "clip" ? "rallies" : view;
+    document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === navOn));
+    const cn = document.querySelector('[data-nav="rallies"]');
     if (cn) cn.textContent = S.byId[S.cur].players ? "Rallies" : "Clips";
+    footer(S.byId[S.cur]);
     const more = document.querySelector(".more");
     if (more) { more.open = false; more.classList.toggle("on", !!more.querySelector("a.on")); }
     if (keepScroll !== true) window.scrollTo(0, 0);
     dispatch(view, parts, q);
-    if (view !== "clips" && view !== "clip") {
-      const who = S.player && (S.byId[S.cur].players || {})[S.player] ? pName(S.byId[S.cur], S.player) + "'s" : "the";
-      app.insertAdjacentHTML("afterbegin", `<p class="back small"><a href="#/">← Back to ${esc(who)} start page</a></p>`);
-    }
+    if (view !== "home" && view !== "clip") app.insertAdjacentHTML("afterbegin", `<p class="back"><a href="#/">← Home</a></p>`);
+  }
+  function footer(s) {
+    const f = document.querySelector(".foot");
+    if (!f) return;
+    const who = s.players ? Object.keys(s.players).map((k) => `<strong>${esc(pName(s, k))}:</strong> ${esc(s.players[k].look)}.`).join(" ") : "";
+    f.innerHTML = `${who ? `<p>${who}</p>` : ""}<p>Notes, drills and videos are made by AI (Google Gemini and Claude) from these clips, then checked against the video. They can still be wrong.</p>`;
   }
   function dispatch(view, parts, q) {
     if (view === "clip") return viewClip(parts[1], parts[2], q);
@@ -309,9 +324,27 @@
     if (view === "progress") return viewProgress();
     if (view === "visuals") return viewVisuals(q);
     if (view === "quiz") return viewQuiz();
-    return viewClips();
+    if (view === "rallies") return viewRallies();
+    if (view === "stills") return viewStills();
+    return S.byId[S.cur].players ? viewHome() : viewClips();
   }
 
+  const rallyCard = (s) => function card(c) {
+      const vn = c.notes.filter(vis);
+      const k = counts(vn);
+      const tags = [...new Set(vn.filter((n) => n.verdict !== "good").map((n) => n.tag))];
+      return `<a class="card" href="${clipLink(s.id, c)}">
+        <div class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}">
+          <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">likely match</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
+        </div>
+        <div class="body">
+          <div class="title">${esc(c.title)}</div>
+          <div class="muted small">${esc(c.focus || "")}</div>
+          ${s.players ? `<div class="chips">${(c.players || []).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
+          <div class="counts"><span class="g">${k.good} good</span><span class="b">${k.bad} to fix</span></div>
+          <div class="chips">${tags.map((t) => `<span class="chip bad">${esc(tagName(t))}</span>`).join("")}</div>
+        </div></a>`;
+  };
   // ---------- Clip list ----------
   function viewClips() {
     const s = S.byId[S.cur];
@@ -325,20 +358,7 @@
     const ps = s.player_summary || {};
     const psKeys = Object.keys(ps).filter((k) => !S.player || k === S.player);
     const hasFeat = (s.visuals || []).length || (s.quiz || []).length || s.youtube || s.dossier;
-    const lower = I ? `
-      ${psKeys.length ? `<h2 id="wins">${S.player ? "Your wins and fixes" : "Top wins and fixes"}</h2><div class="two">${psKeys.map((k) => `<div class="panel"><div class="tt">${esc(pName(s, k))}</div>
-        <div class="small g"><strong>Keep doing</strong></div><ul class="small">${ps[k].top_wins.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <div class="small b"><strong>Fix first</strong></div><ul class="small">${ps[k].top_fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
-        <p class="small"><a href="#/drills">Drills for ${S.player ? esc(pName(s, S.player)) : "each of you and both of you together"} →</a></p>` : ""}
-      ${s.lenses ? `<a class="panel lenslink" href="#/lenses"><strong>Style lenses</strong><span class="small muted">Five coaching styles judge one decision in every rally, plus a playing-style profile for each of you.</span></a>` : ""}
-      ${s.players ? howtoSection(s, "How to do it right") : ""}
-` : "";
-    app.innerHTML = (I ? `${tour(s)}
-      ${s.players ? "" : playerBar(s)}
-      ${precap(s)}
-      ${S.player && pvis(s, S.player) ? `<h2>Your top 3 fixes</h2>${pvis(s, S.player)}` : ""}
-      ${missing ? `<p class="muted small">The rally videos aren't cut yet. Every rally's notes are here now, and the videos will drop in once they're cut.</p>` : ""}
-      ${rallyIntro(s, shown)}` : `
+    app.innerHTML = (`
       <section class="hero">
         <div class="eyebrow">Pickleball film room</div>
         <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
@@ -356,24 +376,8 @@
         <p class="small"><a href="#/themes">See every theme →</a> · <a href="#/compare">Compare two moments →</a> · <a href="#/drills">Practice plan →</a></p>` : ""}
       ${missing || guesses ? `<p class="muted small">${guesses ? `${guesses === 1 ? "1 video is a likely match" : guesses + " videos are likely matches"} (marked). ` : ""}${missing ? `${missing === 1 ? "1 clip has" : missing + " clips have"} notes but no video yet.` : ""}</p>` : ""}
       <h2>Clips</h2>`) + `
-      ${s.players ? rallyList(s, shown, card) + stills(s) : `<div class="grid">${shown.map(card).join("")}</div>`}`;
-    function card(c) {
-        const vn = c.notes.filter(vis);
-        const k = counts(vn);
-        const tags = [...new Set(vn.filter((n) => n.verdict !== "good").map((n) => n.tag))];
-        return `<a class="card" href="${clipLink(s.id, c)}">
-          <div class="thumb" style="${c.poster ? `background-image:url('${esc(c.poster)}')` : ""}">
-            <span class="num">${c.n}</span>${c.match === "guess" ? `<span class="guess">likely match</span>` : ""}${c.src ? "" : `<span class="novid">no video yet</span>`}${c.duration ? `<span class="dur">${fmt(c.duration)}</span>` : ""}
-          </div>
-          <div class="body">
-            <div class="title">${esc(c.title)}</div>
-            <div class="muted small">${esc(c.focus || "")}</div>
-            ${s.players ? `<div class="chips">${(c.players || []).map((p) => `<span class="chip pl-${p}">${esc(pName(s, p))}</span>`).join("")}</div>` : ""}
-            <div class="counts"><span class="g">${k.good} good</span><span class="b">${k.bad} to fix</span></div>
-            <div class="chips">${tags.map((t) => `<span class="chip bad">${esc(tagName(t))}</span>`).join("")}</div>
-          </div></a>`;
-    }
-    app.innerHTML += lower + `${extras.length ? `<h2>Videos not matched to notes yet</h2>
+      <div class="grid">${shown.map(rallyCard(s)).join("")}</div>`;
+    app.innerHTML += `${extras.length ? `<h2>Videos not matched to notes yet</h2>
       <p class="muted small">Tell Claude which clip number one of these is and it gets its notes.</p>
       <div class="grid">${extras.map((e, i) => `<a class="card" href="#/video/${s.id}/${i}">
         <div class="thumb" style="background-image:url('${esc(e.poster)}')">${e.duration ? `<span class="dur">${fmt(e.duration)}</span>` : ""}</div>
@@ -945,7 +949,7 @@
     };
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Progress</div><h1 class="htitle">Are ${esc(names[who])}'s habits fading?</h1>
-      <p class="hsub">Each bar counts the problems Gemini flagged for a habit, per 10 ${per.length > 1 ? "clips or rallies" : "clips"} that ${esc(names[who])} is in. Shorter bars over time mean the drills are working. <span class="ai">AI generated</span></p></div>
+      <p class="hsub">Shorter bars over time mean the habit is fading.</p></div>
       <div class="pbar"><span class="small muted">Player</span>${Object.entries(names).map(([k, l]) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(l)}</button>`).join("")}</div>
       ${per.length < 2 ? `<p class="small muted">Only one session has notes for ${esc(names[who])} so far. The trend starts with the next one.</p>` : ""}
       ${tags.map((t) => `<div class="panel prow"><div class="head"><strong>${esc(tagName(t))}</strong>${trend(t)}</div>
@@ -993,7 +997,7 @@
     const byClaude = ds.some((d) => d.source === "Claude");
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Practice plan${S.player ? " for " + esc(pName(s, S.player)) : ""}</div><h1 class="htitle">${tot} minutes, ${idx.length} drills</h1>
-      <p class="hsub">Each drill targets a habit from the ${s.players ? "rallies" : "clips"}. Tick them off, run the timer, and jot how it felt. Ticks and notes stay on this device. <span class="ai">AI generated</span> Suggested by Google Gemini from ${esc(s.title)}${byClaude ? ", plus drills for doing together from Claude" : ""}.</p></div>
+      <p class="hsub">Tick them off and run the timer. Ticks stay on this phone.</p></div>
       ${playerBar(s)}
       <div class="stats"><div class="stat"><div class="sv" id="dcount"></div><div class="sk">Done today</div><div class="small muted" id="dmin"></div></div></div>
       <div class="panel timer"><div class="small muted">Timer</div><div class="tname" id="tname"></div><div class="tclock" id="tclock"></div>
