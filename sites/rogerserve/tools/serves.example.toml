@@ -1,25 +1,26 @@
 # Copy to <session>/serves.toml and fill in. This is the only hand-edited file.
 # Frame numbers are 0-based (ffmpeg's n, the numbers on the review grids).
 # Marks are full-res pixel (x, y) positions read off `serve_pipeline.py zoom`.
+# [[serve]] blocks are VOLLEY serves: the main section of the page.
+# [[drop_serve]] blocks are DROP serves: a short addendum, release check only.
 
 id = "YYYY-MM-DD"                 # folder name on the site, sorts by date
 title = "Mon D, YYYY (60 fps, front-on camera)"
 date = "YYYY-MM-DD"
 player = "Roger"
 camera_note = "Where the camera was and what that hides."
-summary = "One or two plain sentences for Roger."
+summary = "One or two plain sentences about the volley serves."
 crop = [560, 300, 1260, 1000]     # x0, y0, x1, y1 around the hitting zone
 no_serve_clips = [
   # { clip = "PXL_...", note = "Warm-up swing, no serve." },
 ]
 
 [[serve]]
-id = "serve1"
+id = "v1"
 label = "Serve 1"
 clip = "PXL_..."                  # file stem in <session>/src
 also_in = []                      # extracts of the same serve (ingest finds them)
-kind = "volley"                   # volley | drop
-verdict = "legal"                 # legal | illegal | close | not_applicable
+verdict = "legal"                 # legal | illegal | close
 verdict_text = "Legal: paddle head clearly below the wrist at contact."
 gif = [0, 0]                      # first and last frame of the slow loop
 contact = [0, 0]                  # the two frames either side of contact
@@ -30,3 +31,16 @@ note = ""
 # ball = [0, 22]
 [serve.marks]
 # "123" = { wrist = [x, y], paddle_head = [x, y], ball = [x, y] }
+
+[[drop_serve]]
+id = "d1"
+label = "Drop serve 1"
+clip = "PXL_..."
+also_in = []
+verdict = "legal"                 # legal | illegal | close
+verdict_text = "Legal drop: let go from the hand, not tossed up or thrown down."
+gif = [0, 0]                      # from just before release to just after the bounce
+release = 0                       # frame the ball leaves the hand
+bounce = 0                        # frame the ball hits the court
+crop = [300, 0, 1200, 1080]       # tall crop: the hand can be above the head
+checks = { release = "", height = "Any height is allowed.", spin = "" }

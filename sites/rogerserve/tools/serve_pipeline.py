@@ -17,7 +17,7 @@ Session folder layout (one folder per filming session)::
       src/            source clips (copied in by ``ingest``)
       clips.json      probe data, hashes and extract-to-full-clip matches
       review/         numbered overview grids and strips, to find contact by eye
-      serves.toml     THE ONLY HAND-EDITED FILE
+      serves.toml     THE ONLY HAND-EDITED FILE ([[serve]] = volley, [[drop_serve]] = drop)
       out/            contact sheets, GIFs, serves.json (for the site)
 
 Commands (run with ``uv run serve_pipeline.py <command> ...``)::
@@ -50,6 +50,7 @@ GIF_COLORS = 48
 GIF_MS = 125  # per frame: 60 fps shown at 8 fps = 7.5x slower
 GIF_MS_CONTACT = 600  # hold on the two frames that bracket contact
 GIF_MS_MARKED = 1500  # extra hold on frames that carry marks
+DROP_GIF_W = 220  # drop-serve addendum GIFs are smaller
 SHEET_BEFORE, SHEET_AFTER = 2, 1  # frames around the contact pair on the sheet
 DEFAULT_CROP = (560, 300, 1260, 1000)  # x0, y0, x1, y1 in full-res pixels
 EXTRACT_MATCH_MAX = 6.0  # mean abs diff (0-255) to call a frame a match
@@ -303,7 +304,12 @@ def cmd_build(session: Path) -> None:
     clips = json.loads((session / "clips.json").read_text())
     data = {k: cfg.get(k) for k in ("id", "title", "date", "player", "camera_note", "summary")}
     data["serves"] = []
+    data["drop_serves"] = []
+    for s in cfg.get("drop_serve", []):
+        build_drop(session, cfg, s, out, clips, data)
     for s in cfg["serve"]:
+        if s.get("kind", "volley") != "volley":
+            sys.exit(f"{s['id']}: [[serve]] is for volley serves; put drop serves under [[drop_serve]]")
         sid, clip = s["id"], s["clip"]
         box = crop_for(cfg, s)
         p0, p1 = s["contact"]
@@ -362,7 +368,7 @@ def cmd_build(session: Path) -> None:
                   optimize=False, disposal=1)
         data["serves"].append({
             "id": sid, "label": s["label"], "clip": clip, "also_in": s.get("also_in", []),
-            "kind": s["kind"], "verdict": s["verdict"], "verdict_text": s["verdict_text"],
+            "kind": "volley", "verdict": s["verdict"], "verdict_text": s["verdict_text"],
             "contact_frames": [p0, p1], "checks": s.get("checks", {}), "note": s.get("note", ""),
             "gif": f"{sid}.gif", "sheet": f"{sid}-sheet-web.jpg", "stills": stills,
             "fps": clips[clip]["fps"],
@@ -370,6 +376,37 @@ def cmd_build(session: Path) -> None:
         print("built", sid)
     data["no_serve_clips"] = cfg.get("no_serve_clips", [])
     (out / "serves.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+def build_drop(session: Path, cfg: dict, s: dict, out: Path, clips: dict, data: dict) -> None:
+    """Drop serve: release-to-bounce GIF and the drop check only (no swing marks, no sheet)."""
+    sid, clip = s["id"], s["clip"]
+    box = crop_for(cfg, s)
+    g0, g1 = s["gif"]
+    rel, bounce = s["release"], s.get("bounce")
+    extract(session, clip, g0, g1)
+    w = DROP_GIF_W
+    sc = w / (box[2] - box[0])
+    gframes, durs = [], []
+    for n in range(g0, g1 + 1):
+        im = frame(session, clip, n).crop(box)
+        im = im.resize((w, round(im.height * sc)), Image.LANCZOS)
+        key = n in (rel, bounce)
+        txt = f"{n}" + ("  RELEASE" if n == rel else "") + ("  BOUNCE" if n == bounce else "")
+        tag(im, txt, 16, (255, 90, 90) if key else (255, 255, 0))
+        gframes.append(im)
+        durs.append(GIF_MS_CONTACT if key else GIF_MS)
+    pal = global_palette(gframes)
+    q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in gframes]
+    q[0].save(out / f"{sid}.gif", save_all=True, append_images=q[1:], duration=durs, loop=0,
+              optimize=False, disposal=1)
+    data["drop_serves"].append({
+        "id": sid, "label": s["label"], "clip": clip, "also_in": s.get("also_in", []),
+        "verdict": s["verdict"], "verdict_text": s["verdict_text"], "release_frame": rel,
+        "bounce_frame": bounce, "checks": s.get("checks", {}), "gif": f"{sid}.gif",
+        "fps": clips[clip]["fps"],
+    })
+    print("built", sid, "(drop)")
 
 
 def cmd_publish(session: Path, site: Path) -> None:
@@ -382,6 +419,8 @@ def cmd_publish(session: Path, site: Path) -> None:
     names = {"serves.json"}
     for s in data["serves"]:
         names |= {s["gif"], s["sheet"], *(st["file"] for st in s["stills"])}
+    for s in data.get("drop_serves", []):
+        names.add(s["gif"])
     for n in sorted(names):
         shutil.copy2(session / "out" / n, dest / n)
     idx_p = site / "public" / "sessions.json"
