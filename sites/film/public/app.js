@@ -108,6 +108,13 @@
   // Short slow-motion loops: autoplay muted; a still image when the device asks for less motion
   const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const loopVid = (src, poster, alt) => `<video class="lp" src="${esc(src)}" poster="${esc(poster)}" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="${esc(alt)}, slow-motion loop"></video>`;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".tapplay");
+    if (!b) return;
+    const v = document.createElement("div");
+    v.innerHTML = `<video class="lp" src="${b.dataset.src}" autoplay muted loop playsinline disablepictureinpicture></video>`;
+    b.replaceWith(v.firstChild);
+  });
   // ---------- Home: watch, top 3, explore ----------
   const ytId = (u) => ((u || "").match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
   function viewHome() {
@@ -123,7 +130,7 @@
     const whoTag = (w) => w ? `<span class="who w-${w}">${w === "team" ? "Together" : esc(pName(s, w))}</span>` : "";
     const ext = (h) => /^https?:/.test(h);
     const fixes = H ? H.fixes.map((f, i) => `<div class="hfix panel">
-        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}">${(s.loops || {})[f.clip] && !RM ? (s.loops[f.clip].still ? loopVid(s.loops[f.clip].still, f.img, f.t) : loopVid(s.loops[f.clip].card, s.loops[f.clip].poster, f.t)) : `<img loading="lazy" src="${esc(f.img)}" alt="">`}<span class="fn">${i + 1}</span></a>
+        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}">${(s.loops || {})[f.clip] && !RM ? (s.loops[f.clip].lines ? loopVid(s.loops[f.clip].lines, s.loops[f.clip].lposter, f.t) : s.loops[f.clip].still ? `<img loading="lazy" src="${esc(f.img)}" alt="">` : loopVid(s.loops[f.clip].card, s.loops[f.clip].poster, f.t)) : `<img loading="lazy" src="${esc(f.img)}" alt="">`}<span class="fn">${i + 1}</span></a>
         <div class="fb">${whoTag(f.who)}<div class="ft">${esc(f.t)}</div>
           <div class="fbtn"><a class="btn2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}">▶ See it</a><a class="btn2 alt" href="${esc(f.how)}"${ext(f.how) ? ' target="_blank" rel="noopener"' : ""}>How to fix${ext(f.how) ? ' <span aria-hidden="true">↗</span><span class="sr-only">(opens YouTube)</span>' : ""}</a></div></div></div>`).join("") : "";
     const keeps = H ? `<div class="keeps"><div class="kl">Keep doing</div>${H.keeps.map(([t, id, at]) => `<a class="krow" href="${clipAt(id, at)}"><span aria-hidden="true">✓</span> ${esc(t)}</a>`).join("")}</div>` : "";
@@ -176,9 +183,12 @@
   // Pose-tracking stills, each linked to its moment in the rally
   function stills(s) {
     const it = s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.overlay).map((n) => ({ c, n })));
-    return it.length ? `<p class="small muted">Slow-motion loops of each moment. The photos with body lines are on each rally page.</p>
-      <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}">${((s.loops || {})[c.id] || {}).still && !RM ? loopVid(s.loops[c.id].still, n.overlay, `${pName(s, pOf(n))} in Rally ${c.n}: ${n.label}`) : `<img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">`}
-        <span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span></a>`).join("")}</div>` : "";
+    return it.length ? `<p class="small muted">Slow-motion loops with the yellow body lines. Tap ▶ to play the ones that only have a photo.</p>
+      <div class="stills">${it.map(({ c, n }) => { const L = (s.loops || {})[c.id] || {}; const alt = `${pName(s, pOf(n))} in Rally ${c.n}: ${n.label}`;
+        const cap = `<span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span>`;
+        if (L.lines && !RM) return `<a class="panel still" href="${clipLink(s.id, c, n.start)}">${loopVid(L.lines, L.lposter, alt)}${cap}</a>`;
+        if (L.still && !RM) return `<div class="panel still"><button class="tapplay" data-src="${esc(L.still)}" aria-label="Play ${esc(alt)} in slow motion"><img loading="lazy" src="${esc(n.overlay)}" alt=""><span class="tp" aria-hidden="true">▶</span></button><a href="${clipLink(s.id, c, n.start)}">${cap}</a></div>`;
+        return `<a class="panel still" href="${clipLink(s.id, c, n.start)}"><img loading="lazy" src="${esc(n.overlay)}" alt="${esc(alt)}">${cap}</a>`; }).join("")}</div>` : "";
   }
 
   // ---------- Player report (Gemini in-depth report, edited) ----------
