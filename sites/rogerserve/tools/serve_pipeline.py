@@ -179,10 +179,28 @@ def cmd_ingest(session: Path, clips: list[str]) -> None:
         info[p.stem] = probe(p) | {"sha256": sha256(p)}
     # Extract matching: a short clip whose first frame matches a frame of a longer clip.
     th = {k: thumbs(src / f"{k}.mp4") for k in info}
+    # Same footage saved twice (e.g. a re-export under another file name): every probe frame
+    # matches. The copy named in serves.toml is kept; otherwise the first name in sort order.
+    cfg = load_cfg(session, required=False)
+    named = {s["clip"] for s in cfg.get("serve", []) + cfg.get("drop_serve", [])}
     for k in info:
         info[k]["extract_of"] = None
-        for other in sorted(info, key=lambda o: -info[o]["frames"]):
-            if other == k or info[other]["frames"] <= info[k]["frames"]:
+        info[k]["duplicate_of"] = None
+    for k in sorted(info):
+        for other in sorted(info):
+            if other == k or info[other]["duplicate_of"] or info[other]["frames"] != info[k]["frames"]:
+                continue
+            n = info[k]["frames"]
+            if all(diff(th[k][i], th[other][i]) <= EXTRACT_MATCH_MAX for i in (0, n // 2, n - 1)):
+                keep = min((c for c in (k, other) if c in named), default=min(k, other))
+                drop = other if keep == k else k
+                info[drop]["duplicate_of"] = keep
+                break
+    for k in info:
+        if info[k]["duplicate_of"]:
+            continue
+        for other in sorted(info, key=lambda o: (-info[o]["frames"], o)):
+            if other == k or info[other]["duplicate_of"] or info[other]["frames"] <= info[k]["frames"]:
                 continue
             scores = [diff(th[k][0], t) for t in th[other]]
             best = min(range(len(scores)), key=scores.__getitem__)
