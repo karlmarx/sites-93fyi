@@ -1477,7 +1477,7 @@
      "note": "You take a big over-the-shoulder swing at a high ball near the kitchen line instead of punching it compactly.",
      "fix": "Keep your elbow tucked and use a short punch volley out in front rather than a full overhead wind-up at the line.",
      "t": 82.5,
-     "overlay": "clips/2026-12-20/overlays/overlay-karl-082.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-082.0.jpg"
     },
     {
      "start": 10.0,
@@ -1811,7 +1811,7 @@
      "note": "After returning, Afonso walks slowly toward mid-court instead of sprinting to the NVZ, leaving a wide gap behind you.",
      "fix": "Sprint straight to the kitchen line immediately after every return and split-step before their third shot.",
      "t": 207.5,
-     "overlay": "clips/2026-12-20/overlays/overlay-afonso-207.5.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-afonso-207.5.jpg"
     },
     {
      "start": 7.5,
@@ -2124,7 +2124,7 @@
      "note": "You fold flat at the waist on the right side digging a ball near your feet instead of dropping your hips.",
      "fix": "Keep your chest up and bend your knees to get under low balls so you stay balanced for the next shot.",
      "t": 303.0,
-     "overlay": "clips/2026-12-20/overlays/overlay-karl-303.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-303.0.jpg"
     }
    ],
    "cut_start": 295.5,
@@ -2217,7 +2217,7 @@
      "note": "Afonso stops at the left NVZ standing upright with feet narrow and paddle down at hip level.",
      "fix": "Finish your sprint with a wide split-step and bring your paddle straight up to chest height.",
      "t": 330.0,
-     "overlay": "clips/2026-12-20/overlays/overlay-afonso-330.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-afonso-330.0.jpg"
     }
    ],
    "cut_start": 324.0,
@@ -2797,7 +2797,7 @@
      "note": "Arriving at the left NVZ you fold at the waist to dig a low ball instead of bending your knees.",
      "fix": "Keep your spine tall and bend deeply through your knees and ankles to get under low kitchen balls.",
      "t": 538.0,
-     "overlay": "clips/2026-12-20/overlays/overlay-karl-538.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-538.0.jpg"
     }
    ],
    "cut_start": 532.0,
@@ -2844,7 +2844,7 @@
      "note": "You reach across your torso toward the middle from a locked wide stance at the left NVZ.",
      "fix": "Use a quick side-step toward the center line so you contact middle balls cleanly out in front.",
      "t": 551.0,
-     "overlay": "clips/2026-12-20/overlays/overlay-karl-551.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-551.0.jpg"
     },
     {
      "start": 9.0,
@@ -2963,7 +2963,7 @@
      "note": "You take a big overhead swing on a high ball at the kitchen line instead of staying grounded and compact.",
      "fix": "Keep your feet planted and use a short punch volley, or drop-step sideways before swinging.",
      "t": 585.5,
-     "overlay": "clips/2026-12-20/overlays/overlay-karl-585.5.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-585.5.jpg"
     },
     {
      "start": 8.0,
@@ -4929,21 +4929,21 @@
    "fixes": [
     {
      "t": "Bend knees, not waist",
-     "img": "clips/2026-12-20/overlays/overlay-karl-303.0.jpg",
+     "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
      "clip": "r15",
      "at": 7.5,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
      "t": "Step to wide dinks",
-     "img": "clips/2026-12-20/overlays/overlay-karl-551.0.jpg",
+     "img": "clips/2026-12-20/stills/pose-karl-551.0.jpg",
      "clip": "r28",
      "at": 6,
      "how": "https://www.youtube.com/watch?v=0NVpEx7THYg"
     },
     {
      "t": "Short punch on high balls",
-     "img": "clips/2026-12-20/overlays/overlay-karl-585.5.jpg",
+     "img": "clips/2026-12-20/stills/pose-karl-585.5.jpg",
      "clip": "r30",
      "at": 5.5,
      "how": "https://www.youtube.com/watch?v=8hCKpElKD6g"
@@ -4971,14 +4971,14 @@
    "fixes": [
     {
      "t": "Return, then run to the kitchen",
-     "img": "clips/2026-12-20/overlays/overlay-afonso-207.5.jpg",
+     "img": "clips/2026-12-20/stills/pose-afonso-207.5.jpg",
      "clip": "r10",
      "at": 6,
      "how": "https://www.youtube.com/watch?v=akXbBEfhBeI"
     },
     {
      "t": "Paddle up, always",
-     "img": "clips/2026-12-20/overlays/overlay-afonso-330.0.jpg",
+     "img": "clips/2026-12-20/stills/pose-afonso-330.0.jpg",
      "clip": "r17",
      "at": 6,
      "how": "https://www.youtube.com/watch?v=YMGw7785SsE"
@@ -5013,7 +5013,7 @@
    "fixes": [
     {
      "t": "Bend knees, not waist",
-     "img": "clips/2026-12-20/overlays/overlay-karl-303.0.jpg",
+     "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
      "clip": "r15",
      "at": 7.5,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0",
@@ -5021,7 +5021,7 @@
     },
     {
      "t": "Return, then run to the kitchen",
-     "img": "clips/2026-12-20/overlays/overlay-afonso-207.5.jpg",
+     "img": "clips/2026-12-20/stills/pose-afonso-207.5.jpg",
      "clip": "r10",
      "at": 6,
      "how": "https://www.youtube.com/watch?v=akXbBEfhBeI",
