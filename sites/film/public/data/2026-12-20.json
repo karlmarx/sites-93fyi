@@ -5054,5 +5054,50 @@
     ]
    ]
   }
+ },
+ "loops": {
+  "r04": {
+   "card": "clips/2026-12-20/loops/loop-r04.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r04.jpg",
+   "still": "clips/2026-12-20/loops/still-r04.mp4"
+  },
+  "r10": {
+   "card": "clips/2026-12-20/loops/loop-r10.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r10.jpg",
+   "still": "clips/2026-12-20/loops/still-r10.mp4"
+  },
+  "r12": {
+   "card": "clips/2026-12-20/loops/loop-r12.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r12.jpg"
+  },
+  "r15": {
+   "card": "clips/2026-12-20/loops/loop-r15.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r15.jpg",
+   "still": "clips/2026-12-20/loops/still-r15.mp4"
+  },
+  "r17": {
+   "card": "clips/2026-12-20/loops/loop-r17.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r17.jpg",
+   "still": "clips/2026-12-20/loops/still-r17.mp4"
+  },
+  "r21": {
+   "card": "clips/2026-12-20/loops/loop-r21.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r21.jpg"
+  },
+  "r27": {
+   "card": "clips/2026-12-20/loops/loop-r27.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r27.jpg",
+   "still": "clips/2026-12-20/loops/still-r27.mp4"
+  },
+  "r28": {
+   "card": "clips/2026-12-20/loops/loop-r28.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r28.jpg",
+   "still": "clips/2026-12-20/loops/still-r28.mp4"
+  },
+  "r30": {
+   "card": "clips/2026-12-20/loops/loop-r30.mp4",
+   "poster": "clips/2026-12-20/loops/loop-r30.jpg",
+   "still": "clips/2026-12-20/loops/still-r30.mp4"
+  }
  }
 }
