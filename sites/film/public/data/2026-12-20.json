@@ -4923,5 +4923,136 @@
   "player": "afonso",
   "title": "Comic in Portuguese",
   "line": "Coming soon. The pages are being fixed."
+ },
+ "home": {
+  "karl": {
+   "fixes": [
+    {
+     "t": "Bend knees, not waist",
+     "img": "clips/2026-12-20/overlays/overlay-karl-303.0.jpg",
+     "clip": "r15",
+     "at": 7.5,
+     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
+    },
+    {
+     "t": "Step to wide dinks",
+     "img": "clips/2026-12-20/overlays/overlay-karl-551.0.jpg",
+     "clip": "r28",
+     "at": 6,
+     "how": "https://www.youtube.com/watch?v=0NVpEx7THYg"
+    },
+    {
+     "t": "Short punch on high balls",
+     "img": "clips/2026-12-20/overlays/overlay-karl-585.5.jpg",
+     "clip": "r30",
+     "at": 5.5,
+     "how": "https://www.youtube.com/watch?v=8hCKpElKD6g"
+    }
+   ],
+   "keeps": [
+    [
+     "Fast move to the kitchen",
+     "r09",
+     4.5
+    ],
+    [
+     "Patient after serving",
+     "r08",
+     4.0
+    ],
+    [
+     "Holding the right line",
+     "r18",
+     10.5
+    ]
+   ]
+  },
+  "afonso": {
+   "fixes": [
+    {
+     "t": "Return, then all the way in",
+     "img": "clips/2026-12-20/overlays/overlay-afonso-207.5.jpg",
+     "clip": "r10",
+     "at": 6,
+     "how": "https://www.youtube.com/watch?v=akXbBEfhBeI"
+    },
+    {
+     "t": "Paddle up, always",
+     "img": "clips/2026-12-20/overlays/overlay-afonso-330.0.jpg",
+     "clip": "r17",
+     "at": 6,
+     "how": "https://www.youtube.com/watch?v=YMGw7785SsE"
+    },
+    {
+     "t": "Stop and split in mid-court",
+     "img": "clips/2026-12-20/dec20-r12.jpg",
+     "clip": "r12",
+     "at": 6.5,
+     "how": "https://www.youtube.com/watch?v=QoPGqL6kKbU"
+    }
+   ],
+   "keeps": [
+    [
+     "Clean serves",
+     "r06",
+     2.0
+    ],
+    [
+     "High-ball putaways",
+     "r19",
+     10.0
+    ],
+    [
+     "Low digs",
+     "r13",
+     7.0
+    ]
+   ]
+  },
+  "all": {
+   "fixes": [
+    {
+     "t": "Bend knees, not waist",
+     "img": "clips/2026-12-20/overlays/overlay-karl-303.0.jpg",
+     "clip": "r15",
+     "at": 7.5,
+     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0",
+     "who": "karl"
+    },
+    {
+     "t": "Return, then all the way in",
+     "img": "clips/2026-12-20/overlays/overlay-afonso-207.5.jpg",
+     "clip": "r10",
+     "at": 6,
+     "how": "https://www.youtube.com/watch?v=akXbBEfhBeI",
+     "who": "afonso"
+    },
+    {
+     "t": "Move up side by side",
+     "img": "clips/2026-12-20/dec20-r21.jpg",
+     "clip": "r21",
+     "at": 5.5,
+     "how": "#/team",
+     "who": "team"
+    }
+   ],
+   "keeps": [
+    [
+     "Solid returns",
+     "r23",
+     4.0
+    ],
+    [
+     "Karl: fast move up",
+     "r09",
+     4.5
+    ],
+    [
+     "Afonso: putaways",
+     "r19",
+     10.0
+    ]
+   ]
+  }
  }
 }
