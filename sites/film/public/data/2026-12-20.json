@@ -1476,7 +1476,8 @@
      "label": "Big backswing",
      "note": "You take a big over-the-shoulder swing at a high ball near the kitchen line instead of punching it compactly.",
      "fix": "Keep your elbow tucked and use a short punch volley out in front rather than a full overhead wind-up at the line.",
-     "t": 82.5
+     "t": 82.5,
+     "overlay": "clips/2026-12-20/overlays/overlay-karl-082.0.jpg"
     },
     {
      "start": 10.0,
@@ -4715,25 +4716,42 @@
     "player": "karl",
     "title": "Karl: high balls at the kitchen line",
     "text": "5 of Karl's 31 checked notes are trouble with a high ball at the kitchen: a big swing, or reaching up while facing the net. In Rally 22 he turned sideways instead, and all five coaches agreed with it.",
-    "clips": [
-     "r04",
-     "r19",
-     "r28",
-     "r29",
-     "r30",
-     "r22"
+    "groups": [
+     {
+      "l": "High-ball trouble",
+      "clips": [
+       "r04",
+       "r19",
+       "r28",
+       "r29",
+       "r30"
+      ]
+     },
+     {
+      "l": "Turned sideways",
+      "clips": [
+       "r22"
+      ]
+     }
     ]
    },
    {
     "player": "afonso",
     "title": "Afonso: staying back after the return or serve",
-    "text": "5 times Afonso stayed back in the middle of the court after his return or serve while Karl was already moving to the kitchen. His paddle also dropped to hip height 3 times.",
+    "text": "5 times Afonso stayed back in the middle of the court after his return or serve while Karl was already moving to the kitchen.",
     "clips": [
      "r10",
      "r12",
      "r15",
      "r21",
-     "r25",
+     "r25"
+    ]
+   },
+   {
+    "player": "afonso",
+    "title": "Afonso: paddle down at the hip",
+    "text": "3 times Afonso stood upright with the paddle down by his hip while the ball was still in play.",
+    "clips": [
      "r11",
      "r17",
      "r32"
@@ -4888,6 +4906,22 @@
  },
  "recap": {
   "url": null,
-  "line": "A short video of the best rallies, with notes on screen."
+  "line": "A short video of the best rallies, with notes on screen.",
+  "title": "Full play-by-play video"
+ },
+ "player_recaps": {
+  "afonso": {
+   "src": "clips/2026-12-20/afonso-recap-2026-12-20.mp4",
+   "poster": "clips/2026-12-20/afonso-recap-2026-12-20.jpg",
+   "duration": 58.6,
+   "title": "Afonso's 1-minute recap",
+   "line": "3 things to keep and 3 things to fix, each shown in slow motion from the Dec 20 rallies, then the drills."
+  }
+ },
+ "comic": {
+  "soon": true,
+  "player": "afonso",
+  "title": "Comic in Portuguese",
+  "line": "Coming soon. The pages are being fixed."
  }
 }

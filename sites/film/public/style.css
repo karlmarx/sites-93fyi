@@ -309,3 +309,14 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .back{margin:0 0 8px}
 .back a{text-decoration:none;font-weight:600;color:var(--accent-ink)}
 .tile.off{opacity:.55;cursor:not-allowed;border-style:dashed}.tile.off strong{color:var(--muted)}
+/* Start page: about fold, recap video, pose stills */
+.tour .eyebrow{margin-top:4px}
+details.about{margin:12px 0 0;padding:10px 14px}
+details.about summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}
+details.about .steps{margin:8px 0}
+.recap{padding:10px;margin-bottom:12px}
+.recap video{display:block;width:100%;max-height:70vh;border-radius:8px;background:#000}
+.recap p{margin:8px 2px 0}
+.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.still{display:block;padding:8px;text-decoration:none;color:inherit}
+.still img{display:block;width:100%;border-radius:6px;margin-bottom:6px}
