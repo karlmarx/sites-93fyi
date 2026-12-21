@@ -123,7 +123,7 @@
     const whoTag = (w) => w ? `<span class="who w-${w}">${w === "team" ? "Together" : esc(pName(s, w))}</span>` : "";
     const ext = (h) => /^https?:/.test(h);
     const fixes = H ? H.fixes.map((f, i) => `<div class="hfix panel">
-        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}">${(s.loops || {})[f.clip] && !RM ? loopVid(s.loops[f.clip].card, s.loops[f.clip].poster, f.t) : `<img loading="lazy" src="${esc(f.img)}" alt="">`}<span class="fn">${i + 1}</span></a>
+        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}">${(s.loops || {})[f.clip] && !RM ? (s.loops[f.clip].still ? loopVid(s.loops[f.clip].still, f.img, f.t) : loopVid(s.loops[f.clip].card, s.loops[f.clip].poster, f.t)) : `<img loading="lazy" src="${esc(f.img)}" alt="">`}<span class="fn">${i + 1}</span></a>
         <div class="fb">${whoTag(f.who)}<div class="ft">${esc(f.t)}</div>
           <div class="fbtn"><a class="btn2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}">▶ See it</a><a class="btn2 alt" href="${esc(f.how)}"${ext(f.how) ? ' target="_blank" rel="noopener"' : ""}>How to fix${ext(f.how) ? ' <span aria-hidden="true">↗</span><span class="sr-only">(opens YouTube)</span>' : ""}</a></div></div></div>`).join("") : "";
     const keeps = H ? `<div class="keeps"><div class="kl">Keep doing</div>${H.keeps.map(([t, id, at]) => `<a class="krow" href="${clipAt(id, at)}"><span aria-hidden="true">✓</span> ${esc(t)}</a>`).join("")}</div>` : "";
