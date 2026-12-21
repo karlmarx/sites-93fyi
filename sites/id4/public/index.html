@@ -8,191 +8,196 @@
 <title>VW ID.4 tips and tricks</title>
 <style>
   :root {
-    --bg: #101820; --card: #1a2531; --line: #34475a; --text: #eef3f7; --muted: #a9b8c6;
+    --bg: #101820; --card: #1a2531; --card2: #223040; --line: #34475a; --text: #eef3f7; --muted: #a9b8c6;
     --accent: #4fc3f7; --warn: #ffb74d; --stop: #ff8a80; --good: #81e6a6; --focus: #ffe082;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 20px 18px 60px; }
-  header h1 { font-size: 32px; line-height: 1.15; margin: 8px 0 8px; }
-  header p { color: var(--muted); margin: 0 0 16px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-  nav a { background: var(--card); border: 1px solid var(--line); color: var(--text); text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 15px; }
-  h2 { font-size: 24px; margin: 34px 0 10px; padding-top: 6px; border-top: 1px solid var(--line); }
-  h3 { font-size: 19px; margin: 20px 0 6px; }
-  p { margin: 0 0 12px; }
-  ol, ul { margin: 0 0 14px; padding-left: 24px; }
-  li { margin: 0 0 8px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 56px; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 6px 0 6px; }
+  .intro { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
   a { color: var(--accent); }
   b { color: #fff; }
-  .box { background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 0 0 14px; }
-  .box.stop { border-left-color: var(--stop); }
-  .box.warn { border-left-color: var(--warn); }
-  .box.good { border-left-color: var(--good); }
-  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
-  .label { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .mine { color: var(--muted); font-size: 16px; font-style: italic; }
-  .src { font-size: 14px; color: var(--muted); }
-  .src a { color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 16px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+  /* Quick answer cards */
+  .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+  .q { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+       border-radius: 12px; padding: 12px; color: var(--text); text-decoration: none; min-height: 96px; }
+  .q.stop { border-top-color: var(--stop); } .q.warn { border-top-color: var(--warn); } .q.good { border-top-color: var(--good); }
+  .q strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  .q span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
+  .bar h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+  .bar button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; }
+
+  /* Collapsible sections */
+  details { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; margin: 0 0 10px; }
+  details.stop { border-left-color: var(--stop); } details.warn { border-left-color: var(--warn); } details.good { border-left-color: var(--good); }
+  summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 14px; position: relative; min-height: 56px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 16px; top: 12px; font-size: 26px; line-height: 1; color: var(--muted); }
+  details[open] summary::after { content: "\2212"; }
+  summary .t { display: block; font-weight: 700; font-size: 18px; }
+  summary .s { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  .body h3 { font-size: 16px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .body p { margin: 10px 0; }
+  .body ol, .body ul { margin: 8px 0; padding-left: 22px; }
+  .body li { margin: 0 0 6px; }
+  .mine { background: var(--card2); border-radius: 8px; padding: 10px 12px; font-size: 15px; color: var(--muted); margin: 12px 0; }
+  .mine b { color: var(--text); }
+  .src { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .src a { color: var(--muted); }
+  .rc { margin: 8px 0; padding: 10px 12px; background: var(--card2); border-radius: 8px; font-size: 15px; }
+  .rc b { display: block; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
-<header>
-  <h1>VW ID.4 tips and tricks</h1>
-  <p>What I learned the hard way with my 2024 ID.4, plus the fixes and facts worth knowing before something goes wrong. The parts marked "my experience" are just that, so check your own car and manual too.</p>
-</header>
+<h1>VW ID.4 tips and tricks</h1>
+<p class="intro">From my 2024 ID.4 Pro AWD, for your 2023 ID.4 (likely a Pro S). Tap a card or a section to open it.</p>
 
-<nav aria-label="Sections">
-  <a href="#warnings">Scary warnings</a>
-  <a href="#charging-stuck">Charging won't work</a>
-  <a href="#recalls">Recalls</a>
-  <a href="#supercharger">Tesla Superchargers</a>
-  <a href="#charging">Charging tips</a>
-  <a href="#dealer">Dealer and warranty</a>
-  <a href="#other">Other handy tips</a>
-</nav>
-
-<section id="warnings">
-<h2>1. When the car says "stop driving"</h2>
-<p class="mine">My experience: out of nowhere the car told me it was too hot and to safely stop driving. It was a high-voltage battery temperature warning, not a normal overheating light. It had to be towed, the dealer ended up replacing a major part, and I never got a clear reason why.</p>
-<div class="box stop">
-  <span class="label">If you see a battery or "stop driving" warning</span>
-  <ol>
-    <li><b>Pull over and stop.</b> Get yourself out of the car and away from it. If you're at home, leave it outside, not in a garage.</li>
-    <li><b>Don't drive it again, even if the light goes away.</b> The light turning off only means the battery cooled down while it sat. The cause is still there.</li>
-    <li><b>Call VW Roadside Assistance</b> (it's in the myVW app and your owner's materials). It's included for the first 3 years or 36,000 miles.</li>
-    <li><b>Say "EV, flatbed only."</b> The ID.4 has to ride on a flatbed with all four wheels off the ground.</li>
-  </ol>
+<div class="quick">
+  <a class="q stop" href="#warning"><strong>"Stop driving" warning</strong><span>Stop, get out, don't drive it again. Flatbed tow.</span></a>
+  <a class="q warn" href="#charging"><strong>Won't charge</strong><span>Reboot screen, lock and walk away 15 to 30 min, then the fuse.</span></a>
+  <a class="q good" href="#adapter"><strong>Get the Tesla adapter</strong><span>$200. Superchargers almost always work.</span></a>
+  <a class="q" href="#recalls"><strong>Charge to 80%</strong><span>A recall covering 2023 cars asks for it. Check yours by VIN.</span></a>
 </div>
-<h3>Tow tips</h3>
-<ul>
-  <li>VW Roadside may only partly cover a tow, depending on distance and which dealer you pick. Mine charged a small amount at the time.</li>
-  <li><b>Keep every tow receipt.</b> I submitted a reimbursement claim to VW Roadside afterward and it was approved.</li>
-  <li>AAA tows EVs on flatbeds too. Basic AAA only covers about 5 miles, so compare their quote with VW's before you pick.</li>
-  <li>Call the dealer before the tow and ask two things: can they look at an EV this week, and do they have a loaner? Not every dealer has ID.4-savvy techs or loaners. Mine gave me a loaner while the car waited on parts.</li>
-</ul>
-<p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty and roadside page</a></p>
-</section>
 
-<section id="charging-stuck">
-<h2>2. When charging won't start or keeps stopping</h2>
-<p class="mine">My experience: every so often the car gets into a bad state where charging stops right after it starts, or won't start at all, on any charger. Here's the ladder I go down, easiest first.</p>
-<ol>
-  <li><b>Rule out the charger.</b> Unplug, check the port for water or a bent pin, and try a different stall or charger.</li>
-  <li><b>Reboot the center screen.</b> Hold the screen's power button for about 10 to 15 seconds until it goes black and restarts. This fixes a lot of charging screen weirdness.</li>
-  <li><b>Lock it and walk away.</b> Turn the car off, get out, lock it, and walk away with the key far enough that the car can't sense it. Wait <b>15 to 30 minutes</b> so every module fully goes to sleep, then come back and try again. This fixes it for me most of the time.</li>
-  <li><b>Pull the fuse</b> when the walk-away trick doesn't work. See the box below.</li>
-  <li><b>Still stuck? It's a dealer visit.</b> If a known-good charger fails right after a reset, it may be a real fault in the charge port or onboard charger, and a reset won't fix that.</li>
-</ol>
-<div class="box warn">
-  <span class="label">The fuse trick, carefully</span>
-  <p>Online guides say to pull the fuse marked <b>10</b> in the fuse box under the hood, wait a while, and put it back. That resets the charging electronics.</p>
-  <p class="mine">My experience: on my car the fuse that works is labeled <b>15</b>, not 10, even though it looks like everyone else's is 10. So don't assume. Check the fuse diagram for your own car (owner's manual or the fuse box cover) before you pull anything.</p>
-  <ul>
-    <li>Car off, key away from the car.</li>
-    <li>Use the plastic fuse puller, and don't drop the fuse.</li>
-    <li>Touch nothing else under there. Never touch anything orange: orange means high voltage.</li>
-    <li>Wait about 30 minutes, put the fuse back in the same slot, then try charging again.</li>
-    <li>If you're not comfortable doing this, skip it and let the dealer handle it.</li>
-  </ul>
+<div class="bar">
+  <h2>All tips</h2>
+  <button type="button" id="toggle">Open all</button>
 </div>
-<p>Don't disconnect the small 12-volt battery as a reset unless the dealer tells you to. It can cause more problems and muddy a warranty claim.</p>
-<p class="src">Sources: <a href="https://recharged.com/articles/vw-id4-software-glitches-fix/">ID.4 glitch fixes (Recharged)</a>, <a href="https://blog.nytsoi.net/2025/08/31/id4-charger-reset/">an owner's charger fuse reset write-up</a></p>
-</section>
 
-<section id="recalls">
-<h2>3. Check your recalls first</h2>
-<p>Several recent recalls cover exactly the problems above. Look up your car on VW's recall page or NHTSA with your VIN, and ask the dealer at every visit whether any campaigns or software updates are open.</p>
-<table>
-  <thead><tr><th>Recall</th><th>Cars</th><th>What it's about</th></tr></thead>
-  <tbody>
-    <tr><td>NHTSA 25V125</td><td>2024 ID.4</td><td>The part that charges the 12-volt battery can fail from condensation. The car warns you first, but it can end in the car not starting or losing drive power. The dealer swaps in an improved part for free.</td></tr>
-    <tr><td>VW 93EX, NHTSA 26V630</td><td>2023 to 2026 ID.4</td><td>Fire risk when charging above 80%. VW says to <b>limit charging to 80%</b> until a fix is ready. No fix yet as of October 2026.</td></tr>
-    <tr><td>NHTSA 26V030</td><td>Some 2023 to 2024 ID.4</td><td>Battery cell defect with fire risk. Until fixed: 80% limit, avoid DC fast charging, park outside after charging. VW replaces the battery modules for free.</td></tr>
-  </tbody>
-</table>
-<p>VW also pushes software campaigns through the dealer that fix charging and connectivity bugs. If your car is on an old software level, get it updated.</p>
-<p class="src">Sources: <a href="https://insideevs.com/news/752979/volkswagen-audi-recall-ocdc-12v-charging/">InsideEVs on 25V125</a>, <a href="https://electrek.co/2026/10/08/volkswagen-recalls-22500-id-4-evs-tells-owners-charge-to-80/">Electrek on the 80% recall</a>, <a href="https://www.kbb.com/car-news/volkswagen-recalls-id-4-over-high-voltage-battery">KBB on the battery cell recall</a></p>
-</section>
+<details id="warning" class="stop">
+  <summary><span class="t">"Stop driving" warning</span><span class="s">Battery too hot. Don't drive it, even if the light goes off.</span></summary>
+  <div class="body">
+    <ol>
+      <li><b>Pull over, get out,</b> step away. At home, leave it outside.</li>
+      <li><b>Don't drive it again.</b> The light going off just means it cooled down.</li>
+      <li><b>Call VW Roadside</b> (in the myVW app). Free for 3 years or 36,000 miles.</li>
+      <li><b>Say "EV, flatbed only."</b></li>
+    </ol>
+    <h3>Tow tips</h3>
+    <ul>
+      <li>Keep the tow receipt. You can claim money back from VW Roadside.</li>
+      <li>Call the dealer first: can they see an EV this week, and is there a loaner?</li>
+    </ul>
+    <div class="mine"><b>What happened to my 2024:</b> the car said it was too hot and to stop driving. Towed in, the dealer replaced a major part, and I never got a clear reason why.</div>
+    <p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty and roadside</a></p>
+  </div>
+</details>
 
-<section id="supercharger">
-<h2>4. Tesla Superchargers: get the adapter</h2>
-<div class="box good">
-  <span class="label">Bottom line</span>
-  <p>Buy VW's NACS adapter. It's totally worth it. Superchargers are the most reliable fast chargers around, and the adapter opens up thousands more stations.</p>
-</div>
-<h3>Why Superchargers</h3>
-<ul>
-  <li><b>They just work.</b> In a Consumer Reports owner survey, only 4% of Tesla Supercharger users reported problems, versus 35% at Electrify America and 43% at EVgo.</li>
-  <li><b>Satisfaction is above average.</b> In J.D. Power's 2026 study, Tesla scored 701 against a 666 average. Newer networks like Ionna (807) are rated even higher, and the industry's failed-visit rate is down to 12%, so things are improving everywhere.</li>
-  <li><b>There are a lot of them.</b> VW counts more than 25,000 Supercharger fast chargers in the US.</li>
-</ul>
-<h3>The adapter</h3>
-<ul>
-  <li>Get VW's official NACS adapter from a VW dealer or parts.vw.com. It's <b>$200</b>. 2026 and newer VW EVs come with one.</li>
-  <li>VW cars have had Supercharger access since November 18, 2025.</li>
-  <li>It's for DC fast charging only. It won't work on Tesla's slower "destination" chargers at hotels.</li>
-  <li>You can also use it at other stations that switch to the Tesla-style plug.</li>
-</ul>
-<h3>Using a Supercharger</h3>
-<ol>
-  <li>Download the Tesla app, add a card, and use it to find stations that allow non-Teslas. Some older stations don't.</li>
-  <li>Click the adapter onto the Tesla cable first, then plug into the car.</li>
-  <li>The ID.4's charge port is on the back right, and Supercharger cables are short. Look for an end stall or a newer station with longer cables, and try not to block two stalls.</li>
-  <li>Start and pay for the session in the Tesla app.</li>
-</ol>
-<p class="src">Sources: <a href="https://techcrunch.com/2025/03/18/tesla-and-rivian-charging-networks-have-fewest-problems-by-far-according-to-consumer-reports">TechCrunch on the Consumer Reports survey</a>, <a href="https://wardsauto.com/news/ionna-tops-tesla-supercharger-network-in-ev-charging-study/828385">WardsAuto on J.D. Power 2026</a>, <a href="https://www.ecmweb.com/electric-vehicles/news/55398458/public-ev-charging-reliability-improves-as-newer-fast-charging-networks-raise-the-bar">EC&amp;M on failed visits</a>, <a href="https://electrek.co/2025/11/12/volkswagen-evs-finally-get-access-to-tesla-superchargers-for-real-this-time/">Electrek on VW Supercharger access</a>, <a href="https://www.electrive.com/2025/11/13/volkswagen-evs-gain-supercharger-access">electrive on the adapter</a></p>
-</section>
+<details id="charging" class="warn">
+  <summary><span class="t">Charging won't start or keeps stopping</span><span class="s">Try these in order. Most of the time step 3 fixes it.</span></summary>
+  <div class="body">
+    <ol>
+      <li><b>Try another charger</b> and check the port for water.</li>
+      <li><b>Reboot the screen:</b> hold its power button 10 to 15 seconds.</li>
+      <li><b>Lock it and walk away</b> with the key for 15 to 30 minutes, then try again.</li>
+      <li><b>Pull the fuse</b> (below) if that doesn't work.</li>
+      <li><b>Still stuck?</b> Dealer. It may be a real part failure.</li>
+    </ol>
+    <h3>The fuse trick</h3>
+    <ul>
+      <li>Fuse box is under the hood. Guides say the fuse marked <b>10</b>.</li>
+      <li>Car off, key away. Pull it, wait 30 minutes, put it back.</li>
+      <li>Touch nothing else. <b>Never touch anything orange</b> (high voltage).</li>
+    </ul>
+    <div class="mine"><b>My 2024 is different:</b> the fuse that works on mine is labeled <b>15</b>, not 10. Check your own fuse diagram before pulling anything.</div>
+    <p>Don't unhook the 12-volt battery yourself. It can cause more problems.</p>
+    <p class="src">Sources: <a href="https://recharged.com/articles/vw-id4-software-glitches-fix/">Recharged</a>, <a href="https://blog.nytsoi.net/2025/08/31/id4-charger-reset/">owner's fuse write-up</a></p>
+  </div>
+</details>
 
-<section id="charging">
-<h2>5. Everyday charging tips</h2>
-<ul>
-  <li><b>Set the daily limit to 80%.</b> It's easier on the battery, and the 2026 recall asks for it anyway. Charge to 100% only right before a long trip, if your car isn't under that recall.</li>
-  <li><b>Fast charging slows down a lot after about 80%.</b> On a road trip, two shorter top-ups are usually quicker than one long wait for 100%.</li>
-  <li><b>Route to the fast charger in the car's navigation</b> so the car can get the battery ready, especially in heat or cold.</li>
-  <li><b>Electrify America holds about $20 on your card</b> at the start of each session and releases it after. That's normal.</li>
-  <li><b>Think twice about Electrify America Pass+.</b> The monthly fee only pays off if you fast charge a lot. I signed up and switched back to the free plan.</li>
-  <li>Charging at home on a Level 2 charger is the cheapest and easiest by far. Public fast charging is for trips.</li>
-  <li>Check recent check-ins on PlugShare before you drive to any charger, so you don't show up to a broken one.</li>
-</ul>
-<p class="src">Source: <a href="https://electrek.co/2026/10/08/volkswagen-recalls-22500-id-4-evs-tells-owners-charge-to-80/">Electrek on the 80% recall</a></p>
-</section>
+<details id="recalls">
+  <summary><span class="t">Recalls to check</span><span class="s">Two likely apply to your 2023. Confirm by VIN on vw.com/recalls.</span></summary>
+  <div class="body">
+    <div class="rc"><b>Applies to 2023: charge to 80% (93EX)</b>Fire risk above 80%. Keep it at 80% until VW has a fix.</div>
+    <div class="rc"><b>Maybe 2023: battery cells (26V030)</b>Only some 2023 to 2024 cars. Fire risk. 80% limit, skip fast charging, park outside until fixed.</div>
+    <div class="rc"><b>2024 only, not yours: 12-volt charging part (25V125)</b>Mine is covered. Can leave the car dead. Free replacement part.</div>
+    <p>Ask the dealer about open recalls and software updates at every visit.</p>
+    <p class="src">Sources: <a href="https://insideevs.com/news/752979/volkswagen-audi-recall-ocdc-12v-charging/">InsideEVs</a>, <a href="https://electrek.co/2026/10/08/volkswagen-recalls-22500-id-4-evs-tells-owners-charge-to-80/">Electrek</a>, <a href="https://www.kbb.com/car-news/volkswagen-recalls-id-4-over-high-voltage-battery">KBB</a></p>
+  </div>
+</details>
 
-<section id="dealer">
-<h2>6. Dealing with the dealer and the warranty</h2>
-<ul>
-  <li><b>Know what's covered.</b> The high-voltage battery is covered for 8 years or 100,000 miles. The rest of the car is 4 years or 50,000 miles. Roadside assistance is 3 years or 36,000 miles.</li>
-  <li><b>Get everything in writing.</b> Ask for the repair order, the fault codes they found, and what they replaced. If they say a big part "needs replacing," ask why and what test showed it.</li>
-  <li><b>Ask for a loaner</b> whenever the car is in for a warranty repair, especially if it's waiting on parts.</li>
-  <li><b>Pick your dealer, not just the closest one.</b> EV skill and loaner availability vary a lot between dealers, even ones a few miles apart. Read recent EV-specific reviews.</li>
-  <li>Keep a simple log: date, mileage, warning, what the dealer did. It helps a lot if a problem comes back.</li>
-  <li>For escalations, VW Customer Care is 1-800-893-5298.</li>
-</ul>
-<p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty page</a></p>
-</section>
+<details id="adapter" class="good">
+  <summary><span class="t">Tesla Superchargers</span><span class="s">Get VW's $200 adapter. Totally worth it.</span></summary>
+  <div class="body">
+    <h3>Why</h3>
+    <ul>
+      <li><b>They work.</b> 4% of Supercharger users hit problems, vs 35% at Electrify America (Consumer Reports).</li>
+      <li><b>There are lots.</b> 25,000+ fast chargers in the US.</li>
+    </ul>
+    <h3>How</h3>
+    <ol>
+      <li>Buy the adapter at a VW dealer or parts.vw.com. A 2023 doesn't come with one.</li>
+      <li>Get the Tesla app, add a card, find stations open to non-Teslas.</li>
+      <li>Adapter onto the Tesla cable, then into the car.</li>
+      <li>Cables are short and the port is back right. Pick an end stall.</li>
+    </ol>
+    <p>Fast chargers only, not Tesla's slow hotel chargers.</p>
+    <p class="src">Sources: <a href="https://techcrunch.com/2025/03/18/tesla-and-rivian-charging-networks-have-fewest-problems-by-far-according-to-consumer-reports">TechCrunch</a>, <a href="https://electrek.co/2025/11/12/volkswagen-evs-finally-get-access-to-tesla-superchargers-for-real-this-time/">Electrek</a>, <a href="https://wardsauto.com/news/ionna-tops-tesla-supercharger-network-in-ev-charging-study/828385">J.D. Power via WardsAuto</a></p>
+  </div>
+</details>
 
-<section id="other">
-<h2>7. Other handy tips</h2>
-<ul>
-  <li><b>Screen frozen or acting weird?</b> Hold the screen's power button for 10 to 15 seconds to reboot it. Do it while parked.</li>
-  <li><b>The Wi-Fi hotspot turns off when you lock the car.</b> There's no setting to keep it on, because it would drain the 12-volt battery.</li>
-  <li><b>Use the myVW app</b> to check charge level, cool the car before you get in, and see open recalls.</li>
-  <li><b>Software updates:</b> connect the car to your home Wi-Fi and let updates install when you won't need the car for a while.</li>
-  <li><b>Highway range:</b> speed and AC cost a lot. Driving 65 instead of 75 can be the difference between making it and stopping to charge.</li>
-  <li><b>If the 12-volt battery dies,</b> the car won't start even with a full big battery. Roadside can jump it.</li>
-</ul>
-</section>
+<details id="tips">
+  <summary><span class="t">Everyday charging</span><span class="s">80% daily, home charging, check PlugShare.</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>80% daily limit.</b> Better for the battery.</li>
+      <li><b>Fast charging slows after 80%.</b> Two short stops beat one long one.</li>
+      <li><b>Navigate to the charger</b> in the car so the battery warms up.</li>
+      <li><b>Electrify America holds $20</b> on your card. It comes back.</li>
+      <li><b>Skip Pass+</b> unless you fast charge a lot.</li>
+      <li><b>Check PlugShare</b> before driving to a charger.</li>
+    </ul>
+  </div>
+</details>
 
-<footer>
-  <p>Shared from one owner's experience with a 2024 ID.4. Not from VW, and not professional advice. When in doubt, call VW Roadside or your dealer.</p>
-</footer>
+<details id="dealer">
+  <summary><span class="t">Dealer and warranty</span><span class="s">Battery 8 years / 100k miles. Get everything in writing.</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Coverage:</b> battery 8 yr / 100k mi, car 4 yr / 50k, roadside 3 yr / 36k.</li>
+      <li><b>For a 2023:</b> roadside may run out soon (3 years from when the car was first sold). Check the date in the myVW app and get AAA if it has.</li>
+      <li><b>In writing:</b> repair order, fault codes, what they replaced and why.</li>
+      <li><b>Ask for a loaner</b> on any warranty repair.</li>
+      <li><b>Pick a good EV dealer,</b> not just the closest.</li>
+      <li><b>VW Customer Care:</b> 1-800-893-5298.</li>
+    </ul>
+    <p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty</a></p>
+  </div>
+</details>
+
+<details id="other">
+  <summary><span class="t">Other handy tips</span><span class="s">Screen reboot, app, hotspot, highway range.</span></summary>
+  <div class="body">
+    <ul>
+      <li><b>Frozen screen:</b> hold power 10 to 15 seconds.</li>
+      <li><b>myVW app:</b> charge level, pre-cool, recalls.</li>
+      <li><b>Hotspot</b> shuts off when you lock the car. No way around it.</li>
+      <li><b>Highway range:</b> 65 instead of 75 can save a charging stop.</li>
+      <li><b>Dead 12-volt battery</b> means no start, even when fully charged. Roadside can jump it.</li>
+    </ul>
+  </div>
+</details>
+
+<footer>One owner's experience with a 2024 Pro AWD, not VW advice. When in doubt, call VW Roadside or your dealer.</footer>
 </main>
+<script>
+  const all = [...document.querySelectorAll("details")];
+  const btn = document.getElementById("toggle");
+  const sync = () => { btn.textContent = all.every(d => d.open) ? "Close all" : "Open all"; };
+  btn.addEventListener("click", () => { const open = !all.every(d => d.open); all.forEach(d => d.open = open); sync(); });
+  all.forEach(d => d.addEventListener("toggle", sync));
+  const openHash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ block: "start" }); sync(); } };
+  window.addEventListener("hashchange", openHash);
+  openHash();
+</script>
 </body>
 </html>
