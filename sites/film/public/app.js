@@ -105,6 +105,9 @@
   }
   const pvis = (s, p) => ((s.player_visuals || {})[p] || []).map((v, i) => `<figure class="pvis"${i ? "" : ' id="pvis"'}><a href="${esc(v.src)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(v.src)}" alt="${esc(v.alt)}"></a>${v.caption ? `<figcaption class="small">${esc(v.caption)}</figcaption>` : ""}</figure>`).join("");
 
+  // Short slow-motion loops: autoplay muted; a still image when the device asks for less motion
+  const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loopVid = (src, poster, alt) => `<video class="lp" src="${esc(src)}" poster="${esc(poster)}" autoplay muted loop playsinline disablepictureinpicture preload="metadata" aria-label="${esc(alt)}, slow-motion loop"></video>`;
   // ---------- Home: watch, top 3, explore ----------
   const ytId = (u) => ((u || "").match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
   function viewHome() {
@@ -120,7 +123,7 @@
     const whoTag = (w) => w ? `<span class="who w-${w}">${w === "team" ? "Together" : esc(pName(s, w))}</span>` : "";
     const ext = (h) => /^https?:/.test(h);
     const fixes = H ? H.fixes.map((f, i) => `<div class="hfix panel">
-        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}"><img loading="lazy" src="${esc(f.img)}" alt=""><span class="fn">${i + 1}</span></a>
+        <a class="fimg2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}" aria-label="Watch: ${esc(f.t)}">${(s.loops || {})[f.clip] && !RM ? loopVid(s.loops[f.clip].card, s.loops[f.clip].poster, f.t) : `<img loading="lazy" src="${esc(f.img)}" alt="">`}<span class="fn">${i + 1}</span></a>
         <div class="fb">${whoTag(f.who)}<div class="ft">${esc(f.t)}</div>
           <div class="fbtn"><a class="btn2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}">▶ See it</a><a class="btn2 alt" href="${esc(f.how)}"${ext(f.how) ? ' target="_blank" rel="noopener"' : ""}>How to fix${ext(f.how) ? ' <span aria-hidden="true">↗</span><span class="sr-only">(opens YouTube)</span>' : ""}</a></div></div></div>`).join("") : "";
     const keeps = H ? `<div class="keeps"><div class="kl">Keep doing</div>${H.keeps.map(([t, id, at]) => `<a class="krow" href="${clipAt(id, at)}"><span aria-hidden="true">✓</span> ${esc(t)}</a>`).join("")}</div>` : "";
@@ -173,8 +176,8 @@
   // Pose-tracking stills, each linked to its moment in the rally
   function stills(s) {
     const it = s.clips.flatMap((c) => c.notes.filter((n) => vis(n) && n.overlay).map((n) => ({ c, n })));
-    return it.length ? `<p class="small muted">Yellow lines show body position from pose tracking. If they look wrong, trust the video.</p>
-      <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}"><img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">
+    return it.length ? `<p class="small muted">Each one loops in slow motion. The first frame shows the body lines.</p>
+      <div class="stills">${it.map(({ c, n }) => `<a class="panel still" href="${clipLink(s.id, c, n.start)}">${((s.loops || {})[c.id] || {}).still && !RM ? loopVid(s.loops[c.id].still, n.overlay, `${pName(s, pOf(n))} in Rally ${c.n}: ${n.label}`) : `<img loading="lazy" src="${esc(n.overlay)}" alt="${esc(pName(s, pOf(n)))} in Rally ${c.n}: ${esc(n.label)}">`}
         <span class="small"><strong>Rally ${c.n}</strong> · ${esc(pName(s, pOf(n)))} · <span class="${n.verdict === "good" ? "g" : "b"}">${esc(n.label)}</span></span></a>`).join("")}</div>` : "";
   }
 
