@@ -27,7 +27,7 @@ p{margin:0 0 12px}
 .rule{background:linear-gradient(160deg,#1d4a3a,#14302a);border-color:#3c7a64}
 .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .badge{font-weight:800;font-size:.85rem;border-radius:999px;padding:4px 12px;white-space:nowrap;color:#0d1f18}
-.legal{background:var(--pass)}.illegal{background:var(--fail)}.close{background:var(--warn)}.not_applicable{background:var(--na)}
+.legal{background:var(--pass)}.addendum{margin-top:26px;border-top:1px solid var(--line);padding-top:6px}.addendum h3{font-size:1rem}.drop{display:grid;grid-template-columns:180px 1fr;gap:12px;align-items:start}.drop img{width:100%;border-radius:8px}@media (max-width:520px){.drop{grid-template-columns:120px 1fr}}.illegal{background:var(--fail)}.close{background:var(--warn)}.not_applicable{background:var(--na)}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .media figure{margin:0}
 .media img{width:100%;border-radius:10px;display:block;background:#000}
@@ -52,13 +52,12 @@ details img{width:100%;border-radius:8px;margin-top:8px}
 
 <div class="card rule">
   <h3>The rule in plain words</h3>
-  <p style="margin-top:6px">When you hit the serve out of the air (a <b>volley serve</b>), three things have to be true when paddle meets ball:</p>
+  <p style="margin-top:6px">On a <b>volley serve</b> (hit out of the air), three things have to be true when paddle meets ball:</p>
   <ul class="checks">
     <li>The <b>top of the paddle is lower than your wrist</b>.</li>
     <li>You hit the ball <b>below your belly button</b>.</li>
     <li>The swing goes <b>upward</b>.</li>
   </ul>
-  <p style="margin:0">If you let the ball <b>bounce first</b> (a <b>drop serve</b>), the paddle and height rules do not apply.</p>
   <p class="key small muted" style="margin:10px 0 0"><span><i class="dot" style="border-color:#ff4646"></i>wrist (red line = wrist height)</span><span><i class="dot" style="border-color:#3cc8ff"></i>top of paddle</span><span><i class="dot" style="border-color:#ffe600"></i>ball</span></p>
 </div>
 
@@ -68,7 +67,7 @@ details img{width:100%;border-radius:8px;margin-top:8px}
 </div>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BADGE = {legal: "Legal", illegal: "Not legal", close: "Too close to call", not_applicable: "Drop serve"};
+const BADGE = {legal: "Legal", illegal: "Not legal", close: "Too close to call"};
 const CHECK = {paddle_head: "Paddle top vs wrist", contact_height: "Height of the hit", arc: "Swing direction", bounce: "Bounce", feet: "Feet"};
 async function load() {
   const root = document.getElementById("sessions");
@@ -82,13 +81,22 @@ async function load() {
       const checks = Object.entries(v.checks || {}).map(([k, t]) => `<li><b>${esc(CHECK[k] || k)}:</b> ${esc(t)}</li>`).join("");
       const stills = v.stills.map(st => `<figure><img loading="lazy" src="${base}${esc(st.file)}" alt="Frame ${st.frame} with wrist and paddle marked"><figcaption>Frame ${st.frame}, marked</figcaption></figure>`).join("");
       html += `<section class="card" id="${esc(d.id)}-${esc(v.id)}">
-        <div class="head"><h3>${esc(v.label)} <span class="muted small">(${v.kind === "drop" ? "drop serve" : "volley serve"})</span></h3><span class="badge ${esc(v.verdict)}">${esc(BADGE[v.verdict] || v.verdict)}</span></div>
+        <div class="head"><h3>${esc(v.label)} <span class="muted small">(volley serve)</span></h3><span class="badge ${esc(v.verdict)}">${esc(BADGE[v.verdict] || v.verdict)}</span></div>
         <p>${esc(v.verdict_text)}</p>
         <div class="media"><figure><img loading="lazy" src="${base}${esc(v.gif)}" alt="${esc(v.label)} slow-motion loop"><figcaption>Slow loop, pauses at the hit (frames ${v.contact_frames.join(" and ")})</figcaption></figure>${stills}</div>
         <ul class="checks">${checks}</ul>
         ${v.note ? `<p class="small muted">${esc(v.note)}</p>` : ""}
         <details><summary>All frames around the hit</summary><img loading="lazy" src="${base}${esc(v.sheet)}" alt="Frames around contact"></details>
       </section>`;
+    }
+    const drops = d.drop_serves || [];
+    if (drops.length) {
+      html += `<div class="addendum"><h3>Addendum: drop serves</h3><p class="small muted">A drop serve (ball bounces before the hit) has no swing rules. The only check is the drop: let go from the hand at any height, not tossed up or thrown down, and no spin added.</p>`;
+      for (const v of drops) {
+        const checks = Object.values(v.checks || {}).map(t => `<li>${esc(t)}</li>`).join("");
+        html += `<div class="card drop" id="${esc(d.id)}-${esc(v.id)}"><img loading="lazy" src="${base}${esc(v.gif)}" alt="${esc(v.label)} release and bounce"><div><div class="head"><h3>${esc(v.label)}</h3><span class="badge ${esc(v.verdict)}">${esc(BADGE[v.verdict] || v.verdict)}</span></div><p class="small">${esc(v.verdict_text)}</p><ul class="checks small">${checks}</ul></div></div>`;
+      }
+      html += `</div>`;
     }
     if ((d.no_serve_clips || []).length) {
       html += `<p class="small muted">Also looked at: ${d.no_serve_clips.map(c => esc(c.note)).join(" ")}</p>`;

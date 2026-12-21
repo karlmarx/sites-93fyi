@@ -1,39 +1,24 @@
 # Hand-edited judgments for one filming session. Everything else is generated.
 # Frame numbers are 0-based, as ffmpeg counts them and as the review grids show.
 # Mark positions are full-res pixels (x, y), read off `serve_pipeline.py zoom`.
+# [[serve]] = volley serves (the main checks). [[drop_serve]] = drop serves (addendum only).
 
 id = "2026-12-21"
 title = "Dec 21, 2026 (60 fps, front-on camera)"
 date = "2026-12-21"
 player = "Roger"
 camera_note = "Camera faced Roger from the front, a little to his left, at about chest height. Height up and down reads fine from here, but the paddle points partly toward the camera, so its true angle is hidden. At 60 fps the frames are 1/60 s apart and contact can fall between two frames."
-summary = "Three serves on six clips. Both volley serves look legal on the paddle-head rule: the head is clearly below the wrist on the frames either side of contact. The third serve was a drop serve, where that rule does not apply."
+summary = "Two volley serves, both legal: the paddle head is clearly below the wrist on the frames either side of contact."
 crop = [560, 300, 1260, 1000]
 no_serve_clips = [
   { clip = "PXL_20261221_121529884", note = "Warm-up swing with the ball still in his hand. No serve." },
 ]
 
 [[serve]]
-id = "serve1"
+id = "v1"
 label = "Serve 1"
-clip = "PXL_20261221_121431998"
-also_in = []
-kind = "drop"
-verdict = "not_applicable"
-verdict_text = "Drop serve: the ball bounced first, so the paddle-head rule does not apply."
-gif = [86, 126]
-contact = [120, 121]
-checks = { paddle_head = "Does not apply to a drop serve.", bounce = "Ball dropped from about head height and bounced once (frame 92) before he hit it.", feet = "Not checkable: he was on the apron off the court lines." }
-note = "For a drop serve the ball has to be let go, not tossed up or pushed down. From this angle the release looks like a plain drop."
-[serve.marks]
-"120" = { ball = [937, 776] }
-
-[[serve]]
-id = "serve2"
-label = "Serve 2"
 clip = "PXL_20261221_121521660"
 also_in = ["PXL_20261221_1215216602 (extract, starts at frame 240)"]
-kind = "volley"
 verdict = "legal"
 verdict_text = "Legal: paddle head clearly below the wrist at contact."
 gif = [238, 262]
@@ -44,11 +29,10 @@ note = ""
 "255" = { wrist = [830, 566], paddle_head = [858, 660], ball = [915, 607] }
 
 [[serve]]
-id = "serve3"
-label = "Serve 3"
+id = "v2"
+label = "Serve 2"
 clip = "PXL_20261221_121533036"
 also_in = ["PXL_20261221_1215330362 (extract, starts at frame 150)"]
-kind = "volley"
 verdict = "legal"
 verdict_text = "Legal: paddle head clearly below the wrist at contact."
 gif = [138, 160]
@@ -60,3 +44,16 @@ ball = [0, 22]
 [serve.marks]
 "153" = { wrist = [840, 590], paddle_head = [852, 672], ball = [955, 663] }
 "154" = { wrist = [875, 570], paddle_head = [950, 645], ball = [960, 672] }
+
+[[drop_serve]]
+id = "d1"
+label = "Drop serve 1"
+clip = "PXL_20261221_121431998"
+also_in = []
+verdict = "legal"
+verdict_text = "Legal drop: he opened his hand above his head and let the ball fall. No toss up, no push down, no spin seen."
+gif = [50, 96]
+release = 58
+bounce = 92
+crop = [300, 0, 1200, 1080]
+checks = { release = "Let go from one hand (frame 58). The hand opens and stays put, so the ball is not tossed up or thrown down.", height = "Dropped from above his head. Any height is allowed.", spin = "No spin visible on release." }
