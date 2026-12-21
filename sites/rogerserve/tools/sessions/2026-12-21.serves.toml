@@ -8,7 +8,7 @@ title = "Dec 21, 2026 (60 fps, front-on camera)"
 date = "2026-12-21"
 player = "Roger"
 camera_note = "Camera faced Roger from the front, a little to his left, at about chest height. Height up and down reads fine from here, but the paddle points partly toward the camera, so its true angle is hidden. At 60 fps the frames are 1/60 s apart and contact can fall between two frames."
-summary = "Two volley serves, both legal: the paddle head is clearly below the wrist on the frames either side of contact."
+summary = "Four volley serves, all legal: the paddle head is clearly below the wrist on the frames either side of contact."
 crop = [560, 300, 1260, 1000]
 no_serve_clips = [
   { clip = "PXL_20261221_121529884", note = "Warm-up swing with the ball still in his hand. No serve." },
@@ -32,7 +32,7 @@ note = ""
 id = "v2"
 label = "Serve 2"
 clip = "PXL_20261221_121533036"
-also_in = ["PXL_20261221_1215330362 (extract, starts at frame 150)"]
+also_in = ["PXL_20261221_1215330362 (extract, starts at frame 150)", "IMG_4611 (same clip saved again)"]
 verdict = "legal"
 verdict_text = "Legal: paddle head clearly below the wrist at contact."
 gif = [138, 160]
@@ -45,11 +45,45 @@ ball = [0, 22]
 "153" = { wrist = [840, 590], paddle_head = [852, 672], ball = [955, 663] }
 "154" = { wrist = [875, 570], paddle_head = [950, 645], ball = [960, 672] }
 
+[[serve]]
+id = "v3"
+label = "Serve 3"
+clip = "IMG_4607"
+also_in = []
+verdict = "legal"
+verdict_text = "Legal: paddle head clearly below the wrist at contact."
+gif = [0, 22]
+contact = [9, 10]
+checks = { paddle_head = "Below the wrist on frame 9 (just before) and frame 10 (ball leaving the paddle).", contact_height = "Low, around the bottom of his shorts, well below the navel.", arc = "Upward: low behind to high in front.", feet = "Not checkable: he was on the apron off the court lines." }
+note = "The clip starts with the ball already falling, so the release is not on video."
+[serve.label_offset]
+ball = [0, 22]
+[serve.marks]
+"9" = { wrist = [945, 635], paddle_head = [995, 715], ball = [1043, 725] }
+"10" = { wrist = [990, 605], paddle_head = [1040, 662], ball = [1110, 700] }
+
+[[serve]]
+id = "v4"
+label = "Serve 4"
+clip = "IMG_4607"
+also_in = []
+verdict = "legal"
+verdict_text = "Legal: paddle head clearly below the wrist at contact."
+gif = [250, 278]
+contact = [269, 270]
+checks = { paddle_head = "Below the wrist on frame 269 (just before) and frame 270 (ball leaving the paddle).", contact_height = "Low, around the bottom of his shorts, well below the navel.", arc = "Upward: low behind to high in front.", feet = "Not checkable: he was on the apron off the court lines." }
+note = "Same clip as Serve 3, about 4 seconds later."
+[serve.label_offset]
+ball = [0, 22]
+[serve.marks]
+"269" = { wrist = [950, 642], paddle_head = [990, 710], ball = [1053, 722] }
+"270" = { wrist = [985, 615], paddle_head = [1045, 670], ball = [1115, 715] }
+
 [[drop_serve]]
 id = "d1"
 label = "Drop serve 1"
 clip = "PXL_20261221_121431998"
-also_in = []
+also_in = ["IMG_4608 (same clip saved again)"]
 verdict = "legal"
 verdict_text = "Legal drop: he opened his hand above his head and let the ball fall. No toss up, no push down, no spin seen."
 gif = [50, 96]

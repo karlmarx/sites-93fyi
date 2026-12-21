@@ -24,7 +24,7 @@ P=sites/rogerserve/tools/serve_pipeline.py
 S=~/serves/2027-01-04   # one LOCAL folder per filming day (network folders can serve stale reads)
 
 # 1. Copy clips in, probe them, make numbered overview grids (review/),
-#    and detect short extracts cut from longer clips (clips.json).
+#    and detect short extracts cut from longer clips and re-saved duplicates (clips.json).
 uv run $P ingest $S ~/Downloads/PXL_*.mp4
 
 # 2. Look at review/*-overview.jpg, find each serve, then zoom in:
@@ -50,4 +50,4 @@ Full-res frames are cached in `~/.cache/serve_pipeline/<session>/` (large, safe
 to delete). Source clips are not stored in the repo.
 
 ## Sessions
-- `2026-12-21`: 6 clips at 60 fps. 2 volley serves, both legal; 1 drop serve (legal drop, in the addendum).
+- `2026-12-21`: 9 clips at 60 fps (2 trimmed extracts, 2 re-saved duplicates). 4 volley serves, all legal; 1 drop serve (legal drop, in the addendum).

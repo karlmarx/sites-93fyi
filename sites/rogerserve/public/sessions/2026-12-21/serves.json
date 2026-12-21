@@ -4,7 +4,7 @@
   "date": "2026-12-21",
   "player": "Roger",
   "camera_note": "Camera faced Roger from the front, a little to his left, at about chest height. Height up and down reads fine from here, but the paddle points partly toward the camera, so its true angle is hidden. At 60 fps the frames are 1/60 s apart and contact can fall between two frames.",
-  "summary": "Two volley serves, both legal: the paddle head is clearly below the wrist on the frames either side of contact.",
+  "summary": "Four volley serves, all legal: the paddle head is clearly below the wrist on the frames either side of contact.",
   "serves": [
     {
       "id": "v1",
@@ -42,7 +42,8 @@
       "label": "Serve 2",
       "clip": "PXL_20261221_121533036",
       "also_in": [
-        "PXL_20261221_1215330362 (extract, starts at frame 150)"
+        "PXL_20261221_1215330362 (extract, starts at frame 150)",
+        "IMG_4611 (same clip saved again)"
       ],
       "kind": "volley",
       "verdict": "legal",
@@ -71,6 +72,72 @@
         }
       ],
       "fps": 60.0
+    },
+    {
+      "id": "v3",
+      "label": "Serve 3",
+      "clip": "IMG_4607",
+      "also_in": [],
+      "kind": "volley",
+      "verdict": "legal",
+      "verdict_text": "Legal: paddle head clearly below the wrist at contact.",
+      "contact_frames": [
+        9,
+        10
+      ],
+      "checks": {
+        "paddle_head": "Below the wrist on frame 9 (just before) and frame 10 (ball leaving the paddle).",
+        "contact_height": "Low, around the bottom of his shorts, well below the navel.",
+        "arc": "Upward: low behind to high in front.",
+        "feet": "Not checkable: he was on the apron off the court lines."
+      },
+      "note": "The clip starts with the ball already falling, so the release is not on video.",
+      "gif": "v3.gif",
+      "sheet": "v3-sheet-web.jpg",
+      "stills": [
+        {
+          "frame": 9,
+          "file": "v3-f9.jpg"
+        },
+        {
+          "frame": 10,
+          "file": "v3-f10.jpg"
+        }
+      ],
+      "fps": 60.0
+    },
+    {
+      "id": "v4",
+      "label": "Serve 4",
+      "clip": "IMG_4607",
+      "also_in": [],
+      "kind": "volley",
+      "verdict": "legal",
+      "verdict_text": "Legal: paddle head clearly below the wrist at contact.",
+      "contact_frames": [
+        269,
+        270
+      ],
+      "checks": {
+        "paddle_head": "Below the wrist on frame 269 (just before) and frame 270 (ball leaving the paddle).",
+        "contact_height": "Low, around the bottom of his shorts, well below the navel.",
+        "arc": "Upward: low behind to high in front.",
+        "feet": "Not checkable: he was on the apron off the court lines."
+      },
+      "note": "Same clip as Serve 3, about 4 seconds later.",
+      "gif": "v4.gif",
+      "sheet": "v4-sheet-web.jpg",
+      "stills": [
+        {
+          "frame": 269,
+          "file": "v4-f269.jpg"
+        },
+        {
+          "frame": 270,
+          "file": "v4-f270.jpg"
+        }
+      ],
+      "fps": 60.0
     }
   ],
   "drop_serves": [
@@ -78,7 +145,9 @@
       "id": "d1",
       "label": "Drop serve 1",
       "clip": "PXL_20261221_121431998",
-      "also_in": [],
+      "also_in": [
+        "IMG_4608 (same clip saved again)"
+      ],
       "verdict": "legal",
       "verdict_text": "Legal drop: he opened his hand above his head and let the ball fall. No toss up, no push down, no spin seen.",
       "release_frame": 58,
