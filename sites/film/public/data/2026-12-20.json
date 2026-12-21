@@ -3167,7 +3167,75 @@
   }
  ],
  "extras": [],
- "visuals": [],
+ "visuals": [
+  {
+   "title": "Do Saque ao Domínio na Rede",
+   "kind": "Comic in Portuguese",
+   "images": [
+    {
+     "src": "comics/2026-12-20-pt/page-01.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-02.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-03.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-04.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-05.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-06.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-07.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-08.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-09.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-10.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-11.jpg",
+     "width": 900,
+     "height": 1600
+    },
+    {
+     "src": "comics/2026-12-20-pt/page-12.jpg",
+     "width": 900,
+     "height": 1600
+    }
+   ],
+   "thumb": "comics/2026-12-20-pt/page-01.jpg"
+  }
+ ],
  "lenses": {
   "profiles": {
    "karl": {
@@ -4919,10 +4987,10 @@
   }
  },
  "comic": {
-  "soon": true,
   "player": "afonso",
   "title": "Comic in Portuguese",
-  "line": "Coming soon. The pages are being fixed."
+  "href": "#/visuals?show=0",
+  "line": "Do Saque ao Domínio na Rede: 12 pages."
  },
  "home": {
   "karl": {

@@ -141,7 +141,7 @@
       ["🏋️", "Drills", "#/drills"],
       ["✅", "Checklist", "#/next"],
       s.report && (!p || p === s.report.player) ? ["📄", p ? "Your report" : `${pName(s, s.report.player)}'s report`, "#/report"] : null,
-      s.comic && (!p || p === s.comic.player) ? (s.comic.soon ? ["📖", "Comic", null, "Soon"] : ["📖", "Comic", s.comic.href]) : null,
+      s.comic ? ["📖", "Comic", s.comic.href] : null,
       ["📸", "Body photos", "#/stills"],
       s.spacing ? ["👥", "Team", "#/team"] : null,
       s.lenses ? ["🎓", "5 coaches", "#/lenses"] : null,
