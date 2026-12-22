@@ -4,7 +4,7 @@
   const PAD = 0.4; // seconds of lead-in and lead-out around a flagged moment
   const app = document.getElementById("app");
   const sessSel = document.getElementById("session");
-  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null, howto: [], rsort: "useful", rtag: "" };
+  const S = { sessions: [], byId: {}, tags: [], tagById: {}, cur: null, player: null, pref: "karl", howto: [], rsort: "useful", rtag: "" };
   let stopFns = [];
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -21,8 +21,9 @@
   }
   function playerBar(s) {
     if (!s.players) return "";
-    const opts = [[null, "Both of us"], ...Object.keys(s.players).map((k) => [k, pName(s, k)])];
-    return `<div class="pseg" role="group" aria-label="Whose notes">${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(k ? l : "Both")}</button>`).join("")}
+    const ks = Object.keys(s.players).sort((a, b) => (b === "karl") - (a === "karl"));
+    const opts = [...ks.map((k) => [k, pName(s, k)]), [null, ks.length === 2 ? "Both" : "All"]];
+    return `<div class="pseg" role="group" aria-label="Whose notes">${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(l)}</button>`).join("")}
       ${S.player ? `<button class="share" data-copy="${esc(viewLink(s, S.player))}" aria-label="Copy a link to this view" aria-live="polite">Send link</button>` : ""}</div>`;
   }
   document.addEventListener("click", (e) => {
@@ -42,8 +43,9 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-player]");
     if (!b) return;
-    S.player = b.dataset.player === "all" ? null : b.dataset.player;
-    localStorage.setItem("film.player", S.player || "");
+    S.pref = b.dataset.player;
+    S.player = S.pref === "all" ? null : S.pref;
+    localStorage.setItem("film.player", S.pref);
     const { parts, q } = parse();
     q.delete("player"); q.delete("s");
     if (S.player) { q.set("s", S.cur); q.set("player", S.player); }
@@ -295,9 +297,10 @@
     S.cur = S.byId[saved] ? saved : S.sessions[0].id;
     sessSel.innerHTML = S.sessions.map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join("");
     sessSel.value = S.cur;
-    sessSel.onchange = () => { S.cur = sessSel.value; S.player = null; localStorage.setItem("film.session", S.cur); location.hash = "#/"; route(); };
+    sessSel.onchange = () => { S.cur = sessSel.value; localStorage.setItem("film.session", S.cur); location.hash = "#/"; route(); };
     window.addEventListener("hashchange", () => route());
-    if (!/player=/.test(location.hash)) S.player = localStorage.getItem("film.player") || null;
+    // Karl is the main person: his view is the default unless a link or an earlier pick says otherwise.
+    S.pref = localStorage.getItem("film.player") || "karl";
     route();
   }
 
@@ -312,8 +315,11 @@
     stopFns = [];
     const { parts, q } = parse();
     if (q.get("s") && S.byId[q.get("s")] && q.get("s") !== S.cur) { S.cur = q.get("s"); sessSel.value = S.cur; localStorage.setItem("film.session", S.cur); }
-    if (q.has("player")) { S.player = q.get("player") === "all" ? null : q.get("player"); localStorage.setItem("film.player", S.player || ""); }
-    if (S.player && parts[0] !== "progress" && !(S.byId[S.cur].players || {})[S.player]) S.player = null;
+    if (q.has("player")) { S.pref = q.get("player") || "karl"; localStorage.setItem("film.player", S.pref); }
+    const sp = S.byId[S.cur].players;
+    if (S.pref === "all") S.player = null;
+    else if (parts[0] === "progress" || (sp && sp[S.pref])) S.player = S.pref;
+    else S.player = sp && sp.karl ? "karl" : null;
     const view = parts[0] || "home";
     const navOn = view === "clip" ? "rallies" : view;
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === navOn));
