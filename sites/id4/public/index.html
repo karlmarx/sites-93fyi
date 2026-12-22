@@ -13,222 +13,255 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 56px; }
-  h1 { font-size: 28px; line-height: 1.15; margin: 6px 0 6px; }
-  .intro { color: var(--muted); margin: 0 0 18px; font-size: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 18px 14px 48px; }
+  h1 { font-size: 26px; line-height: 1.15; margin: 4px 0 4px; }
+  .intro { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
   a { color: var(--accent); }
-  b { color: #fff; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-  /* Quick answer cards */
-  .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
-  .q { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--accent);
-       border-radius: 12px; padding: 12px; color: var(--text); text-decoration: none; min-height: 96px; }
-  .q.stop { border-top-color: var(--stop); } .q.warn { border-top-color: var(--warn); } .q.good { border-top-color: var(--good); }
-  .q strong { display: block; font-size: 16px; margin-bottom: 4px; }
-  .q span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; }
+  /* Jump row */
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .jump a { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 14px; }
 
-  .bar { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
-  .bar h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
-  .bar button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; min-height: 40px; }
+  /* Cards */
+  .card { --c: var(--accent); background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; padding: 14px; margin: 0 0 14px; scroll-margin-top: 10px; }
+  .card.stop { --c: var(--stop); } .card.warn { --c: var(--warn); } .card.good { --c: var(--good); }
+  .head { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+  .head svg { flex: none; width: 40px; height: 40px; color: var(--c); }
+  .head h2 { font-size: 20px; line-height: 1.2; margin: 0; }
 
-  /* Collapsible sections */
-  details { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; margin: 0 0 10px; }
-  details.stop { border-left-color: var(--stop); } details.warn { border-left-color: var(--warn); } details.good { border-left-color: var(--good); }
-  summary { list-style: none; cursor: pointer; padding: 14px 44px 14px 14px; position: relative; min-height: 56px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 16px; top: 12px; font-size: 26px; line-height: 1; color: var(--muted); }
-  details[open] summary::after { content: "\2212"; }
-  summary .t { display: block; font-weight: 700; font-size: 18px; }
-  summary .s { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
-  .body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
-  .body h3 { font-size: 16px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-  .body p { margin: 10px 0; }
-  .body ol, .body ul { margin: 8px 0; padding-left: 22px; }
-  .body li { margin: 0 0 6px; }
-  .mine { background: var(--card2); border-radius: 8px; padding: 10px 12px; font-size: 15px; color: var(--muted); margin: 12px 0; }
-  .mine b { color: var(--text); }
-  .src { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 3px 0 3px 40px; margin: 0 0 8px; min-height: 30px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #101820; font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+
+  .alert { display: flex; gap: 10px; align-items: center; background: var(--card2); border-left: 4px solid var(--c); border-radius: 8px; padding: 9px 12px; margin: 10px 0 0; font-weight: 600; }
+  .alert svg { flex: none; width: 26px; height: 26px; color: var(--c); }
+  .alert.red { border-left-color: var(--stop); } .alert.red svg { color: var(--stop); }
+
+  figure.fuse { margin: 10px 0 0; background: var(--card2); border-radius: 10px; padding: 10px; }
+  figure.fuse svg { display: block; width: 100%; height: auto; }
+  figure.fuse figcaption { font-size: 15px; margin-top: 4px; }
+  .pic { display: flex; gap: 14px; align-items: center; background: var(--card2); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+  .pic svg { flex: none; width: 76px; height: 58px; }
+  .pic p { margin: 0; font-size: 15px; }
+
+  ul.ticks { list-style: none; margin: 0; padding: 0; }
+  ul.ticks li { padding: 2px 0 2px 26px; position: relative; margin: 0 0 6px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+
+  details.more { margin: 12px 0 0; border-top: 1px solid var(--line); padding-top: 8px; }
+  details.more summary { cursor: pointer; color: var(--muted); font-size: 14px; list-style: none; padding: 6px 0; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "+ "; }
+  details.more[open] summary::before { content: "\2212 "; }
+  details.more ul { margin: 6px 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
+  details.more li { margin: 0 0 5px; }
+  details.more b { color: var(--text); }
+  .src { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
   .src a { color: var(--muted); }
-  .rc { margin: 8px 0; padding: 10px 12px; background: var(--card2); border-radius: 8px; font-size: 15px; }
-  .rc b { display: block; }
-  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  footer { margin-top: 22px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
 <main>
-<h1>VW ID.4 tips and tricks</h1>
-<p class="intro">From my 2024 ID.4 Pro AWD, for your 2023 ID.4 (likely a Pro S). Tap a card or a section to open it.</p>
+<h1>VW ID.4 tips</h1>
+<p class="intro">From my 2024 Pro AWD, for your 2023 (likely a Pro S).</p>
 
-<div class="quick">
-  <a class="q stop" href="#warning"><strong>"Stop driving" warning</strong><span>Stop, get out, don't drive it again. Flatbed tow.</span></a>
-  <a class="q warn" href="#charging"><strong>Won't charge</strong><span>Reboot screen, lock and walk away 15 to 30 min, then the fuse.</span></a>
-  <a class="q good" href="#adapter"><strong>Get the Tesla adapter</strong><span>$200. Superchargers almost always work.</span></a>
-  <a class="q warn" href="#brake"><strong>Brakes slam in reverse</strong><span>You can turn it off, but it does not stay off. Redo it every drive.</span></a>
-  <a class="q" href="#recalls"><strong>Charge to 80%</strong><span>A recall covering 2023 cars asks for it. Check yours by VIN.</span></a>
-</div>
+<ul class="jump">
+  <li><a href="#warning">Stop driving</a></li>
+  <li><a href="#charging">Won't charge</a></li>
+  <li><a href="#brake">Reverse brake</a></li>
+  <li><a href="#adapter">Superchargers</a></li>
+  <li><a href="#recalls">Recalls</a></li>
+  <li><a href="#screen">Frozen screen</a></li>
+</ul>
 
-<div class="bar">
-  <h2>All tips</h2>
-  <button type="button" id="toggle">Open all</button>
-</div>
-
-<details id="warning" class="stop">
-  <summary><span class="t">"Stop driving" warning</span><span class="s">Battery too hot. Don't drive it, even if the light goes off.</span></summary>
-  <div class="body">
-    <ol>
-      <li><b>Pull over, get out,</b> step away. At home, leave it outside.</li>
-      <li><b>Don't drive it again.</b> The light going off just means it cooled down.</li>
-      <li><b>Call VW Roadside</b> (in the myVW app). Free for 3 years or 36,000 miles.</li>
-      <li><b>Say "EV, flatbed only."</b></li>
-    </ol>
-    <h3>Tow tips</h3>
-    <ul>
-      <li>Keep the tow receipt. You can claim money back from VW Roadside.</li>
-      <li>Call the dealer first: can they see an EV this week, and is there a loaner?</li>
-    </ul>
-    <div class="mine"><b>What happened to my 2024:</b> the car said it was too hot and to stop driving. Towed in, the dealer replaced a major part, and I never got a clear reason why.</div>
-    <p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty and roadside</a></p>
+<section class="card stop" id="warning">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 37 35H3Z"/><path d="M20 15v10" stroke-linecap="round"/><circle cx="20" cy="30" r="1.6" fill="currentColor" stroke="none"/></svg>
+    <h2>Car says "stop driving"</h2>
   </div>
-</details>
-
-<details id="charging" class="warn">
-  <summary><span class="t">Charging won't start or keeps stopping</span><span class="s">Try these in order. Most of the time step 3 fixes it.</span></summary>
-  <div class="body">
-    <ol>
-      <li><b>Try another charger</b> and check the port for water.</li>
-      <li><b>Reboot the screen:</b> hold its power button 10 to 15 seconds.</li>
-      <li><b>Lock it and walk away</b> with the key for 15 to 30 minutes, then try again.</li>
-      <li><b>Pull the fuse</b> (below) if that doesn't work.</li>
-      <li><b>Still stuck?</b> Dealer. It may be a real part failure.</li>
-    </ol>
-    <h3>The fuse trick</h3>
+  <ol class="steps">
+    <li>Pull over. Get out.</li>
+    <li>Don't drive it again, even if the light goes off.</li>
+    <li>Call VW Roadside (myVW app). Ask for a flatbed.</li>
+  </ol>
+  <details class="more"><summary>More</summary>
     <ul>
-      <li>Fuse box is under the hood. Guides say the fuse marked <b>10</b>.</li>
-      <li>Car off, key away. Pull it, wait 30 minutes, put it back.</li>
-      <li>Touch nothing else. <b>Never touch anything orange</b> (high voltage).</li>
+      <li>It means the battery got too hot. The light going off only means it cooled down.</li>
+      <li>Keep the tow receipt. VW Roadside can pay you back.</li>
+      <li>Roadside is free for 3 years or 36,000 miles. A 2023 may be past that, so check the app and get AAA if so.</li>
+      <li>Call the dealer: can they see an EV this week, and is there a loaner?</li>
+      <li><b>My 2024:</b> towed in, a major part replaced, never a clear reason why. Get the repair order in writing.</li>
     </ul>
-    <div class="mine"><b>My 2024 is different:</b> the fuse that works on mine is labeled <b>15</b>, not 10. Check your own fuse diagram before pulling anything.</div>
-    <p>Don't unhook the 12-volt battery yourself. It can cause more problems.</p>
-    <p class="src">Sources: <a href="https://recharged.com/articles/vw-id4-software-glitches-fix/">Recharged</a>, <a href="https://blog.nytsoi.net/2025/08/31/id4-charger-reset/">owner's fuse write-up</a></p>
-  </div>
-</details>
+    <p class="src"><a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW warranty and roadside</a></p>
+  </details>
+</section>
 
-<details id="brake" class="warn">
-  <summary><span class="t">Sudden braking in reverse</span><span class="s">It can slam on. Turning it off does not stay off: redo it every drive.</span></summary>
-  <div class="body">
-    <p>Backing up slowly, the car can brake hard to a full stop if a sensor sees something. The first time, it feels like you hit someone. Usually it's nothing.</p>
-    <h3>Turn it off (every drive, it does not stay off)</h3>
-    <ol>
-      <li>Shift to reverse so the parking sensor screen shows.</li>
-      <li>Tap the braking button on that screen, then confirm.</li>
-      <li>A quick tap on the accelerator also cancels a stop.</li>
-    </ol>
-    <p><b>It does not stay off.</b> It turns back on every time you start the car, so do these steps again each drive.</p>
-    <h3>Trailer or bike rack</h3>
+<section class="card warn" id="charging">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4v8M27 4v8M8 12h24v8a12 12 0 0 1-24 0Z"/><path d="M20 32v5"/></svg>
+    <h2>Won't charge</h2>
+  </div>
+  <ol class="steps">
+    <li>Try another charger.</li>
+    <li>Hold the screen's power button 15 sec.</li>
+    <li>Lock it, walk away 15 to 30 min.</li>
+    <li>All else fails: pull fuse 3 for 30 min.</li>
+  </ol>
+  <figure class="fuse">
+    <svg viewBox="0 0 320 150" role="img" aria-label="Fuse box under the hood on the driver's side back wall. Top row, third fuse from the left, red, 10 amp.">
+      <g font-family="system-ui,sans-serif" font-size="11" fill="#a9b8c6">
+        <!-- car from above, front at top -->
+        <path d="M20 26 q0-16 16-16 h52 q16 0 16 16 v104 q0 12-12 12 h-60 q-12 0-12-12Z" fill="none" stroke="#a9b8c6" stroke-width="2"/>
+        <path d="M24 62 h76" stroke="#34475a" stroke-width="2"/>
+        <text x="62" y="22" text-anchor="middle">front</text>
+        <text x="62" y="40" text-anchor="middle">hood</text>
+        <rect x="27" y="48" width="22" height="11" rx="2" fill="#ffb74d"/>
+        <text x="38" y="80" text-anchor="middle">driver</text>
+        <path d="M49 54 L150 40" stroke="#ffb74d" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <!-- fuse box zoom -->
+        <rect x="150" y="14" width="160" height="96" rx="8" fill="#223040" stroke="#ffb74d" stroke-width="2"/>
+        <text x="230" y="30" text-anchor="middle">top row</text>
+        <rect x="166" y="38" width="24" height="34" rx="3" fill="#34475a"/>
+        <rect x="200" y="38" width="24" height="34" rx="3" fill="#34475a"/>
+        <rect x="234" y="38" width="24" height="34" rx="3" fill="#e53935" stroke="#fff" stroke-width="2"/>
+        <rect x="268" y="38" width="24" height="34" rx="3" fill="#34475a"/>
+        <text x="178" y="88" text-anchor="middle">1</text><text x="212" y="88" text-anchor="middle">2</text>
+        <text x="246" y="88" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">3</text><text x="280" y="88" text-anchor="middle">4</text>
+        <text x="246" y="60" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">10</text>
+        <text x="230" y="130" text-anchor="middle" fill="#eef3f7" font-size="13">3rd from left: red, 10 amp</text>
+      </g>
+    </svg>
+    <figcaption>Under the hood, back wall, driver's side. Put the same fuse back.</figcaption>
+  </figure>
+  <div class="alert red">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="11"/><path d="M6 6l14 14"/></svg>
+    <span>Car off and unplugged. Never touch anything orange.</span>
+  </div>
+  <details class="more"><summary>More</summary>
     <ul>
-      <li><b>Factory hitch, trailer plugged in:</b> the car turns rear braking off by itself.</li>
-      <li><b>Aftermarket hitch or bike rack:</b> the car may not know. Turn parking sensors off before backing up.</li>
-      <li><b>Rear Traffic Alert</b> can also brake. Turn it off in the same parking menu.</li>
+      <li>Check the port for water first.</li>
+      <li><b>Fuse 3</b> (F3, 10 amp) feeds the charger and drive electronics. Match it to the fuse chart in your manual before pulling.</li>
+      <li>Orange cables are high voltage.</li>
+      <li>Don't unhook the 12-volt battery yourself.</li>
+      <li>Still stuck after the fuse? Dealer. It may be a real part failure.</li>
     </ul>
-    <div class="mine">On my 2024 it slammed on while I was pulling a trailer. Really jarring the first time.</div>
-    <p>Still look behind you. The sensors can miss low or thin things.</p>
-    <p class="src">Sources: <a href="https://www.id4manual.com/2023-id-4-owners-manual/rear-traffic-alert.html">2023 owner's manual</a>, <a href="https://www.vw-id4.com/automatic-braking-intervention-155.html">vw-id4.com</a></p>
-  </div>
-</details>
+    <p class="src"><a href="https://recharged.com/articles/vw-id4-software-glitches-fix/">Recharged</a>, <a href="https://blog.nytsoi.net/2025/08/31/id4-charger-reset/">owner's fuse write-up</a>, <a href="https://car-box.info/volkswagen/id/4-5-e21-e39-2020-2024.html">fuse chart</a></p>
+  </details>
+</section>
 
-<details id="recalls">
-  <summary><span class="t">Recalls to check</span><span class="s">Two likely apply to your 2023. Confirm by VIN on vw.com/recalls.</span></summary>
-  <div class="body">
-    <div class="rc"><b>Applies to 2023: charge to 80% (93EX)</b>Fire risk above 80%. Keep it at 80% until VW has a fix.</div>
-    <div class="rc"><b>Maybe 2023: battery cells (26V030)</b>Only some 2023 to 2024 cars. Fire risk. 80% limit, skip fast charging, park outside until fixed.</div>
-    <div class="rc"><b>2024 only, not yours: 12-volt charging part (25V125)</b>Mine is covered. Can leave the car dead. Free replacement part.</div>
-    <p>Ask the dealer about open recalls and software updates at every visit.</p>
-    <p class="src">Sources: <a href="https://insideevs.com/news/752979/volkswagen-audi-recall-ocdc-12v-charging/">InsideEVs</a>, <a href="https://electrek.co/2026/10/08/volkswagen-recalls-22500-id-4-evs-tells-owners-charge-to-80/">Electrek</a>, <a href="https://www.kbb.com/car-news/volkswagen-recalls-id-4-over-high-voltage-battery">KBB</a></p>
+<section class="card warn" id="brake">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 20H8M15 12l-8 8 8 8"/><path d="M34 10v20"/></svg>
+    <h2>Brakes slam in reverse</h2>
   </div>
-</details>
-
-<details id="adapter" class="good">
-  <summary><span class="t">Tesla Superchargers</span><span class="s">Get VW's $200 adapter. Totally worth it.</span></summary>
-  <div class="body">
-    <h3>Why</h3>
+  <ol class="steps">
+    <li>Shift to reverse.</li>
+    <li>Tap the braking button on the parking screen.</li>
+    <li>Confirm.</li>
+  </ol>
+  <div class="alert">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a8 8 0 1 1-3-6.2"/><path d="M19 2v5h-5"/></svg>
+    <span>It does not stay off. It's back on every start, so redo it each drive.</span>
+  </div>
+  <details class="more"><summary>More</summary>
     <ul>
-      <li><b>They work.</b> 4% of Supercharger users hit problems, vs 35% at Electrify America (Consumer Reports).</li>
-      <li><b>There are lots.</b> 25,000+ fast chargers in the US.</li>
+      <li>Backing up slowly, it can stop the car hard if a sensor sees something. The first time feels like you hit someone. Usually it's nothing.</li>
+      <li>A quick tap on the accelerator cancels one stop.</li>
+      <li><b>Factory hitch, trailer plugged in:</b> it turns off by itself.</li>
+      <li><b>Aftermarket hitch or bike rack:</b> the car may not know. Turn it off yourself.</li>
+      <li>Rear Traffic Alert can also brake. Same parking menu.</li>
+      <li>Still look behind you. Sensors can miss low or thin things.</li>
     </ul>
-    <h3>How</h3>
-    <ol>
-      <li>Buy the adapter at a VW dealer or parts.vw.com. A 2023 doesn't come with one.</li>
-      <li>Get the Tesla app, add a card, find stations open to non-Teslas.</li>
-      <li>Adapter onto the Tesla cable, then into the car.</li>
-      <li>Cables are short and the port is back right. Pick an end stall.</li>
-    </ol>
-    <p>Fast chargers only, not Tesla's slow hotel chargers. Older Superchargers may not work, so check the Tesla app first.</p>
-    <h3>Buying off Amazon instead?</h3>
-    <ul>
-      <li>Tesla only allows adapters sold by Tesla or a carmaker at Superchargers.</li>
-      <li>Cheap ones can overheat. If you go third-party, get one marked UL 2252.</li>
-      <li>"Tesla to J1772" adapters are a different thing: slow home and hotel charging only.</li>
-    </ul>
-    <p class="src">Sources: <a href="https://techcrunch.com/2025/03/18/tesla-and-rivian-charging-networks-have-fewest-problems-by-far-according-to-consumer-reports">TechCrunch</a>, <a href="https://electrek.co/2025/11/12/volkswagen-evs-finally-get-access-to-tesla-superchargers-for-real-this-time/">Electrek</a>, <a href="https://wardsauto.com/news/ionna-tops-tesla-supercharger-network-in-ev-charging-study/828385">J.D. Power via WardsAuto</a>, <a href="https://insideevs.com/news/753558/dc-fast-charging-adapter-probibited-tesla-evgo-chargepoint-electrify-america/">InsideEVs</a>, <a href="https://pluginamerica.org/charging-on-the-tesla-supercharging-network-with-an-adapter/">Plug In America</a></p>
-  </div>
-</details>
+    <p class="src"><a href="https://www.id4manual.com/2023-id-4-owners-manual/rear-traffic-alert.html">2023 owner's manual</a>, <a href="https://www.vw-id4.com/automatic-braking-intervention-155.html">vw-id4.com</a></p>
+  </details>
+</section>
 
-<details id="tips">
-  <summary><span class="t">Everyday charging</span><span class="s">80% daily, home charging, check PlugShare.</span></summary>
-  <div class="body">
-    <ul>
-      <li><b>80% daily limit.</b> Better for the battery.</li>
-      <li><b>Fast charging slows after 80%.</b> Two short stops beat one long one.</li>
-      <li><b>Navigate to the charger</b> in the car so the battery warms up.</li>
-      <li><b>Electrify America holds $20</b> on your card. It comes back.</li>
-      <li><b>Skip Pass+</b> unless you fast charge a lot.</li>
-      <li><b>Check PlugShare</b> before driving to a charger.</li>
-    </ul>
+<section class="card good" id="adapter">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M23 3 8 23h11l-3 14 16-21H21Z"/></svg>
+    <h2>Use Tesla Superchargers</h2>
   </div>
-</details>
-
-<details id="dealer">
-  <summary><span class="t">Dealer and warranty</span><span class="s">Battery 8 years / 100k miles. Get everything in writing.</span></summary>
-  <div class="body">
+  <ol class="steps">
+    <li>Buy VW's $200 adapter at a dealer.</li>
+    <li>Tesla app, add a card.</li>
+    <li>Adapter on the Tesla cable, then the car.</li>
+    <li>Park at an end stall. The port is back right.</li>
+  </ol>
+  <div class="alert">
+    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 24 23H2Z"/><path d="M13 10v6"/></svg>
+    <span>Off Amazon? UL 2252 only. Cheap ones can overheat.</span>
+  </div>
+  <details class="more"><summary>More</summary>
     <ul>
-      <li><b>Coverage:</b> battery 8 yr / 100k mi, car 4 yr / 50k, roadside 3 yr / 36k.</li>
-      <li><b>For a 2023:</b> roadside may run out soon (3 years from when the car was first sold). Check the date in the myVW app and get AAA if it has.</li>
-      <li><b>In writing:</b> repair order, fault codes, what they replaced and why.</li>
-      <li><b>Ask for a loaner</b> on any warranty repair.</li>
-      <li><b>Pick a good EV dealer,</b> not just the closest.</li>
+      <li><b>Why:</b> 4% of Supercharger users hit problems, vs 35% at Electrify America (Consumer Reports). Totally worth it.</li>
+      <li>Fast chargers only. Older Superchargers may not work, so check the app.</li>
+      <li>Tesla only allows adapters sold by Tesla or a carmaker.</li>
+      <li>"Tesla to J1772" adapters are a different, slow kind for home and hotels.</li>
+    </ul>
+    <p class="src"><a href="https://techcrunch.com/2025/03/18/tesla-and-rivian-charging-networks-have-fewest-problems-by-far-according-to-consumer-reports">TechCrunch</a>, <a href="https://electrek.co/2025/11/12/volkswagen-evs-finally-get-access-to-tesla-superchargers-for-real-this-time/">Electrek</a>, <a href="https://insideevs.com/news/753558/dc-fast-charging-adapter-probibited-tesla-evgo-chargepoint-electrify-america/">InsideEVs</a>, <a href="https://pluginamerica.org/charging-on-the-tesla-supercharging-network-with-an-adapter/">Plug In America</a></p>
+  </details>
+</section>
+
+<section class="card" id="recalls">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="26" height="31" rx="3"/><path d="M14 6V3h12v3"/><path d="M13 22l5 5 9-10"/></svg>
+    <h2>Check recalls</h2>
+  </div>
+  <ol class="steps">
+    <li>Enter your VIN at <a href="https://www.vw.com/en/recalls.html">vw.com/recalls</a>.</li>
+    <li>Charge to 80% max until it's fixed.</li>
+  </ol>
+  <details class="more"><summary>More</summary>
+    <ul>
+      <li><b>93EX (2023):</b> fire risk above 80%. Keep it at 80% until VW has a fix.</li>
+      <li><b>26V030 (some 2023 to 2024):</b> battery cells. 80% limit, skip fast charging, park outside until fixed.</li>
+      <li><b>25V125 (2024 only):</b> 12-volt charging part. Mine, not yours.</li>
+      <li>Ask the dealer about recalls and updates at every visit.</li>
+    </ul>
+    <p class="src"><a href="https://insideevs.com/news/752979/volkswagen-audi-recall-ocdc-12v-charging/">InsideEVs</a>, <a href="https://electrek.co/2026/10/08/volkswagen-recalls-22500-id-4-evs-tells-owners-charge-to-80/">Electrek</a>, <a href="https://www.kbb.com/car-news/volkswagen-recalls-id-4-over-high-voltage-battery">KBB</a></p>
+  </details>
+</section>
+
+<section class="card" id="screen">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="34" height="22" rx="3"/><path d="M20 30v4"/><circle cx="20" cy="37" r="0.1"/><path d="M16 13.5a6 6 0 1 0 8 0M20 11v7"/></svg>
+    <h2>Frozen screen</h2>
+  </div>
+  <ol class="steps">
+    <li>Hold the power button under the screen 15 sec.</li>
+    <li>No luck? Buckle your seatbelt, try again.</li>
+  </ol>
+</section>
+
+<section class="card" id="daily">
+  <div class="head">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="28" height="18" rx="3"/><path d="M32 17h4v6h-4"/><rect x="8" y="15" width="16" height="10" fill="currentColor" stroke="none"/></svg>
+    <h2>Every day</h2>
+  </div>
+  <ul class="ticks">
+    <li>Charge to 80%.</li>
+    <li>Navigate to fast chargers. It warms the battery.</li>
+    <li>Check PlugShare before you go.</li>
+    <li>B mode slows you when you lift off.</li>
+  </ul>
+  <details class="more"><summary>More</summary>
+    <ul>
+      <li>Fast charging slows after 80%. Two short stops beat one long one.</li>
+      <li>Electrify America holds $20 on your card. It comes back. Skip Pass+ unless you fast charge a lot.</li>
+      <li>B mode isn't full one-pedal. Still brake to stop.</li>
+      <li>Hotspot shuts off when you lock the car.</li>
+      <li>65 instead of 75 mph can save a charging stop.</li>
+      <li>A dead 12-volt battery means no start. Roadside can jump it.</li>
+      <li><b>Warranty:</b> battery 8 yr / 100k mi, car 4 yr / 50k. Ask for a loaner on warranty work.</li>
       <li><b>VW Customer Care:</b> 1-800-893-5298.</li>
     </ul>
-    <p class="src">Source: <a href="https://www.vw.com/en/electric-vehicles/introduction-to-electric-vehicles/what-you-want-in-your-electric-warranty.html">VW EV warranty</a></p>
-  </div>
-</details>
+  </details>
+</section>
 
-<details id="other">
-  <summary><span class="t">Other handy tips</span><span class="s">Screen reboot, B mode, app, hotspot, range.</span></summary>
-  <div class="body">
-    <ul>
-      <li><b>Frozen screen:</b> hold the power button under the screen 10 to 15 seconds. It goes black, then the VW logo. No luck? Buckle your seatbelt and try again.</li>
-      <li><b>B mode:</b> put the drive selector in B for stronger slowing when you lift off. Not full one-pedal, so still brake to stop.</li>
-      <li><b>myVW app:</b> charge level, pre-cool, recalls.</li>
-      <li><b>Hotspot</b> shuts off when you lock the car. No way around it.</li>
-      <li><b>Highway range:</b> 65 instead of 75 can save a charging stop.</li>
-      <li><b>Dead 12-volt battery</b> means no start, even when fully charged. Roadside can jump it.</li>
-    </ul>
-  </div>
-</details>
-
-<footer>One owner's experience with a 2024 Pro AWD, not VW advice. When in doubt, call VW Roadside or your dealer.</footer>
+<footer>One owner's experience, not VW advice.</footer>
 </main>
-<script>
-  const all = [...document.querySelectorAll("details")];
-  const btn = document.getElementById("toggle");
-  const sync = () => { btn.textContent = all.every(d => d.open) ? "Close all" : "Open all"; };
-  btn.addEventListener("click", () => { const open = !all.every(d => d.open); all.forEach(d => d.open = open); sync(); });
-  all.forEach(d => d.addEventListener("toggle", sync));
-  const openHash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ block: "start" }); sync(); } };
-  window.addEventListener("hashchange", openHash);
-  openHash();
-</script>
 </body>
 </html>
