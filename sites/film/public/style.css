@@ -408,3 +408,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.note:focus-visible,i
 .tp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(10,85,96,.9);color:#fff;font-size:22px;display:grid;place-items:center;padding-left:4px;box-sizing:border-box}
 .still > a{text-decoration:none;color:inherit}
 .still video.lp{aspect-ratio:1.075}
+/* v66: Dec 21 unnamed players */
+.chip.pl-a,.pn.pl-a{border-color:#7a5a00;color:#7a5a00}
+.chip.pl-b,.pn.pl-b{border-color:#556b2f;color:#556b2f}
+.chip.pl-c,.pn.pl-c{border-color:#444;color:#444}

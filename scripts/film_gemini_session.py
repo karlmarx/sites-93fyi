@@ -1,0 +1,233 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
+"""Turn Gemini's per-part rally JSON into a film.93.fyi session file.
+
+Gemini reviews a long video in fixed-length parts, so its times are seconds
+within each part file. This script converts them to times in the original
+video, merges several pastes, sorts rallies by time, renumbers them, and writes:
+
+    sites/film/public/data/<session>.json   the session the site reads
+    sites/film/ingest/<session>/cuts.json   the cut list for the clip cutter
+
+Notes are unchecked AI claims until the clips exist and each note is checked
+against the video (see film_audit.py).
+
+Usage (from the repo root):
+    uv run scripts/film_gemini_session.py gemini-1.json [gemini-2.json ...] \
+        --session 2026-12-21 --part-len 180 --pad 1.5
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+
+MONTHS = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+]
+
+# Gemini's fine-grained tags mapped to the site's 16 tag families (data/tags.json).
+TAG_FAMILY = {
+    "return-to-nvz-sprint": "return",
+    "return-and-move": "return",
+    "solid-return": "return",
+    "deep-return": "return",
+    "slow-return-advance": "transition",
+    "baseline-hold": "baseline-hold",
+    "waist-hinge": "waist-hinge",
+    "compact-volley": "compact-volley",
+    "big-backswing": "compact-volley",
+    "high-volley-finish": "compact-volley",
+    "jumping-volley": "compact-volley",
+    "ready-stance": "paddle-ready",
+    "low-paddle-ready": "paddle-ready",
+    "middle-coverage": "kitchen-line",
+    "nvz-hold": "kitchen-line",
+    "nvz-drift-back": "kitchen-line",
+    "reaching-dink": "reaching",
+    "reaching-volley": "reaching",
+    "synced-transition": "transition",
+    "transition-lunge": "transition",
+    "running-through-shot": "transition",
+    "staggered-transition": "transition",
+    "wide-locked-stance": "stance-width",
+    "clean-serve": "serve",
+    "clutch-serve": "serve",
+    "overhead-putaway": "overhead",
+    "facing-net-on-lob": "lob-footwork",
+    "sideways-lob-turn": "lob-footwork",
+    "late-split-step": "split-step",
+    "third-shot-advance": "third-shot",
+    "patient-dinking": "dinking",
+}
+
+
+def part_number(file_name: str) -> int:
+    """Returns the part number in a name like dec21-part3.mp4.
+
+    Args:
+        file_name: The part file name Gemini reported.
+
+    Returns:
+        The 1-based part number.
+    """
+    m = re.search(r"part(\d+)", file_name)
+    if not m:
+        raise ValueError(f"no part number in {file_name!r}")
+    return int(m.group(1))
+
+
+def label(tag: str) -> str:
+    """Turns a tag like reaching-volley into a short label.
+
+    Args:
+        tag: Gemini's tag.
+
+    Returns:
+        A sentence-case label such as "Reaching volley".
+    """
+    words = tag.replace("nvz", "kitchen").split("-")
+    return " ".join(words).capitalize()
+
+
+def main() -> int:
+    """Reads the pastes, converts times and writes the session and cut list.
+
+    Returns:
+        A process exit code.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument("pastes", type=Path, nargs="+")
+    ap.add_argument("--session", required=True)
+    ap.add_argument("--part-len", type=float, default=180.0)
+    ap.add_argument(
+        "--pad",
+        type=float,
+        default=1.5,
+        help="seconds kept before and after each rally",
+    )
+    args = ap.parse_args()
+
+    players: dict[str, str] = {}
+    rallies: list[dict] = []
+    for p in args.pastes:
+        d = json.loads(p.read_text())
+        players.update(d.get("players", {}))
+        for r in d["rallies"]:
+            off = (part_number(r["file"]) - 1) * args.part_len
+            rallies.append(
+                {
+                    **r,
+                    "o_start": off + r["start_s"],
+                    "o_end": off + r["end_s"],
+                    "off": off,
+                }
+            )
+    rallies.sort(key=lambda r: r["o_start"])
+
+    pid = {"me": "karl"}
+    names = {"karl": "Karl"}
+    for k in sorted(k for k in players if k != "me"):
+        pid[k] = k
+        names[k] = f"Player {k.upper()}"
+    sid = args.session
+    short = "dec" + sid[-2:] if sid[5:7] == "12" else sid
+    clips, cuts = [], []
+    for i, r in enumerate(rallies, 1):
+        rid = f"r{i:02d}"
+        cut_start = max(0.0, r["o_start"] - args.pad)
+        dur = round(r["o_end"] + args.pad - cut_start, 2)
+        notes = []
+        for n in r["notes"]:
+            t = round(r["off"] + n["t_s"] - cut_start, 2)
+            gt = n.get("tag", "")
+            notes.append(
+                {
+                    "start": t,
+                    "end": round(t + 1.0, 2),
+                    "player": pid.get(n["player"], n["player"]),
+                    "shot": n.get("shot", ""),
+                    "tag": TAG_FAMILY.get(gt, gt),
+                    "gtag": gt,
+                    "verdict": n.get("verdict", "fix"),
+                    "label": label(gt),
+                    "note": n.get("note", ""),
+                    "fix": n.get("fix", ""),
+                    "t": t,
+                    "unchecked": True,
+                }
+            )
+        who = sorted(
+            {pid.get(x, x) for x in r.get("players_hitting", [])},
+            key=lambda k: (k != "karl", k),
+        )
+        clips.append(
+            {
+                "n": i,
+                "id": rid,
+                "title": f"Rally {i}",
+                "focus": "Hitting: " + ", ".join(names.get(k, k) for k in who),
+                "orig": [round(r["o_start"], 2), round(r["o_end"], 2)],
+                "duration": dur,
+                "players": who,
+                "cut_start": round(cut_start, 2),
+                "outcome": r.get("outcome"),
+                "server": pid.get(r.get("server"), r.get("server")),
+                "partial": bool(r.get("incomplete")),
+                "src": f"clips/{sid}/{short}-{rid}.mp4",
+                "poster": f"clips/{sid}/{short}-{rid}.jpg",
+                "notes": notes,
+            }
+        )
+        cuts.append(
+            {
+                "id": rid,
+                "start": round(cut_start, 2),
+                "duration": dur,
+                "out": f"{short}-{rid}.mp4",
+            }
+        )
+
+    session = {
+        "id": sid,
+        "date": sid,
+        "title": f"{MONTHS[int(sid[5:7]) - 1]} {int(sid[8:])} session",
+        "draft": True,
+        "players": {
+            k: {"name": v, "look": players.get("me" if k == "karl" else k, "")}
+            for k, v in names.items()
+        },
+        "clips": clips,
+    }
+    out = REPO / "sites/film/public/data" / f"{sid}.json"
+    out.write_text(json.dumps(session, indent=1, ensure_ascii=False) + "\n")
+    cdir = REPO / "sites/film/ingest" / sid
+    cdir.mkdir(parents=True, exist_ok=True)
+    (cdir / "cuts.json").write_text(json.dumps(cuts, indent=1) + "\n")
+    print(
+        f"{len(clips)} rallies, {sum(len(c['notes']) for c in clips)} notes -> {out.relative_to(REPO)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
