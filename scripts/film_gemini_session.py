@@ -16,7 +16,7 @@ against the video (see film_audit.py).
 
 Usage (from the repo root):
     uv run scripts/film_gemini_session.py gemini-1.json [gemini-2.json ...] \
-        --session 2026-12-21 --part-len 180 --pad 1.5
+        --session 2026-12-21 --part-len 180 --pad 0.5
 """
 
 from __future__ import annotations
@@ -122,16 +122,18 @@ def main() -> int:
     ap.add_argument(
         "--pad",
         type=float,
-        default=1.5,
+        default=0.5,
         help="seconds kept before and after each rally",
     )
     args = ap.parse_args()
 
     players: dict[str, str] = {}
+    summary: dict[str, dict] = {}
     rallies: list[dict] = []
     for p in args.pastes:
         d = json.loads(p.read_text())
         players.update(d.get("players", {}))
+        summary.update(d.get("summary", {}))
         for r in d["rallies"]:
             off = (part_number(r["file"]) - 1) * args.part_len
             rallies.append(
@@ -143,6 +145,26 @@ def main() -> int:
                 }
             )
     rallies.sort(key=lambda r: r["o_start"])
+    # A rally cut by a part boundary comes as two entries: the first says "continues".
+    merged: list[dict] = []
+    for r in rallies:
+        prev = merged[-1] if merged else None
+        if prev and prev.get("continues") and r["start_s"] <= 1.0:
+            for n in r["notes"]:
+                prev["notes"].append({**n, "t_s": n["t_s"] + r["off"] - prev["off"]})
+            prev.update(
+                o_end=r["o_end"],
+                outcome=r.get("outcome"),
+                continues=r.get("continues", False),
+            )
+            prev["players_hitting"] = list(
+                dict.fromkeys(
+                    prev.get("players_hitting", []) + r.get("players_hitting", [])
+                )
+            )
+            continue
+        merged.append(r)
+    rallies = merged
 
     pid = {"me": "karl"}
     names = {"karl": "Karl"}
@@ -153,7 +175,8 @@ def main() -> int:
     short = "dec" + sid[-2:] if sid[5:7] == "12" else sid
     clips, cuts = [], []
     for i, r in enumerate(rallies, 1):
-        rid = f"r{i:02d}"
+        # Named by start time in the original video, so rallies found later slot in without renames.
+        rid = f"t{int(r['o_start']):04d}"
         cut_start = max(0.0, r["o_start"] - args.pad)
         dur = round(r["o_end"] + args.pad - cut_start, 2)
         notes = []
@@ -218,6 +241,8 @@ def main() -> int:
         },
         "clips": clips,
     }
+    if summary:
+        session["player_summary"] = {pid.get(k, k): v for k, v in summary.items()}
     out = REPO / "sites/film/public/data" / f"{sid}.json"
     out.write_text(json.dumps(session, indent=1, ensure_ascii=False) + "\n")
     cdir = REPO / "sites/film/ingest" / sid

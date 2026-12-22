@@ -1,86 +1,206 @@
 [
  {
-  "id": "r01",
-  "start": 2.0,
-  "duration": 9.0,
-  "out": "dec21-r01.mp4"
+  "id": "t0003",
+  "start": 3.0,
+  "duration": 7.0,
+  "out": "dec21-t0003.mp4"
  },
  {
-  "id": "r02",
-  "start": 22.5,
-  "duration": 12.0,
-  "out": "dec21-r02.mp4"
- },
- {
-  "id": "r03",
-  "start": 43.5,
-  "duration": 12.0,
-  "out": "dec21-r03.mp4"
- },
- {
-  "id": "r04",
-  "start": 65.0,
-  "duration": 17.5,
-  "out": "dec21-r04.mp4"
- },
- {
-  "id": "r05",
-  "start": 91.5,
-  "duration": 12.0,
-  "out": "dec21-r05.mp4"
- },
- {
-  "id": "r06",
-  "start": 119.5,
-  "duration": 13.0,
-  "out": "dec21-r06.mp4"
- },
- {
-  "id": "r07",
-  "start": 142.5,
-  "duration": 13.0,
-  "out": "dec21-r07.mp4"
- },
- {
-  "id": "r08",
-  "start": 162.5,
-  "duration": 14.0,
-  "out": "dec21-r08.mp4"
- },
- {
-  "id": "r09",
-  "start": 358.5,
-  "duration": 11.0,
-  "out": "dec21-r09.mp4"
- },
- {
-  "id": "r10",
-  "start": 373.5,
-  "duration": 14.0,
-  "out": "dec21-r10.mp4"
- },
- {
-  "id": "r11",
-  "start": 393.0,
-  "duration": 10.5,
-  "out": "dec21-r11.mp4"
- },
- {
-  "id": "r12",
-  "start": 409.5,
+  "id": "t0024",
+  "start": 23.5,
   "duration": 10.0,
-  "out": "dec21-r12.mp4"
+  "out": "dec21-t0024.mp4"
  },
  {
-  "id": "r13",
-  "start": 431.5,
-  "duration": 10.5,
-  "out": "dec21-r13.mp4"
+  "id": "t0045",
+  "start": 44.5,
+  "duration": 10.0,
+  "out": "dec21-t0045.mp4"
  },
  {
-  "id": "r14",
-  "start": 450.5,
+  "id": "t0066",
+  "start": 66.0,
+  "duration": 15.5,
+  "out": "dec21-t0066.mp4"
+ },
+ {
+  "id": "t0093",
+  "start": 92.5,
+  "duration": 10.0,
+  "out": "dec21-t0093.mp4"
+ },
+ {
+  "id": "t0121",
+  "start": 120.5,
+  "duration": 11.0,
+  "out": "dec21-t0121.mp4"
+ },
+ {
+  "id": "t0144",
+  "start": 143.5,
+  "duration": 11.0,
+  "out": "dec21-t0144.mp4"
+ },
+ {
+  "id": "t0164",
+  "start": 163.5,
   "duration": 12.0,
-  "out": "dec21-r14.mp4"
+  "out": "dec21-t0164.mp4"
+ },
+ {
+  "id": "t0360",
+  "start": 359.5,
+  "duration": 9.0,
+  "out": "dec21-t0360.mp4"
+ },
+ {
+  "id": "t0375",
+  "start": 374.5,
+  "duration": 12.0,
+  "out": "dec21-t0375.mp4"
+ },
+ {
+  "id": "t0394",
+  "start": 394.0,
+  "duration": 8.5,
+  "out": "dec21-t0394.mp4"
+ },
+ {
+  "id": "t0411",
+  "start": 410.5,
+  "duration": 8.0,
+  "out": "dec21-t0411.mp4"
+ },
+ {
+  "id": "t0433",
+  "start": 432.5,
+  "duration": 8.5,
+  "out": "dec21-t0433.mp4"
+ },
+ {
+  "id": "t0452",
+  "start": 451.5,
+  "duration": 10.0,
+  "out": "dec21-t0452.mp4"
+ },
+ {
+  "id": "t0472",
+  "start": 471.5,
+  "duration": 10.0,
+  "out": "dec21-t0472.mp4"
+ },
+ {
+  "id": "t0492",
+  "start": 491.5,
+  "duration": 7.0,
+  "out": "dec21-t0492.mp4"
+ },
+ {
+  "id": "t0512",
+  "start": 511.5,
+  "duration": 7.0,
+  "out": "dec21-t0512.mp4"
+ },
+ {
+  "id": "t0525",
+  "start": 524.5,
+  "duration": 11.0,
+  "out": "dec21-t0525.mp4"
+ },
+ {
+  "id": "t0544",
+  "start": 543.5,
+  "duration": 8.5,
+  "out": "dec21-t0544.mp4"
+ },
+ {
+  "id": "t0561",
+  "start": 560.5,
+  "duration": 14.0,
+  "out": "dec21-t0561.mp4"
+ },
+ {
+  "id": "t0583",
+  "start": 583.0,
+  "duration": 6.5,
+  "out": "dec21-t0583.mp4"
+ },
+ {
+  "id": "t0602",
+  "start": 601.5,
+  "duration": 10.5,
+  "out": "dec21-t0602.mp4"
+ },
+ {
+  "id": "t0626",
+  "start": 625.5,
+  "duration": 12.5,
+  "out": "dec21-t0626.mp4"
+ },
+ {
+  "id": "t0648",
+  "start": 647.5,
+  "duration": 7.0,
+  "out": "dec21-t0648.mp4"
+ },
+ {
+  "id": "t0666",
+  "start": 665.5,
+  "duration": 16.5,
+  "out": "dec21-t0666.mp4"
+ },
+ {
+  "id": "t0698",
+  "start": 697.5,
+  "duration": 8.0,
+  "out": "dec21-t0698.mp4"
+ },
+ {
+  "id": "t0758",
+  "start": 757.5,
+  "duration": 9.0,
+  "out": "dec21-t0758.mp4"
+ },
+ {
+  "id": "t0778",
+  "start": 778.0,
+  "duration": 8.5,
+  "out": "dec21-t0778.mp4"
+ },
+ {
+  "id": "t0789",
+  "start": 788.5,
+  "duration": 12.5,
+  "out": "dec21-t0789.mp4"
+ },
+ {
+  "id": "t0810",
+  "start": 809.5,
+  "duration": 10.0,
+  "out": "dec21-t0810.mp4"
+ },
+ {
+  "id": "t0830",
+  "start": 829.5,
+  "duration": 9.0,
+  "out": "dec21-t0830.mp4"
+ },
+ {
+  "id": "t0851",
+  "start": 850.5,
+  "duration": 10.5,
+  "out": "dec21-t0851.mp4"
+ },
+ {
+  "id": "t0870",
+  "start": 870.0,
+  "duration": 8.5,
+  "out": "dec21-t0870.mp4"
+ },
+ {
+  "id": "t0892",
+  "start": 891.5,
+  "duration": 10.5,
+  "out": "dec21-t0892.mp4"
  }
 ]
