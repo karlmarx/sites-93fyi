@@ -6,19 +6,19 @@
  "players": {
   "karl": {
    "name": "Karl",
-   "look": "Grey-blue short-sleeve shirt, grey shorts, white arm sleeves on both arms, white leg sleeves on both legs, white baseball cap, short dark beard, right-handed"
+   "look": "blue shirt, grey shorts, white sleeves on arms and legs, white cap"
   },
   "a": {
    "name": "Player A",
-   "look": "White short-sleeve t-shirt with black '13' graphic on the back, black shorts, white sneakers, no hat, short dark graying hair, dark sunglasses, right-handed"
+   "look": "white t-shirt with a big 13 on the back, black shorts"
   },
   "b": {
    "name": "Player B",
-   "look": "Olive-grey short-sleeve t-shirt, olive-grey shorts, tan-grey baseball cap, right-handed"
+   "look": "olive shirt and shorts, tan cap (far side)"
   },
   "c": {
    "name": "Player C",
-   "look": "Black short-sleeve t-shirt, black shorts, no hat, short thinning light hair, left-handed"
+   "look": "black shirt and shorts, left-handed (far side)"
   }
  },
  "clips": [
@@ -46,8 +46,8 @@
    "poster": "clips/2026-12-21/dec21-t0003.jpg",
    "notes": [
     {
-     "start": 1.0,
-     "end": 2.0,
+     "start": 1.8,
+     "end": 2.8,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -56,8 +56,9 @@
      "label": "Clean serve",
      "note": "Player B hits a smooth serve deep to the near right box.",
      "fix": "",
-     "t": 1.0,
-     "unchecked": true
+     "t": 1.8,
+     "unchecked": false,
+     "audit": "keep_retime: Player B (olive, far left) serves at about 2.0 s, not 1.0; ball bounces in the near right box and Player A returns from the baseline."
     },
     {
      "start": 3.0,
@@ -71,7 +72,8 @@
      "note": "Player A hits a solid return and immediately starts moving forward.",
      "fix": "",
      "t": 3.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A returns at 3.0 s from near the camera and steps forward right after."
     },
     {
      "start": 5.0,
@@ -85,7 +87,9 @@
      "note": "You lunge far to your left off-balance at the kitchen line.",
      "fix": "Take a quick lateral shuffle step before reaching so your balance stays centered.",
      "t": 5.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted. At 5.1 to 5.4 s Player B's ball passes low and wide on your left; you stay in your wide stance, barely move the paddle, then turn to watch it. No lunge.",
+     "hidden": true
     },
     {
      "start": 5.8,
@@ -99,7 +103,9 @@
      "note": "Player C stays compact at the far kitchen line to finish the point.",
      "fix": "",
      "t": 5.8,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Wrong player: the last ball is hit by Player B (olive) at about 5.0 s, not Player C; far-player compactness can't be judged.",
+     "hidden": true
     }
    ]
   },
@@ -138,7 +144,8 @@
      "note": "Player B delivers a clean serve into the near left court.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player B (olive) serves at about 2.0 s; ball bounces in the near left box."
     },
     {
      "start": 4.0,
@@ -152,7 +159,8 @@
      "note": "You hit your return and sprint straight to the kitchen line before the third shot.",
      "fix": "",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Return contact is just off the left edge (about 3.0 s); you then run forward from 3.8 s and are up level with Player A at the kitchen line by about 5.0 s, about when Player B hits the third shot."
     },
     {
      "start": 6.5,
@@ -163,10 +171,11 @@
      "gtag": "wide-locked-stance",
      "verdict": "fix",
      "label": "Wide locked stance",
-     "note": "You lock your legs very wide at the kitchen line and bend at the waist.",
-     "fix": "Narrow your stance slightly and bend your knees so you can move side to side quickly.",
+     "note": "You set up in a very wide stance at the kitchen line.",
+     "fix": "Narrow your stance a little so you can step side to side quickly.",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Very wide stance at the kitchen line is clear 5.6 to 7.2 s; the torso is fairly upright, so 'bend at the waist' is overstated."
     },
     {
      "start": 8.3,
@@ -180,7 +189,9 @@
      "note": "Player B holds the far kitchen line and keeps the ball low to win the exchange.",
      "fix": "",
      "t": 8.3,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Not visible: after your high forehand volley at about 7.6 s the ball lands on the far side and play stops; no low dink exchange by Player B can be seen, far player too small.",
+     "hidden": true
     }
    ]
   },
@@ -208,18 +219,19 @@
    "poster": "clips/2026-12-21/dec21-t0045.jpg",
    "notes": [
     {
-     "start": 3.5,
-     "end": 4.5,
+     "start": 2.0,
+     "end": 3.0,
      "player": "a",
      "shot": "return",
      "tag": "transition",
      "gtag": "slow-return-advance",
      "verdict": "fix",
      "label": "Slow return advance",
-     "note": "Player A floats the return high and advances slowly toward the kitchen line.",
-     "fix": "Hit a flatter, deeper return and sprint to the kitchen line right away.",
-     "t": 3.5,
-     "unchecked": true
+     "note": "Player A's return goes up high, and Player A is still back near the baseline when the third shot comes.",
+     "fix": "Hit a lower, deeper return and move forward right after it.",
+     "t": 2.0,
+     "unchecked": false,
+     "audit": "reword: Return contact is off frame right (about 1.7 s) but the ball is seen going high at 2.0 to 2.3 s; Player A only comes into frame near the baseline at 3.0 s and is still deep when Player B hits the third shot at about 3.3 s."
     },
     {
      "start": 5.5,
@@ -233,7 +245,8 @@
      "note": "You hold a steady ready stance on the left kitchen line while Player A moves up.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: 5.0 to 6.0 s you stand steady in a ready stance on the left kitchen line while Player A moves up on the right."
     },
     {
      "start": 7.5,
@@ -247,7 +260,9 @@
      "note": "You punch a compact volley from the kitchen line to force the side-out.",
      "fix": "",
      "t": 7.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted: 6.8 to 8.3 s you don't swing; the balls go to Player A's side and the rally ends there.",
+     "hidden": true
     }
    ]
   },
@@ -283,10 +298,11 @@
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player A hits a clean, deep serve from the right side.",
+     "note": "Player A serves from the right side.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Player A serves from the right at about 1.3 s (mostly in frame); where it lands can't be seen, so 'deep' can't be checked."
     },
     {
      "start": 4.0,
@@ -300,21 +316,23 @@
      "note": "You rush through your third shot while your feet are still moving.",
      "fix": "Plant both feet into a balanced base before striking the third shot.",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: 3.5 to 4.5 s you move across to the left, hit the low third shot at about 4.1 s with one foot lifting, and keep running forward after it."
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 9.1,
+     "end": 10.1,
      "player": "c",
      "shot": "volley",
      "tag": "kitchen-line",
      "gtag": "nvz-hold",
      "verdict": "good",
      "label": "Kitchen hold",
-     "note": "Player C holds the far kitchen line and keeps pressure on with crisp left-handed volleys.",
+     "note": "Player C hits a high ball back from the far side.",
      "fix": "",
-     "t": 9.0,
-     "unchecked": true
+     "t": 9.1,
+     "unchecked": false,
+     "audit": "reword: Player C (black) hits a high ball, overhead-style, at about 9.3 s; 'crisp left-handed volleys' and holding the line can't be judged at that size."
     },
     {
      "start": 12.0,
@@ -328,21 +346,23 @@
      "note": "Player A moves up to the kitchen line in sync with you.",
      "fix": "",
      "t": 12.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: About 11 to 12.5 s you and Player A both move forward and end up level with each other."
     },
     {
-     "start": 14.0,
-     "end": 15.0,
+     "start": 13.9,
+     "end": 14.9,
      "player": "karl",
      "shot": "volley",
      "tag": "reaching",
      "gtag": "reaching-volley",
      "verdict": "fix",
-     "label": "Reaching volley",
-     "note": "You stretch your arm fully across the middle to volley a fast ball.",
-     "fix": "Take a shuffle step toward the middle and keep the volley compact in front of your chest.",
-     "t": 14.0,
-     "unchecked": true
+     "label": "Low ball at your feet",
+     "note": "A low ball comes at your right foot; you reach for it and it gets past you as your arm stretches out toward the middle.",
+     "fix": "Shuffle toward the ball and get your paddle down early so you meet low balls in front of you.",
+     "t": 13.9,
+     "unchecked": false,
+     "audit": "reword: After Player C's overhead (13.6 s) a low ball comes at your right foot at about 14.05 s; you reach down, it gets past you, and your arm ends fully stretched out to your right (toward the middle). Not a fast volley."
     }
    ]
   },
@@ -381,7 +401,8 @@
      "note": "You hit a clean serve from the left side to start the point.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Serve contact at about 2.0 s from the left side; only your paddle shows at the left edge, ball then crosses the net."
     },
     {
      "start": 4.0,
@@ -392,28 +413,31 @@
      "gtag": "synced-transition",
      "verdict": "good",
      "label": "Synced transition",
-     "note": "You move forward smoothly with Player A to claim the kitchen line.",
+     "note": "After the serve you move forward toward the kitchen line.",
      "fix": "",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: You move forward 4.0 to 5.3 s, but Player A is off frame until about 6 s, so 'with Player A' isn't shown."
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 6.2,
+     "end": 7.2,
      "player": "c",
      "shot": "volley",
      "tag": "reaching",
      "gtag": "reaching-volley",
      "verdict": "fix",
      "label": "Reaching volley",
-     "note": "Player C reaches up at the far kitchen line and pops the ball high.",
-     "fix": "Keep the paddle face quieter and aim down toward the opponents' feet.",
-     "t": 6.0,
-     "unchecked": true
+     "note": "Player C's shot from the far side goes up high.",
+     "fix": "",
+     "t": 6.2,
+     "unchecked": false,
+     "audit": "reword: Player C (black) hits at about 6.4 s and the ball goes up high and lands on your side (6.5 to 7.4 s). Paddle face can't be judged at that size, so the fix is dropped.",
+     "hidden": true
     },
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 8.8,
+     "end": 9.8,
      "player": "karl",
      "shot": "position",
      "tag": "kitchen-line",
@@ -422,8 +446,9 @@
      "label": "Kitchen hold",
      "note": "You hold your kitchen line position cleanly as the far team misses.",
      "fix": "",
-     "t": 7.5,
-     "unchecked": true
+     "t": 8.8,
+     "unchecked": false,
+     "audit": "keep_retime: At 7.5 s you are still walking up. You are standing set at the kitchen line from about 8.5 s while Player A's ball goes over and the far team misses it about 9.4 s."
     }
    ]
   },
@@ -451,8 +476,8 @@
    "poster": "clips/2026-12-21/dec21-t0121.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 3.1,
+     "end": 4.1,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -461,8 +486,9 @@
      "label": "Clean serve",
      "note": "Player B serves cleanly from the far left side.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 3.1,
+     "unchecked": false,
+     "audit": "keep_retime: Player B (olive, far left) is still bouncing the ball at 1.0 to 2.8 s; serve contact is at about 3.2 s."
     },
     {
      "start": 5.5,
@@ -476,21 +502,24 @@
      "note": "You bend sharply at the waist with straight legs at the left kitchen line.",
      "fix": "Drop your hips with bent knees and keep your chest upright.",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted: 5.0 to 6.2 s you are in a wide stance with a fairly upright torso; no sharp waist bend or straight legs.",
+     "hidden": true
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 6.6,
+     "end": 7.6,
      "player": "a",
      "shot": "footwork",
      "tag": "split-step",
      "gtag": "late-split-step",
      "verdict": "fix",
      "label": "Late split step",
-     "note": "Player A arrives late in the transition zone and bends low to dig a ball on the move.",
-     "fix": "Split-step earlier as the opponent prepares to hit so they can reset calmly.",
-     "t": 6.5,
-     "unchecked": true
+     "note": "Player A stops in mid-court after moving up and has to bend low to dig up a ball at the feet.",
+     "fix": "Keep working up to the kitchen line after the return so fewer balls land at your feet.",
+     "t": 6.6,
+     "unchecked": false,
+     "audit": "reword: Player A moves up 5.2 to 6.2 s, stops in mid-court (much closer to the camera than you), then bends low to dig up a ball at about 6.9 s. Player A is set, not moving, when hitting."
     },
     {
      "start": 8.5,
@@ -501,10 +530,11 @@
      "gtag": "wide-locked-stance",
      "verdict": "fix",
      "label": "Wide locked stance",
-     "note": "You stay planted in an overly wide stance and reach for a low ball.",
-     "fix": "Use small adjustment steps instead of locking your feet wide and reaching.",
+     "note": "You stay in a very wide stance at the kitchen line.",
+     "fix": "Narrow your stance a little so you can step to balls quickly.",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Very wide stance is clear 7.7 to 9.3 s, but you don't reach for a low ball: Player B's ball at about 9.0 s passes at net height to your right and you let it go."
     }
    ]
   },
@@ -543,7 +573,8 @@
      "note": "Player C hits a clean left-handed serve into the left box.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player C (black, far right) serves at about 2.3 s; ball bounces in the near left box at about 3.0 s."
     },
     {
      "start": 4.0,
@@ -557,7 +588,8 @@
      "note": "You strike the return and sprint all the way up to the kitchen line.",
      "fix": "",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Return contact just off the left edge (about 3.5 s); you run forward 3.75 to 5.0 s and are at the kitchen line by about 5.3 s."
     },
     {
      "start": 4.5,
@@ -568,24 +600,26 @@
      "gtag": "ready-stance",
      "verdict": "good",
      "label": "Ready stance",
-     "note": "Player A stays low and balanced in a strong ready stance at the right kitchen line.",
+     "note": "Player A waits in a wide ready stance at the right kitchen line.",
      "fix": "",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Player A waits at the right kitchen line in a wide stance, but fairly upright; 'low' is overstated."
     },
     {
-     "start": 8.5,
-     "end": 9.5,
-     "player": "karl",
+     "start": 8.4,
+     "end": 9.4,
+     "player": "a",
      "shot": "position",
      "tag": "kitchen-line",
      "gtag": "middle-coverage",
      "verdict": "good",
      "label": "Middle coverage",
-     "note": "You and Player A pinch together at the kitchen line to close off the middle.",
+     "note": "Player A hits an overhead, then slides toward the middle next to you at the kitchen line.",
      "fix": "",
-     "t": 8.5,
-     "unchecked": true
+     "t": 8.4,
+     "unchecked": false,
+     "audit": "reword: At about 8.5 s Player A hits an overhead, then slides left toward the middle next to you (8.8 to 9.2 s) before moving back. You stay put."
     }
    ]
   },
@@ -613,8 +647,8 @@
    "poster": "clips/2026-12-21/dec21-t0164.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 2.7,
+     "end": 3.7,
      "player": "a",
      "shot": "serve",
      "tag": "serve",
@@ -623,8 +657,9 @@
      "label": "Clean serve",
      "note": "Player A starts the rally with a clean serve from the near right side.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 2.7,
+     "unchecked": false,
+     "audit": "keep_retime: Player A serves from the near right at about 2.9 s, not 1.5; before that Player A is bouncing the ball."
     },
     {
      "start": 4.5,
@@ -638,7 +673,8 @@
      "note": "You hold behind the baseline patiently while reading the return.",
      "fix": "",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: 4.0 to 5.0 s you stand back by the camera (baseline) while Player B returns."
     },
     {
      "start": 6.5,
@@ -652,7 +688,8 @@
      "note": "You and Player A step into the transition zone together.",
      "fix": "",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: 6.25 to 7.0 s you step forward and Player A moves up on the right at the same time."
     },
     {
      "start": 8.5,
@@ -666,7 +703,9 @@
      "note": "Player B reaches low from the far left kitchen line and misses the counter.",
      "fix": "Bend the knees earlier and keep the paddle face out in front on low balls.",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted: Player B bends low at about 8.9 s but gets the ball back over; the rally goes on to about 11.8 s. Far-player technique can't be judged.",
+     "hidden": true
     }
    ]
   },
@@ -679,51 +718,53 @@
     360.0,
     368.0
    ],
-   "duration": 9.0,
+   "duration": 9.6,
    "players": [
     "karl",
     "a",
     "b",
     "c"
    ],
-   "cut_start": 359.5,
+   "cut_start": 358.9,
    "outcome": "lost",
-   "server": "unclear",
+   "server": "a",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0360.mp4",
    "poster": "clips/2026-12-21/dec21-t0360.jpg",
    "notes": [
     {
-     "start": 2.5,
-     "end": 3.5,
+     "start": 3.5,
+     "end": 4.5,
      "player": "karl",
      "shot": "reset",
      "tag": "transition",
      "gtag": "running-through-shot",
      "verdict": "fix",
-     "label": "Running through shot",
-     "note": "You swing while still running forward through the transition zone.",
+     "label": "Feet moving on the third shot",
+     "note": "You hit your third shot while still stepping forward through the transition zone.",
      "fix": "Stop your feet with a split-step before contacting the ball in transition.",
-     "t": 2.5,
-     "unchecked": true
+     "t": 3.5,
+     "unchecked": false,
+     "audit": "reword: You hit the third shot at about 3.75 s while still stepping forward (feet moving), but it's a walk-step, not running."
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 5.5,
+     "end": 6.5,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
      "gtag": "jumping-volley",
      "verdict": "fix",
-     "label": "Jumping volley",
-     "note": "You jump off both feet at the kitchen line to swat at a high ball.",
-     "fix": "Keep your feet grounded and take one step back if you need room for an overhead.",
-     "t": 4.5,
-     "unchecked": true
+     "label": "Jumping at a lob",
+     "note": "You jump off both feet at the kitchen line to reach a high lob, and it goes over your paddle.",
+     "fix": "On a high lob, turn and take quick steps back instead of jumping straight up.",
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "reword: You jump off both feet at the kitchen line at 5.7 to 6.0 s reaching for a high lob, and it goes over your paddle; Player A then runs back for it. Timing is later than 5.1 s."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 6.1,
+     "end": 7.1,
      "player": "b",
      "shot": "position",
      "tag": "kitchen-line",
@@ -732,8 +773,10 @@
      "label": "Kitchen hold",
      "note": "Player B holds a low, steady base at the far kitchen line to absorb the attack.",
      "fix": "",
-     "t": 5.5,
-     "unchecked": true
+     "t": 6.1,
+     "unchecked": false,
+     "audit": "hide: Far-player stance can't be judged, and there is no attack for Player B to absorb: the ball is a lob going over you.",
+     "hidden": true
     }
    ]
   },
@@ -772,7 +815,8 @@
      "note": "Player C serves cleanly from the far left side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player C (black, far left) drops the ball about 1.2 to 2.0 s and swings at about 2.2 s; the return comes back, so the serve was in."
     },
     {
      "start": 3.5,
@@ -786,49 +830,54 @@
      "note": "Player A hits a clean return from the right and moves forward.",
      "fix": "",
      "t": 3.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Ball comes to the near right side; Player A hits at the right frame edge about 3.8 to 4.0 s (partly cut off) and then moves forward into view."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 6.0,
+     "end": 7.0,
      "player": "karl",
      "shot": "volley",
      "tag": "reaching",
      "gtag": "reaching-volley",
      "verdict": "fix",
      "label": "Reaching volley",
-     "note": "You lunge wide to cover a fast ball at the left kitchen line.",
+     "note": "You take a wide base and volley a chest-high ball on your forehand side, then reset to a ready stance.",
      "fix": "Take a small lateral step before extending your paddle.",
-     "t": 5.5,
-     "unchecked": true
+     "t": 6.0,
+     "unchecked": false,
+     "audit": "hide: Reworded note shows a clean volley and no fault, so the fix does not apply (main session).",
+     "hidden": true
     },
     {
-     "start": 8.5,
-     "end": 9.5,
+     "start": 8.0,
+     "end": 9.0,
      "player": "a",
      "shot": "footwork",
      "tag": "lob-footwork",
      "gtag": "facing-net-on-lob",
      "verdict": "fix",
      "label": "Facing net on lob",
-     "note": "Player A backpedals facing the net while chasing a deep lob.",
-     "fix": "Turn sideways immediately and drop-step to run down the lob safely.",
-     "t": 8.5,
-     "unchecked": true
+     "note": "Player A starts back for the deep lob facing the net, then turns side-on to chase it down.",
+     "fix": "Turn side-on as soon as you read the lob.",
+     "t": 8.0,
+     "unchecked": false,
+     "audit": "reword: Player A starts back for the lob facing the net (about 7.8 to 8.3 s), then turns side-on by about 8.5 to 9.0 s. Not a full backpedal the whole way."
     },
     {
-     "start": 9.5,
-     "end": 10.5,
+     "start": 9.7,
+     "end": 10.7,
      "player": "a",
      "shot": "reset",
      "tag": "transition",
      "gtag": "running-through-shot",
      "verdict": "fix",
      "label": "Running through shot",
-     "note": "Player A swings off-balance while still retreating on the lob.",
+     "note": "Player A lets the lob bounce, hits it back from deep on the move, then heads forward again.",
      "fix": "Get behind the bounce first and float a soft reset back into the kitchen.",
-     "t": 9.5,
-     "unchecked": true
+     "t": 9.7,
+     "unchecked": false,
+     "audit": "reword: Player A lets the lob bounce (ball at the feet about 9.0 s), hits it at about 9.9 s on the move, then steps forward with arms out for balance. Off-balance is not clear; Player A was moving forward after the hit, not still retreating."
     }
    ]
   },
@@ -867,7 +916,8 @@
      "note": "Player C hits a clean serve from the far right side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player C (black, far centre-right) serves at about 1.7 s (paddle up at 2.0 s); ball lands on the near left for Karl."
     },
     {
      "start": 4.0,
@@ -878,10 +928,11 @@
      "gtag": "return-to-nvz-sprint",
      "verdict": "good",
      "label": "Return to kitchen sprint",
-     "note": "You return from the left and sprint smoothly all the way to the kitchen line.",
+     "note": "You return from the left and move up, play the next ball on the way in with one leg kicked out behind you, then reach the kitchen line.",
      "fix": "",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Return is hit at the left frame edge about 3.8 to 4.0 s, then Karl runs up, but has to play a ball mid-way at about 5.3 to 5.6 s (high swing, then one leg kicked out behind) and only reaches the kitchen line about 6.5 s. Not a smooth run all the way."
     },
     {
      "start": 6.0,
@@ -895,7 +946,8 @@
      "note": "Player A holds a wide, balanced ready stance alongside you at the kitchen line.",
      "fix": "",
      "t": 6.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A stands at the right kitchen line in a wide ready stance through 0 to 7 s; Karl arrives beside at about 6.5 s."
     }
    ]
   },
@@ -934,7 +986,8 @@
      "note": "Player B hits a clean serve into the right side.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player B (olive, far left-centre) serves at about 1.0 to 1.4 s; ball goes to the near right side where Player A returns it."
     },
     {
      "start": 2.5,
@@ -948,21 +1001,23 @@
      "note": "Player A hits a clean return and advances toward the kitchen line.",
      "fix": "",
      "t": 2.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A returns at the top-right edge about 2.4 s (partly cut off) and comes forward into the frame by 3.0 to 3.5 s."
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 4.4,
+     "end": 5.4,
      "player": "karl",
      "shot": "dink",
-     "tag": "waist-hinge",
-     "gtag": "waist-hinge",
+     "tag": "reaching",
+     "gtag": "reaching-volley",
      "verdict": "fix",
-     "label": "Waist hinge",
-     "note": "You fold forward at the waist with straight legs to dig a low dink.",
-     "fix": "Bend your knees to drop your hips while keeping your torso upright.",
-     "t": 4.5,
-     "unchecked": true
+     "label": "Reaching wide",
+     "note": "You stretch wide to your right and lean your upper body forward to reach a ball near hip height.",
+     "fix": "Move your feet toward the ball first so you can play it with your body over your feet.",
+     "t": 4.4,
+     "unchecked": false,
+     "audit": "reword: At about 4.5 to 4.7 s Karl stretches wide to his right for a ball near hip height and leans his upper body forward over a wide stance; legs are not straight (front knee bent), so 'straight legs' is overstated."
     },
     {
      "start": 5.5,
@@ -976,7 +1031,8 @@
      "note": "Player B stays patient at the far kitchen line and places the dink low at your feet.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player B at the far kitchen line hits a low ball at about 5.7 s that lands near Karl's feet at about 5.8 to 6.0 s. 'Patient' is interpretive but the low dink at Karl's feet is visible."
     }
    ]
   },
@@ -1015,7 +1071,8 @@
      "note": "Player B serves cleanly from the far right court.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player B (olive, far right of Player C) serves at about 1.5 to 2.0 s; ball lands on the near left for Karl."
     },
     {
      "start": 3.5,
@@ -1029,21 +1086,23 @@
      "note": "You hit your return and sprint straight up to the left kitchen line.",
      "fix": "",
      "t": 3.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl's return is mostly out of frame (paddle at top-left about 3.4 s), then he runs straight up the left side and is at the kitchen line by about 5.0 s."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 4.8,
+     "end": 5.8,
      "player": "a",
      "shot": "position",
      "tag": "kitchen-line",
      "gtag": "nvz-hold",
      "verdict": "good",
      "label": "Kitchen hold",
-     "note": "Player A maintains a solid, grounded kitchen-line position to lock down the right side.",
+     "note": "Player A holds the right kitchen line and hits a forehand from there just before the point ends.",
      "fix": "",
-     "t": 5.5,
-     "unchecked": true
+     "t": 4.8,
+     "unchecked": false,
+     "audit": "reword: Player A is at the right kitchen line and hits a forehand there at about 5.2 s; the point ends right after. At 5.5 to 6.0 s Player A is bent over with the dead ball at the feet, so 'solid grounded position' at 5.5 s is not the live action."
     }
    ]
   },
@@ -1082,7 +1141,8 @@
      "note": "Player A delivers a smooth serve from the near right baseline.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A serves from the near right at about 0.8 to 1.0 s; upper body partly above the frame but the swing and ball are visible."
     },
     {
      "start": 4.5,
@@ -1096,7 +1156,8 @@
      "note": "You and Player A move into the transition zone together as a pair.",
      "fix": "",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: After Player A's third shot (about 3.5 s) Karl and Player A both step forward together about 4.0 to 5.0 s."
     },
     {
      "start": 6.5,
@@ -1110,7 +1171,8 @@
      "note": "Player A stays balanced and hits a controlled shot while advancing.",
      "fix": "",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A moves forward 5.0 to 5.6 s, plays a low ball about 5.8 s and a volley about 6.4 s, staying on balance."
     },
     {
      "start": 7.5,
@@ -1124,7 +1186,9 @@
      "note": "Player C reaches wide to their right at the far kitchen line and misses.",
      "fix": "Shuffle laterally toward the ball instead of reaching at full arm extension.",
      "t": 7.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: No wide reach and miss by Player C at 7.5 s. Player C volleys a chest-high ball in front of the body at about 8.3 s and gets it back; the point ends about 8.9 s with the ball near Player A on the right. Far-player technique also too small to judge.",
+     "hidden": true
     }
    ]
   },
@@ -1152,8 +1216,8 @@
    "poster": "clips/2026-12-21/dec21-t0472.jpg",
    "notes": [
     {
-     "start": 1.0,
-     "end": 2.0,
+     "start": 1.7,
+     "end": 2.7,
      "player": "a",
      "shot": "serve",
      "tag": "serve",
@@ -1162,8 +1226,9 @@
      "label": "Clean serve",
      "note": "Player A hits a clean serve from the near left side.",
      "fix": "",
-     "t": 1.0,
-     "unchecked": true
+     "t": 1.7,
+     "unchecked": false,
+     "audit": "keep_retime: Player A (near left, mostly at the left edge) drops the ball about 1.4 s and hits the serve about 2.2 s, not 1.0 s."
     },
     {
      "start": 4.5,
@@ -1177,11 +1242,13 @@
      "note": "Player C overreaches on a volley at the far left kitchen line.",
      "fix": "Keep the paddle compact out in front and let wide balls come closer before swinging.",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Player C plays a high ball about 5.0 to 5.4 s and another about 5.8 s, but is small and no clear overreach is visible; far-player technique can't be judged.",
+     "hidden": true
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 3.0,
+     "end": 4.0,
      "player": "karl",
      "shot": "position",
      "tag": "baseline-hold",
@@ -1190,8 +1257,9 @@
      "label": "Baseline hold",
      "note": "You hold behind the baseline calmly while reading the opponent's return.",
      "fix": "",
-     "t": 6.5,
-     "unchecked": true
+     "t": 3.0,
+     "unchecked": false,
+     "audit": "keep_retime: Karl stays back near the near baseline (right edge, close to camera) while the return comes over at about 3.5 s. At 6.5 s the return is long past and Player A is playing the ball."
     },
     {
      "start": 8.5,
@@ -1205,7 +1273,9 @@
      "note": "You hit a controlled shot from the right side to win the point.",
      "fix": "",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Wrong player: the last visible shot (about 7.8 to 8.0 s) is hit by Player A (white paddle) on the left; Karl is leaning with his black paddle but no Karl shot is seen at 8.5 s.",
+     "hidden": true
     }
    ]
   },
@@ -1244,7 +1314,8 @@
      "note": "Player A hits a clean serve from the near right baseline.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A drops and hits the serve from the near right about 1.0 to 1.4 s."
     },
     {
      "start": 2.5,
@@ -1258,7 +1329,8 @@
      "note": "Player A charges forward right after serving while you remain back.",
      "fix": "Wait behind the baseline for the return bounce and advance together after the third shot.",
      "t": 2.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A runs forward right after the serve (2.0 to 3.5 s) and plays the return from mid-court at about 4.2 s, while Karl is still at the near baseline (left edge, 3.4 to 4.0 s)."
     },
     {
      "start": 4.5,
@@ -1272,7 +1344,9 @@
      "note": "You lunge off-balance on the left side while hitting the third shot.",
      "fix": "Stay set behind the bounce and float a soft drop into the kitchen.",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Not seen: the third shot is Player A's at about 4.2 s. Karl moves up the left side 3.6 to 5.6 s and is upright at about 6.2 to 6.6 s; no Karl shot or lunge is visible.",
+     "hidden": true
     }
    ]
   },
@@ -1280,7 +1354,7 @@
    "n": 17,
    "id": "t0512",
    "title": "Rally 17",
-   "focus": "Hitting: Karl, Player B, Player C",
+   "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     512.0,
     518.0
@@ -1288,6 +1362,7 @@
    "duration": 7.0,
    "players": [
     "karl",
+    "a",
     "b",
     "c"
    ],
@@ -1310,21 +1385,24 @@
      "note": "You hit a clean serve from the near left side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Karl is out of frame during the serve; only his paddle edge appears at the top-left about 2.4 s with the ball in the air. The serve itself is not visible.",
+     "hidden": true
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 4.4,
+     "end": 5.4,
      "player": "karl",
      "shot": "third",
      "tag": "transition",
      "gtag": "running-through-shot",
      "verdict": "fix",
-     "label": "Running through shot",
-     "note": "You fall off-balance to the right while rushing your third shot.",
-     "fix": "Pause and stabilize your feet before swinging so you can place the third shot cleanly.",
-     "t": 4.5,
-     "unchecked": true
+     "label": "Third shot on the run",
+     "note": "You hit your third shot on the run while moving to your right, then keep running forward.",
+     "fix": "Get to the ball early and set your feet before you swing, then move forward.",
+     "t": 4.4,
+     "unchecked": false,
+     "audit": "reword: Karl runs to his right 4.0 to 5.0 s and hits the third shot on the run in a long stride at about 5.0 s, then keeps running forward. He does not visibly fall off-balance."
     },
     {
      "start": 5.0,
@@ -1338,7 +1416,9 @@
      "note": "Player B holds the far kitchen line steadily to apply pressure on your third shot.",
      "fix": "",
      "t": 5.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Player B is small at the far right; depth (kitchen line or not) can't be judged from this low angle, and 'pressure' is not visible.",
+     "hidden": true
     }
    ]
   },
@@ -1360,28 +1440,29 @@
    ],
    "cut_start": 524.5,
    "outcome": "lost",
-   "server": "b",
+   "server": "c",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0525.mp4",
    "poster": "clips/2026-12-21/dec21-t0525.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
-     "player": "b",
+     "start": 1.0,
+     "end": 2.0,
+     "player": "c",
      "shot": "serve",
      "tag": "serve",
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player B serves cleanly from the far right side.",
+     "note": "Player C serves from the far left side, mostly hidden behind you, deep to Player A on the right.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 1.0,
+     "unchecked": false,
+     "audit": "reword: Wrong player: the ball is dropped and served about 1.0 to 1.4 s by the far-left player hidden behind Karl (black legs = Player C). Player B (olive, far right) does not move."
     },
     {
-     "start": 3.5,
-     "end": 4.5,
+     "start": 4.0,
+     "end": 5.0,
      "player": "karl",
      "shot": "position",
      "tag": "stance-width",
@@ -1390,8 +1471,9 @@
      "label": "Wide locked stance",
      "note": "You drop into a very wide, locked stance at the left kitchen line.",
      "fix": "Keep your feet just outside shoulder width so you can push off quickly.",
-     "t": 3.5,
-     "unchecked": true
+     "t": 4.0,
+     "unchecked": false,
+     "audit": "keep_retime: At 3.5 s Karl's stance is normal width; the very wide stance at the left kitchen line shows about 4.0 to 5.0 s."
     },
     {
      "start": 5.5,
@@ -1405,7 +1487,8 @@
      "note": "Player A advances cleanly to the right kitchen line after the return.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A returns off frame right, appears at about 4.5 s and moves up to the right kitchen line by about 6.0 to 6.5 s."
     },
     {
      "start": 8.5,
@@ -1419,7 +1502,9 @@
      "note": "You stand upright with a relaxed paddle as a low ball gets past your left side.",
      "fix": "Keep your paddle out in front at waist height and track every ball all the way through.",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Karl volleys at about 7.7 s; the ball then drops near the net and rolls along the ground near Player C (point appears over by about 8.0 s). Karl's upright, relaxed stance at 8.5 s is after the point; no live low ball passes his left side.",
+     "hidden": true
     }
    ]
   },
@@ -1441,38 +1526,40 @@
    ],
    "cut_start": 543.5,
    "outcome": "lost",
-   "server": "b",
+   "server": "c",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0544.mp4",
    "poster": "clips/2026-12-21/dec21-t0544.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
-     "player": "b",
+     "start": 1.8,
+     "end": 2.8,
+     "player": "c",
      "shot": "serve",
      "tag": "serve",
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player B starts the point with a clean serve from far left.",
+     "note": "Player C starts the point with a serve.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 1.8,
+     "unchecked": false,
+     "audit": "reword: The server is Player C (black shirt), not B: C bounces the ball about 1.5 s and serves about 2.0 to 2.2 s. B stands still at far left."
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 5.5,
+     "end": 6.5,
      "player": "karl",
      "shot": "volley",
      "tag": "transition",
      "gtag": "running-through-shot",
      "verdict": "fix",
-     "label": "Running through shot",
-     "note": "You rush up after your return and swing high while still moving forward.",
-     "fix": "Complete your split-step at the kitchen line before swinging at high volleys.",
-     "t": 4.5,
-     "unchecked": true
+     "label": "Overhead on the move",
+     "note": "You run in after your return and hit a high overhead while still moving forward and off the ground.",
+     "fix": "Get your feet set under the ball before you swing at a high overhead.",
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "reword: Karl runs in from the left at 4.4 to 5.0 s; the high swing is an overhead off a lob at about 5.9 to 6.1 s, hit while still moving forward and in the air. Not a volley at 4.5 s."
     },
     {
      "start": 6.5,
@@ -1486,7 +1573,8 @@
      "note": "Player A holds a balanced ready stance on the right kitchen line.",
      "fix": "",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A stands in a wide, still ready stance on the right side near the net through 6 to 7 s."
     }
    ]
   },
@@ -1514,8 +1602,8 @@
    "poster": "clips/2026-12-21/dec21-t0561.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 8.4,
+     "end": 9.4,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -1524,8 +1612,9 @@
      "label": "Clean serve",
      "note": "Player B serves cleanly from the far left side.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 8.4,
+     "unchecked": false,
+     "audit": "keep_retime: Player B (olive, far left) does serve, but at about 8.6 to 8.8 s; at 1.5 s B is only bouncing the ball before the point."
     },
     {
      "start": 5.5,
@@ -1539,7 +1628,9 @@
      "note": "You hold your ground steadily on the left kitchen line.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: At 5.5 s no ball is in play (before the serve); Karl stands with hands on hips, and he is not at the kitchen line.",
+     "hidden": true
     },
     {
      "start": 9.5,
@@ -1553,7 +1644,9 @@
      "note": "You track a floating ball cleanly with a compact stroke at the kitchen line.",
      "fix": "",
      "t": 9.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: At 9.5 s the ball goes to the near right (Player A, off frame); Karl does not hit a volley then.",
+     "hidden": true
     },
     {
      "start": 11.5,
@@ -1567,7 +1660,9 @@
      "note": "You bend straight over at the waist to dig a low ball.",
      "fix": "Bend your knees to lower your hips instead of hinging at the waist.",
      "t": 11.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Karl lunges left in a wide stance about 11.8 to 12.6 s, but his knees are bent too; a straight-over waist bend is not clearly shown, and contact is unclear.",
+     "hidden": true
     }
    ]
   },
@@ -1606,7 +1701,8 @@
      "note": "Player A hits a clean serve from the near right side.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A (near right) serves; contact about 1.65 s, inside the note window."
     },
     {
      "start": 3.0,
@@ -1620,21 +1716,23 @@
      "note": "Player B drives a deep return down the middle to jam your team.",
      "fix": "",
      "t": 3.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player B (olive, far left) returns about 2.7 to 3.0 s and the ball comes back low toward the middle where Karl must reach for it."
     },
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 3.8,
+     "end": 4.8,
      "player": "karl",
      "shot": "third",
      "tag": "transition",
      "gtag": "transition-lunge",
      "verdict": "fix",
      "label": "Transition lunge",
-     "note": "You lunge far across the center line off your back foot and pop up the third shot.",
-     "fix": "Call the middle ball early and take two quick steps behind it instead of lunging across.",
-     "t": 4.0,
-     "unchecked": true
+     "note": "You lunge wide to your right for a low ball near the middle, reaching with your arm, and the third shot pops up for Player C.",
+     "fix": "Call the middle ball early and take quick steps to get behind it instead of lunging.",
+     "t": 3.8,
+     "unchecked": false,
+     "audit": "reword: Big lunge to his right near the center line at 3.9 to 4.2 s with arm reaching, and the ball rises high after contact. His weight is on the front foot, so 'off your back foot' is not shown."
     }
    ]
   },
@@ -1672,7 +1770,9 @@
      "note": "You hit a clean serve from the near left side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: The server is off frame; only the ball in flight about 7.3 s is seen, so Karl's serve cannot be shown, and at 1.5 s nothing is happening.",
+     "hidden": true
     },
     {
      "start": 6.5,
@@ -1686,7 +1786,9 @@
      "note": "Player B holds the far left kitchen line patiently as the ball floats deep.",
      "fix": "",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: At 6.5 s the ball is not yet in play; Player B just stands still the whole clip.",
+     "hidden": true
     },
     {
      "start": 8.5,
@@ -1700,7 +1802,9 @@
      "note": "Player C takes a big swing at a high ball on the far right and misses.",
      "fix": "Shorten the backswing and guide the overhead smoothly down into the open court.",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Player C lets the serve bounce at his feet about 8.3 to 8.6 s (dead ball), then swings up about 9.2 s to send the ball back between points. Not a missed overhead in a live point.",
+     "hidden": true
     }
    ]
   },
@@ -1739,7 +1843,9 @@
      "note": "Player A stays behind the left baseline calmly while you serve.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Player A is not in the frame at 1 to 2 s (or anywhere in this clip).",
+     "hidden": true
     },
     {
      "start": 6.5,
@@ -1753,21 +1859,24 @@
      "note": "Player C slides laterally along the far right kitchen line to stay in front of the ball.",
      "fix": "",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Player C only shifts slightly at 6 to 7.5 s while Player B plays the return; a far player, too small to judge tracking the ball.",
+     "hidden": true
     },
     {
-     "start": 8.5,
-     "end": 9.5,
+     "start": 9.0,
+     "end": 10.0,
      "player": "karl",
      "shot": "third",
      "tag": "compact-volley",
      "gtag": "compact-volley",
      "verdict": "good",
      "label": "Compact volley",
-     "note": "You step into a compact forehand on the right side before the far team sails a shot long.",
+     "note": "You run in from the right and hit a forehand on the move, then keep moving up.",
      "fix": "",
-     "t": 8.5,
-     "unchecked": true
+     "t": 9.0,
+     "unchecked": false,
+     "audit": "reword: Karl enters from the right edge about 9.0 s and swings a forehand while running forward about 9.1 to 9.3 s; not a set, compact stroke. The far team's shot going long is not shown."
     }
    ]
   },
@@ -1804,7 +1913,9 @@
      "note": "You start the rally with a clean serve from the left.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: The serve is about 2.75 s with Karl almost all off frame, and the ball is then collected by Player C with no return, so a clean serve is not shown.",
+     "hidden": true
     },
     {
      "start": 3.0,
@@ -1818,7 +1929,9 @@
      "note": "You hold your paddle low on the left and make a quick unforced error on the third shot.",
      "fix": "Keep your paddle up in front between shots and watch the ball cleanly onto the strings.",
      "t": 3.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: No third shot happens: after the serve Karl just walks forward with his paddle down while Player C holds the ball.",
+     "hidden": true
     }
    ]
   },
@@ -1840,38 +1953,40 @@
    ],
    "cut_start": 665.5,
    "outcome": "lost",
-   "server": "c",
+   "server": "b",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0666.mp4",
    "poster": "clips/2026-12-21/dec21-t0666.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
-     "player": "c",
+     "start": 1.2,
+     "end": 2.2,
+     "player": "b",
      "shot": "serve",
      "tag": "serve",
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player C serves cleanly from the far right side.",
+     "note": "Player B starts the point with a serve.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 1.2,
+     "unchecked": false,
+     "audit": "reword: The server is Player B (olive): B bounces the ball about 1.3 s and serves about 1.6 s. Player C (black) just waits."
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 3.8,
+     "end": 4.8,
      "player": "karl",
      "shot": "dink",
      "tag": "dinking",
      "gtag": "patient-dinking",
      "verdict": "good",
      "label": "Patient dinking",
-     "note": "You stay low and patient at the left kitchen line through the early dink exchange.",
+     "note": "You stay in a wide, low stance on the left near the kitchen and play a low ball back.",
      "fix": "",
-     "t": 4.5,
-     "unchecked": true
+     "t": 3.8,
+     "unchecked": false,
+     "audit": "reword: Karl is near the left kitchen in a wide, bent-knee stance and plays a low ball about 3.8 to 4.3 s; only one or two shots, not a long dink exchange."
     },
     {
      "start": 8.5,
@@ -1885,7 +2000,8 @@
      "note": "Player A closes cleanly to the right kitchen line to establish a two-up wall.",
      "fix": "",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A comes in from the right edge about 8 to 9 s and is up beside Karl near the net by about 9.3 s."
     },
     {
      "start": 11.5,
@@ -1899,21 +2015,25 @@
      "note": "Player B keeps the dinks low and well-placed from the far kitchen line.",
      "fix": "",
      "t": 11.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Far player; which far player hits each dink is unclear (balls come from both B and C), and dink quality cannot be judged at this size.",
+     "hidden": true
     },
     {
-     "start": 12.5,
-     "end": 13.5,
+     "start": 12.2,
+     "end": 13.2,
      "player": "a",
      "shot": "dink",
      "tag": "reaching",
      "gtag": "reaching-dink",
      "verdict": "fix",
      "label": "Reaching dink",
-     "note": "Player A reaches across the middle on a backhand dink instead of letting the middle forehand take it.",
-     "fix": "Leave middle dinks for the forehand player or shuffle sideways before reaching.",
-     "t": 12.5,
-     "unchecked": true
+     "note": "Player A bends low to play backhand dinks on the right side of the kitchen.",
+     "fix": "",
+     "t": 12.2,
+     "unchecked": false,
+     "audit": "reword: Player A bends low for backhand dinks about 12.3 to 12.9 s, but the ball is on A's own half, right of center, with Karl far to the left; 'reaching across the middle' is not shown.",
+     "hidden": true
     }
    ]
   },
@@ -1935,24 +2055,25 @@
    ],
    "cut_start": 697.5,
    "outcome": "lost",
-   "server": "c",
+   "server": "b",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0698.mp4",
    "poster": "clips/2026-12-21/dec21-t0698.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
-     "player": "c",
+     "start": 2.8,
+     "end": 3.8,
+     "player": "b",
      "shot": "serve",
      "tag": "serve",
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player C hits a clean serve from the far left court.",
+     "note": "Player B starts the point with a serve.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 2.8,
+     "unchecked": false,
+     "audit": "reword: The server is Player B (olive): B drops the ball about 2.8 s and serves about 3.1 s. Player C (black) stands still."
     },
     {
      "start": 4.5,
@@ -1966,21 +2087,23 @@
      "note": "You hit your return and sprint straight up to the kitchen line.",
      "fix": "",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl's return is about 4.8 to 5.0 s (paddle at the left edge), then he runs straight forward and reaches the kitchen line by about 7.3 s."
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 6.0,
+     "end": 7.0,
      "player": "a",
      "shot": "volley",
      "tag": "reaching",
      "gtag": "reaching-volley",
      "verdict": "fix",
      "label": "Reaching volley",
-     "note": "Player A reaches down low at the right kitchen line at the end of the point.",
-     "fix": "Drop the knees and keep the paddle face compact out in front on low balls.",
-     "t": 6.5,
-     "unchecked": true
+     "note": "Player A volleys at the right side near the kitchen and the ball pops up high.",
+     "fix": "Keep the paddle face steady and push the volley forward instead of lifting it.",
+     "t": 6.0,
+     "unchecked": false,
+     "audit": "reword: Player A volleys about 6.1 to 6.3 s with contact around waist height, not clearly reaching down low; the ball goes up high right after."
     }
    ]
   },
@@ -2008,8 +2131,8 @@
    "poster": "clips/2026-12-21/dec21-t0758.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 5.6,
+     "end": 6.6,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -2018,36 +2141,39 @@
      "label": "Clean serve",
      "note": "Player B serves cleanly from the far left side.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 5.6,
+     "unchecked": false,
+     "audit": "keep_retime: Player B (olive, far left) only bounces the ball at 1.5 s; the serve is at about 5.6 to 5.8 s and lands in (Player A returns it)."
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 6.0,
+     "end": 7.0,
      "player": "karl",
      "shot": "position",
      "tag": "paddle-ready",
      "gtag": "ready-stance",
      "verdict": "good",
      "label": "Ready stance",
-     "note": "You hold a steady ready stance at the left kitchen line.",
+     "note": "You hold a steady ready stance up on the left as the serve and return go by.",
      "fix": "",
-     "t": 4.5,
-     "unchecked": true
+     "t": 6.0,
+     "unchecked": false,
+     "audit": "reword: At 4.5 s the point has not started (pre-serve). Karl does hold a wide ready stance on the left near the net through the serve and return at about 6 s; kitchen line depth not certain from this angle."
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 7.3,
+     "end": 8.3,
      "player": "a",
      "shot": "footwork",
      "tag": "split-step",
      "gtag": "late-split-step",
      "verdict": "fix",
      "label": "Late split step",
-     "note": "Player A is caught moving through midcourt as the opponents hit a clean winner.",
-     "fix": "Stop and split-step in transition before the opponent makes contact.",
-     "t": 6.5,
-     "unchecked": true
+     "note": "Player A is still moving forward after the return when the next ball drops near your feet and ends the point.",
+     "fix": "Split-step as the opponent makes contact, then keep moving up.",
+     "t": 7.3,
+     "unchecked": false,
+     "audit": "reword: Player A returns at 6.5 s and is still moving forward near the back of the court (not midcourt) when the next ball drops at your feet about 7.7 to 7.8 s; point ends. Who hit it and whether it was a clean winner is not clear."
     }
    ]
   },
@@ -2069,24 +2195,25 @@
    ],
    "cut_start": 778.0,
    "outcome": "lost",
-   "server": "b",
+   "server": "c",
    "partial": false,
    "src": "clips/2026-12-21/dec21-t0778.mp4",
    "poster": "clips/2026-12-21/dec21-t0778.jpg",
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
-     "player": "b",
+     "start": 1.3,
+     "end": 2.3,
+     "player": "c",
      "shot": "serve",
      "tag": "serve",
      "gtag": "clean-serve",
      "verdict": "good",
      "label": "Clean serve",
-     "note": "Player B serves cleanly from the far right court.",
+     "note": "Player C serves from the far right.",
      "fix": "",
-     "t": 1.5,
-     "unchecked": true
+     "t": 1.3,
+     "unchecked": false,
+     "audit": "reword: Wrong player: Player C (black shirt, far right) bounces and serves at about 1.3 to 1.5 s; Player B (olive, far left) does not serve."
     },
     {
      "start": 4.0,
@@ -2097,24 +2224,27 @@
      "gtag": "return-to-nvz-sprint",
      "verdict": "good",
      "label": "Return to kitchen sprint",
-     "note": "You return from the left and sprint smoothly into the kitchen line.",
+     "note": "After your return you move up quickly to the left side of the kitchen line.",
      "fix": "",
      "t": 4.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: The return itself is off frame to the left; Karl appears at 4.0 s moving up and reaches the left side of the kitchen line by about 5.5 s."
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 5.8,
+     "end": 6.8,
      "player": "a",
      "shot": "volley",
      "tag": "compact-volley",
      "gtag": "big-backswing",
      "verdict": "fix",
      "label": "Big backswing",
-     "note": "Player A takes a large swing at a high ball on the right kitchen line.",
-     "fix": "Use a short, punchy volley motion in front of the body.",
-     "t": 6.0,
-     "unchecked": true
+     "note": "Player A bends low to dig a ball at the feet on the right side of the kitchen line.",
+     "fix": "",
+     "t": 5.8,
+     "unchecked": false,
+     "audit": "reword: Contradicted: at 5.8 to 6.3 s Player A is bent low digging a ball at the feet on the right, not swinging big at a high ball.",
+     "hidden": true
     }
    ]
   },
@@ -2153,7 +2283,8 @@
      "note": "You hold a balanced base at the left kitchen line tracking the high ball.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl stands in a wide, balanced base on the left near the net at 5 to 6 s while a high ball passes overhead."
     },
     {
      "start": 7.5,
@@ -2167,7 +2298,8 @@
      "note": "You punch a compact volley from the left kitchen line to keep pressure on.",
      "fix": "",
      "t": 7.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player C hits at about 7.4 s and Karl answers with a short volley on his right at about 7.6 s from the left side at the net."
     },
     {
      "start": 8.5,
@@ -2181,7 +2313,8 @@
      "note": "Player A is late reaching the right kitchen line and leaves the sideline open.",
      "fix": "Sprint to the kitchen line immediately after the return to close the sideline lane.",
      "t": 8.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A is still near the back, large in frame and running up and right at 8 to 9.5 s, while the ball comes past on the right side about 9.4 to 9.8 s."
     },
     {
      "start": 9.0,
@@ -2195,7 +2328,9 @@
      "note": "Player C spots the open lane and drives a clean passing shot down the sideline.",
      "fix": "",
      "t": 9.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Wrong player and contact not visible: Player C is on the far left behind Karl; the ball is near Player B (far right) before it goes down the right side, and no clear swing is seen.",
+     "hidden": true
     }
    ]
   },
@@ -2234,7 +2369,8 @@
      "note": "Player C hits a clean serve from the far right side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player C (black, far right) bounces the ball and serves at about 1.6 to 1.8 s; serve lands in."
     },
     {
      "start": 3.5,
@@ -2248,7 +2384,8 @@
      "note": "You strike the return and sprint all the way to the kitchen line before the third shot.",
      "fix": "",
      "t": 3.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl's paddle shows at the left edge at 3.0 s (return), then he runs up and is set at the kitchen line by about 4.8 s, before the next ball reaches him about 5.5 s."
     },
     {
      "start": 5.5,
@@ -2262,21 +2399,23 @@
      "note": "Player A holds a wide, balanced ready stance beside you at the kitchen line.",
      "fix": "",
      "t": 5.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A stands in a wide, balanced stance at the right side of the kitchen line beside Karl at 5.5 s (after a volley at about 5.1 s)."
     },
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 5.5,
+     "end": 6.5,
      "player": "karl",
      "shot": "volley",
      "tag": "kitchen-line",
      "gtag": "middle-coverage",
      "verdict": "good",
      "label": "Middle coverage",
-     "note": "You step into the middle with a crisp forehand volley to save game point.",
+     "note": "You step toward the middle for a forehand volley, and your team wins the point soon after.",
      "fix": "",
-     "t": 7.5,
-     "unchecked": true
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "reword: At 7.5 s Karl is reaching out for a paddle tap after the point, not volleying. His forehand volley toward the middle is at about 5.5 to 5.6 s; the point is won soon after. Game point can't be checked."
     }
    ]
   },
@@ -2315,7 +2454,8 @@
      "note": "Player A hits a clean serve from the near right baseline.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Player A (near camera, right of the centre mark) drops the ball and serves at about 1.8 to 2.0 s."
     },
     {
      "start": 4.5,
@@ -2329,7 +2469,8 @@
      "note": "Player A steps into transition ahead of you while you stay back near the baseline.",
      "fix": "Move up at the same pace as your partner so you do not open a diagonal gap.",
      "t": 4.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: At 4 to 5 s Player A is up in the court hitting while Karl is still near the baseline at the left edge of the frame."
     },
     {
      "start": 6.5,
@@ -2343,7 +2484,9 @@
      "note": "You hold near the baseline and let a deep opponent shot drop inside the line.",
      "fix": "Track deep drives closely and play balls that look close to the baseline.",
      "t": 6.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted: at 6 to 7 s Karl is moving forward through the court and plays a low ball near his feet; he does not hold at the baseline and let a ball drop.",
+     "hidden": true
     }
    ]
   },
@@ -2382,7 +2525,9 @@
      "note": "You hit a clean serve from the near left side.",
      "fix": "",
      "t": 1.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Karl is off frame for the serve; only the ball is seen briefly at about 3 s.",
+     "hidden": true
     },
     {
      "start": 7.5,
@@ -2396,35 +2541,40 @@
      "note": "Player A advances to the kitchen line in sync with you to take control of the net.",
      "fix": "",
      "t": 7.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Contradicted: Player A stays back near midcourt (large in frame) from 6.6 to 9 s while Karl moves up; A does not reach the kitchen line with him.",
+     "hidden": true
     },
     {
-     "start": 8.5,
-     "end": 9.5,
+     "start": 7.3,
+     "end": 8.3,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
      "gtag": "compact-volley",
      "verdict": "good",
      "label": "Compact volley",
-     "note": "You punch a crisp forehand from the left kitchen line to force an error.",
+     "note": "You hit a ball on the move from the left and keep coming forward toward the kitchen line.",
      "fix": "",
-     "t": 8.5,
-     "unchecked": true
+     "t": 7.3,
+     "unchecked": false,
+     "audit": "reword: At 8.5 s Karl is not hitting; Player C is. Karl's own shot is at about 7.3 s, on the move from the left, not from the kitchen line."
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 8.2,
+     "end": 9.2,
      "player": "c",
      "shot": "reset",
      "tag": "split-step",
      "gtag": "late-split-step",
      "verdict": "fix",
      "label": "Late split step",
-     "note": "Player C gets jammed by the pace at the far right kitchen line and nets the ball.",
-     "fix": "Keep the paddle out in front and loosen the grip to absorb fast volleys.",
-     "t": 9.0,
-     "unchecked": true
+     "note": "Player C's high shot goes into the net to end the point.",
+     "fix": "",
+     "t": 8.2,
+     "unchecked": false,
+     "audit": "reword: Player C plays a high ball at about 8.1 to 8.2 s (paddle up) and it drops into the net; being jammed by pace is not visible.",
+     "hidden": true
     }
    ]
   },
@@ -2432,7 +2582,7 @@
    "n": 33,
    "id": "t0870",
    "title": "Rally 33",
-   "focus": "Hitting: Karl, Player B, Player C",
+   "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     870.5,
     878.0
@@ -2440,6 +2590,7 @@
    "duration": 8.5,
    "players": [
     "karl",
+    "a",
     "b",
     "c"
    ],
@@ -2462,7 +2613,8 @@
      "note": "You start the point with a clean serve from the near right side.",
      "fix": "",
      "t": 1.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl serves from the near right; his arm and paddle and the ball in flight are visible about 1.2 to 1.6 s."
     },
     {
      "start": 5.0,
@@ -2473,10 +2625,11 @@
      "gtag": "staggered-transition",
      "verdict": "fix",
      "label": "Staggered transition",
-     "note": "You sprint all the way to the kitchen line while Player A stays back in midcourt.",
+     "note": "You sprint all the way to the kitchen line while Player A stays back.",
      "fix": "Pause in the transition zone and hit one more reset so you arrive at the kitchen together.",
      "t": 5.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "reword: Karl runs up to the kitchen line 3 to 5.5 s while Player A stays back near the baseline on the left (not midcourt)."
     },
     {
      "start": 6.0,
@@ -2490,7 +2643,8 @@
      "note": "You lunge across the center line for a moving backhand volley and hit it into the net.",
      "fix": "Plant your feet on your side and let your partner cover balls crossing into their half.",
      "t": 6.0,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: At 5.9 to 6.3 s Karl lunges wide to his left toward the centre line for a backhand volley; the ball ends low at the base of the net and rolls along it."
     }
    ]
   },
@@ -2518,8 +2672,8 @@
    "poster": "clips/2026-12-21/dec21-t0892.jpg",
    "notes": [
     {
-     "start": 1.0,
-     "end": 2.0,
+     "start": 2.3,
+     "end": 3.3,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -2528,8 +2682,9 @@
      "label": "Clean serve",
      "note": "Player B serves cleanly from the far left baseline.",
      "fix": "",
-     "t": 1.0,
-     "unchecked": true
+     "t": 2.3,
+     "unchecked": false,
+     "audit": "keep_retime: Player B (olive, far left) is still bouncing the ball at 1.0 s; the serve is at about 2.3 to 2.5 s."
     },
     {
      "start": 3.5,
@@ -2543,11 +2698,12 @@
      "note": "You hit a solid return from the right and sprint immediately to the kitchen line.",
      "fix": "",
      "t": 3.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "keep: Karl returns from the right about 3.2 to 3.5 s and runs straight up to the kitchen line by about 4.5 s."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 6.2,
+     "end": 7.2,
      "player": "a",
      "shot": "overhead",
      "tag": "overhead",
@@ -2556,8 +2712,9 @@
      "label": "Overhead putaway",
      "note": "Player A hits a flat-footed overhead from the left kitchen line without putting it away.",
      "fix": "Turn sideways and snap down sharply at an angle to finish the overhead.",
-     "t": 5.5,
-     "unchecked": true
+     "t": 6.2,
+     "unchecked": false,
+     "audit": "keep_retime: A lob goes up about 5.8 s; Player A hits the overhead about 6.3 to 6.5 s with feet planted and square, and the rally goes on."
     },
     {
      "start": 7.5,
@@ -2571,21 +2728,24 @@
      "note": "Player B stays balanced on defense to dig the overhead back into play.",
      "fix": "",
      "t": 7.5,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Far player: Player B's dig and balance can't be judged from this distance.",
+     "hidden": true
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 8.3,
+     "end": 9.3,
      "player": "a",
      "shot": "volley",
      "tag": "reaching",
      "gtag": "reaching-volley",
      "verdict": "fix",
      "label": "Reaching volley",
-     "note": "Player A reaches low on the left kitchen line and misses the low dig to end the match.",
+     "note": "Player A crouches low on the left for a ball at the feet and misses it, which ends the point.",
      "fix": "Drop the knees quickly and keep a soft, compact paddle face on low balls at the feet.",
-     "t": 9.0,
-     "unchecked": true
+     "t": 8.3,
+     "unchecked": false,
+     "audit": "reword: Player A crouches with the paddle low for a ball at the feet at about 8.3 to 8.5 s and it gets past to end the point; whether it ended the match can't be seen."
     },
     {
      "start": 9.3,
@@ -2599,7 +2759,9 @@
      "note": "Player B holds the far kitchen line firmly as the low ball draws the final error.",
      "fix": "",
      "t": 9.3,
-     "unchecked": true
+     "unchecked": false,
+     "audit": "hide: Far player: Player B is small; how firmly B holds the line and who drew the error can't be judged.",
+     "hidden": true
     }
    ]
   }
@@ -2607,70 +2769,288 @@
  "player_summary": {
   "karl": {
    "top_wins": [
-    "Consistent return-and-sprint discipline gets you to the kitchen line before the third shot arrives.",
-    "Strong kitchen-line hold and patient dinking keep you balanced in sustained net exchanges.",
-    "Crisp middle forehand volleys win big pressure points when your feet are set."
+    "Return, then a quick move up to the kitchen line before the third shot (rallies 2, 7, 11, 13, 26, 28, 30 and 34).",
+    "A steady ready stance once you're at the kitchen line (rallies 3, 5, 27 and 29).",
+    "Patient behind the baseline after your serve, then moving up with Player A (rallies 8, 14 and 15)."
    ],
    "top_fixes": [
-    "Lunging across the center line or reaching wide while moving causes costly pop-ups and net errors.",
-    "Locking your legs overly wide and hinging at the waist limits lateral recovery on low dinks.",
-    "Charging to the kitchen ahead of Player A creates staggered spacing and exposes the middle seam."
+    "A very wide, locked stance at the kitchen line (rallies 2, 6 and 18).",
+    "Hitting while your feet are still moving, on third shots and overheads (rallies 4, 9, 17 and 19).",
+    "Reaching or lunging for balls instead of stepping to them (rallies 4, 12, 21 and 33)."
    ],
    "drills": [
-    "Freeze-and-Reset Transition: advance from the baseline while a feeder drives from the kitchen, coming to a complete split-step before every contact.",
-    "Linked-Pair Advance: play 7-point games where you and your partner must stay within one stride of each other moving up after the third shot.",
-    "Athletic Knee-Bend Dinks: rally cross-court dinks focusing on shoulder-width feet, soft knees, and two small shuffle steps instead of waist bends."
+    "Freeze-and-reset transition: move up from the baseline while a feeder hits to you, and come to a full split-step before every contact.",
+    "Linked-pair advance: play 7-point games where you and your partner must stay within one stride of each other moving up after the third shot.",
+    "Knee-bend dinks: cross-court dinks with feet just outside shoulder width, soft knees and two small shuffle steps instead of reaching."
    ]
   },
   "a": {
    "top_wins": [
-    "Reliable, clean serves consistently start rallies without giving away free errors.",
-    "Balanced ready stance at the kitchen line helps lock down the right side once established.",
-    "Good synced advances on late-game service points immediately put opponents on the defensive."
+    "Clean serves that start the point (rallies 4, 8, 14, 15, 16, 21 and 31).",
+    "A good return followed by a move forward (rallies 1, 10, 12, 18 and 25).",
+    "A balanced ready stance at the right kitchen line (rallies 7, 11, 14, 19 and 30)."
    ],
    "top_fixes": [
-    "Slow return advances and late split-steps in transition leave sideline passing lanes wide open.",
-    "Backpedaling facing the net on deep lobs leads to off-balance defensive swings.",
-    "Big backswings on high volleys and flat-footed overheads reduce put-away consistency."
+    "Getting to the kitchen line late after the return, so the next ball lands at the feet (rallies 3, 6, 27 and 29).",
+    "Moving up out of step with the partner (rallies 16 and 31).",
+    "Backing up for a lob while facing the net (Rally 10)."
    ],
    "drills": [
-    "Return-and-Sprint Repetitions: hit 20 deep returns and sprint across the kitchen line before the ball bounces on the far side.",
-    "Drop-Step Lob Recovery: have a partner feed deep lobs while practicing an immediate sideways turn and sprint before hitting a soft reset.",
-    "Compact Volley and Overhead Put-Aways: feed mid-height volleys and overheads focusing on a short punch out in front and sideways rotation on smashes."
+    "Return and sprint: hit 20 deep returns and get to the kitchen line before the ball bounces on the far side.",
+    "Drop-step lob recovery: a partner feeds deep lobs; turn sideways right away, run, then hit a soft reset.",
+    "Linked-pair advance: play 7-point games where both partners stay within one stride of each other moving up."
    ]
   },
   "b": {
    "top_wins": [
-    "Consistent, clean serving keeps pressure on the returning team throughout the session.",
-    "Steady kitchen-line positioning and patient low dinking force opponents to reach and pop up.",
-    "Deep returns down the middle effectively jam the serving team in transition."
+    "Steady serves from the far side (rallies 1, 2, 6, 12, 13, 20, 25, 26, 27 and 34).",
+    "A patient low dink at the far kitchen line (Rally 12).",
+    "A deep return down the middle (Rally 21)."
    ],
-   "top_fixes": [
-    "Reaching down late on fast low balls at the kitchen line occasionally produces unforced errors.",
-    "Staying static on wide cross-court exchanges limits counterattack angles.",
-    "Keeping the paddle slightly higher between shots will speed up blocks on hard drives."
-   ],
-   "drills": [
-    "Low-Ball Dig and Reset: partner feeds fast balls at the shoelaces at the kitchen line to groove early knee bend and soft resets.",
-    "Cross-Court Shuffle Dinking: dink wide-to-wide while taking two quick shuffle steps before every contact.",
-    "Rapid-Fire Hands Battle: play 2-minute volley-only rallies keeping the paddle up at chest height."
-   ]
+   "top_fixes": [],
+   "drills": []
   },
   "c": {
    "top_wins": [
-    "Clean left-handed serves and strong kitchen-line pressure consistently disrupt right-handed opponents.",
-    "Sharp court awareness allows effective passing shots down open sidelines when returners lag.",
-    "Solid lateral coverage along the kitchen line keeps opponents pinned back."
+    "Steady left-handed serves from the far side (rallies 7, 10, 11, 18, 19, 28 and 30)."
    ],
-   "top_fixes": [
-    "Overreaching on wide volleys at the kitchen line leads to pop-ups and missed counters.",
-    "Taking a big backswing on high overheads causes avoidable unforced misses.",
-    "Getting jammed by hard drives in the body causes occasional late blocks into the net."
+   "top_fixes": [],
+   "drills": []
+  }
+ },
+ "conditions": "Doubles. Karl and Player A against Players B and C. Phone on the ground behind Karl's baseline.",
+ "far_note": "Players B and C were on the far side, too small in the video to judge technique, so only what they clearly did is listed.",
+ "drills": [
+  {
+   "who": "karl",
+   "name": "Freeze-and-reset transition",
+   "minutes": 8,
+   "tag": "transition",
+   "how": "Move up from the baseline while a partner feeds from the kitchen. Come to a full split-step before every contact, then take the next step forward.",
+   "fixes": "Hitting while your feet are still moving",
+   "clips": [
+    4,
+    9,
+    17,
+    19
    ],
-   "drills": [
-    "Body-Block Soft Hands: partner drives medium-pace volleys at the chest and hip to build compact, relaxed blocks.",
-    "Controlled Overhead Targeting: practice 20 overheads at 70 percent power aiming deep into the open court with a short backswing.",
-    "Compact Wide-Volley Footwork: feed balls slightly outside the shoulder to practice stepping laterally instead of reaching."
+   "source": "Gemini"
+  },
+  {
+   "who": "karl",
+   "name": "Knee-bend dinks",
+   "minutes": 8,
+   "tag": "stance-width",
+   "how": "Cross-court dinks with feet just outside shoulder width and soft knees. Take two small shuffle steps to each ball instead of reaching.",
+   "fixes": "Wide, locked stance and reaching",
+   "clips": [
+    2,
+    6,
+    18,
+    12
+   ],
+   "source": "Gemini"
+  },
+  {
+   "who": "a",
+   "name": "Return and sprint",
+   "minutes": 6,
+   "tag": "return",
+   "how": "Hit 20 deep returns. After each, get to the kitchen line before the ball bounces on the far side.",
+   "fixes": "Late to the kitchen line after the return",
+   "clips": [
+    3,
+    6,
+    27,
+    29
+   ],
+   "source": "Gemini"
+  },
+  {
+   "who": "a",
+   "name": "Drop-step lob recovery",
+   "minutes": 6,
+   "tag": "lob-footwork",
+   "how": "A partner feeds deep lobs. Turn sideways right away, run back, then hit a soft reset.",
+   "fixes": "Backing up for a lob facing the net",
+   "clips": [
+    10
+   ],
+   "source": "Gemini"
+  },
+  {
+   "who": "both",
+   "name": "Linked-pair advance",
+   "minutes": 10,
+   "tag": "transition",
+   "how": "Play 7-point games where both partners must stay within one stride of each other moving up after the third shot.",
+   "fixes": "Moving up out of step",
+   "clips": [
+    16,
+    31,
+    33
+   ],
+   "source": "Gemini"
+  }
+ ],
+ "home": {
+  "karl": {
+   "fixes": [
+    {
+     "t": "Narrower stance at the kitchen",
+     "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg",
+     "clip": "t0525",
+     "at": 4.0,
+     "how": "#/drills"
+    },
+    {
+     "t": "Set your feet, then hit",
+     "img": "clips/2026-12-21/stills/fix-karl-t0512.jpg",
+     "clip": "t0512",
+     "at": 4.4,
+     "how": "#/drills"
+    },
+    {
+     "t": "Step to the ball, don't reach",
+     "img": "clips/2026-12-21/stills/fix-karl-t0583.jpg",
+     "clip": "t0583",
+     "at": 3.8,
+     "how": "#/drills"
+    }
+   ],
+   "keeps": [
+    [
+     "Fast move to the kitchen",
+     "t0810",
+     3.5
+    ],
+    [
+     "Steady at the kitchen line",
+     "t0045",
+     5.5
+    ],
+    [
+     "Patient after serving",
+     "t0164",
+     4.5
+    ]
+   ]
+  },
+  "a": {
+   "fixes": [
+    {
+     "t": "Get to the kitchen sooner",
+     "img": "clips/2026-12-21/stills/fix-a-t0758.jpg",
+     "clip": "t0758",
+     "at": 7.3,
+     "how": "#/drills"
+    },
+    {
+     "t": "Move up with your partner",
+     "img": "clips/2026-12-21/stills/fix-a-t0830.jpg",
+     "clip": "t0830",
+     "at": 4.5,
+     "how": "#/drills"
+    },
+    {
+     "t": "Turn sideways on lobs",
+     "img": "clips/2026-12-21/stills/fix-a-t0375.jpg",
+     "clip": "t0375",
+     "at": 8.0,
+     "how": "#/drills"
+    }
+   ],
+   "keeps": [
+    [
+     "Clean serves",
+     "t0452",
+     1.5
+    ],
+    [
+     "Return and move up",
+     "t0003",
+     3.0
+    ],
+    [
+     "Ready at the kitchen line",
+     "t0394",
+     6.0
+    ]
+   ]
+  },
+  "b": {
+   "fixes": [],
+   "keeps": [
+    [
+     "Steady serves",
+     "t0003",
+     1.8
+    ],
+    [
+     "Patient low dink",
+     "t0411",
+     5.5
+    ],
+    [
+     "Deep return down the middle",
+     "t0583",
+     3.0
+    ]
+   ]
+  },
+  "c": {
+   "fixes": [],
+   "keeps": [
+    [
+     "Steady left-handed serves",
+     "t0144",
+     1.5
+    ]
+   ]
+  },
+  "all": {
+   "fixes": [
+    {
+     "who": "karl",
+     "t": "Narrower stance at the kitchen",
+     "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg",
+     "clip": "t0525",
+     "at": 4.0,
+     "how": "#/drills"
+    },
+    {
+     "who": "a",
+     "t": "Get to the kitchen sooner",
+     "img": "clips/2026-12-21/stills/fix-a-t0758.jpg",
+     "clip": "t0758",
+     "at": 7.3,
+     "how": "#/drills"
+    },
+    {
+     "who": "team",
+     "t": "Move up side by side",
+     "img": "clips/2026-12-21/stills/fix-team-t0870.jpg",
+     "clip": "t0870",
+     "at": 5.0,
+     "how": "#/drills"
+    }
+   ],
+   "keeps": [
+    [
+     "Karl: fast move to the kitchen",
+     "t0810",
+     3.5
+    ],
+    [
+     "Player A: clean serves",
+     "t0452",
+     1.5
+    ],
+    [
+     "Steady at the kitchen line",
+     "t0045",
+     5.5
+    ]
    ]
   }
  }

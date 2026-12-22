@@ -125,7 +125,33 @@ def main() -> int:
         default=0.5,
         help="seconds kept before and after each rally",
     )
+    ap.add_argument(
+        "--cut-start",
+        action="append",
+        default=[],
+        metavar="ID=SECONDS",
+        help="where the cutter really started a clip, such as t0360=358.9",
+    )
+    ap.add_argument(
+        "--audit",
+        action="append",
+        default=[],
+        type=Path,
+        help="audit JSON from checking the notes on video (verdicts per note, rally corrections)",
+    )
+    ap.add_argument(
+        "--extras",
+        type=Path,
+        help="hand-made JSON merged into the session last (home page, drills, summaries, looks)",
+    )
     args = ap.parse_args()
+    audit: dict[str, dict] = {}
+    corrections: dict[str, dict] = {}
+    for a in args.audit:
+        ad = json.loads(a.read_text())
+        audit.update({r["id"]: r for r in ad.get("rallies", [])})
+        corrections.update(ad.get("corrections", {}))
+    fixed = {k: float(v) for k, v in (x.split("=") for x in args.cut_start)}
 
     players: dict[str, str] = {}
     summary: dict[str, dict] = {}
@@ -177,10 +203,11 @@ def main() -> int:
     for i, r in enumerate(rallies, 1):
         # Named by start time in the original video, so rallies found later slot in without renames.
         rid = f"t{int(r['o_start']):04d}"
-        cut_start = max(0.0, r["o_start"] - args.pad)
+        cut_start = fixed.get(rid, max(0.0, r["o_start"] - args.pad))
         dur = round(r["o_end"] + args.pad - cut_start, 2)
         notes = []
-        for n in r["notes"]:
+        checked = {x["i"]: x for x in audit.get(rid, {}).get("notes", [])}
+        for i_note, n in enumerate(r["notes"], 1):
             t = round(r["off"] + n["t_s"] - cut_start, 2)
             gt = n.get("tag", "")
             notes.append(
@@ -199,6 +226,38 @@ def main() -> int:
                     "unchecked": True,
                 }
             )
+            v = checked.get(i_note)
+            if v:
+                note = notes[-1]
+                note["unchecked"] = False
+                note["audit"] = v["verdict"] + (
+                    ": " + v["reason"] if v.get("reason") else ""
+                )
+                if v.get("new_start") is not None:
+                    note["start"] = note["t"] = round(float(v["new_start"]), 2)
+                    note["end"] = round(note["start"] + 1.0, 2)
+                if v.get("new_note"):
+                    note["note"] = v["new_note"]
+                if v.get("new_fix") is not None:
+                    note["fix"] = v["new_fix"]
+                if v.get("new_tag"):
+                    note["gtag"] = v["new_tag"]
+                    note["tag"] = TAG_FAMILY.get(v["new_tag"], v["new_tag"])
+                if v.get("new_player"):
+                    note["player"] = pid.get(v["new_player"], v["new_player"])
+                if v.get("new_label"):
+                    note["label"] = v["new_label"]
+                # A fix note whose fix was dropped no longer teaches anything.
+                if v["verdict"] == "hide" or (
+                    note["verdict"] != "good" and not note["fix"]
+                ):
+                    note["hidden"] = True
+        cor = corrections.get(rid, {})
+        if cor.get("server"):
+            r["server"] = cor["server"]
+        r["players_hitting"] = list(r.get("players_hitting", [])) + cor.get(
+            "players_add", []
+        )
         who = sorted(
             {pid.get(x, x) for x in r.get("players_hitting", [])},
             key=lambda k: (k != "karl", k),
@@ -243,6 +302,11 @@ def main() -> int:
     }
     if summary:
         session["player_summary"] = {pid.get(k, k): v for k, v in summary.items()}
+    if args.extras:
+        extra = json.loads(args.extras.read_text())
+        for k, v in extra.get("players", {}).items():
+            session["players"].setdefault(k, {}).update(v)
+        session.update({k: v for k, v in extra.items() if k != "players"})
     out = REPO / "sites/film/public/data" / f"{sid}.json"
     out.write_text(json.dumps(session, indent=1, ensure_ascii=False) + "\n")
     cdir = REPO / "sites/film/ingest" / sid
