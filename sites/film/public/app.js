@@ -446,7 +446,7 @@
         <h1 class="htitle">One afternoon of pickleball, reviewed clip by clip</h1>
         <p class="hsub">${s.clips.length} short clips from ${esc(s.title.replace(/ session$/, ""))}${s.conditions ? ", " + esc(s.conditions.toLowerCase()) : ""}. Each clip plays with coaching notes that pop up at the exact moment they happen.</p>
         <ol class="steps">
-          <li><strong>Filmed</strong><span>Phone clips of real doubles games, 12 to 20 seconds each.</span></li>
+          <li><strong>Filmed</strong><span>Phone clips of real doubles games, trimmed to one rally each.</span></li>
           <li><strong>Reviewed by AI</strong><span>Google Gemini watched every clip and wrote the timed notes, drills, comic and infographic. Claude built this site, the quiz and the video from those notes.</span></li>
           <li><strong>Study it here</strong><span>Open a clip and tap a note to replay that moment in slow motion.</span></li>
         </ol>
