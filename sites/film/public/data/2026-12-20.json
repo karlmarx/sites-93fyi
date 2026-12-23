@@ -37,13 +37,13 @@
  "player_summary": {
   "karl": {
    "top_wins": [
-    "Quick move from the baseline up to the kitchen after your return (rallies 9, 11, 14, 16, 18, 22, 27 and 29).",
+    "Quick move from the baseline up to the kitchen after your return (rallies 9, 11, 14, 16, 18, 22 and 29).",
     "A patient hold behind the baseline after your serve, then a third shot and a move up with Afonso (Rally 8).",
     "Holding the right kitchen line and covering wide balls (rallies 18 and 32)."
    ],
    "top_fixes": [
-    "Folding at the waist on low balls instead of bending your knees (rallies 15 and 27).",
-    "Reaching wide or across your body instead of taking a small step (rallies 21, 26, 28 and 30).",
+    "Folding at the waist on low balls instead of bending your knees (Rally 15).",
+    "Reaching wide or across your body instead of taking a small step (rallies 26, 28 and 30).",
     "Facing the net or taking a big over-the-shoulder swing on high balls (rallies 4, 19, 28, 29 and 30)."
    ],
    "drills": [
@@ -56,7 +56,7 @@
    "top_wins": [
     "Clean serves, with a patient hold behind the baseline after serving (rallies 6 and 26).",
     "Overhead and high-volley putaways at the left kitchen (rallies 9, 18 and 19).",
-    "Low digs that keep the rally alive (rallies 13 and 32)."
+    "Low digs that keep the rally alive (Rally 32)."
    ],
    "top_fixes": [
     "Walking up slowly or staying in mid-court after returns and serves, which leaves a staggered gap (rallies 10, 15, 21 and 25).",
@@ -1231,18 +1231,18 @@
    "title": "Rally 1: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    3.0,
-    12.5
+    4.35,
+    11.32
    ],
-   "duration": 10.51,
+   "duration": 6.974,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 3.5,
-     "end": 4.5,
+     "start": 1.65,
+     "end": 2.65,
      "player": "afonso",
      "shot": "return",
      "tag": "return",
@@ -1251,11 +1251,11 @@
      "label": "Return and move",
      "note": "Afonso steps into the return on the left baseline and immediately follows his shot toward the kitchen line.",
      "fix": "",
-     "t": 6.0
+     "t": 1.65
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 3.65,
+     "end": 4.65,
      "player": "karl",
      "shot": "position",
      "tag": "kitchen-line",
@@ -1264,12 +1264,12 @@
      "label": "Middle coverage",
      "note": "You shift in from the right NVZ toward the middle with knees bent and paddle up to shrink the center gap.",
      "fix": "",
-     "t": 8.0,
+     "t": 3.65,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 8.0,
-     "end": 9.0,
+     "start": 6.15,
+     "end": 6.97,
      "player": "afonso",
      "shot": "volley",
      "tag": "compact-volley",
@@ -1278,13 +1278,17 @@
      "label": "Compact volley",
      "note": "Afonso arrives at the left NVZ in time to split-step and punch a clean volley out in front to finish the point.",
      "fix": "",
-     "t": 10.5,
+     "t": 6.15,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 2.5,
+   "cut_start": 4.35,
    "src": "clips/2026-12-20/dec20-r01.mp4",
-   "poster": "clips/2026-12-20/dec20-r01.jpg"
+   "poster": "clips/2026-12-20/dec20-r01.jpg",
+   "live": [
+    1.0,
+    5.95
+   ]
   },
   {
    "n": 2,
@@ -1292,18 +1296,18 @@
    "title": "Rally 2: Karl serves",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    21.0,
-    48.5
+    23.35,
+    33.03
    ],
-   "duration": 28.53,
+   "duration": 9.676,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 0.0,
+     "end": -0.35,
      "player": "karl",
      "shot": "serve",
      "tag": "baseline-hold",
@@ -1312,12 +1316,12 @@
      "label": "Baseline hold",
      "note": "Clean serve from the left baseline followed by a patient hold behind the line to respect the two-bounce rule.",
      "fix": "",
-     "t": 22.0,
+     "t": 0.0,
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 5.0,
-     "end": 6.0,
+     "start": 2.15,
+     "end": 3.15,
      "player": "karl",
      "shot": "third",
      "tag": "transition",
@@ -1326,12 +1330,12 @@
      "label": "Synced transition",
      "note": "You step into the third shot cleanly and move forward in sync with Afonso toward the NVZ.",
      "fix": "",
-     "t": 25.5,
+     "t": 2.15,
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 9.5,
-     "end": 10.5,
+     "start": 6.65,
+     "end": 7.65,
      "player": "karl",
      "shot": "dink",
      "tag": "waist-hinge",
@@ -1340,13 +1344,13 @@
      "label": "Waist hinge",
      "note": "You drop into a steep waist fold at the left NVZ to dig a low ball instead of bending through your knees.",
      "fix": "Keep your chest proud and sink your hips down rather than folding flat at the waist.",
-     "t": 30.0,
+     "t": 6.65,
      "overlay": "clips/2026-12-20/overlays/overlay-karl-030.0.jpg",
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 13.0,
-     "end": 14.0,
+     "start": 9.58,
+     "end": 9.68,
      "player": "afonso",
      "shot": "position",
      "tag": "kitchen-line",
@@ -1355,13 +1359,13 @@
      "label": "Drifting off the kitchen line",
      "note": "Afonso backs off the right NVZ line while watching you dink cross-court, giving up court space.",
      "fix": "Hold your toes on the kitchen line and shift laterally with your partner instead of drifting backward.",
-     "t": 33.5,
+     "t": 9.58,
      "overlay": "clips/2026-12-20/overlays/overlay-afonso-033.5.jpg",
      "hidden": "between points (Karl)"
     },
     {
-     "start": 20.5,
-     "end": 21.5,
+     "start": 9.58,
+     "end": 9.68,
      "player": "karl",
      "shot": "footwork",
      "tag": "stance-width",
@@ -1370,12 +1374,12 @@
      "label": "Wide locked stance",
      "note": "During the extended cross-court dink exchange your stance locks overly wide and flat-footed with a forward torso hinge.",
      "fix": "Narrow your base to just outside shoulder-width on the balls of your feet so you can adjust cleanly.",
-     "t": 41.0,
+     "t": 9.58,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 25.5,
-     "end": 26.5,
+     "start": 9.58,
+     "end": 9.68,
      "player": "karl",
      "shot": "dink",
      "tag": "reaching",
@@ -1384,13 +1388,17 @@
      "label": "Reaching dink",
      "note": "You lunge across to your forehand side without taking an adjustment step, popping the ball up to end the rally.",
      "fix": "Take a quick lateral shuffle step behind the ball before swinging so contact stays in front of your torso.",
-     "t": 46.0,
+     "t": 9.58,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 20.5,
+   "cut_start": 23.35,
    "src": "clips/2026-12-20/dec20-r02.mp4",
-   "poster": "clips/2026-12-20/dec20-r02.jpg"
+   "poster": "clips/2026-12-20/dec20-r02.jpg",
+   "live": [
+    1.0,
+    8.65
+   ]
   },
   {
    "n": 3,
@@ -1398,17 +1406,17 @@
    "title": "Rally 3: Karl and Afonso return",
    "focus": "Hitting: Karl",
    "orig": [
-    56.5,
+    57.93,
     63.5
    ],
-   "duration": 8.01,
+   "duration": 5.572,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 2.07,
+     "end": 3.07,
      "player": "karl",
      "shot": "return",
      "tag": "return",
@@ -1417,11 +1425,11 @@
      "label": "Return and move",
      "note": "You strike the return on the move from the left baseline and carry momentum straight forward.",
      "fix": "",
-     "t": 60.0
+     "t": 2.07
     },
     {
-     "start": 5.0,
-     "end": 6.0,
+     "start": 3.07,
+     "end": 4.07,
      "player": "karl",
      "shot": "footwork",
      "tag": "waist-hinge",
@@ -1430,13 +1438,17 @@
      "label": "Waist hinge",
      "note": "Entering the transition zone you fold sharply at the waist with your head dropping below hip level while digging a low ball.",
      "fix": "Land an early split-step in mid-court and bend your knees with an upright chest to absorb low balls.",
-     "t": 61.0,
+     "t": 3.07,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 56.0,
+   "cut_start": 57.93,
    "src": "clips/2026-12-20/dec20-r03.mp4",
-   "poster": "clips/2026-12-20/dec20-r03.jpg"
+   "poster": "clips/2026-12-20/dec20-r03.jpg",
+   "live": [
+    1.0,
+    4.57
+   ]
   },
   {
    "n": 4,
@@ -1444,17 +1456,17 @@
    "title": "Rally 4: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    76.5,
-    88.0
+    78.2,
+    84.31
    ],
-   "duration": 12.51,
+   "duration": 6.106,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 1.8,
+     "end": 2.8,
      "player": "karl",
      "shot": "position",
      "tag": "paddle-ready",
@@ -1463,11 +1475,11 @@
      "label": "Ready stance",
      "note": "Strong athletic ready stance at the left NVZ while tracking the opponent's third shot as Afonso closes in.",
      "fix": "",
-     "t": 80.0
+     "t": 1.8
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 4.3,
+     "end": 5.3,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
@@ -1476,12 +1488,12 @@
      "label": "Big backswing",
      "note": "You take a big over-the-shoulder swing at a high ball near the kitchen line instead of punching it compactly.",
      "fix": "Keep your elbow tucked and use a short punch volley out in front rather than a full overhead wind-up at the line.",
-     "t": 82.5,
+     "t": 4.3,
      "overlay": "clips/2026-12-20/stills/pose-karl-082.0.jpg"
     },
     {
-     "start": 10.0,
-     "end": 11.0,
+     "start": 6.01,
+     "end": 6.11,
      "player": "karl",
      "shot": "dink",
      "tag": "kitchen-line",
@@ -1490,13 +1502,17 @@
      "label": "Holding the kitchen line",
      "note": "You stay balanced at the left NVZ and keep pressure on the opponents until they make an error.",
      "fix": "",
-     "t": 86.0,
+     "t": 6.01,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 76.0,
+   "cut_start": 78.2,
    "src": "clips/2026-12-20/dec20-r04.mp4",
-   "poster": "clips/2026-12-20/dec20-r04.jpg"
+   "poster": "clips/2026-12-20/dec20-r04.jpg",
+   "live": [
+    1.0,
+    5.1
+   ]
   },
   {
    "n": 5,
@@ -1504,17 +1520,17 @@
    "title": "Rally 5: Karl and Afonso return",
    "focus": "Hitting: Karl",
    "orig": [
-    97.0,
-    104.0
+    97.7,
+    104.21
    ],
-   "duration": 8.01,
+   "duration": 6.506,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 2.5,
-     "end": 3.5,
+     "start": 1.3,
+     "end": 2.3,
      "player": "karl",
      "shot": "footwork",
      "tag": "split-step",
@@ -1523,11 +1539,11 @@
      "label": "Late split step",
      "note": "You wait upright and flat-footed on the left baseline as the serve approaches before stepping late to the ball.",
      "fix": "Time a small split-step right as the server makes contact so your first step to the ball is explosive.",
-     "t": 99.0
+     "t": 1.3
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 4.3,
+     "end": 5.3,
      "player": "karl",
      "shot": "return",
      "tag": "return",
@@ -1536,13 +1552,17 @@
      "label": "Deep return",
      "note": "You lift a deep return over the left side that forces a quick error for the sideout.",
      "fix": "",
-     "t": 102.0,
+     "t": 4.3,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 96.5,
+   "cut_start": 97.7,
    "src": "clips/2026-12-20/dec20-r05.mp4",
-   "poster": "clips/2026-12-20/dec20-r05.jpg"
+   "poster": "clips/2026-12-20/dec20-r05.jpg",
+   "live": [
+    1.0,
+    5.5
+   ]
   },
   {
    "n": 6,
@@ -1550,17 +1570,17 @@
    "title": "Rally 6: Afonso serves",
    "focus": "Hitting: Afonso",
    "orig": [
-    110.5,
-    121.0
+    111.63,
+    118.4
    ],
-   "duration": 11.51,
+   "duration": 6.773,
    "players": [
     "afonso"
    ],
    "notes": [
     {
-     "start": 2.0,
-     "end": 3.0,
+     "start": 0.37,
+     "end": 1.37,
      "player": "afonso",
      "shot": "serve",
      "tag": "baseline-hold",
@@ -1569,11 +1589,11 @@
      "label": "Baseline hold",
      "note": "Afonso hits a smooth serve from the left baseline and holds cleanly behind the line awaiting the return.",
      "fix": "",
-     "t": 112.0
+     "t": 0.37
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 4.37,
+     "end": 5.37,
      "player": "afonso",
      "shot": "third",
      "tag": "third-shot",
@@ -1582,12 +1602,12 @@
      "label": "Third shot advance",
      "note": "Afonso steps into his third shot cleanly and follows it forward into mid-court.",
      "fix": "",
-     "t": 116.0,
+     "t": 4.37,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 8.0,
-     "end": 9.0,
+     "start": 6.37,
+     "end": 6.77,
      "player": "afonso",
      "shot": "volley",
      "tag": "transition",
@@ -1596,14 +1616,18 @@
      "label": "Running through shot",
      "note": "Afonso swings while still moving forward through the transition zone without pausing to split-step.",
      "fix": "Freeze your feet in a split-step just before the opponent strikes so you can control your transition volley.",
-     "t": 118.0,
+     "t": 6.37,
      "overlay": "clips/2026-12-20/overlays/overlay-afonso-118.0.jpg",
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 110.0,
+   "cut_start": 111.63,
    "src": "clips/2026-12-20/dec20-r06.mp4",
-   "poster": "clips/2026-12-20/dec20-r06.jpg"
+   "poster": "clips/2026-12-20/dec20-r06.jpg",
+   "live": [
+    1.0,
+    5.77
+   ]
   },
   {
    "n": 7,
@@ -1611,18 +1635,18 @@
    "title": "Rally 7: between points, nothing to study",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    128.0,
-    134.0
+    128.25,
+    133.42
    ],
-   "duration": 7.01,
+   "duration": 5.172,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 3.0,
-     "end": 4.0,
+     "start": 2.25,
+     "end": 3.25,
      "player": "karl",
      "shot": "return",
      "tag": "return",
@@ -1631,12 +1655,12 @@
      "label": "Solid return",
      "note": "You stay low on the left baseline and drive a solid return deep before moving up.",
      "fix": "",
-     "t": 130.5,
+     "t": 2.25,
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 3.75,
+     "end": 4.75,
      "player": "afonso",
      "shot": "reset",
      "tag": "waist-hinge",
@@ -1645,13 +1669,17 @@
      "label": "Waist hinge",
      "note": "Afonso bends sharply at the waist in mid-court on the right side reaching down with a low paddle tip.",
      "fix": "Sink into your knees and keep your torso taller when tracking low balls in the transition zone.",
-     "t": 132.0,
+     "t": 3.75,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 127.5,
+   "cut_start": 128.25,
    "src": "clips/2026-12-20/dec20-r07.mp4",
-   "poster": "clips/2026-12-20/dec20-r07.jpg"
+   "poster": "clips/2026-12-20/dec20-r07.jpg",
+   "live": [
+    1.0,
+    4.15
+   ]
   },
   {
    "n": 8,
@@ -1659,17 +1687,17 @@
    "title": "Rally 8: Karl serves",
    "focus": "Hitting: Karl",
    "orig": [
-    150.0,
-    159.5
+    151.45,
+    157.32
    ],
-   "duration": 10.51,
+   "duration": 5.873,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 2.5,
-     "end": 3.5,
+     "start": 0.55,
+     "end": 1.55,
      "player": "karl",
      "shot": "serve",
      "tag": "serve",
@@ -1678,11 +1706,11 @@
      "label": "Clean serve",
      "note": "Drop serve from the left baseline, staying behind the line.",
      "fix": "",
-     "t": 152.0
+     "t": 0.55
     },
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 2.05,
+     "end": 3.05,
      "player": "karl",
      "shot": "footwork",
      "tag": "baseline-hold",
@@ -1691,11 +1719,11 @@
      "label": "Baseline hold",
      "note": "You stay behind the baseline with bent knees to read the return depth before stepping into the court.",
      "fix": "",
-     "t": 153.5
+     "t": 2.05
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 3.55,
+     "end": 4.55,
      "player": "karl",
      "shot": "third",
      "tag": "transition",
@@ -1704,12 +1732,16 @@
      "label": "Synced transition",
      "note": "Clean third shot off the bounce followed by a synchronized advance with Afonso to claim the NVZ.",
      "fix": "",
-     "t": 155.0
+     "t": 3.55
     }
    ],
-   "cut_start": 149.5,
+   "cut_start": 151.45,
    "src": "clips/2026-12-20/dec20-r08.mp4",
-   "poster": "clips/2026-12-20/dec20-r08.jpg"
+   "poster": "clips/2026-12-20/dec20-r08.jpg",
+   "live": [
+    1.0,
+    4.85
+   ]
   },
   {
    "n": 9,
@@ -1717,18 +1749,18 @@
    "title": "Rally 9: Karl and Afonso return, point won",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    186.5,
-    195.0
+    187.23,
+    194.5
    ],
-   "duration": 9.51,
+   "duration": 7.274,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 3.27,
+     "end": 4.27,
      "player": "karl",
      "shot": "footwork",
      "tag": "return",
@@ -1737,11 +1769,11 @@
      "label": "Return and sprint to the kitchen",
      "note": "Immediate sprint from the right baseline to the NVZ line right after your return, arriving balanced.",
      "fix": "",
-     "t": 190.5
+     "t": 3.27
     },
     {
-     "start": 5.0,
-     "end": 6.0,
+     "start": 3.77,
+     "end": 4.77,
      "player": "afonso",
      "shot": "position",
      "tag": "paddle-ready",
@@ -1750,12 +1782,12 @@
      "label": "Ready stance",
      "note": "Afonso drops into a wide, low athletic stance at the left NVZ anticipating the attack.",
      "fix": "",
-     "t": 191.0,
+     "t": 3.77,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 4.77,
+     "end": 5.77,
      "player": "afonso",
      "shot": "overhead",
      "tag": "overhead",
@@ -1764,12 +1796,16 @@
      "label": "Overhead putaway",
      "note": "Afonso extends cleanly to put away a high ball at the left NVZ to win the rally.",
      "fix": "",
-     "t": 192.0
+     "t": 4.77
     }
    ],
-   "cut_start": 186.0,
+   "cut_start": 187.23,
    "src": "clips/2026-12-20/dec20-r09.mp4",
-   "poster": "clips/2026-12-20/dec20-r09.jpg"
+   "poster": "clips/2026-12-20/dec20-r09.jpg",
+   "live": [
+    1.0,
+    6.27
+   ]
   },
   {
    "n": 10,
@@ -1777,18 +1813,18 @@
    "title": "Rally 10: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    202.0,
-    211.5
+    202.9,
+    210.01
    ],
-   "duration": 10.51,
+   "duration": 7.107,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 3.5,
-     "end": 4.5,
+     "start": 2.1,
+     "end": 3.1,
      "player": "afonso",
      "shot": "return",
      "tag": "return",
@@ -1797,11 +1833,11 @@
      "label": "Solid return",
      "note": "Afonso makes clean forehand contact on the return from the left baseline.",
      "fix": "",
-     "t": 205.0
+     "t": 2.1
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 4.6,
+     "end": 5.6,
      "player": "afonso",
      "shot": "footwork",
      "tag": "transition",
@@ -1810,12 +1846,12 @@
      "label": "Slow return advance",
      "note": "After returning, Afonso walks slowly toward mid-court instead of sprinting to the NVZ, leaving a wide gap behind you.",
      "fix": "Sprint straight to the kitchen line immediately after every return and split-step before their third shot.",
-     "t": 207.5,
+     "t": 4.6,
      "overlay": "clips/2026-12-20/stills/pose-afonso-207.5.jpg"
     },
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 6.1,
+     "end": 7.1,
      "player": "karl",
      "shot": "position",
      "tag": "kitchen-line",
@@ -1824,13 +1860,17 @@
      "label": "Middle coverage",
      "note": "You stay low at the right NVZ and shade toward the middle to cover the open space while Afonso catches up.",
      "fix": "",
-     "t": 209.0,
+     "t": 6.1,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 201.5,
+   "cut_start": 202.9,
    "src": "clips/2026-12-20/dec20-r10.mp4",
-   "poster": "clips/2026-12-20/dec20-r10.jpg"
+   "poster": "clips/2026-12-20/dec20-r10.jpg",
+   "live": [
+    1.0,
+    6.1
+   ]
   },
   {
    "n": 11,
@@ -1838,18 +1878,18 @@
    "title": "Rally 11: Karl and Afonso return",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    218.0,
-    227.5
+    218.25,
+    227.03
    ],
-   "duration": 10.51,
+   "duration": 8.775,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 3.5,
-     "end": 4.5,
+     "start": 2.75,
+     "end": 3.75,
      "player": "karl",
      "shot": "footwork",
      "tag": "return",
@@ -1858,11 +1898,11 @@
      "label": "Return and sprint to the kitchen",
      "note": "You close immediately from the right baseline to the NVZ after returning serve.",
      "fix": "",
-     "t": 221.0
+     "t": 2.75
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 5.25,
+     "end": 6.25,
      "player": "afonso",
      "shot": "position",
      "tag": "kitchen-line",
@@ -1871,12 +1911,12 @@
      "label": "Holding the kitchen line",
      "note": "Afonso holds a solid low base at the left NVZ with paddle out in front during the volley exchange.",
      "fix": "",
-     "t": 223.5,
+     "t": 5.25,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 8.0,
-     "end": 9.0,
+     "start": 7.25,
+     "end": 8.25,
      "player": "afonso",
      "shot": "footwork",
      "tag": "paddle-ready",
@@ -1885,12 +1925,16 @@
      "label": "Paddle dropped low",
      "note": "Afonso stands upright with his paddle dropping low near his hip as the rally shifts toward the right side.",
      "fix": "Keep your paddle up at chest height in front of your body even when your partner is hitting.",
-     "t": 225.5
+     "t": 7.25
     }
    ],
-   "cut_start": 217.5,
+   "cut_start": 218.25,
    "src": "clips/2026-12-20/dec20-r11.mp4",
-   "poster": "clips/2026-12-20/dec20-r11.jpg"
+   "poster": "clips/2026-12-20/dec20-r11.jpg",
+   "live": [
+    1.0,
+    7.75
+   ]
   },
   {
    "n": 12,
@@ -1898,17 +1942,17 @@
    "title": "Rally 12: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    233.0,
-    242.5
+    234.05,
+    241.52
    ],
-   "duration": 10.51,
+   "duration": 7.474,
    "players": [
     "afonso"
    ],
    "notes": [
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 2.45,
+     "end": 3.45,
      "player": "afonso",
      "shot": "return",
      "tag": "return",
@@ -1917,11 +1961,11 @@
      "label": "Solid return",
      "note": "Afonso steps into a firm forehand return from the left baseline.",
      "fix": "",
-     "t": 236.5
+     "t": 2.45
     },
     {
-     "start": 5.0,
-     "end": 6.0,
+     "start": 3.45,
+     "end": 4.45,
      "player": "afonso",
      "shot": "reset",
      "tag": "transition",
@@ -1930,12 +1974,12 @@
      "label": "Transition lunge",
      "note": "Afonso gets caught in the transition zone lunging forward and folding deeply at the waist to dig a low ball.",
      "fix": "Stop your forward momentum with an early split-step in mid-court and bend your knees instead of hinging at the waist.",
-     "t": 237.5,
+     "t": 3.45,
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 6.5,
-     "end": 7.5,
+     "start": 4.95,
+     "end": 5.95,
      "player": "afonso",
      "shot": "footwork",
      "tag": "waist-hinge",
@@ -1944,12 +1988,16 @@
      "label": "Waist hinge",
      "note": "A deep waist fold in mid-court to dig a low ball, and Afonso stays in mid-court instead of closing to the NVZ.",
      "fix": "Keep your head up and chest taller while absorbing low transition volleys with soft hands.",
-     "t": 239.0
+     "t": 4.95
     }
    ],
-   "cut_start": 232.5,
+   "cut_start": 234.05,
    "src": "clips/2026-12-20/dec20-r12.mp4",
-   "poster": "clips/2026-12-20/dec20-r12.jpg"
+   "poster": "clips/2026-12-20/dec20-r12.jpg",
+   "live": [
+    1.0,
+    6.45
+   ]
   },
   {
    "n": 13,
@@ -1957,10 +2005,10 @@
    "title": "Rally 13: our serve",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    250.5,
-    276.0
+    250.0,
+    256.61
    ],
-   "duration": 26.53,
+   "duration": 6.607,
    "players": [
     "afonso"
    ],
@@ -1976,12 +2024,12 @@
      "label": "Baseline hold",
      "note": "Afonso stays back behind the baseline until the return bounces, then steps in smoothly on the third shot.",
      "fix": "",
-     "t": 254.0,
+     "t": 4.0,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 7.0,
-     "end": 8.0,
+     "start": 6.51,
+     "end": 6.61,
      "player": "afonso",
      "shot": "dink",
      "tag": "waist-hinge",
@@ -1990,11 +2038,12 @@
      "label": "Waist hinge",
      "note": "Afonso reaches low with a steep waist bend at the left NVZ to dig a tough ball off his shoelaces.",
      "fix": "Bend your knees to get your eyes down toward net level rather than folding forward from the lower back.",
-     "t": 257.0
+     "t": 6.51,
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 16.5,
-     "end": 17.5,
+     "start": 6.51,
+     "end": 6.61,
      "player": "afonso",
      "shot": "footwork",
      "tag": "kitchen-line",
@@ -2003,12 +2052,12 @@
      "label": "Middle coverage",
      "note": "Afonso slides quickly toward the middle at the NVZ to cover the center line during the long dink battle.",
      "fix": "",
-     "t": 266.5,
+     "t": 6.51,
      "hidden": "contradicted by the video (audit)"
     },
     {
-     "start": 21.5,
-     "end": 22.5,
+     "start": 6.51,
+     "end": 6.61,
      "player": "afonso",
      "shot": "dink",
      "tag": "dinking",
@@ -2017,13 +2066,17 @@
      "label": "Patient dinking",
      "note": "Patient, controlled dinking on the left side keeps the ball unattackable through a long rally.",
      "fix": "",
-     "t": 271.5,
+     "t": 6.51,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
    "cut_start": 250.0,
    "src": "clips/2026-12-20/dec20-r13.mp4",
-   "poster": "clips/2026-12-20/dec20-r13.jpg"
+   "poster": "clips/2026-12-20/dec20-r13.jpg",
+   "live": [
+    0.36,
+    5.6
+   ]
   },
   {
    "n": 14,
@@ -2031,18 +2084,18 @@
    "title": "Rally 14: Karl and Afonso return",
    "focus": "Hitting: Karl, Afonso",
    "orig": [
-    279.5,
-    289.5
+    279.08,
+    289.26
    ],
-   "duration": 11.01,
+   "duration": 10.177,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 3.92,
+     "end": 4.92,
      "player": "karl",
      "shot": "footwork",
      "tag": "return",
@@ -2051,11 +2104,11 @@
      "label": "Return and sprint to the kitchen",
      "note": "Quick sprint up to the right NVZ immediately after returning from the baseline.",
      "fix": "",
-     "t": 283.0
+     "t": 3.92
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 4.42,
+     "end": 5.42,
      "player": "afonso",
      "shot": "dink",
      "tag": "reaching",
@@ -2064,11 +2117,11 @@
      "label": "Reaching dink",
      "note": "Afonso leans far outside his left base reaching for a wide ball without taking an extra shuffle step.",
      "fix": "Take one quick side-step toward the sideline so you hit wide dinks in balance.",
-     "t": 283.5
+     "t": 4.42
     },
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 7.42,
+     "end": 8.42,
      "player": "afonso",
      "shot": "position",
      "tag": "paddle-ready",
@@ -2077,12 +2130,16 @@
      "label": "Ready stance",
      "note": "Afonso resets quickly into a wide, grounded ready position at the left NVZ for the next ball.",
      "fix": "",
-     "t": 286.5
+     "t": 7.42
     }
    ],
-   "cut_start": 279.0,
+   "cut_start": 279.08,
    "src": "clips/2026-12-20/dec20-r14.mp4",
-   "poster": "clips/2026-12-20/dec20-r14.jpg"
+   "poster": "clips/2026-12-20/dec20-r14.jpg",
+   "live": [
+    1.0,
+    9.17
+   ]
   },
   {
    "n": 15,
@@ -2090,10 +2147,785 @@
    "title": "Rally 15: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    296.0,
-    305.5
+    295.9,
+    303.77
    ],
-   "duration": 10.51,
+   "duration": 7.875,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 2.1,
+     "end": 3.1,
+     "player": "afonso",
+     "shot": "return",
+     "tag": "transition",
+     "gtag": "slow-return-advance",
+     "verdict": "bad",
+     "label": "Slow return advance",
+     "note": "Afonso drops into a deep lunge on the left baseline return and then stops near the baseline instead of advancing.",
+     "fix": "Use small adjustment steps behind the return and immediately jog forward to the NVZ after contact.",
+     "t": 2.1
+    },
+    {
+     "start": 7.1,
+     "end": 7.88,
+     "player": "karl",
+     "shot": "reset",
+     "tag": "waist-hinge",
+     "gtag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Waist hinge",
+     "note": "You fold flat at the waist on the right side digging a ball near your feet instead of dropping your hips.",
+     "fix": "Keep your chest up and bend your knees to get under low balls so you stay balanced for the next shot.",
+     "t": 7.1,
+     "overlay": "clips/2026-12-20/stills/pose-karl-303.0.jpg"
+    }
+   ],
+   "cut_start": 295.9,
+   "src": "clips/2026-12-20/dec20-r15.mp4",
+   "poster": "clips/2026-12-20/dec20-r15.jpg",
+   "live": [
+    1.0,
+    6.85
+   ]
+  },
+  {
+   "n": 16,
+   "id": "r16",
+   "title": "Rally 16: Karl and Afonso return",
+   "focus": "Hitting: Karl, Afonso",
+   "orig": [
+    313.83,
+    319.7
+   ],
+   "duration": 5.873,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 3.17,
+     "end": 4.17,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return and sprint to the kitchen",
+     "note": "You drive forward right after your right-side return and reach the NVZ quickly.",
+     "fix": "",
+     "t": 3.17
+    },
+    {
+     "start": 3.67,
+     "end": 4.67,
+     "player": "afonso",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "ready-stance",
+     "verdict": "good",
+     "label": "Ready stance",
+     "note": "Afonso lands an athletic split-step at the left NVZ with knees bent and paddle centered.",
+     "fix": "",
+     "t": 3.67,
+     "hidden": "can't be seen on the video (audit)"
+    }
+   ],
+   "cut_start": 313.83,
+   "src": "clips/2026-12-20/dec20-r16.mp4",
+   "poster": "clips/2026-12-20/dec20-r16.jpg",
+   "live": [
+    1.0,
+    4.87
+   ]
+  },
+  {
+   "n": 17,
+   "id": "r17",
+   "title": "Rally 17: Karl and Afonso return",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    325.85,
+    331.32
+   ],
+   "duration": 5.472,
+   "players": [
+    "afonso"
+   ],
+   "notes": [
+    {
+     "start": 2.15,
+     "end": 3.15,
+     "player": "afonso",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-and-move",
+     "verdict": "good",
+     "label": "Return and move",
+     "note": "Afonso drives a solid forehand return from the left baseline and follows it straight to the NVZ.",
+     "fix": "",
+     "t": 2.15
+    },
+    {
+     "start": 4.15,
+     "end": 5.15,
+     "player": "afonso",
+     "shot": "footwork",
+     "tag": "paddle-ready",
+     "gtag": "low-paddle-ready",
+     "verdict": "bad",
+     "label": "Paddle dropped low",
+     "note": "Afonso stops at the left NVZ standing upright with feet narrow and paddle down at hip level.",
+     "fix": "Finish your sprint with a wide split-step and bring your paddle straight up to chest height.",
+     "t": 4.15,
+     "overlay": "clips/2026-12-20/stills/pose-afonso-330.0.jpg"
+    }
+   ],
+   "cut_start": 325.85,
+   "src": "clips/2026-12-20/dec20-r17.mp4",
+   "poster": "clips/2026-12-20/dec20-r17.jpg",
+   "live": [
+    1.0,
+    4.45
+   ]
+  },
+  {
+   "n": 18,
+   "id": "r18",
+   "title": "Rally 18: Karl and Afonso return, point won",
+   "focus": "Hitting: Karl, Afonso",
+   "orig": [
+    339.95,
+    352.93
+   ],
+   "duration": 12.98,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 3.05,
+     "end": 4.05,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return and sprint to the kitchen",
+     "note": "Fast, clean transition from the right baseline straight up to the kitchen line after your return.",
+     "fix": "",
+     "t": 3.05
+    },
+    {
+     "start": 4.05,
+     "end": 5.05,
+     "player": "afonso",
+     "shot": "dink",
+     "tag": "stance-width",
+     "gtag": "wide-locked-stance",
+     "verdict": "bad",
+     "label": "Wide locked stance",
+     "note": "Afonso stretches into an ultra-wide straddle and bends deeply at the waist on a low left-side ball.",
+     "fix": "Keep your feet closer to shoulder-width plus two inches and lower your hips instead of over-straddling.",
+     "t": 4.05
+    },
+    {
+     "start": 8.55,
+     "end": 9.55,
+     "player": "karl",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Holding the kitchen line",
+     "note": "You hold the right NVZ line smoothly, shading laterally with soft knees to cover the sideline.",
+     "fix": "",
+     "t": 8.55
+    },
+    {
+     "start": 11.05,
+     "end": 12.05,
+     "player": "afonso",
+     "shot": "overhead",
+     "tag": "overhead",
+     "gtag": "overhead-putaway",
+     "verdict": "good",
+     "label": "Overhead putaway",
+     "note": "Afonso tracks the high ball and puts away the overhead winner.",
+     "fix": "",
+     "t": 11.05
+    }
+   ],
+   "cut_start": 339.95,
+   "src": "clips/2026-12-20/dec20-r18.mp4",
+   "poster": "clips/2026-12-20/dec20-r18.jpg",
+   "live": [
+    1.0,
+    11.95
+   ]
+  },
+  {
+   "n": 19,
+   "id": "r19",
+   "title": "Rally 19: Karl and Afonso return, point won",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    363.55,
+    374.83
+   ],
+   "duration": 11.278,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 1.45,
+     "end": 2.45,
+     "player": "afonso",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-and-move",
+     "verdict": "good",
+     "label": "Return and move",
+     "note": "Afonso gets low on the left baseline return and hustles right up to the kitchen line.",
+     "fix": "",
+     "t": 1.45
+    },
+    {
+     "start": 3.95,
+     "end": 4.95,
+     "player": "afonso",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "compact-volley",
+     "verdict": "good",
+     "label": "Compact volley",
+     "note": "Crisp, compact block volley out in front at the left NVZ while holding a low base.",
+     "fix": "",
+     "t": 3.95
+    },
+    {
+     "start": 6.45,
+     "end": 7.45,
+     "player": "karl",
+     "shot": "overhead",
+     "tag": "lob-footwork",
+     "gtag": "facing-net-on-lob",
+     "verdict": "bad",
+     "label": "Facing the net on a lob",
+     "note": "On a high ball to your right side you reach straight up with both arms facing the net instead of turning sideways.",
+     "fix": "Drop-step sideways immediately on high balls and point your non-paddle hand up to track the arc.",
+     "t": 6.45
+    },
+    {
+     "start": 8.45,
+     "end": 9.45,
+     "player": "afonso",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "high-volley-finish",
+     "verdict": "good",
+     "label": "High volley finish",
+     "note": "Afonso capitalizes on a high ball on the left NVZ with a decisive punch putaway.",
+     "fix": "",
+     "t": 8.45
+    }
+   ],
+   "cut_start": 363.55,
+   "src": "clips/2026-12-20/dec20-r19.mp4",
+   "poster": "clips/2026-12-20/dec20-r19.jpg",
+   "live": [
+    1.0,
+    10.25
+   ]
+  },
+  {
+   "n": 20,
+   "id": "r20",
+   "title": "Rally 20: our serve",
+   "focus": "Hitting: Karl, Afonso",
+   "orig": [
+    391.6,
+    399.01
+   ],
+   "duration": 7.407,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 2.4,
+     "end": 3.4,
+     "player": "afonso",
+     "shot": "third",
+     "tag": "baseline-hold",
+     "gtag": "baseline-hold",
+     "verdict": "good",
+     "label": "Baseline hold",
+     "note": "Afonso holds behind the left baseline for the deep return before stepping into a clean third shot.",
+     "fix": "",
+     "t": 2.4,
+     "hidden": "can't be seen on the video (audit)"
+    },
+    {
+     "start": 4.9,
+     "end": 5.9,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "transition",
+     "gtag": "transition-lunge",
+     "verdict": "bad",
+     "label": "Lunge in the transition zone",
+     "note": "You lunge sideways in mid-court with your trail leg kicking up and your torso pitching sideways.",
+     "fix": "Split-step in the transition zone and let your partner cover balls closer to their side instead of over-lunging.",
+     "t": 4.9
+    }
+   ],
+   "cut_start": 391.6,
+   "src": "clips/2026-12-20/dec20-r20.mp4",
+   "poster": "clips/2026-12-20/dec20-r20.jpg",
+   "live": [
+    1.0,
+    7.41
+   ]
+  },
+  {
+   "n": 21,
+   "id": "r21",
+   "title": "Rally 21: Afonso serves",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    411.19,
+    416.93
+   ],
+   "duration": 5.739,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 1.81,
+     "end": 2.81,
+     "player": "afonso",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Afonso serves cleanly from the left baseline.",
+     "fix": "",
+     "t": 1.81
+    },
+    {
+     "start": 4.31,
+     "end": 5.31,
+     "player": "afonso",
+     "shot": "position",
+     "tag": "transition",
+     "gtag": "staggered-transition",
+     "verdict": "bad",
+     "label": "Staggered transition",
+     "note": "Afonso lags back in mid-court while you sprint to the right NVZ, creating a wide staggered gap down the middle.",
+     "fix": "Advance up the court side-by-side with your partner behind a quality third shot instead of trailing behind.",
+     "t": 4.31
+    },
+    {
+     "start": 5.64,
+     "end": 5.74,
+     "player": "karl",
+     "shot": "volley",
+     "tag": "reaching",
+     "gtag": "reaching-volley",
+     "verdict": "bad",
+     "label": "Reaching volley",
+     "note": "You reach wide right at the NVZ to cover the extra angle created by the staggered positioning.",
+     "fix": "Stay balanced in your stance and take a small shuffle step toward wide balls rather than lunging.",
+     "t": 5.64,
+     "hidden": "outside the rally (recut)"
+    }
+   ],
+   "cut_start": 411.19,
+   "src": "clips/2026-12-20/dec20-r21.mp4",
+   "poster": "clips/2026-12-20/dec20-r21.jpg",
+   "live": [
+    1.0,
+    4.71
+   ]
+  },
+  {
+   "n": 22,
+   "id": "r22",
+   "title": "Rally 22: Karl and Afonso return",
+   "focus": "Hitting: Karl, Afonso",
+   "orig": [
+    427.52,
+    435.5
+   ],
+   "duration": 7.975,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 2.48,
+     "end": 3.48,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return and sprint to the kitchen",
+     "note": "Strong sprint from the right baseline straight up to the NVZ immediately after returning.",
+     "fix": "",
+     "t": 2.48
+    },
+    {
+     "start": 5.98,
+     "end": 6.98,
+     "player": "karl",
+     "shot": "overhead",
+     "tag": "lob-footwork",
+     "gtag": "sideways-lob-turn",
+     "verdict": "good",
+     "label": "Sideways lob turn",
+     "note": "You turn sideways cleanly on the high lob to the middle and track it onto your forehand with good balance.",
+     "fix": "",
+     "t": 5.98
+    },
+    {
+     "start": 7.48,
+     "end": 7.97,
+     "player": "afonso",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "ready-stance",
+     "verdict": "good",
+     "label": "Ready stance",
+     "note": "Afonso stays low and compact at the left NVZ ready to counter any reply.",
+     "fix": "",
+     "t": 7.48,
+     "hidden": "can't be seen on the video (audit)"
+    }
+   ],
+   "cut_start": 427.52,
+   "src": "clips/2026-12-20/dec20-r22.mp4",
+   "poster": "clips/2026-12-20/dec20-r22.jpg",
+   "live": [
+    1.0,
+    6.95
+   ]
+  },
+  {
+   "n": 23,
+   "id": "r23",
+   "title": "Rally 23: Karl and Afonso return, point won",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    445.73,
+    452.3
+   ],
+   "duration": 6.573,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 2.27,
+     "end": 3.27,
+     "player": "afonso",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-and-move",
+     "verdict": "good",
+     "label": "Return and move",
+     "note": "Afonso drives a clean forehand return from the left baseline and immediately sprints forward to the NVZ.",
+     "fix": "",
+     "t": 2.27
+    },
+    {
+     "start": 4.27,
+     "end": 5.27,
+     "player": "afonso",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "compact-volley",
+     "verdict": "good",
+     "label": "Compact volley",
+     "note": "Afonso plants at the left NVZ and punches a crisp chest-high forehand volley out in front.",
+     "fix": "",
+     "t": 4.27
+    },
+    {
+     "start": 6.27,
+     "end": 6.57,
+     "player": "karl",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Holding the kitchen line",
+     "note": "You hold a tight, balanced NVZ stance on the right side shading slightly middle to lock down the kitchen.",
+     "fix": "",
+     "t": 6.27,
+     "hidden": "contradicted by the video (audit)"
+    }
+   ],
+   "cut_start": 445.73,
+   "src": "clips/2026-12-20/dec20-r23.mp4",
+   "poster": "clips/2026-12-20/dec20-r23.jpg",
+   "live": [
+    1.0,
+    5.57
+   ]
+  },
+  {
+   "n": 24,
+   "id": "r24",
+   "title": "Rally 24: Karl and Afonso return",
+   "focus": "Hitting: Karl, Afonso",
+   "orig": [
+    460.25,
+    470.43
+   ],
+   "duration": 10.177,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 4.25,
+     "end": 5.25,
+     "player": "afonso",
+     "shot": "dink",
+     "tag": "stance-width",
+     "gtag": "wide-locked-stance",
+     "verdict": "bad",
+     "label": "Wide locked stance",
+     "note": "Afonso drops into an overly wide lunge at the left NVZ, making recovery to the middle slower.",
+     "fix": "Keep your base slightly narrower and drop your knees rather than spreading your feet wide.",
+     "t": 4.25
+    },
+    {
+     "start": 6.75,
+     "end": 7.75,
+     "player": "karl",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "compact-volley",
+     "verdict": "good",
+     "label": "Compact volley",
+     "note": "You meet the ball out in front at the right NVZ with a compact stroke.",
+     "fix": "",
+     "t": 6.75
+    },
+    {
+     "start": 9.75,
+     "end": 10.18,
+     "player": "afonso",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "low-paddle-ready",
+     "verdict": "bad",
+     "label": "Paddle dropped low",
+     "note": "Afonso stands straight up with his paddle dangling at hip level while watching the ball on the right side.",
+     "fix": "Stay athletically loaded with your paddle up at chest height throughout the entire rally.",
+     "t": 9.75,
+     "hidden": "can't be seen on the video (audit)"
+    }
+   ],
+   "cut_start": 460.25,
+   "src": "clips/2026-12-20/dec20-r24.mp4",
+   "poster": "clips/2026-12-20/dec20-r24.jpg",
+   "live": [
+    1.0,
+    9.15
+   ]
+  },
+  {
+   "n": 25,
+   "id": "r25",
+   "title": "Rally 25: Karl and Afonso return",
+   "focus": "Hitting: Afonso",
+   "orig": [
+    483.48,
+    487.88
+   ],
+   "duration": 4.404,
+   "players": [
+    "afonso"
+   ],
+   "notes": [
+    {
+     "start": 2.02,
+     "end": 3.02,
+     "player": "afonso",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "deep-return",
+     "verdict": "good",
+     "label": "Solid return",
+     "note": "Afonso hits a solid forehand return from the left baseline.",
+     "fix": "",
+     "t": 2.02
+    },
+    {
+     "start": 3.52,
+     "end": 4.4,
+     "player": "afonso",
+     "shot": "footwork",
+     "tag": "transition",
+     "gtag": "slow-return-advance",
+     "verdict": "bad",
+     "label": "Slow return advance",
+     "note": "Afonso jogs slowly forward after his return and is still in mid-court when the point ends.",
+     "fix": "Make it automatic to sprint all the way to the kitchen line immediately after striking every return.",
+     "t": 3.52
+    }
+   ],
+   "cut_start": 483.48,
+   "src": "clips/2026-12-20/dec20-r25.mp4",
+   "poster": "clips/2026-12-20/dec20-r25.jpg",
+   "live": [
+    1.0,
+    3.4
+   ]
+  },
+  {
+   "n": 26,
+   "id": "r26",
+   "title": "Rally 26: Afonso serves",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    495.8,
+    506.51
+   ],
+   "duration": 10.711,
+   "players": [
+    "afonso",
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 0.0,
+     "end": -0.3,
+     "player": "afonso",
+     "shot": "serve",
+     "tag": "baseline-hold",
+     "gtag": "baseline-hold",
+     "verdict": "good",
+     "label": "Baseline hold",
+     "note": "Afonso hits a clean serve from the left baseline and holds patiently behind the line for the return.",
+     "fix": "",
+     "t": 0.0,
+     "hidden": "outside the rally (recut)"
+    },
+    {
+     "start": 2.2,
+     "end": 3.2,
+     "player": "afonso",
+     "shot": "third",
+     "tag": "transition",
+     "gtag": "synced-transition",
+     "verdict": "good",
+     "label": "Synced transition",
+     "note": "Afonso bends his knees smoothly to lift a controlled third shot and moves up together with you.",
+     "fix": "",
+     "t": 2.2
+    },
+    {
+     "start": 8.2,
+     "end": 9.2,
+     "player": "karl",
+     "shot": "volley",
+     "tag": "reaching",
+     "gtag": "reaching-volley",
+     "verdict": "bad",
+     "label": "Reaching volley",
+     "note": "You reach far right at the NVZ instead of taking a quick step to the ball.",
+     "fix": "Take a short lateral shuffle step and keep your weight forward on the balls of your feet.",
+     "t": 8.2
+    }
+   ],
+   "cut_start": 495.8,
+   "src": "clips/2026-12-20/dec20-r26.mp4",
+   "poster": "clips/2026-12-20/dec20-r26.jpg",
+   "live": [
+    1.0,
+    9.7
+   ]
+  },
+  {
+   "n": 27,
+   "id": "r27",
+   "title": "Rally 27: Karl and Afonso return",
+   "focus": "Hitting: Karl",
+   "orig": [
+    533.67,
+    537.47
+   ],
+   "duration": 3.804,
+   "players": [
+    "karl"
+   ],
+   "notes": [
+    {
+     "start": 1.83,
+     "end": 2.83,
+     "player": "karl",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return and sprint to the kitchen",
+     "note": "You step cleanly into the left-baseline return and sprint immediately to the NVZ.",
+     "fix": "",
+     "t": 1.83
+    },
+    {
+     "start": 3.7,
+     "end": 3.8,
+     "player": "karl",
+     "shot": "dink",
+     "tag": "waist-hinge",
+     "gtag": "waist-hinge",
+     "verdict": "bad",
+     "label": "Waist hinge",
+     "note": "Arriving at the left NVZ you fold at the waist to dig a low ball instead of bending your knees.",
+     "fix": "Keep your spine tall and bend deeply through your knees and ankles to get under low kitchen balls.",
+     "t": 3.7,
+     "overlay": "clips/2026-12-20/stills/pose-karl-538.0.jpg",
+     "hidden": "outside the rally (recut)"
+    }
+   ],
+   "cut_start": 533.67,
+   "src": "clips/2026-12-20/dec20-r27.mp4",
+   "poster": "clips/2026-12-20/dec20-r27.jpg",
+   "live": [
+    1.0,
+    2.78
+   ]
+  },
+  {
+   "n": 28,
+   "id": "r28",
+   "title": "Rally 28: Karl and Afonso return",
+   "focus": "Hitting: Afonso, Karl",
+   "orig": [
+    546.5,
+    555.61
+   ],
+   "duration": 9.109,
    "players": [
     "afonso",
     "karl"
@@ -2104,737 +2936,17 @@
      "end": 3.5,
      "player": "afonso",
      "shot": "return",
-     "tag": "transition",
-     "gtag": "slow-return-advance",
-     "verdict": "bad",
-     "label": "Slow return advance",
-     "note": "Afonso drops into a deep lunge on the left baseline return and then stops near the baseline instead of advancing.",
-     "fix": "Use small adjustment steps behind the return and immediately jog forward to the NVZ after contact.",
-     "t": 298.0
-    },
-    {
-     "start": 7.5,
-     "end": 8.5,
-     "player": "karl",
-     "shot": "reset",
-     "tag": "waist-hinge",
-     "gtag": "waist-hinge",
-     "verdict": "bad",
-     "label": "Waist hinge",
-     "note": "You fold flat at the waist on the right side digging a ball near your feet instead of dropping your hips.",
-     "fix": "Keep your chest up and bend your knees to get under low balls so you stay balanced for the next shot.",
-     "t": 303.0,
-     "overlay": "clips/2026-12-20/stills/pose-karl-303.0.jpg"
-    }
-   ],
-   "cut_start": 295.5,
-   "src": "clips/2026-12-20/dec20-r15.mp4",
-   "poster": "clips/2026-12-20/dec20-r15.jpg"
-  },
-  {
-   "n": 16,
-   "id": "r16",
-   "title": "Rally 16: Karl and Afonso return",
-   "focus": "Hitting: Karl, Afonso",
-   "orig": [
-    312.5,
-    321.5
-   ],
-   "duration": 10.01,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 5.0,
-     "end": 6.0,
-     "player": "karl",
-     "shot": "footwork",
-     "tag": "return",
-     "gtag": "return-to-nvz-sprint",
-     "verdict": "good",
-     "label": "Return and sprint to the kitchen",
-     "note": "You drive forward right after your right-side return and reach the NVZ quickly.",
-     "fix": "",
-     "t": 317.0
-    },
-    {
-     "start": 5.5,
-     "end": 6.5,
-     "player": "afonso",
-     "shot": "position",
-     "tag": "paddle-ready",
-     "gtag": "ready-stance",
-     "verdict": "good",
-     "label": "Ready stance",
-     "note": "Afonso lands an athletic split-step at the left NVZ with knees bent and paddle centered.",
-     "fix": "",
-     "t": 317.5,
-     "hidden": "can't be seen on the video (audit)"
-    }
-   ],
-   "cut_start": 312.0,
-   "src": "clips/2026-12-20/dec20-r16.mp4",
-   "poster": "clips/2026-12-20/dec20-r16.jpg"
-  },
-  {
-   "n": 17,
-   "id": "r17",
-   "title": "Rally 17: Karl and Afonso return",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    324.5,
-    332.5
-   ],
-   "duration": 9.01,
-   "players": [
-    "afonso"
-   ],
-   "notes": [
-    {
-     "start": 4.0,
-     "end": 5.0,
-     "player": "afonso",
-     "shot": "return",
-     "tag": "return",
-     "gtag": "return-and-move",
-     "verdict": "good",
-     "label": "Return and move",
-     "note": "Afonso drives a solid forehand return from the left baseline and follows it straight to the NVZ.",
-     "fix": "",
-     "t": 328.0
-    },
-    {
-     "start": 6.0,
-     "end": 7.0,
-     "player": "afonso",
-     "shot": "footwork",
-     "tag": "paddle-ready",
-     "gtag": "low-paddle-ready",
-     "verdict": "bad",
-     "label": "Paddle dropped low",
-     "note": "Afonso stops at the left NVZ standing upright with feet narrow and paddle down at hip level.",
-     "fix": "Finish your sprint with a wide split-step and bring your paddle straight up to chest height.",
-     "t": 330.0,
-     "overlay": "clips/2026-12-20/stills/pose-afonso-330.0.jpg"
-    }
-   ],
-   "cut_start": 324.0,
-   "src": "clips/2026-12-20/dec20-r17.mp4",
-   "poster": "clips/2026-12-20/dec20-r17.jpg"
-  },
-  {
-   "n": 18,
-   "id": "r18",
-   "title": "Rally 18: Karl and Afonso return, point won",
-   "focus": "Hitting: Karl, Afonso",
-   "orig": [
-    338.5,
-    355.5
-   ],
-   "duration": 18.02,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 5.0,
-     "end": 6.0,
-     "player": "karl",
-     "shot": "footwork",
-     "tag": "return",
-     "gtag": "return-to-nvz-sprint",
-     "verdict": "good",
-     "label": "Return and sprint to the kitchen",
-     "note": "Fast, clean transition from the right baseline straight up to the kitchen line after your return.",
-     "fix": "",
-     "t": 343.0
-    },
-    {
-     "start": 6.0,
-     "end": 7.0,
-     "player": "afonso",
-     "shot": "dink",
-     "tag": "stance-width",
-     "gtag": "wide-locked-stance",
-     "verdict": "bad",
-     "label": "Wide locked stance",
-     "note": "Afonso stretches into an ultra-wide straddle and bends deeply at the waist on a low left-side ball.",
-     "fix": "Keep your feet closer to shoulder-width plus two inches and lower your hips instead of over-straddling.",
-     "t": 344.0
-    },
-    {
-     "start": 10.5,
-     "end": 11.5,
-     "player": "karl",
-     "shot": "position",
-     "tag": "kitchen-line",
-     "gtag": "nvz-hold",
-     "verdict": "good",
-     "label": "Holding the kitchen line",
-     "note": "You hold the right NVZ line smoothly, shading laterally with soft knees to cover the sideline.",
-     "fix": "",
-     "t": 348.5
-    },
-    {
-     "start": 13.0,
-     "end": 14.0,
-     "player": "afonso",
-     "shot": "overhead",
-     "tag": "overhead",
-     "gtag": "overhead-putaway",
-     "verdict": "good",
-     "label": "Overhead putaway",
-     "note": "Afonso tracks the high ball and puts away the overhead winner.",
-     "fix": "",
-     "t": 351.0
-    }
-   ],
-   "cut_start": 338.0,
-   "src": "clips/2026-12-20/dec20-r18.mp4",
-   "poster": "clips/2026-12-20/dec20-r18.jpg"
-  },
-  {
-   "n": 19,
-   "id": "r19",
-   "title": "Rally 19: Karl and Afonso return, point won",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    362.5,
-    376.5
-   ],
-   "duration": 15.02,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 3.0,
-     "end": 4.0,
-     "player": "afonso",
-     "shot": "return",
-     "tag": "return",
-     "gtag": "return-and-move",
-     "verdict": "good",
-     "label": "Return and move",
-     "note": "Afonso gets low on the left baseline return and hustles right up to the kitchen line.",
-     "fix": "",
-     "t": 365.0
-    },
-    {
-     "start": 5.5,
-     "end": 6.5,
-     "player": "afonso",
-     "shot": "volley",
-     "tag": "compact-volley",
-     "gtag": "compact-volley",
-     "verdict": "good",
-     "label": "Compact volley",
-     "note": "Crisp, compact block volley out in front at the left NVZ while holding a low base.",
-     "fix": "",
-     "t": 367.5
-    },
-    {
-     "start": 8.0,
-     "end": 9.0,
-     "player": "karl",
-     "shot": "overhead",
-     "tag": "lob-footwork",
-     "gtag": "facing-net-on-lob",
-     "verdict": "bad",
-     "label": "Facing the net on a lob",
-     "note": "On a high ball to your right side you reach straight up with both arms facing the net instead of turning sideways.",
-     "fix": "Drop-step sideways immediately on high balls and point your non-paddle hand up to track the arc.",
-     "t": 370.0
-    },
-    {
-     "start": 10.0,
-     "end": 11.0,
-     "player": "afonso",
-     "shot": "volley",
-     "tag": "compact-volley",
-     "gtag": "high-volley-finish",
-     "verdict": "good",
-     "label": "High volley finish",
-     "note": "Afonso capitalizes on a high ball on the left NVZ with a decisive punch putaway.",
-     "fix": "",
-     "t": 372.0
-    }
-   ],
-   "cut_start": 362.0,
-   "src": "clips/2026-12-20/dec20-r19.mp4",
-   "poster": "clips/2026-12-20/dec20-r19.jpg"
-  },
-  {
-   "n": 20,
-   "id": "r20",
-   "title": "Rally 20: our serve",
-   "focus": "Hitting: Karl, Afonso",
-   "orig": [
-    390.5,
-    398.5
-   ],
-   "duration": 9.01,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 4.0,
-     "end": 5.0,
-     "player": "afonso",
-     "shot": "third",
-     "tag": "baseline-hold",
-     "gtag": "baseline-hold",
-     "verdict": "good",
-     "label": "Baseline hold",
-     "note": "Afonso holds behind the left baseline for the deep return before stepping into a clean third shot.",
-     "fix": "",
-     "t": 394.0,
-     "hidden": "can't be seen on the video (audit)"
-    },
-    {
-     "start": 6.5,
-     "end": 7.5,
-     "player": "karl",
-     "shot": "footwork",
-     "tag": "transition",
-     "gtag": "transition-lunge",
-     "verdict": "bad",
-     "label": "Lunge in the transition zone",
-     "note": "You lunge sideways in mid-court with your trail leg kicking up and your torso pitching sideways.",
-     "fix": "Split-step in the transition zone and let your partner cover balls closer to their side instead of over-lunging.",
-     "t": 396.5
-    }
-   ],
-   "cut_start": 390.0,
-   "src": "clips/2026-12-20/dec20-r20.mp4",
-   "poster": "clips/2026-12-20/dec20-r20.jpg"
-  },
-  {
-   "n": 21,
-   "id": "r21",
-   "title": "Rally 21: Afonso serves",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    410.5,
-    420.5
-   ],
-   "duration": 11.01,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 3.0,
-     "end": 4.0,
-     "player": "afonso",
-     "shot": "serve",
-     "tag": "serve",
-     "gtag": "clean-serve",
-     "verdict": "good",
-     "label": "Clean serve",
-     "note": "Afonso serves cleanly from the left baseline.",
-     "fix": "",
-     "t": 413.0
-    },
-    {
-     "start": 5.5,
-     "end": 6.5,
-     "player": "afonso",
-     "shot": "position",
-     "tag": "transition",
-     "gtag": "staggered-transition",
-     "verdict": "bad",
-     "label": "Staggered transition",
-     "note": "Afonso lags back in mid-court while you sprint to the right NVZ, creating a wide staggered gap down the middle.",
-     "fix": "Advance up the court side-by-side with your partner behind a quality third shot instead of trailing behind.",
-     "t": 415.5
-    },
-    {
-     "start": 9.0,
-     "end": 10.0,
-     "player": "karl",
-     "shot": "volley",
-     "tag": "reaching",
-     "gtag": "reaching-volley",
-     "verdict": "bad",
-     "label": "Reaching volley",
-     "note": "You reach wide right at the NVZ to cover the extra angle created by the staggered positioning.",
-     "fix": "Stay balanced in your stance and take a small shuffle step toward wide balls rather than lunging.",
-     "t": 419.0
-    }
-   ],
-   "cut_start": 410.0,
-   "src": "clips/2026-12-20/dec20-r21.mp4",
-   "poster": "clips/2026-12-20/dec20-r21.jpg"
-  },
-  {
-   "n": 22,
-   "id": "r22",
-   "title": "Rally 22: Karl and Afonso return",
-   "focus": "Hitting: Karl, Afonso",
-   "orig": [
-    426.5,
-    437.5
-   ],
-   "duration": 12.01,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 4.0,
-     "end": 5.0,
-     "player": "karl",
-     "shot": "footwork",
-     "tag": "return",
-     "gtag": "return-to-nvz-sprint",
-     "verdict": "good",
-     "label": "Return and sprint to the kitchen",
-     "note": "Strong sprint from the right baseline straight up to the NVZ immediately after returning.",
-     "fix": "",
-     "t": 430.0
-    },
-    {
-     "start": 7.5,
-     "end": 8.5,
-     "player": "karl",
-     "shot": "overhead",
-     "tag": "lob-footwork",
-     "gtag": "sideways-lob-turn",
-     "verdict": "good",
-     "label": "Sideways lob turn",
-     "note": "You turn sideways cleanly on the high lob to the middle and track it onto your forehand with good balance.",
-     "fix": "",
-     "t": 433.5
-    },
-    {
-     "start": 9.0,
-     "end": 10.0,
-     "player": "afonso",
-     "shot": "position",
-     "tag": "paddle-ready",
-     "gtag": "ready-stance",
-     "verdict": "good",
-     "label": "Ready stance",
-     "note": "Afonso stays low and compact at the left NVZ ready to counter any reply.",
-     "fix": "",
-     "t": 435.0,
-     "hidden": "can't be seen on the video (audit)"
-    }
-   ],
-   "cut_start": 426.0,
-   "src": "clips/2026-12-20/dec20-r22.mp4",
-   "poster": "clips/2026-12-20/dec20-r22.jpg"
-  },
-  {
-   "n": 23,
-   "id": "r23",
-   "title": "Rally 23: Karl and Afonso return, point won",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    444.5,
-    455.0
-   ],
-   "duration": 11.51,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 4.0,
-     "end": 5.0,
-     "player": "afonso",
-     "shot": "return",
-     "tag": "return",
-     "gtag": "return-and-move",
-     "verdict": "good",
-     "label": "Return and move",
-     "note": "Afonso drives a clean forehand return from the left baseline and immediately sprints forward to the NVZ.",
-     "fix": "",
-     "t": 448.0
-    },
-    {
-     "start": 6.0,
-     "end": 7.0,
-     "player": "afonso",
-     "shot": "volley",
-     "tag": "compact-volley",
-     "gtag": "compact-volley",
-     "verdict": "good",
-     "label": "Compact volley",
-     "note": "Afonso plants at the left NVZ and punches a crisp chest-high forehand volley out in front.",
-     "fix": "",
-     "t": 450.0
-    },
-    {
-     "start": 8.0,
-     "end": 9.0,
-     "player": "karl",
-     "shot": "position",
-     "tag": "kitchen-line",
-     "gtag": "nvz-hold",
-     "verdict": "good",
-     "label": "Holding the kitchen line",
-     "note": "You hold a tight, balanced NVZ stance on the right side shading slightly middle to lock down the kitchen.",
-     "fix": "",
-     "t": 452.0,
-     "hidden": "contradicted by the video (audit)"
-    }
-   ],
-   "cut_start": 444.0,
-   "src": "clips/2026-12-20/dec20-r23.mp4",
-   "poster": "clips/2026-12-20/dec20-r23.jpg"
-  },
-  {
-   "n": 24,
-   "id": "r24",
-   "title": "Rally 24: Karl and Afonso return",
-   "focus": "Hitting: Karl, Afonso",
-   "orig": [
-    460.5,
-    474.5
-   ],
-   "duration": 15.02,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 4.5,
-     "end": 5.5,
-     "player": "afonso",
-     "shot": "dink",
-     "tag": "stance-width",
-     "gtag": "wide-locked-stance",
-     "verdict": "bad",
-     "label": "Wide locked stance",
-     "note": "Afonso drops into an overly wide lunge at the left NVZ, making recovery to the middle slower.",
-     "fix": "Keep your base slightly narrower and drop your knees rather than spreading your feet wide.",
-     "t": 464.5
-    },
-    {
-     "start": 7.0,
-     "end": 8.0,
-     "player": "karl",
-     "shot": "volley",
-     "tag": "compact-volley",
-     "gtag": "compact-volley",
-     "verdict": "good",
-     "label": "Compact volley",
-     "note": "You meet the ball out in front at the right NVZ with a compact stroke.",
-     "fix": "",
-     "t": 467.0
-    },
-    {
-     "start": 10.0,
-     "end": 11.0,
-     "player": "afonso",
-     "shot": "position",
-     "tag": "paddle-ready",
-     "gtag": "low-paddle-ready",
-     "verdict": "bad",
-     "label": "Paddle dropped low",
-     "note": "Afonso stands straight up with his paddle dangling at hip level while watching the ball on the right side.",
-     "fix": "Stay athletically loaded with your paddle up at chest height throughout the entire rally.",
-     "t": 470.0,
-     "hidden": "can't be seen on the video (audit)"
-    }
-   ],
-   "cut_start": 460.0,
-   "src": "clips/2026-12-20/dec20-r24.mp4",
-   "poster": "clips/2026-12-20/dec20-r24.jpg"
-  },
-  {
-   "n": 25,
-   "id": "r25",
-   "title": "Rally 25: Karl and Afonso return",
-   "focus": "Hitting: Afonso",
-   "orig": [
-    482.5,
-    490.0
-   ],
-   "duration": 8.51,
-   "players": [
-    "afonso"
-   ],
-   "notes": [
-    {
-     "start": 3.5,
-     "end": 4.5,
-     "player": "afonso",
-     "shot": "return",
-     "tag": "return",
-     "gtag": "deep-return",
-     "verdict": "good",
-     "label": "Solid return",
-     "note": "Afonso hits a solid forehand return from the left baseline.",
-     "fix": "",
-     "t": 485.5
-    },
-    {
-     "start": 5.0,
-     "end": 6.0,
-     "player": "afonso",
-     "shot": "footwork",
-     "tag": "transition",
-     "gtag": "slow-return-advance",
-     "verdict": "bad",
-     "label": "Slow return advance",
-     "note": "Afonso jogs slowly forward after his return and is still in mid-court when the point ends.",
-     "fix": "Make it automatic to sprint all the way to the kitchen line immediately after striking every return.",
-     "t": 487.0
-    }
-   ],
-   "cut_start": 482.0,
-   "src": "clips/2026-12-20/dec20-r25.mp4",
-   "poster": "clips/2026-12-20/dec20-r25.jpg"
-  },
-  {
-   "n": 26,
-   "id": "r26",
-   "title": "Rally 26: Afonso serves",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    493.0,
-    508.5
-   ],
-   "duration": 16.52,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 2.0,
-     "end": 3.0,
-     "player": "afonso",
-     "shot": "serve",
-     "tag": "baseline-hold",
-     "gtag": "baseline-hold",
-     "verdict": "good",
-     "label": "Baseline hold",
-     "note": "Afonso hits a clean serve from the left baseline and holds patiently behind the line for the return.",
-     "fix": "",
-     "t": 494.5
-    },
-    {
-     "start": 5.5,
-     "end": 6.5,
-     "player": "afonso",
-     "shot": "third",
-     "tag": "transition",
-     "gtag": "synced-transition",
-     "verdict": "good",
-     "label": "Synced transition",
-     "note": "Afonso bends his knees smoothly to lift a controlled third shot and moves up together with you.",
-     "fix": "",
-     "t": 498.0
-    },
-    {
-     "start": 11.5,
-     "end": 12.5,
-     "player": "karl",
-     "shot": "volley",
-     "tag": "reaching",
-     "gtag": "reaching-volley",
-     "verdict": "bad",
-     "label": "Reaching volley",
-     "note": "You reach far right at the NVZ instead of taking a quick step to the ball.",
-     "fix": "Take a short lateral shuffle step and keep your weight forward on the balls of your feet.",
-     "t": 504.0
-    }
-   ],
-   "cut_start": 492.5,
-   "src": "clips/2026-12-20/dec20-r26.mp4",
-   "poster": "clips/2026-12-20/dec20-r26.jpg"
-  },
-  {
-   "n": 27,
-   "id": "r27",
-   "title": "Rally 27: Karl and Afonso return",
-   "focus": "Hitting: Karl",
-   "orig": [
-    532.5,
-    539.5
-   ],
-   "duration": 8.01,
-   "players": [
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 3.5,
-     "end": 4.5,
-     "player": "karl",
-     "shot": "return",
-     "tag": "return",
-     "gtag": "return-to-nvz-sprint",
-     "verdict": "good",
-     "label": "Return and sprint to the kitchen",
-     "note": "You step cleanly into the left-baseline return and sprint immediately to the NVZ.",
-     "fix": "",
-     "t": 535.5
-    },
-    {
-     "start": 6.0,
-     "end": 7.0,
-     "player": "karl",
-     "shot": "dink",
-     "tag": "waist-hinge",
-     "gtag": "waist-hinge",
-     "verdict": "bad",
-     "label": "Waist hinge",
-     "note": "Arriving at the left NVZ you fold at the waist to dig a low ball instead of bending your knees.",
-     "fix": "Keep your spine tall and bend deeply through your knees and ankles to get under low kitchen balls.",
-     "t": 538.0,
-     "overlay": "clips/2026-12-20/stills/pose-karl-538.0.jpg"
-    }
-   ],
-   "cut_start": 532.0,
-   "src": "clips/2026-12-20/dec20-r27.mp4",
-   "poster": "clips/2026-12-20/dec20-r27.jpg"
-  },
-  {
-   "n": 28,
-   "id": "r28",
-   "title": "Rally 28: Karl and Afonso return",
-   "focus": "Hitting: Afonso, Karl",
-   "orig": [
-    545.5,
-    558.0
-   ],
-   "duration": 13.51,
-   "players": [
-    "afonso",
-    "karl"
-   ],
-   "notes": [
-    {
-     "start": 4.0,
-     "end": 5.0,
-     "player": "afonso",
-     "shot": "return",
      "tag": "return",
      "gtag": "return-and-move",
      "verdict": "good",
      "label": "Return and move",
      "note": "Afonso moves up quickly to the NVZ after his right-side return.",
      "fix": "",
-     "t": 549.0
+     "t": 2.5
     },
     {
-     "start": 6.0,
-     "end": 7.0,
+     "start": 4.5,
+     "end": 5.5,
      "player": "karl",
      "shot": "dink",
      "tag": "reaching",
@@ -2843,12 +2955,12 @@
      "label": "Reaching dink",
      "note": "You reach across your torso toward the middle from a locked wide stance at the left NVZ.",
      "fix": "Use a quick side-step toward the center line so you contact middle balls cleanly out in front.",
-     "t": 551.0,
+     "t": 4.5,
      "overlay": "clips/2026-12-20/stills/pose-karl-551.0.jpg"
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 7.5,
+     "end": 8.5,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
@@ -2857,12 +2969,16 @@
      "label": "Big backswing",
      "note": "You lift into a long over-the-shoulder swing on a high ball at the kitchen line.",
      "fix": "Shorten your backswing and punch high kitchen volleys decisively out in front of your chest.",
-     "t": 554.0
+     "t": 7.5
     }
    ],
-   "cut_start": 545.0,
+   "cut_start": 546.5,
    "src": "clips/2026-12-20/dec20-r28.mp4",
-   "poster": "clips/2026-12-20/dec20-r28.jpg"
+   "poster": "clips/2026-12-20/dec20-r28.jpg",
+   "live": [
+    1.0,
+    8.1
+   ]
   },
   {
    "n": 29,
@@ -2870,17 +2986,17 @@
    "title": "Rally 29: Karl and Afonso return",
    "focus": "Hitting: Karl",
    "orig": [
-    563.5,
-    575.5
+    564.92,
+    573.53
    ],
-   "duration": 13.01,
+   "duration": 8.609,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 2.08,
+     "end": 3.08,
      "player": "karl",
      "shot": "return",
      "tag": "return",
@@ -2889,11 +3005,11 @@
      "label": "Return and sprint to the kitchen",
      "note": "Smooth low forehand return from the left baseline followed by an immediate sprint to the NVZ.",
      "fix": "",
-     "t": 567.0
+     "t": 2.08
     },
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 5.58,
+     "end": 6.58,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
@@ -2902,12 +3018,12 @@
      "label": "Compact volley",
      "note": "You hold the left NVZ line well and meet a chest-high ball cleanly out in front.",
      "fix": "",
-     "t": 570.5,
+     "t": 5.58,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 8.5,
-     "end": 9.5,
+     "start": 6.58,
+     "end": 7.58,
      "player": "karl",
      "shot": "overhead",
      "tag": "lob-footwork",
@@ -2916,12 +3032,16 @@
      "label": "Facing the net on a lob",
      "note": "You reach straight up with both arms facing the net on a high ball instead of turning sideways to track it.",
      "fix": "Drop-step sideways immediately on high lobs and point your non-paddle hand up to track the ball.",
-     "t": 571.5
+     "t": 6.58
     }
    ],
-   "cut_start": 563.0,
+   "cut_start": 564.92,
    "src": "clips/2026-12-20/dec20-r29.mp4",
-   "poster": "clips/2026-12-20/dec20-r29.jpg"
+   "poster": "clips/2026-12-20/dec20-r29.jpg",
+   "live": [
+    1.0,
+    7.58
+   ]
   },
   {
    "n": 30,
@@ -2929,18 +3049,18 @@
    "title": "Rally 30: Karl and Afonso return",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    580.5,
-    593.5
+    580.43,
+    591.71
    ],
-   "duration": 14.01,
+   "duration": 11.278,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 3.0,
-     "end": 4.0,
+     "start": 2.57,
+     "end": 3.57,
      "player": "afonso",
      "shot": "return",
      "tag": "return",
@@ -2949,11 +3069,11 @@
      "label": "Return and move",
      "note": "Afonso moves up quickly to the NVZ after his right-side return.",
      "fix": "",
-     "t": 583.0
+     "t": 2.57
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 5.07,
+     "end": 6.07,
      "player": "karl",
      "shot": "overhead",
      "tag": "compact-volley",
@@ -2962,12 +3082,12 @@
      "label": "Big swing on a high ball",
      "note": "You take a big overhead swing on a high ball at the kitchen line instead of staying grounded and compact.",
      "fix": "Keep your feet planted and use a short punch volley, or drop-step sideways before swinging.",
-     "t": 585.5,
+     "t": 5.07,
      "overlay": "clips/2026-12-20/stills/pose-karl-585.5.jpg"
     },
     {
-     "start": 8.0,
-     "end": 9.0,
+     "start": 7.57,
+     "end": 8.57,
      "player": "karl",
      "shot": "footwork",
      "tag": "waist-hinge",
@@ -2976,13 +3096,13 @@
      "label": "Waist hinge",
      "note": "After landing, you fold forward at the waist while waiting for the next ball instead of sinking into your knees.",
      "fix": "Keep a proud chest and bend your knees rather than hinging flat at the waist.",
-     "t": 588.0,
+     "t": 7.57,
      "overlay": "clips/2026-12-20/overlays/overlay-karl-588.0.jpg",
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 8.57,
+     "end": 9.57,
      "player": "karl",
      "shot": "dink",
      "tag": "reaching",
@@ -2991,12 +3111,16 @@
      "label": "Reaching dink",
      "note": "You reach across your body to the right for a forehand dink without taking a small adjustment step.",
      "fix": "Take a quick shuffle step toward the ball so you contact it in front of your body rather than reaching.",
-     "t": 589.0
+     "t": 8.57
     }
    ],
-   "cut_start": 580.0,
+   "cut_start": 580.43,
    "src": "clips/2026-12-20/dec20-r30.mp4",
-   "poster": "clips/2026-12-20/dec20-r30.jpg"
+   "poster": "clips/2026-12-20/dec20-r30.jpg",
+   "live": [
+    1.0,
+    10.27
+   ]
   },
   {
    "n": 31,
@@ -3004,17 +3128,17 @@
    "title": "Rally 31: Karl and Afonso return, point won",
    "focus": "Hitting: Karl",
    "orig": [
-    601.5,
-    607.5
+    602.73,
+    606.4
    ],
-   "duration": 7.01,
+   "duration": 3.67,
    "players": [
     "karl"
    ],
    "notes": [
     {
-     "start": 3.0,
-     "end": 4.0,
+     "start": 1.27,
+     "end": 2.27,
      "player": "karl",
      "shot": "return",
      "tag": "return",
@@ -3023,11 +3147,11 @@
      "label": "Solid return",
      "note": "You load into your legs at the left baseline and hit a clean return.",
      "fix": "",
-     "t": 604.0
+     "t": 1.27
     },
     {
-     "start": 4.0,
-     "end": 5.0,
+     "start": 2.27,
+     "end": 3.27,
      "player": "karl",
      "shot": "footwork",
      "tag": "return",
@@ -3036,13 +3160,17 @@
      "label": "Return and sprint to the kitchen",
      "note": "Immediate sprint to the NVZ right after contact, arriving in time to split-step before the opponent's third shot.",
      "fix": "",
-     "t": 605.0,
+     "t": 2.27,
      "hidden": "can't be seen on the video (audit)"
     }
    ],
-   "cut_start": 601.0,
+   "cut_start": 602.73,
    "src": "clips/2026-12-20/dec20-r31.mp4",
-   "poster": "clips/2026-12-20/dec20-r31.jpg"
+   "poster": "clips/2026-12-20/dec20-r31.jpg",
+   "live": [
+    1.0,
+    2.67
+   ]
   },
   {
    "n": 32,
@@ -3050,18 +3178,18 @@
    "title": "Rally 32: Afonso serves, point won",
    "focus": "Hitting: Afonso, Karl",
    "orig": [
-    616.5,
-    630.5
+    619.35,
+    629.86
    ],
-   "duration": 15.02,
+   "duration": 10.511,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 2.0,
-     "end": 3.0,
+     "start": 0.0,
+     "end": -0.35,
      "player": "afonso",
      "shot": "serve",
      "tag": "baseline-hold",
@@ -3070,12 +3198,12 @@
      "label": "Baseline hold",
      "note": "Afonso hits a clean, repeatable serve from the left baseline and holds behind the line to respect the two-bounce rule.",
      "fix": "",
-     "t": 618.0,
+     "t": 0.0,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 5.65,
+     "end": 6.65,
      "player": "afonso",
      "shot": "reset",
      "tag": "transition",
@@ -3084,11 +3212,11 @@
      "label": "Transition lunge",
      "note": "Afonso reaches low in mid-court with a wide lunge to dig a low ball.",
      "fix": "Split-step earlier in the transition zone and lower your knees with your paddle tip down instead of lunging.",
-     "t": 625.0
+     "t": 5.65
     },
     {
-     "start": 10.0,
-     "end": 11.0,
+     "start": 6.65,
+     "end": 7.65,
      "player": "afonso",
      "shot": "position",
      "tag": "paddle-ready",
@@ -3097,11 +3225,11 @@
      "label": "Paddle dropped low",
      "note": "Afonso stands upright with his paddle dropped low by his hip while watching the ball cross to your side.",
      "fix": "Keep your paddle up at chest height out in front even when your partner is taking the shot.",
-     "t": 626.0
+     "t": 6.65
     },
     {
-     "start": 12.0,
-     "end": 13.0,
+     "start": 8.65,
+     "end": 9.65,
      "player": "karl",
      "shot": "position",
      "tag": "kitchen-line",
@@ -3110,12 +3238,16 @@
      "label": "Middle coverage",
      "note": "You hold the right NVZ line with an active low stance and cover the middle cleanly to close out the point.",
      "fix": "",
-     "t": 628.0
+     "t": 8.65
     }
    ],
-   "cut_start": 616.0,
+   "cut_start": 619.35,
    "src": "clips/2026-12-20/dec20-r32.mp4",
-   "poster": "clips/2026-12-20/dec20-r32.jpg"
+   "poster": "clips/2026-12-20/dec20-r32.jpg",
+   "live": [
+    1.0,
+    9.5
+   ]
   },
   {
    "n": 33,
@@ -3123,18 +3255,18 @@
    "title": "Rally 33: our serve",
    "focus": "Hitting: Afonso",
    "orig": [
-    639.0,
-    645.0
+    639.65,
+    643.65
    ],
-   "duration": 7.01,
+   "duration": 4.004,
    "players": [
     "afonso",
     "karl"
    ],
    "notes": [
     {
-     "start": 1.5,
-     "end": 2.5,
+     "start": 0.35,
+     "end": 1.35,
      "player": "karl",
      "shot": "position",
      "tag": "baseline-hold",
@@ -3143,12 +3275,12 @@
      "label": "Baseline hold",
      "note": "You stay patiently behind the left baseline while Afonso serves, avoiding any early creep into the court.",
      "fix": "",
-     "t": 640.0,
+     "t": 0.35,
      "hidden": "can't be seen on the video (audit)"
     },
     {
-     "start": 2.0,
-     "end": 3.0,
+     "start": 0.85,
+     "end": 1.85,
      "player": "afonso",
      "shot": "serve",
      "tag": "serve",
@@ -3157,13 +3289,17 @@
      "label": "Clutch serve",
      "note": "Afonso delivers a clean serve from the right side that forces a quick return error to close out the game.",
      "fix": "",
-     "t": 640.5,
+     "t": 0.85,
      "hidden": "contradicted by the video (audit)"
     }
    ],
-   "cut_start": 638.5,
+   "cut_start": 639.65,
    "src": "clips/2026-12-20/dec20-r33.mp4",
-   "poster": "clips/2026-12-20/dec20-r33.jpg"
+   "poster": "clips/2026-12-20/dec20-r33.jpg",
+   "live": [
+    1.0,
+    3.0
+   ]
   }
  ],
  "extras": [],
@@ -3257,8 +3393,8 @@
   "decisions": [
    {
     "clip": "r01",
-    "t": 6.0,
-    "start": 3.5,
+    "t": 4.15,
+    "start": 1.65,
     "player": "afonso",
     "what": "Afonso returns from the left baseline and charges immediately to the kitchen line alongside Karl, winning the point quickly (exact final contact obscured by fence; can't tell if opponent missed third or Afonso finished a volley).",
     "coaches": {
@@ -3288,73 +3424,9 @@
     "hidden": "contradicted by the video (audit)"
    },
    {
-    "clip": "r02",
-    "t": 34.0,
-    "start": 13.5,
-    "player": "afonso",
-    "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle.",
-    "coaches": {
-     "soft_game": {
-      "verdict": "disagree",
-      "instead": "Hold your toes on the kitchen line to keep pressure on the opponents' cross-court dinks."
-     },
-     "banger": {
-      "verdict": "disagree",
-      "instead": "Stay tight on the line ready to poach any floating cross-court dink toward the middle."
-     },
-     "hands": {
-      "verdict": "disagree",
-      "instead": "Stay planted at the kitchen line with paddle up so you can jump in if the opponents speed up at Karl."
-     },
-     "counterpuncher": {
-      "verdict": "disagree",
-      "instead": "Stay forward at the line unless a lob is actually in the air; retreating early concedes free court."
-     },
-     "strategist": {
-      "verdict": "disagree",
-      "instead": "Slide left toward the center line while staying on the kitchen line to shrink the gap behind Karl."
-     }
-    },
-    "best_fit": "strategist",
-    "why": "Afonso's drift off the line left Karl isolated on the left half of the court for the next 12 seconds.",
-    "hidden": "between points (Karl)"
-   },
-   {
-    "clip": "r02",
-    "t": 46.0,
-    "start": 25.5,
-    "player": "karl",
-    "what": "After a long cross-court dink exchange, Karl reaches across his body toward the middle for a forehand dink without moving his feet, losing the rally (exact net vs. out error obscured; can't tell).",
-    "coaches": {
-     "soft_game": {
-      "verdict": "disagree",
-      "instead": "Take a small shuffle step to get behind the dink and lift a calm, unattackable ball back cross-court."
-     },
-     "banger": {
-      "verdict": "disagree",
-      "instead": "If the ball sat up high enough to reach for, step in and roll a firm speed-up at the opponent's right hip instead of reaching passively."
-     },
-     "hands": {
-      "verdict": "disagree",
-      "instead": "Keep your paddle out in front and take a short adjustment step so you can counter cleanly if they attack."
-     },
-     "counterpuncher": {
-      "verdict": "disagree",
-      "instead": "Take one quick step to absorb the angle softly and reset to the middle to extend the rally."
-     },
-     "strategist": {
-      "verdict": "disagree",
-      "instead": "Communicate with Afonso on middle balls and step behind the shot so you don't lunge out of position."
-     }
-    },
-    "best_fit": "soft_game",
-    "why": "Patience and footwork broke down at the end of a 25-second dink rally, handing the point away on an unforced reach.",
-    "hidden": "can't be seen on the video (audit)"
-   },
-   {
     "clip": "r03",
-    "t": 60.0,
-    "start": 4.0,
+    "t": 58.07,
+    "start": 2.07,
     "player": "karl",
     "what": "Karl charges into the left transition zone off his return and tries to scoop a low ball on the run without stopping to split-step, ending the rally (outcome can't tell clearly from camera angle).",
     "coaches": {
@@ -3385,8 +3457,8 @@
    },
    {
     "clip": "r04",
-    "t": 82.0,
-    "start": 6.0,
+    "t": 79.8,
+    "start": 3.8,
     "player": "karl",
     "what": "At the left kitchen line while Afonso is still arriving on the right, Karl lunges toward the middle and takes a big swing at a high ball.",
     "coaches": {
@@ -3417,8 +3489,8 @@
    },
    {
     "clip": "r05",
-    "t": 101.0,
-    "start": 4.5,
+    "t": 99.8,
+    "start": 3.3,
     "player": "karl",
     "what": "Karl waits flat-footed on the left baseline, reacts late to the serve, and lunges low to lift a deep return that still forces a quick opponent error for the sideout.",
     "coaches": {
@@ -3449,8 +3521,8 @@
    },
    {
     "clip": "r06",
-    "t": 118.0,
-    "start": 8.0,
+    "t": 116.37,
+    "start": 6.37,
     "player": "afonso",
     "what": "After serving and hitting a third shot, Afonso runs straight through the transition zone without stopping and swings at a volley on the run near mid-court, losing the point.",
     "coaches": {
@@ -3481,8 +3553,8 @@
    },
    {
     "clip": "r07",
-    "t": 132.0,
-    "start": 4.5,
+    "t": 131.25,
+    "start": 3.75,
     "player": "afonso",
     "what": "After Karl returns from the left baseline, Afonso reaches low in the right transition/kitchen area to dig a low ball back over (exact rally finish obscured by fence; can't tell who won).",
     "coaches": {
@@ -3513,8 +3585,8 @@
    },
    {
     "clip": "r08",
-    "t": 155.0,
-    "start": 5.5,
+    "t": 153.05,
+    "start": 3.55,
     "player": "karl",
     "what": "Karl holds behind the left baseline after serving, hits a controlled third shot, and moves up in step with Afonso toward the kitchen line.",
     "coaches": {
@@ -3544,8 +3616,8 @@
    },
    {
     "clip": "r09",
-    "t": 190.0,
-    "start": 4.0,
+    "t": 188.77,
+    "start": 2.77,
     "player": "karl",
     "what": "Karl sprints straight to the right kitchen line off an off-camera return, establishing a wall next to Afonso and setting up Afonso's overhead putaway at 192 s for the win.",
     "coaches": {
@@ -3575,8 +3647,8 @@
    },
    {
     "clip": "r10",
-    "t": 207.0,
-    "start": 5.5,
+    "t": 205.6,
+    "start": 4.1,
     "player": "afonso",
     "what": "After returning from the left baseline, Afonso walks slowly into mid-court instead of sprinting to the kitchen, leaving a big staggered gap.",
     "coaches": {
@@ -3606,8 +3678,8 @@
    },
    {
     "clip": "r11",
-    "t": 225.5,
-    "start": 8.0,
+    "t": 224.75,
+    "start": 7.25,
     "player": "afonso",
     "what": "During an active kitchen exchange, Afonso straightens up and drops his paddle to hip height while the ball goes to Karl's side.",
     "coaches": {
@@ -3637,8 +3709,8 @@
    },
    {
     "clip": "r12",
-    "t": 239.0,
-    "start": 6.5,
+    "t": 237.45,
+    "start": 4.95,
     "player": "afonso",
     "what": "Caught in mid-court off his return, Afonso folds deep at the waist to dig a low ball and stays in mid-court instead of closing to the kitchen.",
     "coaches": {
@@ -3667,42 +3739,9 @@
     "why": "Getting caught in mid-court left Afonso digging balls at his shins instead of being set at the line."
    },
    {
-    "clip": "r13",
-    "t": 254.0,
-    "start": 4.0,
-    "player": "afonso",
-    "what": "While Karl serves from off-right, Afonso holds behind the baseline, advances into the kitchen, and anchors a 20-second patient dink rally with strong middle coverage (266 s) before their team eventually loses at 276 s (final miss obscured; can't tell who erred).",
-    "coaches": {
-     "soft_game": {
-      "verdict": "agree",
-      "instead": "Keep dinking with patience and waiting for a genuinely attackable ball instead of forcing pace."
-     },
-     "banger": {
-      "verdict": "disagree",
-      "instead": "Look to speed up one of the higher cross-court dinks at the opponent's paddle hip instead of dinking passively for 20 seconds."
-     },
-     "hands": {
-      "verdict": "agree",
-      "instead": "Keep holding the line with a solid base so you're primed to counter the moment they pull the trigger."
-     },
-     "counterpuncher": {
-      "verdict": "agree",
-      "instead": "Keep extending the rally with low-risk dinks until the opponents make a mistake or float one up."
-     },
-     "strategist": {
-      "verdict": "agree",
-      "instead": "Keep sliding to protect the middle seam during long dink exchanges while Karl covers the right angle."
-     }
-    },
-    "best_fit": "soft_game",
-    "why": "Afonso's calm dinking and middle shading neutralized the opponents for over 20 seconds, matching textbook soft-game play.",
-    "clash": "The first review flagged a fix at 257 s (waist hinge). This review praises the same stretch. They disagree, so check the video.",
-    "hidden": "contradicted by the video (audit)"
-   },
-   {
     "clip": "r14",
-    "t": 283.5,
-    "start": 4.5,
+    "t": 283.42,
+    "start": 4.42,
     "player": "afonso",
     "what": "After Karl sprints to the right kitchen line, Afonso leans far outside his left base reaching for a wide ball without shuffling his feet (outcome obscured at 288 s; can't tell).",
     "coaches": {
@@ -3732,8 +3771,8 @@
    },
    {
     "clip": "r15",
-    "t": 300.0,
-    "start": 4.5,
+    "t": 299.6,
+    "start": 4.1,
     "player": "afonso",
     "what": "After returning from the left baseline, Afonso stays near the baseline instead of moving up, leaving Karl alone at the right kitchen to dig a low ball folded at the waist (303 s).",
     "coaches": {
@@ -3763,8 +3802,8 @@
    },
    {
     "clip": "r16",
-    "t": 316.0,
-    "start": 4.0,
+    "t": 314.17,
+    "start": 2.17,
     "player": "karl",
     "what": "Karl sprints straight to the right kitchen line after an off-camera return to line up with Afonso. The point ends soon after, and the result isn't visible.",
     "coaches": {
@@ -3794,8 +3833,8 @@
    },
    {
     "clip": "r17",
-    "t": 330.0,
-    "start": 6.0,
+    "t": 328.15,
+    "start": 4.15,
     "player": "afonso",
     "what": "Afonso returns from the left baseline and reaches the kitchen line, but finishes standing upright with narrow feet and a low paddle.",
     "coaches": {
@@ -3825,8 +3864,8 @@
    },
    {
     "clip": "r18",
-    "t": 350.0,
-    "start": 12.0,
+    "t": 348.05,
+    "start": 10.05,
     "player": "afonso",
     "what": "After surviving a low wide dig at 344 s and holding the line alongside Karl, Afonso stays balanced on the left kitchen and steps into an overhead/high-volley putaway to win the rally.",
     "coaches": {
@@ -3856,8 +3895,8 @@
    },
    {
     "clip": "r19",
-    "t": 370.0,
-    "start": 8.0,
+    "t": 368.45,
+    "start": 6.45,
     "player": "karl",
     "what": "On a high ball to the right kitchen, Karl reaches straight up facing the net instead of drop-stepping sideways, keeping the rally alive until Afonso puts away a high ball at 372 s.",
     "coaches": {
@@ -3887,8 +3926,8 @@
    },
    {
     "clip": "r20",
-    "t": 396.0,
-    "start": 6.0,
+    "t": 394.4,
+    "start": 4.4,
     "player": "karl",
     "what": "After Afonso hits a third shot from the left baseline, Karl lunges sideways in mid-court on a low ball while Afonso is still back. The result isn't visible.",
     "coaches": {
@@ -3918,8 +3957,8 @@
    },
    {
     "clip": "r21",
-    "t": 415.0,
-    "start": 5.0,
+    "t": 413.81,
+    "start": 3.81,
     "player": "afonso",
     "what": "After serving from the left baseline, Afonso stays back in mid-court while Karl sprints all the way to the right kitchen line, leaving a big staggered gap.",
     "coaches": {
@@ -3949,8 +3988,8 @@
    },
    {
     "clip": "r22",
-    "t": 433.0,
-    "start": 7.0,
+    "t": 431.48,
+    "start": 5.48,
     "player": "karl",
     "what": "After sprinting to the right kitchen line, Karl turns sideways cleanly to track a high lob near the middle-right while Afonso holds the left kitchen. The end of the rally isn't visible.",
     "coaches": {
@@ -3980,8 +4019,8 @@
    },
    {
     "clip": "r23",
-    "t": 449.0,
-    "start": 5.0,
+    "t": 447.27,
+    "start": 3.27,
     "player": "afonso",
     "what": "Afonso hits a firm forehand return from the left baseline, moves up to the kitchen line, and they win the quick kitchen exchange (paddle tap at 452.5 s).",
     "coaches": {
@@ -4011,8 +4050,8 @@
    },
    {
     "clip": "r24",
-    "t": 464.0,
-    "start": 4.0,
+    "t": 463.75,
+    "start": 3.75,
     "player": "afonso",
     "what": "Afonso drops into an overly wide straddle on a low ball at the left kitchen. The result isn't visible.",
     "coaches": {
@@ -4042,8 +4081,8 @@
    },
    {
     "clip": "r25",
-    "t": 486.0,
-    "start": 4.0,
+    "t": 484.52,
+    "start": 2.52,
     "player": "afonso",
     "what": "Afonso hits a deep forehand return from the left baseline that forces a quick third-shot error to win the sideout, though he jogs slowly into mid-court instead of rushing the line.",
     "coaches": {
@@ -4074,8 +4113,8 @@
    },
    {
     "clip": "r26",
-    "t": 502.0,
-    "start": 9.5,
+    "t": 498.7,
+    "start": 6.2,
     "player": "afonso",
     "what": "Afonso serves cleanly, holds behind the baseline, hits a controlled third shot, and advances together with Karl through mid-court to claim the kitchen by 504 s (rally end off right edge; can't tell outcome).",
     "coaches": {
@@ -4104,40 +4143,9 @@
     "why": "Moving up together behind a controlled third shot eliminated staggered gaps and got both players to the kitchen safely."
    },
    {
-    "clip": "r27",
-    "t": 538.0,
-    "start": 6.0,
-    "player": "karl",
-    "what": "After switching to the left side, Karl returns cleanly and moves up to the kitchen line, then folds at the waist to dig a low ball. The result isn't visible.",
-    "coaches": {
-     "soft_game": {
-      "verdict": "disagree",
-      "instead": "Drop your hips and keep a proud chest so you can softly lift low kitchen balls without popping them up."
-     },
-     "banger": {
-      "verdict": "disagree",
-      "instead": "Stay lower in your legs with chest up so you can roll topspin through low balls instead of scooping from the waist."
-     },
-     "hands": {
-      "verdict": "disagree",
-      "instead": "Keep your head up and paddle out in front; folding flat hides your hands and slows your counter."
-     },
-     "counterpuncher": {
-      "verdict": "agree",
-      "instead": "Keep rushing the line and softening low balls back over, just bend your knees instead of your back."
-     },
-     "strategist": {
-      "verdict": "agree",
-      "instead": "Keep sprinting straight to the left kitchen line off your return to match Afonso's position."
-     }
-    },
-    "best_fit": "can't tell",
-    "why": "Karl's return-and-rush timing was great, but the low dig's outcome across the net isn't clearly visible."
-   },
-   {
     "clip": "r28",
-    "t": 554.0,
-    "start": 9.0,
+    "t": 552.5,
+    "start": 7.5,
     "player": "karl",
     "what": "After reaching across from a wide locked stance at the left kitchen (551 s), Karl takes a big over-the-shoulder swing at a high ball at 554 s. The result isn't visible.",
     "coaches": {
@@ -4167,8 +4175,8 @@
    },
    {
     "clip": "r29",
-    "t": 570.0,
-    "start": 7.0,
+    "t": 568.08,
+    "start": 5.08,
     "player": "karl",
     "what": "Karl hits a clean return, moves up to the left kitchen, and reaches straight up facing the net on a high ball at 571.5 s. The result isn't visible.",
     "coaches": {
@@ -4198,8 +4206,8 @@
    },
    {
     "clip": "r30",
-    "t": 584.0,
-    "start": 4.0,
+    "t": 583.57,
+    "start": 3.57,
     "player": "karl",
     "what": "On a high ball at the left kitchen line, Karl takes a big overhead swing (585.5 s), then reaches across his body to the right on a dink at 589 s. The result isn't visible.",
     "coaches": {
@@ -4229,8 +4237,8 @@
    },
    {
     "clip": "r31",
-    "t": 604.0,
-    "start": 3.0,
+    "t": 602.27,
+    "start": 1.27,
     "player": "karl",
     "what": "Karl drives a clean deep return from the left baseline and immediately sprints all the way to the left kitchen line, winning the point quickly (paddle tap at 606 s).",
     "coaches": {
@@ -4261,8 +4269,8 @@
    },
    {
     "clip": "r32",
-    "t": 624.0,
-    "start": 8.0,
+    "t": 620.65,
+    "start": 4.65,
     "player": "afonso",
     "what": "After serving and moving up on the left, Afonso gets caught lunging low in mid-court to dig a ball, then stands upright with a low paddle while Karl covers the right kitchen. They win (paddle tap at 629 s).",
     "coaches": {
@@ -4292,8 +4300,8 @@
    },
    {
     "clip": "r33",
-    "t": 640.0,
-    "start": 1.5,
+    "t": 638.85,
+    "start": 0.35,
     "player": "karl",
     "what": "Karl holds patiently behind the left baseline respecting the two-bounce rule while Afonso delivers a clean right-side serve that forces a quick return error to end the match.",
     "coaches": {
@@ -4327,8 +4335,8 @@
  "spacing": [
   {
    "clip": "r01",
-   "t": 6,
-   "start": 3.5,
+   "t": 4.15,
+   "start": 1.65,
    "karl": [
     14,
     12.5
@@ -4343,26 +4351,9 @@
    "hidden": "rests on a hidden item (audit)"
   },
   {
-   "clip": "r02",
-   "t": 34,
-   "start": 13.5,
-   "karl": [
-    14,
-    5
-   ],
-   "afonso": [
-    11,
-    17
-   ],
-   "form": "staggered",
-   "outcome": "lost",
-   "what": "During a cross-court dink exchange on Karl's side, Afonso steps back off the right kitchen line and drifts wide instead of holding the line and pinching middle.",
-   "hidden": "between points (Karl)"
-  },
-  {
    "clip": "r04",
-   "t": 82.0,
-   "start": 6.0,
+   "t": 79.8,
+   "start": 3.8,
    "karl": [
     14,
     7
@@ -4377,8 +4368,8 @@
   },
   {
    "clip": "r07",
-   "t": 132,
-   "start": 4.5,
+   "t": 131.25,
+   "start": 3.75,
    "karl": [
     3,
     5
@@ -4394,8 +4385,8 @@
   },
   {
    "clip": "r08",
-   "t": 155.0,
-   "start": 5.5,
+   "t": 153.05,
+   "start": 3.55,
    "karl": [
     14,
     5
@@ -4410,8 +4401,8 @@
   },
   {
    "clip": "r09",
-   "t": 190.0,
-   "start": 4.0,
+   "t": 188.77,
+   "start": 2.77,
    "karl": [
     14,
     15
@@ -4426,8 +4417,8 @@
   },
   {
    "clip": "r10",
-   "t": 207.0,
-   "start": 5.5,
+   "t": 205.6,
+   "start": 4.1,
    "karl": [
     14,
     12.5
@@ -4442,8 +4433,8 @@
   },
   {
    "clip": "r12",
-   "t": 239.0,
-   "start": 6.5,
+   "t": 237.45,
+   "start": 4.95,
    "karl": [
     14,
     15
@@ -4458,8 +4449,8 @@
   },
   {
    "clip": "r14",
-   "t": 283.5,
-   "start": 4.5,
+   "t": 283.42,
+   "start": 4.42,
    "karl": [
     14,
     15
@@ -4474,8 +4465,8 @@
   },
   {
    "clip": "r15",
-   "t": 300.0,
-   "start": 4.5,
+   "t": 299.6,
+   "start": 4.1,
    "karl": [
     14,
     15
@@ -4490,8 +4481,8 @@
   },
   {
    "clip": "r16",
-   "t": 316.0,
-   "start": 4.0,
+   "t": 314.17,
+   "start": 2.17,
    "karl": [
     14,
     15
@@ -4506,8 +4497,8 @@
   },
   {
    "clip": "r18",
-   "t": 350.0,
-   "start": 12.0,
+   "t": 348.05,
+   "start": 10.05,
    "karl": [
     14,
     15
@@ -4522,8 +4513,8 @@
   },
   {
    "clip": "r19",
-   "t": 370.0,
-   "start": 8.0,
+   "t": 368.45,
+   "start": 6.45,
    "karl": [
     14,
     15
@@ -4538,8 +4529,8 @@
   },
   {
    "clip": "r20",
-   "t": 396.0,
-   "start": 6.0,
+   "t": 394.4,
+   "start": 4.4,
    "karl": [
     9,
     11
@@ -4554,8 +4545,8 @@
   },
   {
    "clip": "r21",
-   "t": 415.0,
-   "start": 5.0,
+   "t": 413.81,
+   "start": 3.81,
    "karl": [
     14,
     15
@@ -4570,8 +4561,8 @@
   },
   {
    "clip": "r22",
-   "t": 433.0,
-   "start": 7.0,
+   "t": 431.48,
+   "start": 5.48,
    "karl": [
     14,
     14
@@ -4586,8 +4577,8 @@
   },
   {
    "clip": "r24",
-   "t": 464.0,
-   "start": 4.0,
+   "t": 463.75,
+   "start": 3.75,
    "karl": [
     14,
     18.5
@@ -4602,8 +4593,8 @@
   },
   {
    "clip": "r27",
-   "t": 538.0,
-   "start": 6.0,
+   "t": 534.67,
+   "start": 1.0,
    "karl": [
     14,
     5
@@ -4614,12 +4605,12 @@
    ],
    "form": "together",
    "outcome": null,
-   "what": "After switching to the left side, Karl returns cleanly and moves up to the kitchen line, then folds at the waist to dig a low ball. The result isn't visible."
+   "what": "After switching to the left side, Karl returns and he and Afonso are level when the point ends."
   },
   {
    "clip": "r32",
-   "t": 624.0,
-   "start": 8.0,
+   "t": 620.65,
+   "start": 4.65,
    "karl": [
     14,
     15
@@ -4634,8 +4625,8 @@
   },
   {
    "clip": "r33",
-   "t": 640,
-   "start": 1.5,
+   "t": 638.85,
+   "start": 0.35,
    "karl": [
     0.5,
     5
@@ -4705,12 +4696,12 @@
    "a": [
     "2026-12-19",
     "c11",
-    6.75
+    6.45
    ],
    "b": [
     "2026-12-20",
     "r22",
-    7.5
+    5.98
    ],
    "note": "Dec 19 you backpedaled on a lob. On Dec 20 you turned sideways and tracked it cleanly."
   },
@@ -4720,30 +4711,15 @@
    "a": [
     "2026-12-19",
     "c09",
-    8.4
+    5.9
    ],
    "b": [
     "2026-12-20",
     "r29",
-    7.5
+    5.58
    ],
    "note": "Dec 19 a jumping swat. Dec 20 shows a compact punch at the kitchen, though big swings still show up in rallies 4, 28 and 30.",
    "hidden": "the Dec 20 moment is hidden (audit)"
-  },
-  {
-   "tag": "waist-hinge",
-   "result": "same",
-   "a": [
-    "2026-12-19",
-    "c08",
-    15.0
-   ],
-   "b": [
-    "2026-12-20",
-    "r27",
-    6.0
-   ],
-   "note": "Still there: you fold at the waist on low balls in both sessions."
   },
   {
    "tag": "split-step",
@@ -4751,12 +4727,12 @@
    "a": [
     "2026-12-19",
     "c07",
-    9.4
+    0.6
    ],
    "b": [
     "2026-12-20",
     "r05",
-    2.5
+    1.3
    ],
    "note": "Still there: standing upright and flat-footed while waiting for the serve in both sessions."
   },
@@ -4766,12 +4742,12 @@
    "a": [
     "2026-12-19",
     "c03",
-    7.3
+    1.15
    ],
    "b": [
     "2026-12-20",
     "r02",
-    20.5
+    17.65
    ],
    "note": "Still there: a base that is too wide to move from.",
    "hidden": "the Dec 20 moment is hidden (audit)"
@@ -4889,7 +4865,7 @@
      },
      {
       "t": "Gritty saves",
-      "p": "His low digs keep rallies alive, like the saves in {r:13@257} and {r:32@625}."
+      "p": "His low digs keep rallies alive, like the save in {r:32@625}."
      }
     ]
    },
@@ -4999,21 +4975,21 @@
      "t": "Bend knees, not waist",
      "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
      "clip": "r15",
-     "at": 7.5,
+     "at": 7.1,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
      "t": "Step to wide dinks",
      "img": "clips/2026-12-20/stills/pose-karl-551.0.jpg",
      "clip": "r28",
-     "at": 6,
+     "at": 4.5,
      "how": "https://www.youtube.com/watch?v=0NVpEx7THYg"
     },
     {
      "t": "Short punch on high balls",
      "img": "clips/2026-12-20/stills/pose-karl-585.5.jpg",
      "clip": "r30",
-     "at": 5.5,
+     "at": 5.07,
      "how": "https://www.youtube.com/watch?v=8hCKpElKD6g"
     }
    ],
@@ -5021,17 +4997,17 @@
     [
      "Fast move to the kitchen",
      "r09",
-     4.5
+     3.27
     ],
     [
      "Patient after serving",
      "r08",
-     4.0
+     2.05
     ],
     [
      "Holding the right line",
      "r18",
-     10.5
+     8.55
     ]
    ]
   },
@@ -5041,21 +5017,21 @@
      "t": "Return, then run to the kitchen",
      "img": "clips/2026-12-20/stills/pose-afonso-207.5.jpg",
      "clip": "r10",
-     "at": 6,
+     "at": 4.6,
      "how": "https://www.youtube.com/watch?v=akXbBEfhBeI"
     },
     {
      "t": "Paddle up, always",
      "img": "clips/2026-12-20/stills/pose-afonso-330.0.jpg",
      "clip": "r17",
-     "at": 6,
+     "at": 4.15,
      "how": "https://www.youtube.com/watch?v=YMGw7785SsE"
     },
     {
      "t": "Stop and get ready mid-court",
      "img": "clips/2026-12-20/dec20-r12.jpg",
      "clip": "r12",
-     "at": 6.5,
+     "at": 4.95,
      "how": "https://www.youtube.com/watch?v=QoPGqL6kKbU"
     }
    ],
@@ -5063,17 +5039,17 @@
     [
      "Clean serves",
      "r06",
-     2.0
+     0.37
     ],
     [
      "Finishing high balls",
      "r19",
-     10.0
+     8.45
     ],
     [
      "Saving low balls",
-     "r13",
-     7.0
+     "r32",
+     5.65
     ]
    ]
   },
@@ -5083,7 +5059,7 @@
      "t": "Bend knees, not waist",
      "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
      "clip": "r15",
-     "at": 7.5,
+     "at": 7.1,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0",
      "who": "karl"
     },
@@ -5091,7 +5067,7 @@
      "t": "Return, then run to the kitchen",
      "img": "clips/2026-12-20/stills/pose-afonso-207.5.jpg",
      "clip": "r10",
-     "at": 6,
+     "at": 4.6,
      "how": "https://www.youtube.com/watch?v=akXbBEfhBeI",
      "who": "afonso"
     },
@@ -5099,7 +5075,7 @@
      "t": "Move up side by side",
      "img": "clips/2026-12-20/dec20-r21.jpg",
      "clip": "r21",
-     "at": 5.5,
+     "at": 4.31,
      "how": "#/team",
      "who": "team"
     }
@@ -5108,17 +5084,17 @@
     [
      "Solid returns",
      "r23",
-     4.0
+     2.27
     ],
     [
      "Karl: fast move up",
      "r09",
-     4.5
+     3.27
     ],
     [
      "Afonso: finishing high balls",
      "r19",
-     10.0
+     8.45
     ]
    ]
   }
