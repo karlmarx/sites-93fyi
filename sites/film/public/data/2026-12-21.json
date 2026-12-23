@@ -711,8 +711,675 @@
   },
   {
    "n": 9,
-   "id": "t0360",
+   "id": "t0187",
    "title": "Rally 9",
+   "focus": "Hitting: Player A, Player C",
+   "orig": [
+    187.0,
+    193.0
+   ],
+   "duration": 7.0,
+   "players": [
+    "a",
+    "c"
+   ],
+   "cut_start": 186.5,
+   "outcome": "lost",
+   "server": "a",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0187.mp4",
+   "poster": "clips/2026-12-21/dec21-t0187.jpg",
+   "notes": [
+    {
+     "start": 1.0,
+     "end": 2.0,
+     "player": "a",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Player A hits a clean serve from the near left baseline diagonally to Player C.",
+     "fix": "",
+     "t": 1.0,
+     "unchecked": false,
+     "audit": "keep: Player A serves at about 1.4 s from the near side, crosscourt to Player C (black, far side, right of center from the camera); C returns it."
+    },
+    {
+     "start": 2.8,
+     "end": 3.8,
+     "player": "c",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "deep-return",
+     "verdict": "good",
+     "label": "Deep return",
+     "note": "Player C lifts a high, deep return.",
+     "fix": "",
+     "t": 2.8,
+     "unchecked": false,
+     "audit": "reword: Player C returns at about 2.8 s and the ball goes very high and deep (crosses the net about 4.9 s, bounces deep about 5.0 s). Left-handed swing and moving forward are not visible."
+    },
+    {
+     "start": 4.0,
+     "end": 5.0,
+     "player": "karl",
+     "shot": "position",
+     "tag": "baseline-hold",
+     "gtag": "baseline-hold",
+     "verdict": "good",
+     "label": "Baseline hold",
+     "note": "You stay back at the right baseline while the deep return comes over.",
+     "fix": "",
+     "t": 4.0,
+     "unchecked": false,
+     "audit": "reword: You stand back on the right next to the camera (at the baseline) with your paddle up while the high return comes over, about 3.8 to 5.0 s; 'behind' the baseline is not clear."
+    },
+    {
+     "start": 4.5,
+     "end": 5.5,
+     "player": "b",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "ready-stance",
+     "verdict": "good",
+     "label": "Ready stance",
+     "note": "Player B stays low and balanced at the far left kitchen line while tracking the third shot.",
+     "fix": "",
+     "t": 4.5,
+     "unchecked": false,
+     "audit": "hide: Player B is a small far figure; a low, balanced stance can't be judged.",
+     "hidden": true
+    },
+    {
+     "start": 5.5,
+     "end": 6.5,
+     "player": "a",
+     "shot": "third",
+     "tag": "netted-third",
+     "gtag": "netted-third",
+     "verdict": "fix",
+     "label": "Netted third",
+     "note": "Player A sends the third shot into the net on the left side to end the rally.",
+     "fix": "Add a bit more arc under the third shot so it clears the tape safely.",
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "keep: The return bounces near the left about 5.0 s, Player A (off frame left) hits it about 5.3 s and the ball drops into the net about 5.7 to 5.8 s; point over."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "t0208",
+   "title": "Rally 10",
+   "focus": "Hitting: Karl, Player B, Player C",
+   "orig": [
+    208.5,
+    220.0
+   ],
+   "duration": 12.5,
+   "players": [
+    "karl",
+    "b",
+    "c"
+   ],
+   "cut_start": 208.0,
+   "outcome": "lost",
+   "server": "karl",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0208.mp4",
+   "poster": "clips/2026-12-21/dec21-t0208.jpg",
+   "notes": [
+    {
+     "start": 1.0,
+     "end": 2.0,
+     "player": "karl",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "You hit a clean serve deep into the far left court to start the rally.",
+     "fix": "",
+     "t": 1.0,
+     "unchecked": false,
+     "audit": "keep: You serve at about 0.7 s from the right, crosscourt toward Player B on the far left; B returns it."
+    },
+    {
+     "start": 1.9,
+     "end": 2.9,
+     "player": "b",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-and-move",
+     "verdict": "good",
+     "label": "Return and move",
+     "note": "Player B returns the serve from the far left.",
+     "fix": "",
+     "t": 1.9,
+     "unchecked": false,
+     "audit": "reword: Player B (olive, far left) returns at about 1.9 s. An immediate move up to the kitchen is not visible; B stays about the same size in frame."
+    },
+    {
+     "start": 5.5,
+     "end": 6.5,
+     "player": "karl",
+     "shot": "reset",
+     "tag": "waist-hinge",
+     "gtag": "waist-hinge",
+     "verdict": "fix",
+     "label": "Waist hinge",
+     "note": "You hinge sharply at the waist with stiff legs while digging a low ball in the transition zone.",
+     "fix": "Bend your knees to drop your hips and keep your chest upright on low transition resets.",
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "keep: At 5.8 to 6.0 s you bend sharply at the waist with fairly straight legs to dig a low ball in the middle of the court; clear from behind."
+    },
+    {
+     "start": 6.5,
+     "end": 7.5,
+     "player": "c",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "compact-volley",
+     "verdict": "good",
+     "label": "Compact volley",
+     "note": "Player C, up at the far right of the net, volleys the ball back low toward you.",
+     "fix": "",
+     "t": 6.5,
+     "unchecked": false,
+     "audit": "reword: Player C (black, far right, up at the net) volleys at about 6.5 s and the ball comes back low to you; you lunge for it about 7.3 s. Compact or left-handed can't be judged at that size."
+    },
+    {
+     "start": 8.5,
+     "end": 9.5,
+     "player": "karl",
+     "shot": "position",
+     "tag": "stance-width",
+     "gtag": "wide-locked-stance",
+     "verdict": "fix",
+     "label": "Wide locked stance",
+     "note": "You lock your feet overly wide in the middle of the court, limiting your lateral movement.",
+     "fix": "Keep your feet just outside shoulder width so you can push off quickly to the next ball.",
+     "t": 8.5,
+     "unchecked": false,
+     "audit": "keep: At 8.2 to 8.8 s your feet are planted very wide in the middle of the court while the ball goes past; clearly visible from behind."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "t0240",
+   "title": "Rally 11",
+   "focus": "Hitting: Karl, Player A, Player B, Player C",
+   "orig": [
+    240.0,
+    248.5
+   ],
+   "duration": 9.5,
+   "players": [
+    "karl",
+    "a",
+    "b",
+    "c"
+   ],
+   "cut_start": 239.5,
+   "outcome": "lost",
+   "server": "b",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0240.mp4",
+   "poster": "clips/2026-12-21/dec21-t0240.jpg",
+   "notes": [
+    {
+     "start": 1.0,
+     "end": 2.0,
+     "player": "b",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Player B hits a clean serve diagonally from the far left baseline.",
+     "fix": "",
+     "t": 1.0,
+     "unchecked": false,
+     "audit": "keep: Player B (olive, far left of the two) serves at about 1.6 s; it crosses and bounces on the near right, and you return it."
+    },
+    {
+     "start": 2.3,
+     "end": 3.3,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return to kitchen sprint",
+     "note": "You return the serve from the right side, then take a few steps forward but stay back.",
+     "fix": "",
+     "t": 2.3,
+     "unchecked": false,
+     "audit": "reword: You return from the right about 2.3 s (contact at the frame edge), then step forward a little but stay big in the frame near the baseline through about 7 s. No sprint to the kitchen line."
+    },
+    {
+     "start": 4.6,
+     "end": 5.6,
+     "player": "a",
+     "shot": "volley",
+     "tag": "reaching",
+     "gtag": "reaching-volley",
+     "verdict": "fix",
+     "label": "Reaching volley",
+     "note": "Player A reaches out wide with a straight arm to volley at the left kitchen line, and the ball floats up.",
+     "fix": "Take a small shuffle step toward the middle so they can keep the volley compact and low.",
+     "t": 4.6,
+     "unchecked": false,
+     "audit": "reword: Player A reaches out wide to the right with a straight arm at about 4.6 to 4.7 s (forehand side, not across the body) and the volley floats up, but the rally goes on."
+    },
+    {
+     "start": 7.5,
+     "end": 8.5,
+     "player": "karl",
+     "shot": "reset",
+     "tag": "kitchen-line",
+     "gtag": "nvz-drift-back",
+     "verdict": "fix",
+     "label": "Kitchen drift back",
+     "note": "You step backward off the right kitchen line under pressure and pop the low drive up high.",
+     "fix": "Hold your ground with bent knees and absorb the low pace softly into the kitchen.",
+     "t": 7.5,
+     "unchecked": false,
+     "audit": "hide: You were never at the kitchen line: you stay near the baseline, then run off frame to the right about 7.2 s. The high ball that Player C puts away comes from that side, but your contact is off frame.",
+     "hidden": true
+    },
+    {
+     "start": 8.0,
+     "end": 9.0,
+     "player": "c",
+     "shot": "overhead",
+     "tag": "overhead",
+     "gtag": "overhead-putaway",
+     "verdict": "good",
+     "label": "Overhead putaway",
+     "note": "Player C stays poised at the far right kitchen line and puts away the high pop-up cleanly.",
+     "fix": "",
+     "t": 8.0,
+     "unchecked": false,
+     "audit": "keep: Player C (black, far right, up at the net) hits an overhead about 8.1 s off a high ball; it goes past Player A about 8.9 s and the point ends."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "t0267",
+   "title": "Rally 12",
+   "focus": "Hitting: Player A, Player B, Player C",
+   "orig": [
+    267.5,
+    272.0
+   ],
+   "duration": 5.5,
+   "players": [
+    "a",
+    "b",
+    "c"
+   ],
+   "cut_start": 267.0,
+   "outcome": "won",
+   "server": "b",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0267.mp4",
+   "poster": "clips/2026-12-21/dec21-t0267.jpg",
+   "notes": [
+    {
+     "start": 0.5,
+     "end": 1.5,
+     "player": "b",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Player B hits a clean serve diagonally from the far right baseline.",
+     "fix": "",
+     "t": 0.5,
+     "unchecked": false,
+     "audit": "keep: Player B (olive, far right) bounces the ball then serves at about 1.1 s, crosscourt to the near left."
+    },
+    {
+     "start": 1.3,
+     "end": 2.3,
+     "player": "karl",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "low-paddle-ready",
+     "verdict": "fix",
+     "label": "Low paddle ready",
+     "note": "You stand tall at the right kitchen line as the serve crosses the net.",
+     "fix": "Drop into a low ready stance with your paddle up in front before the return is struck.",
+     "t": 1.3,
+     "unchecked": false,
+     "audit": "reword: You stand tall up at the right kitchen line as the serve crosses (about 1.3 to 1.6 s). The paddle is hidden in front of your body, so 'paddle down' can't be confirmed; it shows up at your left side about 1.8 s."
+    },
+    {
+     "start": 2.5,
+     "end": 3.5,
+     "player": "a",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "deep-return",
+     "verdict": "good",
+     "label": "Deep return",
+     "note": "Player A lifts a deep return back over the net toward the far left court.",
+     "fix": "",
+     "t": 2.5,
+     "unchecked": false,
+     "audit": "keep: Player A is off frame to the left, but the return is seen: the ball rises high from the near left about 2.2 to 2.5 s and drops toward Player C on the far left about 3.2 s."
+    },
+    {
+     "start": 3.0,
+     "end": 4.0,
+     "player": "karl",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Kitchen hold",
+     "note": "You drop into a balanced ready stance with your paddle up at the right kitchen line.",
+     "fix": "",
+     "t": 3.0,
+     "unchecked": false,
+     "audit": "keep: From about 3.2 to 4.3 s you widen your stance with knees bent and paddle up at the right kitchen line."
+    },
+    {
+     "start": 3.8,
+     "end": 4.8,
+     "player": "c",
+     "shot": "third",
+     "tag": "transition",
+     "gtag": "transition-lunge",
+     "verdict": "fix",
+     "label": "Transition lunge",
+     "note": "Player C's third shot from the far left flies high and wide, and the point ends.",
+     "fix": "",
+     "t": 3.8,
+     "unchecked": false,
+     "audit": "reword: Player C (far left) lets the return bounce, swings low and up at about 3.8 s, and the ball flies high and wide to the left out of frame; the point ends. 'Left-handed' and 'reaching low' are not clear at that size, and the old fix (lift it higher) is the opposite of what happened.",
+     "hidden": true
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "id": "t0280",
+   "title": "Rally 13",
+   "focus": "Hitting: Karl, Player B, Player C",
+   "orig": [
+    280.5,
+    286.5
+   ],
+   "duration": 7.0,
+   "players": [
+    "karl",
+    "b",
+    "c"
+   ],
+   "cut_start": 280.0,
+   "outcome": "unclear",
+   "server": "c",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0280.mp4",
+   "poster": "clips/2026-12-21/dec21-t0280.jpg",
+   "notes": [
+    {
+     "start": 0.5,
+     "end": 1.5,
+     "player": "c",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Player C delivers a clean left-handed serve diagonally from the far left baseline.",
+     "fix": "",
+     "t": 0.5,
+     "unchecked": false,
+     "audit": "keep: Player C (black, far left) bounces the ball then serves at about 1.1 s; it bounces on the near right and you return it."
+    },
+    {
+     "start": 3.5,
+     "end": 4.5,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "return",
+     "gtag": "return-to-nvz-sprint",
+     "verdict": "good",
+     "label": "Return to kitchen sprint",
+     "note": "You hit a solid return from the right side and sprint straight up to the kitchen line before the third shot arrives.",
+     "fix": "",
+     "t": 3.5,
+     "unchecked": false,
+     "audit": "keep: You return from the right at about 3.0 s and run straight up, reaching the kitchen line by about 4.0 s, as Player B hits the third."
+    },
+    {
+     "start": 3.8,
+     "end": 4.8,
+     "player": "b",
+     "shot": "third",
+     "tag": "transition",
+     "gtag": "transition-lunge",
+     "verdict": "fix",
+     "label": "Transition lunge",
+     "note": "Player B gets low and stretches to hit the third shot from the far right.",
+     "fix": "",
+     "t": 3.8,
+     "unchecked": false,
+     "audit": "reword: Player B (olive, far right) bends low and stretches to hit the third at about 3.85 s. Whether it was attackable, or what B should do differently, can't be judged at that size.",
+     "hidden": true
+    },
+    {
+     "start": 4.5,
+     "end": 5.5,
+     "player": "a",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Kitchen hold",
+     "note": "Player A holds a ready stance with the paddle up at the left kitchen line.",
+     "fix": "",
+     "t": 4.5,
+     "unchecked": false,
+     "audit": "reword: Player A holds a ready stance with the paddle up at the left kitchen line from about 4.5 s; the legs are fairly straight, so 'low' is overstated."
+    },
+    {
+     "start": 4.7,
+     "end": 5.7,
+     "player": "karl",
+     "shot": "volley",
+     "tag": "compact-volley",
+     "gtag": "compact-volley",
+     "verdict": "good",
+     "label": "Compact volley",
+     "note": "You hit a compact backhand volley at the right kitchen line, and the point ends a moment later.",
+     "fix": "",
+     "t": 4.7,
+     "unchecked": false,
+     "audit": "reword: You hit a compact backhand volley at the right kitchen line at about 4.75 s. The point ends about 5.2 to 5.3 s with the ball at the bottom of the net; whether that won the side-out isn't clear."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "t0318",
+   "title": "Rally 14",
+   "focus": "Hitting: Karl, Player C",
+   "orig": [
+    318.5,
+    322.0
+   ],
+   "duration": 4.5,
+   "players": [
+    "karl",
+    "c"
+   ],
+   "cut_start": 318.0,
+   "outcome": "won",
+   "server": "karl",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0318.mp4",
+   "poster": "clips/2026-12-21/dec21-t0318.jpg",
+   "notes": [
+    {
+     "start": 1.5,
+     "end": 2.5,
+     "player": "karl",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "You serve from the right side crosscourt to Player C.",
+     "fix": "",
+     "t": 1.5,
+     "unchecked": false,
+     "audit": "reword: You serve from the right at about 1.5 to 1.7 s (paddle at the frame edge), crosscourt to Player C on the far left. Player C has to step forward to reach it, so 'deep' isn't supported."
+    },
+    {
+     "start": 2.5,
+     "end": 3.5,
+     "player": "c",
+     "shot": "return",
+     "tag": "transition",
+     "gtag": "transition-lunge",
+     "verdict": "fix",
+     "label": "Transition lunge",
+     "note": "Player C lunges low and off-balance on the return, sending the ball into the net.",
+     "fix": "Set their feet behind the bounce earlier and lift the return safely over the tape.",
+     "t": 2.5,
+     "unchecked": false,
+     "audit": "keep: Player C (black, far left) stretches forward low and off-balance at about 2.8 to 2.9 s and the return drops into the net; clear enough even at that size."
+    },
+    {
+     "start": 2.5,
+     "end": 3.5,
+     "player": "b",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Kitchen hold",
+     "note": "Player B holds a steady ready stance at the far right kitchen line while waiting for the return.",
+     "fix": "",
+     "t": 2.5,
+     "unchecked": false,
+     "audit": "keep: Player B (olive) stands up at the far right kitchen line with the paddle up the whole time, waiting for the return."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "id": "t0340",
+   "title": "Rally 15",
+   "focus": "Hitting: Karl, Player A, Player B",
+   "orig": [
+    340.0,
+    347.5
+   ],
+   "duration": 8.5,
+   "players": [
+    "karl",
+    "a",
+    "b"
+   ],
+   "cut_start": 339.5,
+   "outcome": "unclear",
+   "server": "karl",
+   "partial": false,
+   "src": "clips/2026-12-21/dec21-t0340.mp4",
+   "poster": "clips/2026-12-21/dec21-t0340.jpg",
+   "notes": [
+    {
+     "start": 2.0,
+     "end": 3.0,
+     "player": "b",
+     "shot": "return",
+     "tag": "return",
+     "gtag": "return-and-move",
+     "verdict": "good",
+     "label": "Return and move",
+     "note": "Player B returns the serve from the far right.",
+     "fix": "",
+     "t": 2.0,
+     "unchecked": false,
+     "audit": "reword: Player B (olive, far right) returns at about 2.0 s. An immediate, smooth move to the kitchen isn't visible (B is up near the net later)."
+    },
+    {
+     "start": 4.0,
+     "end": 5.0,
+     "player": "karl",
+     "shot": "footwork",
+     "tag": "transition",
+     "gtag": "synced-transition",
+     "verdict": "good",
+     "label": "Synced transition",
+     "note": "You follow a clean third shot from the left side by moving forward into transition together with Player A.",
+     "fix": "",
+     "t": 4.0,
+     "unchecked": false,
+     "audit": "keep: You hit the third from the left at about 3.7 s and the ball clears; from 4.0 to 5.2 s you and Player A (from the right) move forward together."
+    },
+    {
+     "start": 5.0,
+     "end": 6.0,
+     "player": "c",
+     "shot": "position",
+     "tag": "kitchen-line",
+     "gtag": "nvz-hold",
+     "verdict": "good",
+     "label": "Kitchen hold",
+     "note": "Player C holds a calm, balanced ready stance on the far left kitchen line throughout the exchange.",
+     "fix": "",
+     "t": 5.0,
+     "unchecked": false,
+     "audit": "hide: Player C (black, far left) is small and from about 6 s is mostly hidden behind you; a calm, balanced stance can't be judged.",
+     "hidden": true
+    },
+    {
+     "start": 5.5,
+     "end": 6.5,
+     "player": "karl",
+     "shot": "position",
+     "tag": "stance-width",
+     "gtag": "wide-locked-stance",
+     "verdict": "fix",
+     "label": "Wide locked stance",
+     "note": "You plant into an overly wide stance at the left kitchen line while tracking the exchange.",
+     "fix": "Narrow your base slightly so you can shuffle laterally and help cover the middle.",
+     "t": 5.5,
+     "unchecked": false,
+     "audit": "keep: From about 5.5 s, and very clearly 7.2 to 8.4 s, your feet are set very wide near the left side of the kitchen while the ball is on the right."
+    },
+    {
+     "start": 6.1,
+     "end": 7.1,
+     "player": "a",
+     "shot": "reset",
+     "tag": "transition",
+     "gtag": "transition-lunge",
+     "verdict": "fix",
+     "label": "Transition lunge",
+     "note": "Player A lunges low on the right side in transition and lifts the ball high to the far side.",
+     "fix": "Split-step earlier before contact and guide a softer reset down into the kitchen.",
+     "t": 6.1,
+     "unchecked": false,
+     "audit": "reword: Player A bends low and lunges on the right about 6.1 to 6.3 s and lifts the ball high to the far side, but Player B plays it about 8.2 s, so 'long' isn't shown."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "id": "t0360",
+   "title": "Rally 16",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     360.0,
@@ -777,13 +1444,59 @@
      "unchecked": false,
      "audit": "hide: Far-player stance can't be judged, and there is no attack for Player B to absorb: the ball is a lob going over you.",
      "hidden": true
+    },
+    {
+     "start": 0.6,
+     "end": 1.6,
+     "player": "a",
+     "shot": "serve",
+     "tag": "serve",
+     "gtag": "clean-serve",
+     "verdict": "good",
+     "label": "Clean serve",
+     "note": "Player A delivers a clean serve diagonally from the near right baseline.",
+     "fix": "",
+     "t": 0.6,
+     "unchecked": false,
+     "audit": "keep: Confirmed: Player A (white '13' shirt, black shorts) serves from the near right at about 0.6 to 0.7 s, crosscourt to the far left; Player C returns it about 1.4 s, so the serve is in."
+    },
+    {
+     "start": 0.6,
+     "end": 1.6,
+     "player": "karl",
+     "shot": "position",
+     "tag": "baseline-hold",
+     "gtag": "baseline-hold",
+     "verdict": "good",
+     "label": "Baseline hold",
+     "note": "You hold patiently behind the left baseline as Player A starts the point.",
+     "fix": "",
+     "t": 0.6,
+     "unchecked": false,
+     "audit": "keep: Confirmed: you are at the far left edge of the frame, beside the camera at the baseline on the left side, paddle in hand, as Player A serves (0.3 to 1.0 s)."
+    },
+    {
+     "start": 0.8,
+     "end": 1.8,
+     "player": "c",
+     "shot": "position",
+     "tag": "paddle-ready",
+     "gtag": "ready-stance",
+     "verdict": "good",
+     "label": "Ready stance",
+     "note": "Player C sits in a low, balanced ready stance behind the far left baseline to receive the serve.",
+     "fix": "",
+     "t": 0.8,
+     "unchecked": false,
+     "audit": "hide: Position confirmed: Player C (black) is the receiver at the far left, Player B (olive) at the far right. But C stands fairly upright at that size, and a low, balanced stance can't be judged.",
+     "hidden": true
     }
    ]
   },
   {
-   "n": 10,
+   "n": 17,
    "id": "t0375",
-   "title": "Rally 10",
+   "title": "Rally 17",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     375.0,
@@ -882,9 +1595,9 @@
    ]
   },
   {
-   "n": 11,
+   "n": 18,
    "id": "t0394",
-   "title": "Rally 11",
+   "title": "Rally 18",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     394.5,
@@ -952,9 +1665,9 @@
    ]
   },
   {
-   "n": 12,
+   "n": 19,
    "id": "t0411",
-   "title": "Rally 12",
+   "title": "Rally 19",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     411.0,
@@ -1037,9 +1750,9 @@
    ]
   },
   {
-   "n": 13,
+   "n": 20,
    "id": "t0433",
-   "title": "Rally 13",
+   "title": "Rally 20",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     433.0,
@@ -1107,9 +1820,9 @@
    ]
   },
   {
-   "n": 14,
+   "n": 21,
    "id": "t0452",
-   "title": "Rally 14",
+   "title": "Rally 21",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     452.0,
@@ -1193,9 +1906,9 @@
    ]
   },
   {
-   "n": 15,
+   "n": 22,
    "id": "t0472",
-   "title": "Rally 15",
+   "title": "Rally 22",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     472.0,
@@ -1280,9 +1993,9 @@
    ]
   },
   {
-   "n": 16,
+   "n": 23,
    "id": "t0492",
-   "title": "Rally 16",
+   "title": "Rally 23",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     492.0,
@@ -1351,9 +2064,9 @@
    ]
   },
   {
-   "n": 17,
+   "n": 24,
    "id": "t0512",
-   "title": "Rally 17",
+   "title": "Rally 24",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     512.0,
@@ -1423,9 +2136,9 @@
    ]
   },
   {
-   "n": 18,
+   "n": 25,
    "id": "t0525",
-   "title": "Rally 18",
+   "title": "Rally 25",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     525.0,
@@ -1509,9 +2222,9 @@
    ]
   },
   {
-   "n": 19,
+   "n": 26,
    "id": "t0544",
-   "title": "Rally 19",
+   "title": "Rally 26",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     544.0,
@@ -1579,9 +2292,9 @@
    ]
   },
   {
-   "n": 20,
+   "n": 27,
    "id": "t0561",
-   "title": "Rally 20",
+   "title": "Rally 27",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     561.0,
@@ -1667,9 +2380,9 @@
    ]
   },
   {
-   "n": 21,
+   "n": 28,
    "id": "t0583",
-   "title": "Rally 21",
+   "title": "Rally 28",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     583.5,
@@ -1737,9 +2450,9 @@
    ]
   },
   {
-   "n": 22,
+   "n": 29,
    "id": "t0602",
-   "title": "Rally 22",
+   "title": "Rally 29",
    "focus": "Hitting: Karl, Player B, Player C",
    "orig": [
     602.0,
@@ -1809,9 +2522,9 @@
    ]
   },
   {
-   "n": 23,
+   "n": 30,
    "id": "t0626",
-   "title": "Rally 23",
+   "title": "Rally 30",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     626.0,
@@ -1881,9 +2594,9 @@
    ]
   },
   {
-   "n": 24,
+   "n": 31,
    "id": "t0648",
-   "title": "Rally 24",
+   "title": "Rally 31",
    "focus": "Hitting: Karl, Player C",
    "orig": [
     648.0,
@@ -1936,9 +2649,9 @@
    ]
   },
   {
-   "n": 25,
+   "n": 32,
    "id": "t0666",
-   "title": "Rally 25",
+   "title": "Rally 32",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     666.0,
@@ -2038,9 +2751,9 @@
    ]
   },
   {
-   "n": 26,
+   "n": 33,
    "id": "t0698",
-   "title": "Rally 26",
+   "title": "Rally 33",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     698.0,
@@ -2108,9 +2821,9 @@
    ]
   },
   {
-   "n": 27,
+   "n": 34,
    "id": "t0758",
-   "title": "Rally 27",
+   "title": "Rally 34",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     758.0,
@@ -2178,9 +2891,9 @@
    ]
   },
   {
-   "n": 28,
+   "n": 35,
    "id": "t0778",
-   "title": "Rally 28",
+   "title": "Rally 35",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     778.5,
@@ -2249,9 +2962,9 @@
    ]
   },
   {
-   "n": 29,
+   "n": 36,
    "id": "t0789",
-   "title": "Rally 29",
+   "title": "Rally 36",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     789.0,
@@ -2335,9 +3048,9 @@
    ]
   },
   {
-   "n": 30,
+   "n": 37,
    "id": "t0810",
-   "title": "Rally 30",
+   "title": "Rally 37",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     810.0,
@@ -2420,9 +3133,9 @@
    ]
   },
   {
-   "n": 31,
+   "n": 38,
    "id": "t0830",
-   "title": "Rally 31",
+   "title": "Rally 38",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     830.0,
@@ -2491,9 +3204,9 @@
    ]
   },
   {
-   "n": 32,
+   "n": 39,
    "id": "t0851",
-   "title": "Rally 32",
+   "title": "Rally 39",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     851.0,
@@ -2579,9 +3292,9 @@
    ]
   },
   {
-   "n": 33,
+   "n": 40,
    "id": "t0870",
-   "title": "Rally 33",
+   "title": "Rally 40",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     870.5,
@@ -2649,9 +3362,9 @@
    ]
   },
   {
-   "n": 34,
+   "n": 41,
    "id": "t0892",
-   "title": "Rally 34",
+   "title": "Rally 41",
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     892.0,
@@ -2769,14 +3482,14 @@
  "player_summary": {
   "karl": {
    "top_wins": [
-    "Return, then a quick move up to the kitchen line before the third shot (rallies 2, 7, 11, 13, 26, 28, 30 and 34).",
-    "A steady ready stance once you're at the kitchen line (rallies 3, 5, 27 and 29).",
-    "Patient behind the baseline after your serve, then moving up with Player A (rallies 8, 14 and 15)."
+    "Return, then a quick move up to the kitchen line before the third shot (rallies 2, 7, 13, 18, 20, 33, 35, 37 and 41).",
+    "A steady ready stance once you're at the kitchen line (rallies 3, 5, 12, 34 and 36).",
+    "Patient behind the baseline after your serve, then moving up with Player A (rallies 8, 15, 21 and 22)."
    ],
    "top_fixes": [
-    "A very wide, locked stance at the kitchen line (rallies 2, 6 and 18).",
-    "Hitting while your feet are still moving, on third shots and overheads (rallies 4, 9, 17 and 19).",
-    "Reaching or lunging for balls instead of stepping to them (rallies 4, 12, 21 and 33)."
+    "A very wide, locked stance at the kitchen line (rallies 2, 6, 10, 15 and 25).",
+    "Hitting while your feet are still moving, on third shots and overheads (rallies 4, 16, 24 and 26).",
+    "Reaching or lunging for balls instead of stepping to them (rallies 4, 19, 28 and 40)."
    ],
    "drills": [
     "Freeze-and-reset transition: move up from the baseline while a feeder hits to you, and come to a full split-step before every contact.",
@@ -2786,14 +3499,14 @@
   },
   "a": {
    "top_wins": [
-    "Clean serves that start the point (rallies 4, 8, 14, 15, 16, 21 and 31).",
-    "A good return followed by a move forward (rallies 1, 10, 12, 18 and 25).",
-    "A balanced ready stance at the right kitchen line (rallies 7, 11, 14, 19 and 30)."
+    "Clean serves that start the point (rallies 4, 8, 9, 16, 21, 22, 23, 28 and 38).",
+    "A good return followed by a move forward (rallies 1, 17, 19, 25 and 32).",
+    "A balanced ready stance at the right kitchen line (rallies 7, 18, 21, 26 and 37)."
    ],
    "top_fixes": [
-    "Getting to the kitchen line late after the return, so the next ball lands at the feet (rallies 3, 6, 27 and 29).",
-    "Moving up out of step with the partner (rallies 16 and 31).",
-    "Backing up for a lob while facing the net (Rally 10)."
+    "Getting to the kitchen line late after the return, so the next ball lands at the feet (rallies 3, 6, 34 and 36).",
+    "Moving up out of step with the partner (rallies 23 and 38).",
+    "Backing up for a lob while facing the net (Rally 17)."
    ],
    "drills": [
     "Return and sprint: hit 20 deep returns and get to the kitchen line before the ball bounces on the far side.",
@@ -2803,16 +3516,16 @@
   },
   "b": {
    "top_wins": [
-    "Steady serves from the far side (rallies 1, 2, 6, 12, 13, 20, 25, 26, 27 and 34).",
-    "A patient low dink at the far kitchen line (Rally 12).",
-    "A deep return down the middle (Rally 21)."
+    "Steady serves from the far side (rallies 1, 2, 6, 11, 12, 19, 20, 27, 32, 33, 34 and 41).",
+    "A patient low dink at the far kitchen line (Rally 19).",
+    "A deep return down the middle (Rally 28)."
    ],
    "top_fixes": [],
    "drills": []
   },
   "c": {
    "top_wins": [
-    "Steady left-handed serves from the far side (rallies 7, 10, 11, 18, 19, 28 and 30)."
+    "Steady left-handed serves from the far side (rallies 7, 13, 17, 18, 25, 26, 35 and 37)."
    ],
    "top_fixes": [],
    "drills": []

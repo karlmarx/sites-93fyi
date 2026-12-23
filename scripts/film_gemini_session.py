@@ -17,6 +17,9 @@ against the video (see film_audit.py).
 Usage (from the repo root):
     uv run scripts/film_gemini_session.py gemini-1.json [gemini-2.json ...] \
         --session 2026-12-21 --part-len 180 --pad 0.5
+
+    Part files re-cut in halves (dec21-part2a.mp4, dec21-part2b.mp4) start at
+    (n-1)*part-len and (n-1)*part-len + part-len/2.
 """
 
 from __future__ import annotations
@@ -94,6 +97,25 @@ def part_number(file_name: str) -> int:
     return int(m.group(1))
 
 
+def part_offset(file_name: str, part_len: float) -> float:
+    """Returns where a part file starts in the original video, in seconds.
+
+    A part re-cut in halves is named like dec21-part2a.mp4 and dec21-part2b.mp4.
+
+    Args:
+        file_name: The part file name Gemini reported.
+        part_len: Length of one whole part, in seconds.
+
+    Returns:
+        The start of that file in the original video.
+    """
+    off = (part_number(file_name) - 1) * part_len
+    half = re.search(r"part\d+([ab])\b", file_name)
+    if half and half.group(1) == "b":
+        off += part_len / 2
+    return off
+
+
 def label(tag: str) -> str:
     """Turns a tag like reaching-volley into a short label.
 
@@ -161,7 +183,7 @@ def main() -> int:
         players.update(d.get("players", {}))
         summary.update(d.get("summary", {}))
         for r in d["rallies"]:
-            off = (part_number(r["file"]) - 1) * args.part_len
+            off = part_offset(r["file"], args.part_len)
             rallies.append(
                 {
                     **r,
@@ -255,6 +277,8 @@ def main() -> int:
         cor = corrections.get(rid, {})
         if cor.get("server"):
             r["server"] = cor["server"]
+        if cor.get("outcome"):
+            r["outcome"] = cor["outcome"]
         r["players_hitting"] = list(r.get("players_hitting", [])) + cor.get(
             "players_add", []
         )
