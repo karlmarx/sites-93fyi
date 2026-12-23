@@ -158,7 +158,7 @@
       s.lenses ? ["🎓", "5 coaches", "#/lenses"] : null,
       rec && yt ? ["▶️", "Full video", s.recap.url, null, 1] : null,
       !p && (s.player_recaps || {}).afonso ? ["▶️", "Afonso recap", s.player_recaps.afonso.src, null, 1] : null,
-      karlOk && s.before_after ? ["📈", "Progress", "#/progress"] : null,
+      karlOk && S.sessions.length > 1 ? ["📈", "Over time", "#/progress"] : null,
       ...(karlOk ? prev.map((x) => ["📅", x.title.replace(/ session$/, ""), `#/?s=${x.id}`]) : []),
     ].filter(Boolean);
     const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
@@ -373,7 +373,7 @@
     const list = [...S.sessions].sort((a, b) => a.date.localeCompare(b.date));
     if (list.length < 2) return "";
     const rows = list.map((x) => {
-      const fx = x.clips.flatMap((c) => c.notes.filter((n) => pOf(n) === "karl" && n.verdict !== "good"));
+      const fx = x.clips.filter((c) => !c.not_karl).flatMap((c) => c.notes.filter((n) => !n.hidden && pOf(n) === "karl" && n.verdict !== "good"));
       const by = {};
       fx.forEach((n) => (by[n.tag] = (by[n.tag] || 0) + 1));
       const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
@@ -381,7 +381,7 @@
     });
     const seen = {};
     rows.forEach((r) => r.top.forEach((t) => (seen[t] = (seen[t] || 0) + 1)));
-    return `<section class="blk"><h2 class="bh">Over time</h2>
+    return `<section class="blk"><h2 class="bh">Over time <a class="small" href="#/progress?player=karl">Every problem →</a></h2>
       <div class="otime">${rows.map(({ x, top }) => `<a class="orow${x.id === S.cur ? " on" : ""}" href="#/?s=${esc(x.id)}"><span class="od">${esc(dLabel(x))}</span><span class="ot">${top.length ? top.map((t) => `<span class="ochip${seen[t] > 1 ? " rep" : ""}">${esc(tagName(t))}</span>`).join("") : `<span class="small muted">Nothing to fix</span>`}</span></a>`).join("")}</div>
       <p class="small muted">Your top 3 to fix on each date. Dark ones keep coming back.</p></section>`;
   }
@@ -759,7 +759,7 @@
   function allMoments() {
     const out = [];
     const who = S.player || "karl";
-    S.sessions.forEach((s) => s.clips.forEach((c) => c.notes.forEach((n, j) => { if (!n.hidden && pOf(n) === who) out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }); })));
+    S.sessions.forEach((s) => s.clips.filter((c) => !c.not_karl || who !== "karl").forEach((c) => c.notes.forEach((n, j) => { if (!n.hidden && pOf(n) === who) out.push({ key: `${s.id}:${c.id}:${j}`, s, c, n, j }); })));
     return out;
   }
   function viewCompare(q) {
@@ -1010,44 +1010,76 @@
   }
 
   // ---------- Progress across sessions ----------
-  function viewProgress() {
+  // Every problem across dates, from the checked notes only. A rally counts toward a problem when a note
+  // shows that part of the game in it, good or bad. Status needs later clips of the same situation.
+  function trendData(who) {
     const sess = S.sessions.slice().sort((a, b) => a.date.localeCompare(b.date));
-    const names = {};
-    sess.forEach((s) => Object.entries(s.players || { karl: { name: "Karl" } }).forEach(([k, v]) => (names[k] = v.name)));
-    const who = S.player && names[S.player] ? S.player : "karl";
     const per = sess.map((s) => {
-      const clips = s.clips.filter((c) => c.notes.some((n) => pOf(n) === who));
       const by = {};
-      clips.forEach((c) => c.notes.filter((n) => !n.hidden && pOf(n) === who).forEach((n) => {
-        const r = (by[n.tag] = by[n.tag] || { fix: 0, good: 0 });
-        n.verdict === "good" ? r.good++ : r.fix++;
+      s.clips.filter((c) => !c.not_karl || who !== "karl").forEach((c) => c.notes.forEach((n, j) => {
+        if (n.hidden || pOf(n) !== who) return;
+        const r = (by[n.tag] = by[n.tag] || { seen: new Set(), bad: new Set(), good: new Set(), badM: [], goodM: [] });
+        const m = { key: `${s.id}:${c.id}:${j}`, s, c, n };
+        r.seen.add(c.id);
+        if (n.verdict === "good") { r.good.add(c.id); r.goodM.push(m); } else { r.bad.add(c.id); r.badM.push(m); }
       }));
-      return { s, n: clips.length, by };
-    }).filter((x) => x.n);
-    const tags = [...new Set(per.flatMap((x) => Object.keys(x.by)))].filter((t) => per.some((x) => (x.by[t] || {}).fix));
-    const rate = (x, t) => (x.n ? ((x.by[t] || {}).fix || 0) * 10 / x.n : 0);
-    const max = Math.max(1, ...tags.flatMap((t) => per.map((x) => rate(x, t))));
-    const last = per[per.length - 1];
-    tags.sort((a, b) => rate(last, b) - rate(last, a));
-    const trend = (t) => {
-      const seen = per.filter((x) => x.by[t]);
-      if (per.length < 2) return "";
-      const a = rate(per[per.length - 2], t), b = rate(last, t);
-      if (!per[per.length - 2].by[t]) return `<span class="chip">New this session</span>`;
-      if (b < a - 0.3) return `<span class="chip good">Dropping</span>`;
-      if (b > a + 0.3) return `<span class="chip bad">Rising</span>`;
-      return seen.length ? `<span class="chip mixed">About the same</span>` : "";
+      return { s, by };
+    }).filter((x) => Object.keys(x.by).length);
+    const tags = [...new Set(per.flatMap((x) => Object.keys(x.by)))];
+    const rows = tags.map((t) => {
+      const d = per.map((x) => x.by[t] || null);
+      const rate = (r) => (r && r.seen.size ? r.bad.size / r.seen.size : null);
+      const badI = d.map((r, i) => (r && r.bad.size ? i : -1)).filter((i) => i >= 0);
+      const last = d[d.length - 1];
+      let st;
+      if (!badI.length) st = "strength";
+      else if (per.length < 2 || !last) st = "unknown";
+      else if (badI.length === 1 && badI[0] === d.length - 1) st = "new";
+      else if (!last.bad.size && last.good.size) st = "fixed";
+      else if (rate(last) < rate(d[badI[0]]) - 0.2 && last.good.size) st = "better";
+      else st = "ongoing";
+      const before = badI.length ? d[badI[0]].badM[0] : null;
+      const after = last ? ((st === "fixed" || st === "better" || st === "strength") ? last.goodM[0] : last.badM[0]) : null;
+      return { t, d, st, before, after, few: last ? last.seen.size < 3 : true, rate };
+    });
+    return { per, rows };
+  }
+  const ST = {
+    ongoing: ["Ongoing", "bad"], better: ["Getting better", "mixed"], fixed: ["Looks fixed", "good"],
+    new: ["New", "bad"], unknown: ["Not enough video to tell", ""], strength: ["Going well", "good"],
+  };
+  const ST_ORDER = ["ongoing", "new", "better", "fixed", "unknown"];
+  function viewProgress() {
+    const names = {};
+    S.sessions.forEach((s) => Object.entries(s.players || { karl: { name: "Karl" } }).forEach(([k, v]) => (names[k] = v.name)));
+    const who = S.player && names[S.player] ? S.player : "karl";
+    const order = ["karl", ...Object.keys(names).filter((k) => k !== "karl")];
+    const { per, rows } = trendData(who);
+    const short = (s) => dLabel(s);
+    const cols = `grid-template-columns:repeat(${Math.max(1, per.length)},1fr)`;
+    const probs = rows.filter((r) => r.st !== "strength").sort((a, b) => ST_ORDER.indexOf(a.st) - ST_ORDER.indexOf(b.st));
+    const goods = rows.filter((r) => r.st === "strength").sort((a, b) => b.d.reduce((n, r) => n + (r ? r.good.size : 0), 0) - a.d.reduce((n, r) => n + (r ? r.good.size : 0), 0));
+    const cell = (r) => r ? `<span class="tcell"><span class="tbar"><span class="tfill" style="width:${(r.bad.size / r.seen.size) * 100}%"></span></span><span class="small">${r.bad.size} of ${r.seen.size}</span></span>`
+      : `<span class="tcell small muted">not seen</span>`;
+    const link = (r) => {
+      const a = r.before, b = r.after;
+      if (a && b && a.key !== b.key) return `<a class="small" href="#/compare?a=${encodeURIComponent(a.key)}&b=${encodeURIComponent(b.key)}&player=${who}">Watch ${esc(short(a.s))} next to ${esc(short(b.s))} →</a>`;
+      const m = a || b;
+      return m ? `<a class="small" href="${clipLink(m.s.id, m.c, m.n.start)}">Watch it →</a>` : "";
     };
     app.innerHTML = `
-      <div class="hero"><div class="eyebrow">Progress</div><h1 class="htitle">Are ${esc(names[who])}'s habits fading?</h1>
-      <p class="hsub">Shorter bars over time mean the habit is fading.</p></div>
-      <div class="pbar"><span class="small muted">Player</span>${Object.entries(names).map(([k, l]) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(l)}</button>`).join("")}</div>
-      ${per.length < 2 ? `<p class="small muted">Only one session has notes for ${esc(names[who])} so far. The trend starts with the next one.</p>` : ""}
-      ${tags.map((t) => `<div class="panel prow"><div class="head"><strong>${esc(tagName(t))}</strong>${trend(t)}</div>
-        ${per.map((x) => { const r = rate(x, t), f = (x.by[t] || {}).fix || 0, g = (x.by[t] || {}).good || 0; return `<div class="pr"><span class="small pl">${esc(x.s.title.replace(/ session$/, ""))}</span>
-          <span class="pbarw"><span class="pfill" style="width:${(r / max) * 100}%"></span></span><span class="small pv">${f} to fix · ${g} good</span></div>`; }).join("")}</div>`).join("") || `<p class="muted">No problem tags for ${esc(names[who])} yet.</p>`}
+      <div class="hero"><div class="eyebrow">Over time</div><h1 class="htitle">${who === "karl" ? "Your" : `${esc(names[who])}'s`} problems across dates</h1>
+      <p class="hsub">Each bar is the share of rallies with the problem, out of the rallies where that part of the game shows.</p></div>
+      <div class="pbar"><span class="small muted">Player</span>${order.map((k) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(names[k])}</button>`).join("")}</div>
+      ${per.length < 2 ? `<p class="small muted">Only one date has checked notes for ${esc(names[who])} so far. Trends start with the next date.</p>` : ""}
+      <div class="trow thead small muted" style="${cols}">${per.map((x) => `<span>${esc(short(x.s))}</span>`).join("")}</div>
+      ${probs.map((r) => { const [lab, cls] = ST[r.st]; return `<div class="panel tprob"><div class="head"><strong>${esc(tagName(r.t))}</strong><span class="chip ${cls}">${lab}</span></div>
+        <div class="trow" style="${cols}">${r.d.map(cell).join("")}</div>
+        ${r.st !== "unknown" && r.few ? `<p class="small muted">Few rallies on the latest date, so this could change.</p>` : ""}
+        ${link(r)}</div>`; }).join("") || `<p class="muted">No problems noted for ${esc(names[who])} yet.</p>`}
+      ${goods.length ? `<h2>Going well</h2><div class="panel">${goods.map((r) => `<div class="gw"><strong>${esc(tagName(r.t))}</strong> <span class="small muted">${r.d.map((x, i) => x ? `${esc(short(per[i].s))}: ${x.good.size}` : "").filter(Boolean).join(" · ")} good</span> ${r.after ? `<a class="small" href="${clipLink(r.after.s.id, r.after.c, r.after.n.start)}">Watch →</a>` : ""}</div>`).join("")}</div>` : ""}
+      <p class="small muted">Rough guide only. The camera angle, the wind (20 mph on Dec 19) and who you played with change what the video can show.</p>
       ${who === "karl" ? beforeAfter() : ""}
-      <p class="small muted">The sessions were reviewed differently (Dec 19 as short clips, Dec 20 as one long video split into rallies), so treat early trends as rough.</p>
       <h2>Ask your own questions</h2>
       <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>`;
   }
