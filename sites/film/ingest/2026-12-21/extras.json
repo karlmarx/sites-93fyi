@@ -1,7 +1,7 @@
 {
  "players": {
   "karl": {"look": "blue shirt, grey shorts, white sleeves on arms and legs, white cap"},
-  "a": {"look": "white t-shirt with a big 13 on the back, black shorts"},
+  "a": {"look": "white t-shirt, black shorts"},
   "b": {"look": "olive shirt and shorts, tan cap (far side)"},
   "c": {"look": "black shirt and shorts, left-handed (far side)"}
  },
