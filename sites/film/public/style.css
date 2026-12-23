@@ -412,3 +412,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.note:focus-visible,i
 .chip.pl-a,.pn.pl-a{border-color:#7a5a00;color:#7a5a00}
 .chip.pl-b,.pn.pl-b{border-color:#556b2f;color:#556b2f}
 .chip.pl-c,.pn.pl-c{border-color:#444;color:#444}
+/* v66: More menu. The nav scrolls sideways (overflow-x:auto), which clipped the
+   absolutely placed menu so it opened invisibly. A fixed menu escapes the clip. */
+.more .menu{position:fixed;top:var(--mtop,64px);right:12px;max-height:calc(100vh - var(--mtop,64px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+.top nav,.top nav a,.more summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

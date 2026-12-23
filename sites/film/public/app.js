@@ -40,6 +40,14 @@
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   });
+  // More menu: place it under the button, and close it on a tap anywhere else.
+  const moreEl = document.querySelector(".more");
+  if (moreEl) {
+    moreEl.addEventListener("toggle", () => {
+      if (moreEl.open) moreEl.style.setProperty("--mtop", Math.round(moreEl.querySelector("summary").getBoundingClientRect().bottom + 4) + "px");
+    });
+    document.addEventListener("click", (e) => { if (moreEl.open && !moreEl.contains(e.target)) moreEl.open = false; });
+  }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-player]");
     if (!b) return;
