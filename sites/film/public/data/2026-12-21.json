@@ -959,7 +959,7 @@
     240.0,
     247.8
    ],
-   "duration": 7.8,
+   "duration": 9.0,
    "players": [
     "karl",
     "a",
@@ -974,8 +974,8 @@
    "poster": "clips/2026-12-21/dec21-t0240.jpg",
    "notes": [
     {
-     "start": 0.5,
-     "end": 1.5,
+     "start": 1.0,
+     "end": 2.0,
      "player": "b",
      "shot": "serve",
      "tag": "serve",
@@ -984,9 +984,10 @@
      "label": "Clean serve",
      "note": "Player B hits a clean serve diagonally from the far left baseline.",
      "fix": "",
-     "t": 0.5,
+     "t": 1.0,
      "unchecked": false,
-     "audit": "keep: Player B (olive, far left of the two) serves at about 1.6 s; it crosses and bounces on the near right, and you return it."
+     "audit": "keep: Player B (olive, far left of the two) serves at about 1.6 s; it crosses and bounces on the near right, and you return it.",
+     "retimed": "moved to the serve seen in the video (recut)"
     },
     {
      "start": 1.8,
@@ -1052,8 +1053,9 @@
    ],
    "live": [
     1.0,
-    6.8
-   ]
+    8.6
+   ],
+   "src_end": true
   },
   {
    "n": 12,
