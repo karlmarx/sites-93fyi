@@ -33,7 +33,7 @@
    "tags": {
     "baseline-hold": {
      "tag_name": "Baseline hold",
-     "good": 1,
+     "good": 2,
      "fix": 1
     },
     "split-step": {
@@ -650,6 +650,22 @@
    "label": "Volley 2: jumping swat",
    "note": "Both heels off the ground to swat a head-high ball, then collapsing into a deep squat.",
    "fix": "Let fast head-high balls go out. Punch soft floaters down without jumping."
+  },
+  {
+   "session": "2026-12-19",
+   "clip": 10,
+   "clip_title": "The model rep: serve, drop, volley",
+   "player": "karl",
+   "player_name": "Karl",
+   "time_in_clip_s": 1.0,
+   "time_in_full_video_s": 1.0,
+   "tag": "baseline-hold",
+   "tag_name": "Baseline hold",
+   "gemini_tag": null,
+   "verdict": "good",
+   "label": "Clean serve and hold",
+   "note": "Textbook baseline hold.",
+   "fix": ""
   },
   {
    "session": "2026-12-19",
