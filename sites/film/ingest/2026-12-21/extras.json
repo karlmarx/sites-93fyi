@@ -1,0 +1,97 @@
+{
+ "players": {
+  "karl": {"look": "blue shirt, grey shorts, white sleeves on arms and legs, white cap"},
+  "a": {"look": "white t-shirt, black shorts"},
+  "b": {"look": "olive shirt and shorts, tan cap (far side)"},
+  "c": {"look": "black shirt and shorts, left-handed (far side)"}
+ },
+ "conditions": "Doubles. Karl and Player A against Players B and C. Phone on the ground behind Karl's baseline.",
+ "player_summary": {
+  "karl": {
+   "top_wins": [
+    "Return, then a quick move up to the kitchen line before the third shot (rallies 2, 7, 13, 18, 20, 33, 35, 37 and 41).",
+    "A steady ready stance once you're at the kitchen line (rallies 3, 5, 12, 34 and 36).",
+    "Patient behind the baseline after your serve, then moving up with Player A (rallies 8, 15, 21 and 22)."
+   ],
+   "top_fixes": [
+    "A very wide, locked stance at the kitchen line (rallies 2, 6, 10, 15 and 25).",
+    "Hitting while your feet are still moving, on third shots and overheads (rallies 4, 16, 24 and 26).",
+    "Reaching or lunging for balls instead of stepping to them (rallies 4, 19, 28 and 40)."
+   ],
+   "drills": [
+    "Freeze-and-reset transition: move up from the baseline while a feeder hits to you, and come to a full split-step before every contact.",
+    "Linked-pair advance: play 7-point games where you and your partner must stay within one stride of each other moving up after the third shot.",
+    "Knee-bend dinks: cross-court dinks with feet just outside shoulder width, soft knees and two small shuffle steps instead of reaching."
+   ]
+  },
+  "a": {
+   "top_wins": [
+    "Clean serves that start the point (rallies 4, 8, 9, 16, 21, 22, 23, 28 and 38).",
+    "A good return followed by a move forward (rallies 1, 17, 19, 25 and 32).",
+    "A balanced ready stance at the right kitchen line (rallies 7, 18, 21, 26 and 37)."
+   ],
+   "top_fixes": [
+    "Getting to the kitchen line late after the return, so the next ball lands at the feet (rallies 3, 6, 34 and 36).",
+    "Moving up out of step with the partner (rallies 23 and 38).",
+    "Backing up for a lob while facing the net (Rally 17)."
+   ],
+   "drills": [
+    "Return and sprint: hit 20 deep returns and get to the kitchen line before the ball bounces on the far side.",
+    "Drop-step lob recovery: a partner feeds deep lobs; turn sideways right away, run, then hit a soft reset.",
+    "Linked-pair advance: play 7-point games where both partners stay within one stride of each other moving up."
+   ]
+  },
+  "b": {
+   "top_wins": [
+    "Steady serves from the far side (rallies 1, 2, 6, 11, 12, 19, 20, 27, 32, 33, 34 and 41).",
+    "A patient low dink at the far kitchen line (Rally 19).",
+    "A deep return down the middle (Rally 28)."
+   ],
+   "top_fixes": [],
+   "drills": []
+  },
+  "c": {
+   "top_wins": [
+    "Steady left-handed serves from the far side (rallies 7, 13, 17, 18, 25, 26, 35 and 37)."
+   ],
+   "top_fixes": [],
+   "drills": []
+  }
+ },
+ "far_note": "Players B and C were on the far side, too small in the video to judge technique, so only what they clearly did is listed.",
+ "drills": [
+  {"who": "karl", "name": "Freeze-and-reset transition", "minutes": 8, "tag": "transition", "how": "Move up from the baseline while a partner feeds from the kitchen. Come to a full split-step before every contact, then take the next step forward.", "fixes": "Hitting while your feet are still moving", "clips": [4, 9, 17, 19], "source": "Gemini"},
+  {"who": "karl", "name": "Knee-bend dinks", "minutes": 8, "tag": "stance-width", "how": "Cross-court dinks with feet just outside shoulder width and soft knees. Take two small shuffle steps to each ball instead of reaching.", "fixes": "Wide, locked stance and reaching", "clips": [2, 6, 18, 12], "source": "Gemini"},
+  {"who": "a", "name": "Return and sprint", "minutes": 6, "tag": "return", "how": "Hit 20 deep returns. After each, get to the kitchen line before the ball bounces on the far side.", "fixes": "Late to the kitchen line after the return", "clips": [3, 6, 27, 29], "source": "Gemini"},
+  {"who": "a", "name": "Drop-step lob recovery", "minutes": 6, "tag": "lob-footwork", "how": "A partner feeds deep lobs. Turn sideways right away, run back, then hit a soft reset.", "fixes": "Backing up for a lob facing the net", "clips": [10], "source": "Gemini"},
+  {"who": "both", "name": "Linked-pair advance", "minutes": 10, "tag": "transition", "how": "Play 7-point games where both partners must stay within one stride of each other moving up after the third shot.", "fixes": "Moving up out of step", "clips": [16, 31, 33], "source": "Gemini"}
+ ],
+ "home": {
+  "karl": {
+   "fixes": [
+    {"t": "Narrower stance at the kitchen", "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg", "clip": "t0525", "at": 4.0, "how": "#/drills"},
+    {"t": "Set your feet, then hit", "img": "clips/2026-12-21/stills/fix-karl-t0512.jpg", "clip": "t0512", "at": 4.4, "how": "#/drills"},
+    {"t": "Step to the ball, don't reach", "img": "clips/2026-12-21/stills/fix-karl-t0583.jpg", "clip": "t0583", "at": 3.8, "how": "#/drills"}
+   ],
+   "keeps": [["Fast move to the kitchen", "t0810", 3.5], ["Steady at the kitchen line", "t0045", 5.5], ["Patient after serving", "t0164", 4.5]]
+  },
+  "a": {
+   "fixes": [
+    {"t": "Get to the kitchen sooner", "img": "clips/2026-12-21/stills/fix-a-t0758.jpg", "clip": "t0758", "at": 7.3, "how": "#/drills"},
+    {"t": "Move up with your partner", "img": "clips/2026-12-21/stills/fix-a-t0830.jpg", "clip": "t0830", "at": 4.5, "how": "#/drills"},
+    {"t": "Turn sideways on lobs", "img": "clips/2026-12-21/stills/fix-a-t0375.jpg", "clip": "t0375", "at": 8.0, "how": "#/drills"}
+   ],
+   "keeps": [["Clean serves", "t0452", 1.5], ["Return and move up", "t0003", 3.0], ["Ready at the kitchen line", "t0394", 6.0]]
+  },
+  "b": {"fixes": [], "keeps": [["Steady serves", "t0003", 1.8], ["Patient low dink", "t0411", 5.5], ["Deep return down the middle", "t0583", 3.0]]},
+  "c": {"fixes": [], "keeps": [["Steady left-handed serves", "t0144", 1.5]]},
+  "all": {
+   "fixes": [
+    {"who": "karl", "t": "Narrower stance at the kitchen", "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg", "clip": "t0525", "at": 4.0, "how": "#/drills"},
+    {"who": "a", "t": "Get to the kitchen sooner", "img": "clips/2026-12-21/stills/fix-a-t0758.jpg", "clip": "t0758", "at": 7.3, "how": "#/drills"},
+    {"who": "team", "t": "Move up side by side", "img": "clips/2026-12-21/stills/fix-team-t0870.jpg", "clip": "t0870", "at": 5.0, "how": "#/drills"}
+   ],
+   "keeps": [["Karl: fast move to the kitchen", "t0810", 3.5], ["Player A: clean serves", "t0452", 1.5], ["Steady at the kitchen line", "t0045", 5.5]]
+  }
+ }
+}

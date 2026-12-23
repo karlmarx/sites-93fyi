@@ -144,15 +144,16 @@
         <div class="fb">${whoTag(f.who)}<div class="ft">${esc(f.t)}</div>
           <div class="fbtn"><a class="btn2" href="${clipAt(f.clip, f.at)}&fix=${i + 1}">▶ See it</a><a class="btn2 alt" href="${esc(f.how)}"${ext(f.how) ? ' target="_blank" rel="noopener"' : ""}>How to fix${ext(f.how) ? ' <span aria-hidden="true">↗</span><span class="sr-only">(opens YouTube)</span>' : ""}</a></div></div></div>`).join("") : "";
     const keeps = H ? `<div class="keeps"><div class="kl">Keep doing</div>${H.keeps.map(([t, id, at]) => `<a class="krow" href="${clipAt(id, at)}"><span aria-hidden="true">✓</span> ${esc(t)}</a>`).join("")}</div>` : "";
-    const prev = S.sessions.filter((x) => x.id !== s.id && !x.players);
+    // Karl's views link every other date; another player's view stays on their own date.
+    const prev = S.sessions.filter((x) => x.id !== s.id);
     const karlOk = !p || p === "karl";
     const tiles = [
       ["🎾", "Rallies", "#/rallies"],
-      ["🏋️", "Drills", "#/drills"],
-      ["✅", "Checklist", "#/next"],
+      (s.drills || []).length ? ["🏋️", "Drills", "#/drills"] : null,
+      s.next ? ["✅", "Checklist", "#/next"] : null,
       s.report && (!p || p === s.report.player) ? ["📄", p ? "Your report" : `${pName(s, s.report.player)}'s report`, "#/report"] : null,
       s.comic ? ["📖", "Comic", s.comic.href] : null,
-      ["📸", "Body photos", "#/stills"],
+      stills(s) ? ["📸", "Body photos", "#/stills"] : null,
       s.spacing ? ["👥", "Team", "#/team"] : null,
       s.lenses ? ["🎓", "5 coaches", "#/lenses"] : null,
       rec && yt ? ["▶️", "Full video", s.recap.url, null, 1] : null,
@@ -165,7 +166,7 @@
       <div class="hhead"><h1>${p ? `Hi ${esc(pName(s, p))}` : `${Object.keys(s.players).map((k) => esc(pName(s, k))).join(" &amp; ")}`}</h1><span class="hdate">${esc(s.title.replace(/ session$/, ""))}${other ? ` · with ${esc(other)}` : ""}</span></div>
       ${playerBar(s)}
       ${watch ? `<section class="blk"><h2 class="bh">Watch</h2>${watch}</section>` : ""}
-      ${H ? `<section class="blk"><h2 class="bh">${p ? "Your top 3" : "Top 3 to fix"}</h2><div class="fixes">${fixes}</div>${keeps}</section>` : ""}
+      ${H ? `<section class="blk"><h2 class="bh">${H.fixes.length ? (p ? "Your top 3" : "Top 3 to fix") : "What went well"}</h2>${H.fixes.length ? `<div class="fixes">${fixes}</div>` : ""}${keeps}${!H.fixes.length && s.far_note ? `<p class="small muted">${esc(s.far_note)}</p>` : ""}</section>` : ""}
       ${!p || p === "karl" ? overTime() : ""}
       <section class="blk"><h2 class="bh">Explore</h2><div class="tiles">${tiles.map(([ic, l, h, soon, ext]) => h
         ? `<a class="tl" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span></a>`
