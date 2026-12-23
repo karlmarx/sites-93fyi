@@ -78,7 +78,6 @@
    "how": "Take two quick side steps before every wide or middle dink so you never reach across your body.",
    "fixes": "Reaching from a wide, locked stance",
    "clips": [
-    21,
     26,
     28,
     30
@@ -4873,7 +4872,7 @@
      "img": "clips/2026-12-20/stills/lob-karl-r19.jpg",
      "clip": "r19",
      "at": 6.45,
-     "how": "#/drills"
+     "how": "https://www.youtube.com/watch?v=tPD4rbFK-fE"
     }
    ],
    "keeps": [
