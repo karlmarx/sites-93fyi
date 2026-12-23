@@ -167,6 +167,7 @@
       ${playerBar(s)}
       ${watch ? `<section class="blk"><h2 class="bh">Watch</h2>${watch}</section>` : ""}
       ${H ? `<section class="blk"><h2 class="bh">${H.fixes.length ? (p ? "Your top 3" : "Top 3 to fix") : "What went well"}</h2>${H.fixes.length ? `<div class="fixes">${fixes}</div>` : ""}${keeps}${!H.fixes.length && s.far_note ? `<p class="small muted">${esc(s.far_note)}</p>` : ""}</section>` : ""}
+      ${!p || p === "karl" ? overTime() : ""}
       <section class="blk"><h2 class="bh">Explore</h2><div class="tiles">${tiles.map(([ic, l, h, soon, ext]) => h
         ? `<a class="tl" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span></a>`
         : `<div class="tl off"><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span><span class="soon">${esc(soon)}</span></div>`).join("")}</div></section>
@@ -335,12 +336,56 @@
     const cn = document.querySelector('[data-nav="rallies"]');
     if (cn) cn.textContent = S.byId[S.cur].players ? "Rallies" : "Clips";
     footer(S.byId[S.cur]);
+    dateStrip(view);
     const more = document.querySelector(".more");
     if (more) { more.open = false; more.classList.toggle("on", !!more.querySelector("a.on")); }
     if (keepScroll !== true) window.scrollTo(0, 0);
     dispatch(view, parts, q);
     if (view !== "home" && view !== "clip") app.insertAdjacentHTML("afterbegin", `<p class="back"><a href="#/">← Home</a></p>`);
   }
+  // ---------- Dates: one tap between sessions, oldest to newest ----------
+  const dLabel = (x) => new Date(x.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const KEEP_VIEW = ["home", "rallies", "drills", "next", "stills", "team", "lenses", "report", "coach", "themes", "visuals", "progress", "compare"];
+  function dateStrip(view) {
+    const el = document.getElementById("dates");
+    if (!el) return;
+    // Another player's link stays on their own date.
+    if (S.player && S.player !== "karl") { el.innerHTML = ""; el.hidden = true; return; }
+    const list = [...S.sessions].sort((a, b) => a.date.localeCompare(b.date));
+    el.hidden = list.length < 2;
+    el.innerHTML = list.map((x) => `<button class="dchip${x.id === S.cur ? " on" : ""}" data-date="${esc(x.id)}" data-view="${esc(KEEP_VIEW.includes(view) ? view : "home")}" aria-pressed="${x.id === S.cur}">${esc(dLabel(x))}</button>`).join("");
+    const on = el.querySelector(".on");
+    if (on) el.scrollLeft = Math.max(0, on.offsetLeft - el.clientWidth / 2 + on.offsetWidth / 2);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-date]");
+    if (!b) return;
+    S.cur = b.dataset.date;
+    localStorage.setItem("film.session", S.cur);
+    if (sessSel) sessSel.value = S.cur;
+    const v = b.dataset.view === "home" ? "" : b.dataset.view;
+    location.hash = `#/${v}?s=${S.cur}`;
+  });
+
+  // Karl's top habits to fix on each date, from the checked notes only. Shares, not counts,
+  // because sessions differ in length, clip count and wind.
+  function overTime() {
+    const list = [...S.sessions].sort((a, b) => a.date.localeCompare(b.date));
+    if (list.length < 2) return "";
+    const rows = list.map((x) => {
+      const fx = x.clips.flatMap((c) => c.notes.filter((n) => pOf(n) === "karl" && n.verdict !== "good"));
+      const by = {};
+      fx.forEach((n) => (by[n.tag] = (by[n.tag] || 0) + 1));
+      const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
+      return { x, top };
+    });
+    const seen = {};
+    rows.forEach((r) => r.top.forEach((t) => (seen[t] = (seen[t] || 0) + 1)));
+    return `<section class="blk"><h2 class="bh">Over time</h2>
+      <div class="otime">${rows.map(({ x, top }) => `<a class="orow${x.id === S.cur ? " on" : ""}" href="#/?s=${esc(x.id)}"><span class="od">${esc(dLabel(x))}</span><span class="ot">${top.length ? top.map((t) => `<span class="ochip${seen[t] > 1 ? " rep" : ""}">${esc(tagName(t))}</span>`).join("") : `<span class="small muted">Nothing to fix</span>`}</span></a>`).join("")}</div>
+      <p class="small muted">Your top 3 to fix on each date. Dark ones keep coming back.</p></section>`;
+  }
+
   function footer(s) {
     const f = document.querySelector(".foot");
     if (!f) return;
