@@ -408,3 +408,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.note:focus-visible,i
 .tp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(10,85,96,.9);color:#fff;font-size:22px;display:grid;place-items:center;padding-left:4px;box-sizing:border-box}
 .still > a{text-decoration:none;color:inherit}
 .still video.lp{aspect-ratio:1.075}
+/* v66: More menu. The nav scrolls sideways (overflow-x:auto), which clipped the
+   absolutely placed menu so it opened invisibly. A fixed menu escapes the clip. */
+.more .menu{position:fixed;top:var(--mtop,64px);right:12px;max-height:calc(100vh - var(--mtop,64px) - 12px);overflow-y:auto;overscroll-behavior:contain}
+.top nav,.top nav a,.more summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
