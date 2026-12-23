@@ -317,7 +317,6 @@ def main() -> int:
         "id": sid,
         "date": sid,
         "title": f"{MONTHS[int(sid[5:7]) - 1]} {int(sid[8:])} session",
-        "draft": True,
         "players": {
             k: {"name": v, "look": players.get("me" if k == "karl" else k, "")}
             for k, v in names.items()
