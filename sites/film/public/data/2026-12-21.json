@@ -648,7 +648,9 @@
    "live": [
     1.0,
     9.78
-   ]
+   ],
+   "src_end": true,
+   "end_note": "The recording stops before this point ends."
   },
   {
    "n": 8,
@@ -738,7 +740,9 @@
    "live": [
     1.0,
     10.15
-   ]
+   ],
+   "src_end": true,
+   "end_note": "The recording stops before this point ends."
   },
   {
    "n": 9,
@@ -1153,7 +1157,8 @@
    "live": [
     1.0,
     4.45
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 13,
@@ -1433,7 +1438,8 @@
    "live": [
     1.0,
     7.77
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 16,
@@ -1659,7 +1665,8 @@
    "live": [
     1.0,
     9.97
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 18,
@@ -1821,8 +1828,10 @@
    ],
    "live": [
     1.0,
-    7.57
-   ]
+    7.54
+   ],
+   "src_end": true,
+   "end_note": "The recording stops before this point ends."
   },
   {
    "n": 20,
@@ -1986,7 +1995,8 @@
    "live": [
     1.0,
     9.05
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 22,
@@ -2078,7 +2088,8 @@
    "live": [
     1.0,
     6.27
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 23,
@@ -2154,7 +2165,8 @@
    "live": [
     1.0,
     4.72
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 24,
@@ -2230,7 +2242,8 @@
    "live": [
     1.0,
     3.7
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 25,
@@ -2561,7 +2574,8 @@
    "live": [
     1.0,
     3.65
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 29,
@@ -2743,7 +2757,8 @@
    "live": [
     1.0,
     15.19
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 31,
@@ -2817,7 +2832,8 @@
    "live": [
     1.0,
     4.88
-   ]
+   ],
+   "src_end": true
   },
   {
    "n": 32,
@@ -2977,14 +2993,14 @@
     792.15,
     798.22
    ],
-   "duration": 6.073,
+   "duration": 5.105,
    "players": [
     "karl",
     "a",
     "b",
     "c"
    ],
-   "cut_start": 792.15,
+   "cut_start": 793.16,
    "outcome": "lost",
    "server": "c",
    "partial": false,
@@ -2992,8 +3008,8 @@
    "poster": "clips/2026-12-21/dec21-t0789.jpg",
    "notes": [
     {
-     "start": 1.85,
-     "end": 2.85,
+     "start": 0.84,
+     "end": 1.84,
      "player": "karl",
      "shot": "position",
      "tag": "kitchen-line",
@@ -3002,13 +3018,13 @@
      "label": "Kitchen hold",
      "note": "You hold a balanced base at the left kitchen line tracking the high ball.",
      "fix": "",
-     "t": 1.85,
+     "t": 0.84,
      "unchecked": false,
      "audit": "keep: Karl stands in a wide, balanced base on the left near the net at 5 to 6 s while a high ball passes overhead."
     },
     {
-     "start": 3.85,
-     "end": 4.85,
+     "start": 2.84,
+     "end": 3.84,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
@@ -3017,13 +3033,13 @@
      "label": "Compact volley",
      "note": "You punch a compact volley from the left kitchen line to keep pressure on.",
      "fix": "",
-     "t": 3.85,
+     "t": 2.84,
      "unchecked": false,
      "audit": "keep: Player C hits at about 7.4 s and Karl answers with a short volley on his right at about 7.6 s from the left side at the net."
     },
     {
-     "start": 4.85,
-     "end": 5.85,
+     "start": 3.84,
+     "end": 4.84,
      "player": "a",
      "shot": "footwork",
      "tag": "transition",
@@ -3032,13 +3048,13 @@
      "label": "Slow return advance",
      "note": "Player A is late reaching the right kitchen line and leaves the sideline open.",
      "fix": "Sprint to the kitchen line immediately after the return to close the sideline lane.",
-     "t": 4.85,
+     "t": 3.84,
      "unchecked": false,
      "audit": "keep: Player A is still near the back, large in frame and running up and right at 8 to 9.5 s, while the ball comes past on the right side about 9.4 to 9.8 s."
     },
     {
-     "start": 5.35,
-     "end": 6.07,
+     "start": 4.34,
+     "end": 5.06,
      "player": "c",
      "shot": "volley",
      "tag": "compact-volley",
@@ -3047,15 +3063,15 @@
      "label": "Compact volley",
      "note": "Player C spots the open lane and drives a clean passing shot down the sideline.",
      "fix": "",
-     "t": 5.35,
+     "t": 4.34,
      "unchecked": false,
      "audit": "hide: Wrong player and contact not visible: Player C is on the far left behind Karl; the ball is near Player B (far right) before it goes down the right side, and no clear swing is seen.",
      "hidden": true
     }
    ],
    "live": [
-    1.0,
-    5.1
+    0.0,
+    4.09
    ]
   },
   {

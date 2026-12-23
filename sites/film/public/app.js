@@ -693,6 +693,7 @@
       <h1>${s.players ? "" : `Clip ${c.n}: `}${esc(c.title)}</h1>
       ${playerBar(s)}
       <p class="muted small">${esc(c.focus || "")}${c.duration ? " · " + fmt(c.duration) : ""}${c.file ? " · " + esc(c.file) : ""}</p>
+      ${c.end_note ? `<p class="small guessline">${esc(c.end_note)}</p>` : ""}
       ${c.match === "guess" ? `<p class="small guessline">Likely match (${esc(c.match_why || "")}). If it's the wrong one, tell Claude.</p>` : ""}
       <div class="layout">
         <div>
