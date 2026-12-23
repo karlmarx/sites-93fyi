@@ -912,14 +912,15 @@
    "fix": "Minor polish: narrow the kitchen stance a little and snap the paddle back to chest after reaching low at 7.1 s.",
    "notes": [
     {
-     "start": 0.0,
-     "end": 1.18,
+     "start": 1.0,
+     "end": 2.18,
      "tag": "baseline-hold",
      "verdict": "good",
      "label": "Clean serve and hold",
      "note": "Textbook baseline hold.",
      "fix": "",
-     "hidden": "outside the rally (recut)"
+     "t": 1.0,
+     "retimed": "moved to the serve seen in the video (recut)"
     },
     {
      "start": 3.08,
