@@ -828,8 +828,8 @@
      "hidden": true
     },
     {
-     "start": 4.5,
-     "end": 5.5,
+     "start": 4.2,
+     "end": 5.2,
      "player": "a",
      "shot": "third",
      "tag": "netted-third",
@@ -838,9 +838,10 @@
      "label": "Netted third",
      "note": "Player A sends the third shot into the net on the left side to end the rally.",
      "fix": "Add a bit more arc under the third shot so it clears the tape safely.",
-     "t": 4.5,
+     "t": 4.2,
      "unchecked": false,
-     "audit": "keep: The return bounces near the left about 5.0 s, Player A (off frame left) hits it about 5.3 s and the ball drops into the net about 5.7 to 5.8 s; point over."
+     "audit": "keep: The return bounces near the left about 5.0 s, Player A (off frame left) hits it about 5.3 s and the ball drops into the net about 5.7 to 5.8 s; point over.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     }
    ],
    "live": [
@@ -901,8 +902,8 @@
      "audit": "reword: Player B (olive, far left) returns at about 1.9 s. An immediate move up to the kitchen is not visible; B stays about the same size in frame."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 5.7,
+     "end": 6.7,
      "player": "karl",
      "shot": "reset",
      "tag": "waist-hinge",
@@ -911,9 +912,10 @@
      "label": "Waist hinge",
      "note": "You hinge sharply at the waist with stiff legs while digging a low ball in the transition zone.",
      "fix": "Bend your knees to drop your hips and keep your chest upright on low transition resets.",
-     "t": 5.5,
+     "t": 5.7,
      "unchecked": false,
-     "audit": "keep: At 5.8 to 6.0 s you bend sharply at the waist with fairly straight legs to dig a low ball in the middle of the court; clear from behind."
+     "audit": "keep: At 5.8 to 6.0 s you bend sharply at the waist with fairly straight legs to dig a low ball in the middle of the court; clear from behind.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 6.5,
@@ -1304,8 +1306,8 @@
      "audit": "reword: You serve from the right at about 1.5 to 1.7 s (paddle at the frame edge), crosscourt to Player C on the far left. Player C has to step forward to reach it, so 'deep' isn't supported."
     },
     {
-     "start": 1.88,
-     "end": 2.88,
+     "start": 2.1,
+     "end": 3.1,
      "player": "c",
      "shot": "return",
      "tag": "transition",
@@ -1314,9 +1316,10 @@
      "label": "Transition lunge",
      "note": "Player C lunges low and off-balance on the return, sending the ball into the net.",
      "fix": "Set their feet behind the bounce earlier and lift the return safely over the tape.",
-     "t": 1.88,
+     "t": 2.1,
      "unchecked": false,
-     "audit": "keep: Player C (black, far left) stretches forward low and off-balance at about 2.8 to 2.9 s and the return drops into the net; clear enough even at that size."
+     "audit": "keep: Player C (black, far left) stretches forward low and off-balance at about 2.8 to 2.9 s and the return drops into the net; clear enough even at that size.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 1.88,
@@ -1408,8 +1411,8 @@
      "hidden": true
     },
     {
-     "start": 5.37,
-     "end": 6.37,
+     "start": 5.6,
+     "end": 6.6,
      "player": "karl",
      "shot": "position",
      "tag": "stance-width",
@@ -1418,9 +1421,10 @@
      "label": "Wide locked stance",
      "note": "You plant into an overly wide stance at the left kitchen line while tracking the exchange.",
      "fix": "Narrow your base slightly so you can shuffle laterally and help cover the middle.",
-     "t": 5.37,
+     "t": 5.6,
      "unchecked": false,
-     "audit": "keep: From about 5.5 s, and very clearly 7.2 to 8.4 s, your feet are set very wide near the left side of the kitchen while the ball is on the right."
+     "audit": "keep: From about 5.5 s, and very clearly 7.2 to 8.4 s, your feet are set very wide near the left side of the kitchen while the ball is on the right.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 5.97,
@@ -1483,8 +1487,8 @@
      "audit": "reword: You hit the third shot at about 3.75 s while still stepping forward (feet moving), but it's a walk-step, not running."
     },
     {
-     "start": 5.5,
-     "end": 6.5,
+     "start": 5.6,
+     "end": 6.6,
      "player": "karl",
      "shot": "volley",
      "tag": "compact-volley",
@@ -1493,9 +1497,10 @@
      "label": "Jumping at a lob",
      "note": "You jump off both feet at the kitchen line to reach a high lob, and it goes over your paddle.",
      "fix": "On a high lob, turn and take quick steps back instead of jumping straight up.",
-     "t": 5.5,
+     "t": 5.6,
      "unchecked": false,
-     "audit": "reword: You jump off both feet at the kitchen line at 5.7 to 6.0 s reaching for a high lob, and it goes over your paddle; Player A then runs back for it. Timing is later than 5.1 s."
+     "audit": "reword: You jump off both feet at the kitchen line at 5.7 to 6.0 s reaching for a high lob, and it goes over your paddle; Player A then runs back for it. Timing is later than 5.1 s.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 6.1,
@@ -1799,8 +1804,8 @@
      "audit": "keep: Player A returns at the top-right edge about 2.4 s (partly cut off) and comes forward into the frame by 3.0 to 3.5 s."
     },
     {
-     "start": 3.96,
-     "end": 4.96,
+     "start": 4.05,
+     "end": 5.05,
      "player": "karl",
      "shot": "dink",
      "tag": "reaching",
@@ -1809,10 +1814,11 @@
      "label": "Reaching wide",
      "note": "You stretch wide to your right and lean your upper body forward to reach a ball near hip height.",
      "fix": "Move your feet toward the ball first so you can play it with your body over your feet.",
-     "t": 3.96,
+     "t": 4.05,
      "unchecked": false,
      "audit": "reword: At about 4.5 to 4.7 s Karl stretches wide to his right for a ball near hip height and leans his upper body forward over a wide stance; legs are not straight (front knee bent), so 'straight legs' is overstated.",
-     "overlay": "clips/2026-12-21/loops/lines-t0411.jpg"
+     "overlay": "clips/2026-12-21/loops/lines-t0411.jpg",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 5.06,
@@ -2135,8 +2141,8 @@
      "retimed": "moved to the serve seen in the video (recut)"
     },
     {
-     "start": 0.62,
-     "end": 1.62,
+     "start": 1.5,
+     "end": 2.5,
      "player": "a",
      "shot": "footwork",
      "tag": "transition",
@@ -2145,9 +2151,10 @@
      "label": "Staggered transition",
      "note": "Player A charges forward right after serving while you remain back.",
      "fix": "Wait behind the baseline for the return bounce and advance together after the third shot.",
-     "t": 0.62,
+     "t": 1.5,
      "unchecked": false,
-     "audit": "keep: Player A runs forward right after the serve (2.0 to 3.5 s) and plays the return from mid-court at about 4.2 s, while Karl is still at the near baseline (left edge, 3.4 to 4.0 s)."
+     "audit": "keep: Player A runs forward right after the serve (2.0 to 3.5 s) and plays the return from mid-court at about 4.2 s, while Karl is still at the near baseline (left edge, 3.4 to 4.0 s).",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 2.62,
@@ -2212,8 +2219,8 @@
      "hidden": true
     },
     {
-     "start": 1.6,
-     "end": 2.6,
+     "start": 1.9,
+     "end": 2.9,
      "player": "karl",
      "shot": "third",
      "tag": "transition",
@@ -2222,9 +2229,10 @@
      "label": "Third shot on the run",
      "note": "You hit your third shot on the run while moving to your right, then keep running forward.",
      "fix": "Get to the ball early and set your feet before you swing, then move forward.",
-     "t": 1.6,
+     "t": 1.9,
      "unchecked": false,
-     "audit": "reword: Karl runs to his right 4.0 to 5.0 s and hits the third shot on the run in a long stride at about 5.0 s, then keeps running forward. He does not visibly fall off-balance."
+     "audit": "reword: Karl runs to his right 4.0 to 5.0 s and hits the third shot on the run in a long stride at about 5.0 s, then keeps running forward. He does not visibly fall off-balance.",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 2.2,
@@ -2288,8 +2296,8 @@
      "audit": "reword: Wrong player: the ball is dropped and served about 1.0 to 1.4 s by the far-left player hidden behind Karl (black legs = Player C). Player B (olive, far right) does not move."
     },
     {
-     "start": 3.23,
-     "end": 4.23,
+     "start": 3.6,
+     "end": 4.6,
      "player": "karl",
      "shot": "position",
      "tag": "stance-width",
@@ -2298,10 +2306,11 @@
      "label": "Wide locked stance",
      "note": "You drop into a very wide, locked stance at the left kitchen line.",
      "fix": "Keep your feet just outside shoulder width so you can push off quickly.",
-     "t": 3.23,
+     "t": 3.6,
      "unchecked": false,
      "audit": "keep_retime: At 3.5 s Karl's stance is normal width; the very wide stance at the left kitchen line shows about 4.0 to 5.0 s.",
-     "overlay": "clips/2026-12-21/loops/lines-t0525.jpg"
+     "overlay": "clips/2026-12-21/loops/lines-t0525.jpg",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 4.73,
@@ -2379,8 +2388,8 @@
      "audit": "reword: The server is Player C (black shirt), not B: C bounces the ball about 1.5 s and serves about 2.0 to 2.2 s. B stands still at far left."
     },
     {
-     "start": 4.28,
-     "end": 5.28,
+     "start": 4.5,
+     "end": 5.5,
      "player": "karl",
      "shot": "volley",
      "tag": "transition",
@@ -2389,10 +2398,11 @@
      "label": "Overhead on the move",
      "note": "You run in after your return and hit a high overhead while still moving forward and off the ground.",
      "fix": "Get your feet set under the ball before you swing at a high overhead.",
-     "t": 4.28,
+     "t": 4.5,
      "unchecked": false,
      "audit": "reword: Karl runs in from the left at 4.4 to 5.0 s; the high swing is an overhead off a lob at about 5.9 to 6.1 s, hit while still moving forward and in the air. Not a volley at 4.5 s.",
-     "overlay": "clips/2026-12-21/loops/lines-t0544.jpg"
+     "overlay": "clips/2026-12-21/loops/lines-t0544.jpg",
+     "retimed": "moved onto the fault seen in the video (fix-note check)"
     },
     {
      "start": 5.28,
@@ -4239,21 +4249,21 @@
      "t": "Narrower stance at the kitchen",
      "img": "clips/2026-12-21/loops/lines-t0525.jpg",
      "clip": "t0525",
-     "at": 3.23,
+     "at": 3.6,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
      "t": "Set your feet, then hit",
      "img": "clips/2026-12-21/loops/lines-t0544.jpg",
      "clip": "t0544",
-     "at": 4.28,
+     "at": 4.5,
      "how": "https://www.youtube.com/watch?v=akXbBEfhBeI"
     },
     {
      "t": "Step to the ball, don't reach",
      "img": "clips/2026-12-21/loops/lines-t0411.jpg",
      "clip": "t0411",
-     "at": 3.96,
+     "at": 4.05,
      "how": "https://www.youtube.com/watch?v=0NVpEx7THYg"
     }
    ],
@@ -4354,7 +4364,7 @@
      "t": "Narrower stance at the kitchen",
      "img": "clips/2026-12-21/loops/lines-t0525.jpg",
      "clip": "t0525",
-     "at": 3.23,
+     "at": 3.6,
      "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
