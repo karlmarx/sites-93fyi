@@ -477,8 +477,8 @@
    "fix": "In wind, use 2 to 3 quick stutter steps to get behind the ball. Trade power for 65 to 70% topspin at the returner's feet.",
    "notes": [
     {
-     "start": 7.5,
-     "end": 8.5,
+     "start": 1.7,
+     "end": 2.7,
      "tag": "baseline-hold",
      "verdict": "bad",
      "label": "Post-serve creep",
@@ -486,8 +486,8 @@
      "fix": "Hold 1 to 2 ft behind the baseline after serving."
     },
     {
-     "start": 8.5,
-     "end": 9.5,
+     "start": 2.7,
+     "end": 3.7,
      "tag": "split-step",
      "verdict": "bad",
      "label": "Flat feet",
@@ -495,8 +495,8 @@
      "fix": "Split-step as the returner hits, then 2 to 3 quick steps."
     },
     {
-     "start": 9.6,
-     "end": 10.6,
+     "start": 3.8,
+     "end": 4.8,
      "tag": "third-shot",
      "verdict": "bad",
      "label": "Windy third-shot drive",
@@ -504,8 +504,8 @@
      "fix": "Set up behind the ball at waist height, brush up for dipping topspin."
     },
     {
-     "start": 10.5,
-     "end": 11.5,
+     "start": 4.7,
+     "end": 5.7,
      "tag": "split-step",
      "verdict": "bad",
      "label": "Transition split-step",
@@ -517,8 +517,12 @@
    "file": "PXL_20261219_123053073~3.mp4",
    "src": "clips/2026-12-19/pxl-20261219-123053073-3.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-3.jpg",
-   "duration": 14.18,
-   "match": "sure"
+   "duration": 6.573,
+   "match": "sure",
+   "live": [
+    1.0,
+    5.55
+   ]
   },
   {
    "n": 2,
@@ -528,8 +532,8 @@
    "fix": "Keep your head and spine angle level. Pivot on the ball of your back foot instead of kicking it up.",
    "notes": [
     {
-     "start": 6.5,
-     "end": 7.8,
+     "start": 0.0,
+     "end": 1.0,
      "tag": "serve",
      "verdict": "good",
      "label": "Good coil",
@@ -537,8 +541,8 @@
      "fix": ""
     },
     {
-     "start": 7.0,
-     "end": 7.8,
+     "start": 0.2,
+     "end": 1.0,
      "tag": "waist-hinge",
      "verdict": "bad",
      "label": "Torso dip",
@@ -546,8 +550,8 @@
      "fix": "Keep a steady head, load with the knees."
     },
     {
-     "start": 7.5,
-     "end": 7.6,
+     "start": 0.7,
+     "end": 0.8,
      "tag": "serve",
      "verdict": "bad",
      "label": "Ball release",
@@ -555,8 +559,8 @@
      "fix": "Drop the ball about a foot in front of the lead toe."
     },
     {
-     "start": 8.0,
-     "end": 8.3,
+     "start": 1.2,
+     "end": 1.5,
      "tag": "serve",
      "verdict": "bad",
      "label": "Back leg kick",
@@ -568,8 +572,12 @@
    "file": "PXL_20261219_123053073~4.mp4",
    "src": "clips/2026-12-19/pxl-20261219-123053073-4.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-4.jpg",
-   "duration": 13.3,
-   "match": "sure"
+   "duration": 2.9,
+   "match": "sure",
+   "live": [
+    1.0,
+    1.9
+   ]
   },
   {
    "n": 3,
@@ -579,8 +587,8 @@
    "fix": "Keep the paddle out in front at chest height, not tucked by your thighs.",
    "notes": [
     {
-     "start": 6.0,
-     "end": 7.6,
+     "start": 0.0,
+     "end": 1.45,
      "tag": "transition",
      "verdict": "good",
      "label": "Head on a swivel",
@@ -588,8 +596,8 @@
      "fix": ""
     },
     {
-     "start": 7.3,
-     "end": 14.0,
+     "start": 1.15,
+     "end": 7.85,
      "tag": "stance-width",
      "verdict": "bad",
      "label": "Base too wide",
@@ -597,8 +605,8 @@
      "fix": "Narrow to just outside shoulder width, weight on the balls of the feet."
     },
     {
-     "start": 11.3,
-     "end": 13.0,
+     "start": 5.15,
+     "end": 6.85,
      "tag": "waist-hinge",
      "verdict": "bad",
      "label": "Deep waist hinge",
@@ -606,8 +614,8 @@
      "fix": "Bend the knees, keep the chest proud."
     },
     {
-     "start": 11.3,
-     "end": 13.0,
+     "start": 5.15,
+     "end": 6.85,
      "tag": "paddle-ready",
      "verdict": "bad",
      "label": "Low paddle",
@@ -617,11 +625,15 @@
    ],
    "id": "c03",
    "src": "clips/2026-12-19/pxl-20261219-123053073-7.mp4",
-   "duration": 20.13,
+   "duration": 9.276,
    "file": "PXL_20261219_123053073~7.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-7.jpg",
    "match": "guess",
-   "match_why": "zoomed slow-motion copy of you at the far kitchen line; Gemini's times may be a little off"
+   "match_why": "zoomed slow-motion copy of you at the far kitchen line; Gemini's times may be a little off",
+   "live": [
+    1.0,
+    8.25
+   ]
   },
   {
    "n": 4,
@@ -631,8 +643,8 @@
    "fix": "Add 2 to 3 ft of extra arc on returns. Aim deep middle to shrink their angles.",
    "notes": [
     {
-     "start": 8.2,
-     "end": 8.6,
+     "start": 3.77,
+     "end": 4.17,
      "tag": "return",
      "verdict": "good",
      "label": "Clean return",
@@ -640,8 +652,8 @@
      "fix": ""
     },
     {
-     "start": 9.0,
-     "end": 9.6,
+     "start": 4.57,
+     "end": 5.17,
      "tag": "return",
      "verdict": "bad",
      "label": "Return too flat",
@@ -653,8 +665,12 @@
    "file": "PXL_20261219_123053073~10.mp4",
    "src": "clips/2026-12-19/pxl-20261219-123053073-10.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-10.jpg",
-   "duration": 15.02,
-   "match": "sure"
+   "duration": 6.206,
+   "match": "sure",
+   "live": [
+    1.0,
+    5.19
+   ]
   },
   {
    "n": 5,
@@ -664,8 +680,8 @@
    "fix": "Turn sideways and point your non-paddle hand up to snap the overhead down.",
    "notes": [
     {
-     "start": 7.6,
-     "end": 8.2,
+     "start": 2.93,
+     "end": 3.53,
      "tag": "baseline-hold",
      "verdict": "good",
      "label": "Patient baseline hold",
@@ -673,8 +689,8 @@
      "fix": ""
     },
     {
-     "start": 8.2,
-     "end": 8.8,
+     "start": 3.53,
+     "end": 4.13,
      "tag": "third-shot",
      "verdict": "good",
      "label": "Great drop",
@@ -682,8 +698,8 @@
      "fix": ""
     },
     {
-     "start": 8.2,
-     "end": 8.8,
+     "start": 3.53,
+     "end": 4.13,
      "tag": "waist-hinge",
      "verdict": "bad",
      "label": "Chest still hinges low",
@@ -691,8 +707,8 @@
      "fix": "Bend the knees for touch instead."
     },
     {
-     "start": 11.0,
-     "end": 12.4,
+     "start": 6.33,
+     "end": 7.73,
      "tag": "overhead",
      "verdict": "bad",
      "label": "Square overhead",
@@ -704,8 +720,12 @@
    "file": "PXL_20261219_123053073~11.mp4",
    "src": "clips/2026-12-19/pxl-20261219-123053073-11.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-11.jpg",
-   "duration": 14.26,
-   "match": "sure"
+   "duration": 7.941,
+   "match": "sure",
+   "live": [
+    1.0,
+    6.93
+   ]
   },
   {
    "n": 6,
@@ -737,8 +757,12 @@
    "file": "PXL_20261219_123053073~12.mp4",
    "src": "clips/2026-12-19/pxl-20261219-123053073-12.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-12.jpg",
-   "duration": 13.32,
-   "match": "sure"
+   "duration": 7.508,
+   "match": "sure",
+   "live": [
+    0.59,
+    6.5
+   ]
   },
   {
    "n": 7,
@@ -748,17 +772,18 @@
    "fix": "Light split-step as the server hits, then stutter steps instead of lunging. Paddle 4 to 6 in higher at the kitchen.",
    "notes": [
     {
-     "start": 5.0,
-     "end": 10.0,
+     "start": 0.0,
+     "end": 1.2,
      "tag": "return",
      "verdict": "good",
      "label": "Good starting depth",
      "note": "About 2 ft behind the baseline.",
-     "fix": ""
+     "fix": "",
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 9.4,
-     "end": 10.0,
+     "start": 0.6,
+     "end": 1.2,
      "tag": "split-step",
      "verdict": "bad",
      "label": "Missed split-step",
@@ -766,8 +791,8 @@
      "fix": "Micro split-step right as the server makes contact."
     },
     {
-     "start": 11.4,
-     "end": 13.4,
+     "start": 2.6,
+     "end": 4.6,
      "tag": "transition",
      "verdict": "good",
      "label": "The sprint",
@@ -775,8 +800,8 @@
      "fix": ""
     },
     {
-     "start": 13.2,
-     "end": 13.8,
+     "start": 4.4,
+     "end": 5.0,
      "tag": "waist-hinge",
      "verdict": "good",
      "label": "Posture upgrade",
@@ -784,8 +809,8 @@
      "fix": ""
     },
     {
-     "start": 13.2,
-     "end": 13.8,
+     "start": 4.4,
+     "end": 5.0,
      "tag": "paddle-ready",
      "verdict": "bad",
      "label": "Paddle a bit low",
@@ -795,30 +820,35 @@
    ],
    "id": "c07",
    "src": "clips/2026-12-19/pxl-20261219-123053073-13.mp4",
-   "duration": 16.77,
+   "duration": 6.4,
    "file": "PXL_20261219_123053073~13.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-123053073-13.jpg",
-   "match": "sure"
+   "match": "sure",
+   "live": [
+    1.0,
+    5.4
+   ]
   },
   {
    "n": 8,
    "title": "Non-server baseline posture",
    "file_hint": "video_1.mp4 (near-left baseline)",
-   "focus": "You on the near court, partner serving (you fold at the waist at 15 to 16.6 s)",
+   "focus": "You on the near court, partner serving",
    "fix": "Stay upright and athletic. Set your ready stance before your partner's serve crosses the net.",
    "notes": [
     {
-     "start": 15.0,
-     "end": 16.6,
+     "start": 0.0,
+     "end": 0.75,
      "tag": "waist-hinge",
      "verdict": "bad",
      "label": "Flat waist fold",
      "note": "Bent completely horizontal, hands near shins, while partner serves.",
-     "fix": "Upright and athletic before the serve."
+     "fix": "Upright and athletic before the serve.",
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 16.8,
-     "end": 17.2,
+     "start": 0.95,
+     "end": 1.35,
      "tag": "stance-width",
      "verdict": "bad",
      "label": "Late pop-up",
@@ -830,8 +860,12 @@
    "file": "PXL_20261219_124701960.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124701960.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124701960.jpg",
-   "duration": 20.07,
-   "match": "sure"
+   "duration": 2.467,
+   "match": "sure",
+   "live": [
+    1.0,
+    2.2
+   ]
   },
   {
    "n": 9,
@@ -841,17 +875,17 @@
    "fix": "Shrink the kitchen backswing. Narrow the stance 4 to 6 in. Reset the paddle to chest right after contact.",
    "notes": [
     {
-     "start": 6.2,
-     "end": 6.8,
+     "start": 3.7,
+     "end": 4.3,
      "tag": "compact-volley",
      "verdict": "bad",
      "label": "Volley 1: baseline swing",
      "note": "Full backswing at the kitchen line, finishing behind the head.",
-     "fix": "Compare with Clip 10 at 8.0 s."
+     "fix": "Compare with Clip 10 at 3.6 s."
     },
     {
-     "start": 8.4,
-     "end": 9.6,
+     "start": 5.9,
+     "end": 7.1,
      "tag": "compact-volley",
      "verdict": "bad",
      "label": "Volley 2: jumping swat",
@@ -863,28 +897,34 @@
    "file": "PXL_20261219_124847694~2.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124847694-2.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124847694-2.jpg",
-   "duration": 15.15,
-   "match": "sure"
+   "duration": 11.612,
+   "match": "sure",
+   "live": [
+    1.0,
+    10.6
+   ]
   },
   {
    "n": 10,
    "title": "The model rep: serve, drop, volley",
    "file_hint": "video_3.mp4 (near-left server)",
    "focus": "You serving from near left",
-   "fix": "Minor polish: narrow the kitchen stance a little and snap the paddle back to chest after reaching low at 9.0 s.",
+   "fix": "Minor polish: narrow the kitchen stance a little and snap the paddle back to chest after reaching low at 7.1 s.",
    "notes": [
     {
-     "start": 0.5,
-     "end": 3.1,
+     "start": 1.0,
+     "end": 2.18,
      "tag": "baseline-hold",
      "verdict": "good",
      "label": "Clean serve and hold",
      "note": "Textbook baseline hold.",
-     "fix": ""
+     "fix": "",
+     "t": 1.0,
+     "retimed": "moved to the serve seen in the video (recut)"
     },
     {
-     "start": 5.0,
-     "end": 7.3,
+     "start": 3.08,
+     "end": 5.38,
      "tag": "third-shot",
      "verdict": "good",
      "label": "Soft drop",
@@ -892,8 +932,8 @@
      "fix": ""
     },
     {
-     "start": 6.3,
-     "end": 7.3,
+     "start": 4.38,
+     "end": 5.38,
      "tag": "transition",
      "verdict": "good",
      "label": "Team advance",
@@ -901,8 +941,8 @@
      "fix": ""
     },
     {
-     "start": 8.0,
-     "end": 8.4,
+     "start": 6.08,
+     "end": 6.48,
      "tag": "compact-volley",
      "verdict": "good",
      "label": "Model volley",
@@ -910,8 +950,8 @@
      "fix": ""
     },
     {
-     "start": 9.0,
-     "end": 9.4,
+     "start": 7.08,
+     "end": 7.48,
      "tag": "paddle-ready",
      "verdict": "bad",
      "label": "Paddle stays low",
@@ -923,8 +963,12 @@
    "file": "PXL_20261219_124847694~3.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124847694-3.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124847694-3.jpg",
-   "duration": 14.88,
-   "match": "sure"
+   "duration": 9.109,
+   "match": "sure",
+   "live": [
+    1.0,
+    8.08
+   ]
   },
   {
    "n": 11,
@@ -935,7 +979,7 @@
    "notes": [
     {
      "start": 0.0,
-     "end": 3.6,
+     "end": 3.3,
      "tag": "return",
      "verdict": "good",
      "label": "The setup",
@@ -943,8 +987,8 @@
      "fix": ""
     },
     {
-     "start": 6.75,
-     "end": 8.0,
+     "start": 6.45,
+     "end": 7.7,
      "tag": "lob-footwork",
      "verdict": "bad",
      "label": "Backpedaling",
@@ -952,8 +996,8 @@
      "fix": "Drop-step sideways and run parallel to the sideline."
     },
     {
-     "start": 9.0,
-     "end": 10.0,
+     "start": 8.7,
+     "end": 9.7,
      "tag": "transition",
      "verdict": "good",
      "label": "The reset",
@@ -965,46 +1009,54 @@
    "file": "PXL_20261219_124847694~4.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124847694-4.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124847694-4.jpg",
-   "duration": 12.84,
-   "match": "sure"
+   "duration": 12.521,
+   "match": "sure",
+   "live": [
+    1.0,
+    11.9
+   ],
+   "src_end": true
   },
   {
    "n": 12,
    "title": "Non-server team transition",
    "file_hint": "4481.mp4 (far-left baseline)",
    "focus": "You at the far-left baseline, partner serving",
-   "fix": "Textbook move forward. Stay slightly taller with soft knees at 11.0 s instead of dipping at the waist.",
+   "fix": "Textbook move forward. Stay slightly taller with soft knees at 0.0 s instead of dipping at the waist.",
    "notes": [
     {
-     "start": 8.0,
-     "end": 11.0,
+     "start": 0.0,
+     "end": -0.22,
      "tag": "baseline-hold",
      "verdict": "good",
      "label": "Baseline discipline",
      "note": "Holding behind the line while partner serves. No creep.",
-     "fix": ""
+     "fix": "",
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 10.5,
-     "end": 12.5,
+     "start": 0.0,
+     "end": 1.28,
      "tag": "transition",
      "verdict": "good",
      "label": "Tracking",
      "note": "Reading the cross-court return well.",
-     "fix": ""
+     "fix": "",
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 10.8,
-     "end": 11.3,
+     "start": 0.0,
+     "end": 0.08,
      "tag": "waist-hinge",
      "verdict": "bad",
      "label": "Small waist dip",
      "note": "Dipped at the waist instead of soft knees.",
-     "fix": ""
+     "fix": "",
+     "hidden": "outside the rally (recut)"
     },
     {
-     "start": 13.0,
-     "end": 15.0,
+     "start": 1.78,
+     "end": 3.78,
      "tag": "transition",
      "verdict": "good",
      "label": "Moving together",
@@ -1016,8 +1068,12 @@
    "file": "PXL_20261219_124847694~5.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124847694-5.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124847694-5.jpg",
-   "duration": 17.45,
-   "match": "sure"
+   "duration": 4.938,
+   "match": "sure",
+   "live": [
+    1.0,
+    3.93
+   ]
   },
   {
    "n": 13,
@@ -1027,8 +1083,8 @@
    "fix": "You went for a screwball serve and forgot to open the paddle face. Open the face on that serve, and in 20 mph wind pick a serve with more margin.",
    "notes": [
     {
-     "start": 7.6,
-     "end": 8.6,
+     "start": 0.98,
+     "end": 1.98,
      "tag": "wind",
      "verdict": "bad",
      "label": "Nasty Nelson",
@@ -1040,8 +1096,12 @@
    "file": "PXL_20261219_124847694~6.mp4",
    "src": "clips/2026-12-19/pxl-20261219-124847694-6.mp4",
    "poster": "clips/2026-12-19/pxl-20261219-124847694-6.jpg",
-   "duration": 16.5,
-   "match": "sure"
+   "duration": 2.9,
+   "match": "sure",
+   "live": [
+    1.0,
+    1.88
+   ]
   }
  ],
  "extras": [
@@ -1107,7 +1167,7 @@
    "answer": 0,
    "why": "Stay 1 to 2 ft behind the baseline so you can step in on short returns or absorb deep ones.",
    "clip": 1,
-   "t": 7.5
+   "t": 1.7
   },
   {
    "q": "What makes a volley serve climb steeply and sail long?",
@@ -1120,7 +1180,7 @@
    "answer": 1,
    "why": "The torso dip opens the paddle face. Keep your head and spine level and load with your knees.",
    "clip": 2,
-   "t": 7.0
+   "t": 0.2
   },
   {
    "q": "At the kitchen line, why is a deep waist hinge a problem?",
@@ -1133,7 +1193,7 @@
    "answer": 2,
    "why": "Bend the knees and keep a proud chest so you judge height correctly.",
    "clip": 3,
-   "t": 11.3
+   "t": 5.15
   },
   {
    "q": "Your fast, flat return reaches the opponents while you're still running in. What helps?",
@@ -1146,7 +1206,7 @@
    "answer": 1,
    "why": "A higher, deeper return buys about half a second to stop and split-step.",
    "clip": 4,
-   "t": 9.0
+   "t": 4.57
   },
   {
    "q": "A lob is coming for an overhead. What should your body do?",
@@ -1159,7 +1219,7 @@
    "answer": 1,
    "why": "Pointing tracks the ball and sets up a downward snap.",
    "clip": 5,
-   "t": 11.0
+   "t": 6.33
   },
   {
    "q": "On a low dig in the transition zone, what keeps the ball from floating high?",
@@ -1185,20 +1245,7 @@
    "answer": 1,
    "why": "The hop as they hit lets you adjust with small steps instead of one big lunge.",
    "clip": 7,
-   "t": 9.4
-  },
-  {
-   "q": "While your partner serves, you fold flat at the waist. What happens next?",
-   "options": [
-    "Nothing, it's a rest",
-    "You pop up late into a wide locked squat as they hit",
-    "You see the ball better",
-    "It helps your partner"
-   ],
-   "answer": 1,
-   "why": "Set an upright, athletic stance before the serve crosses the net.",
-   "clip": 8,
-   "t": 15.0
+   "t": 0.6
   },
   {
    "q": "What went wrong on the first kitchen volley in Clip 9?",
@@ -1211,7 +1258,7 @@
    "answer": 1,
    "why": "At the kitchen, no backswing: a short punch out in front, like Clip 10.",
    "clip": 9,
-   "t": 6.2
+   "t": 3.7
   },
   {
    "q": "What makes the Clip 10 volley a model rep?",
@@ -1224,7 +1271,7 @@
    "answer": 1,
    "why": "Short and out in front means good timing and a fast reset.",
    "clip": 10,
-   "t": 8.0
+   "t": 6.08
   },
   {
    "q": "A deep lob goes over your head. How should you get back?",
@@ -1237,7 +1284,7 @@
    "answer": 1,
    "why": "Backpedaling risks a fall. If you can't get behind it, let it bounce and reset.",
    "clip": 11,
-   "t": 6.75
+   "t": 6.45
   },
   {
    "q": "In 20 mph wind, what should your third-shot drive trade power for?",
@@ -1250,7 +1297,7 @@
    "answer": 1,
    "why": "Full-power drives sail long in gusts. Topspin pulls the ball down into the court.",
    "clip": 1,
-   "t": 9.6
+   "t": 3.8
   },
   {
    "q": "Clip 13's screwball serve became a Nasty Nelson. What went wrong?",
@@ -1263,7 +1310,7 @@
    "answer": 1,
    "why": "A screwball serve needs an open paddle face. With the face closed in strong gusts, the ball went far off line.",
    "clip": 13,
-   "t": 7.6
+   "t": 0.98
   }
  ],
  "dossier": {
@@ -1311,8 +1358,8 @@
    },
    {
     "title": "Serve pace and the compact volley",
-    "text": "Real paddle speed and legal topspin on serves. Clip 10 at 0:08.2 proves you already have a compact chest-high volley.",
-    "model": "Clip 10 at 0:08.2: zero backswing, out in front",
+    "text": "Real paddle speed and legal topspin on serves. Clip 10 at 0:06.3 proves you already have a compact chest-high volley.",
+    "model": "Clip 10 at 0:06.3: zero backswing, out in front",
     "clips": [
      2,
      10,
@@ -1334,10 +1381,8 @@
      3,
      5,
      7,
-     8,
      9,
-     10,
-     12
+     10
     ]
    },
    {
@@ -1371,7 +1416,7 @@
    },
    {
     "title": "Lob footwork and overheads",
-    "text": "Staying square on overheads or backpedaling on deep lobs (Clip 11 at 0:07.5) causes fading shots and a fall risk.",
+    "text": "Staying square on overheads or backpedaling on deep lobs (Clip 11 at 0:07.2) causes fading shots and a fall risk.",
     "cue": "Drop-step sideways right away, never backpedal, point your left hand up, let deep lobs bounce and reset.",
     "tags": [
      "lob-footwork",
