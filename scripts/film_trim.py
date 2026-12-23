@@ -129,6 +129,10 @@ def main() -> None:
             c["live"] = [pl["serve"], pl["end"]]
             c["n"] = old_to_new[c["n"]]
         s["clips"] = kept
+        # Drills list the rallies they come from by number: renumber them, dropping removed ones.
+        for dr in s.get("drills", []):
+            if isinstance(dr.get("clips"), list):
+                dr["clips"] = [old_to_new[n] for n in dr["clips"] if n in old_to_new]
 
         def shift_refs(o):
             if isinstance(o, dict):

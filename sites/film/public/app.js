@@ -228,7 +228,7 @@
     if (!N) { app.innerHTML = `<h1>Next time</h1><p class="muted">This session has no checklist. Pick the Dec 20 session at the top.</p>`; return; }
     const key = `film.next.${s.id}`;
     const got = JSON.parse(localStorage.getItem(key) || "[]");
-    const groups = [...Object.keys(s.players).filter((k) => !S.player || k === S.player).map((k) => [k, pName(s, k)]), ["team", "Together"]];
+    const groups = [...Object.keys(s.players).filter((k) => (!S.player || k === S.player) && (N[k] || []).length).map((k) => [k, pName(s, k)]), ...((N.team || []).length ? [["team", "Together"]] : [])];
     app.innerHTML = `<div class="hero noprint-bg"><div class="eyebrow">Next session</div><h1 class="htitle">Three things each to focus on</h1>
       <p class="hsub">Read before you play. Tick each one when it felt right.</p></div>
       <div class="noprint">${playerBar(s)}</div>
@@ -289,7 +289,7 @@
       <line class="cl" x1="0" y1="10" x2="15" y2="10"/><line class="cl" x1="29" y1="10" x2="44" y2="10"/>
       <line class="nt" x1="22" y1="-0.6" x2="22" y2="20.6"/>
       ${a.actors.map(actor).join("")}<g class="bl">${tr(a.ball)}<circle r="0.7"/></g></svg>
-      <figcaption class="small muted">${esc(a.caption)} <span class="lg2"><span class="dot ac-karl"></span>Karl <span class="dot ac-afonso"></span>Afonso <span class="dot ac-feeder"></span>Feeder <span class="dot bl"></span>Ball</span></figcaption></figure>`;
+      <figcaption class="small muted">${esc(a.caption)} <span class="lg2">${[...new Set(a.actors.map((x) => x.who === "opp" ? "feeder" : x.who))].map((w) => `<span class="dot ac-${w}"></span>${{ karl: "Karl", afonso: "Afonso", partner: "Partner", feeder: "Feeder" }[w] || ""} `).join("")}<span class="dot bl"></span>Ball</span></figcaption></figure>`;
   }
   const counts = (notes) => ({ good: notes.filter((n) => n.verdict === "good").length, bad: notes.filter((n) => n.verdict !== "good").length });
 

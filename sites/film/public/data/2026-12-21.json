@@ -253,7 +253,8 @@
      "fix": "",
      "t": 5.5,
      "unchecked": false,
-     "audit": "keep: 5.0 to 6.0 s you stand steady in a ready stance on the left kitchen line while Player A moves up on the right."
+     "audit": "keep: 5.0 to 6.0 s you stand steady in a ready stance on the left kitchen line while Player A moves up on the right.",
+     "overlay": "clips/2026-12-21/loops/lines-t0045.jpg"
     },
     {
      "start": 7.5,
@@ -1810,7 +1811,8 @@
      "fix": "Move your feet toward the ball first so you can play it with your body over your feet.",
      "t": 3.96,
      "unchecked": false,
-     "audit": "reword: At about 4.5 to 4.7 s Karl stretches wide to his right for a ball near hip height and leans his upper body forward over a wide stance; legs are not straight (front knee bent), so 'straight legs' is overstated."
+     "audit": "reword: At about 4.5 to 4.7 s Karl stretches wide to his right for a ball near hip height and leans his upper body forward over a wide stance; legs are not straight (front knee bent), so 'straight legs' is overstated.",
+     "overlay": "clips/2026-12-21/loops/lines-t0411.jpg"
     },
     {
      "start": 5.06,
@@ -2298,7 +2300,8 @@
      "fix": "Keep your feet just outside shoulder width so you can push off quickly.",
      "t": 3.23,
      "unchecked": false,
-     "audit": "keep_retime: At 3.5 s Karl's stance is normal width; the very wide stance at the left kitchen line shows about 4.0 to 5.0 s."
+     "audit": "keep_retime: At 3.5 s Karl's stance is normal width; the very wide stance at the left kitchen line shows about 4.0 to 5.0 s.",
+     "overlay": "clips/2026-12-21/loops/lines-t0525.jpg"
     },
     {
      "start": 4.73,
@@ -2388,7 +2391,8 @@
      "fix": "Get your feet set under the ball before you swing at a high overhead.",
      "t": 4.28,
      "unchecked": false,
-     "audit": "reword: Karl runs in from the left at 4.4 to 5.0 s; the high swing is an overhead off a lob at about 5.9 to 6.1 s, hit while still moving forward and in the air. Not a volley at 4.5 s."
+     "audit": "reword: Karl runs in from the left at 4.4 to 5.0 s; the high swing is an overhead off a lob at about 5.9 to 6.1 s, hit while still moving forward and in the air. Not a volley at 4.5 s.",
+     "overlay": "clips/2026-12-21/loops/lines-t0544.jpg"
     },
     {
      "start": 5.28,
@@ -3400,7 +3404,8 @@
      "fix": "Plant your feet on your side and let your partner cover balls crossing into their half.",
      "t": 4.35,
      "unchecked": false,
-     "audit": "keep: At 5.9 to 6.3 s Karl lunges wide to his left toward the centre line for a backhand volley; the ball ends low at the base of the net and rolls along it."
+     "audit": "keep: At 5.9 to 6.3 s Karl lunges wide to his left toward the centre line for a backhand volley; the ball ends low at the base of the net and rolls along it.",
+     "overlay": "clips/2026-12-21/loops/lines-t0870.jpg"
     }
    ],
    "live": [
@@ -3598,7 +3603,116 @@
     17,
     19
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "anim": {
+    "dur": 6,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        1,
+        10
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        11,
+        10
+       ],
+       [
+        11,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      6.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      11.5,
+      10
+     ],
+     [
+      29.5,
+      10
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "caption": "Move up, stop and split-step as the feeder hits, play the ball, then move again."
+   },
+   "video": {
+    "title": "Read & Reset Drill: How to Utilize the Pickleball Transition Zone",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=QoPGqL6kKbU"
+   }
   },
   {
    "who": "karl",
@@ -3613,7 +3727,92 @@
     18,
     12
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        7
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        3
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      15
+     ],
+     [
+      15,
+      7
+     ],
+     [
+      29.5,
+      15
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      29.5,
+      15
+     ]
+    ],
+    "caption": "Cross-court dinks with soft knees. Two small side steps to each ball, then back to the middle."
+   },
+   "video": {
+    "title": "Footwork for the Dink",
+    "channel": "Deb Harrison (PicklePongDeb)",
+    "url": "https://www.youtube.com/watch?v=0NVpEx7THYg"
+   }
   },
   {
    "who": "a",
@@ -3625,10 +3824,118 @@
    "clips": [
     3,
     6,
-    27,
-    29
+    27
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "partner",
+      "label": "P",
+      "pts": [
+       [
+        1,
+        15
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        5,
+        14.5
+       ],
+       [
+        10,
+        14
+       ],
+       [
+        14.5,
+        14
+       ],
+       [
+        14.5,
+        14
+       ],
+       [
+        1,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ],
+       [
+        43,
+        5
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      43,
+      5
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      42,
+      6
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      43,
+      5
+     ]
+    ],
+    "caption": "Return deep, then get to the kitchen line before the ball comes back."
+   },
+   "video": {
+    "title": "Your Moving Return of Serve: Get to the Kitchen Line Before the 3rd Shot",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=akXbBEfhBeI"
+   }
   },
   {
    "who": "a",
@@ -3640,7 +3947,104 @@
    "clips": [
     10
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "anim": {
+    "dur": 5,
+    "actors": [
+     {
+      "who": "partner",
+      "label": "P",
+      "pts": [
+       [
+        14.5,
+        10
+       ],
+       [
+        14.5,
+        10
+       ],
+       [
+        12,
+        10.5
+       ],
+       [
+        8,
+        11
+       ],
+       [
+        8,
+        11
+       ],
+       [
+        14.5,
+        10
+       ]
+      ]
+     },
+     {
+      "who": "feeder",
+      "label": "F",
+      "pts": [
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ],
+       [
+        29.5,
+        10
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      10
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      10,
+      10.8
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      25,
+      10
+     ],
+     [
+      29.5,
+      10
+     ]
+    ],
+    "caption": "Lob over you: turn sideways, run back, then hit a soft reset."
+   },
+   "video": {
+    "title": "Defend Against the Pickleball Lob",
+    "channel": "Selkirk TV",
+    "url": "https://www.youtube.com/watch?v=tPD4rbFK-fE"
+   }
   },
   {
    "who": "both",
@@ -3651,10 +4055,181 @@
    "fixes": "Moving up out of step",
    "clips": [
     16,
-    31,
-    33
+    31
    ],
-   "source": "Gemini"
+   "source": "Gemini",
+   "anim": {
+    "dur": 6,
+    "actors": [
+     {
+      "who": "karl",
+      "label": "K",
+      "pts": [
+       [
+        1,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        14.5,
+        5
+       ],
+       [
+        14.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "partner",
+      "label": "P",
+      "pts": [
+       [
+        1,
+        15
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        11,
+        15
+       ],
+       [
+        11,
+        15
+       ],
+       [
+        14.5,
+        15
+       ],
+       [
+        14.5,
+        15
+       ]
+      ]
+     },
+     {
+      "who": "opp",
+      "label": "",
+      "pts": [
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ],
+       [
+        29.5,
+        5
+       ]
+      ]
+     },
+     {
+      "who": "opp",
+      "label": "",
+      "pts": [
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ],
+       [
+        29.5,
+        15
+       ]
+      ]
+     }
+    ],
+    "ball": [
+     [
+      29.5,
+      5
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      29.5,
+      15
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      29.5,
+      5
+     ],
+     [
+      15,
+      7
+     ],
+     [
+      29.5,
+      15
+     ]
+    ],
+    "caption": "Move up side by side, never more than one stride apart, and stop together."
+   }
   }
  ],
  "home": {
@@ -3662,24 +4237,24 @@
    "fixes": [
     {
      "t": "Narrower stance at the kitchen",
-     "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg",
+     "img": "clips/2026-12-21/loops/lines-t0525.jpg",
      "clip": "t0525",
      "at": 3.23,
-     "how": "#/drills"
+     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
      "t": "Set your feet, then hit",
-     "img": "clips/2026-12-21/stills/fix-karl-t0512.jpg",
-     "clip": "t0512",
-     "at": 1.6,
-     "how": "#/drills"
+     "img": "clips/2026-12-21/loops/lines-t0544.jpg",
+     "clip": "t0544",
+     "at": 4.28,
+     "how": "https://www.youtube.com/watch?v=akXbBEfhBeI"
     },
     {
      "t": "Step to the ball, don't reach",
-     "img": "clips/2026-12-21/stills/fix-karl-t0583.jpg",
-     "clip": "t0583",
-     "at": 1.6,
-     "how": "#/drills"
+     "img": "clips/2026-12-21/loops/lines-t0411.jpg",
+     "clip": "t0411",
+     "at": 3.96,
+     "how": "https://www.youtube.com/watch?v=0NVpEx7THYg"
     }
    ],
    "keeps": [
@@ -3777,10 +4352,10 @@
     {
      "who": "karl",
      "t": "Narrower stance at the kitchen",
-     "img": "clips/2026-12-21/stills/fix-karl-t0525.jpg",
+     "img": "clips/2026-12-21/loops/lines-t0525.jpg",
      "clip": "t0525",
      "at": 3.23,
-     "how": "#/drills"
+     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
     },
     {
      "who": "a",
@@ -3817,5 +4392,65 @@
     ]
    ]
   }
+ },
+ "loops": {
+  "t0525": {
+   "lines": "clips/2026-12-21/loops/lines-t0525.mp4",
+   "lposter": "clips/2026-12-21/loops/lines-t0525.jpg"
+  },
+  "t0544": {
+   "lines": "clips/2026-12-21/loops/lines-t0544.mp4",
+   "lposter": "clips/2026-12-21/loops/lines-t0544.jpg"
+  },
+  "t0411": {
+   "lines": "clips/2026-12-21/loops/lines-t0411.mp4",
+   "lposter": "clips/2026-12-21/loops/lines-t0411.jpg"
+  },
+  "t0870": {
+   "lines": "clips/2026-12-21/loops/lines-t0870.mp4",
+   "lposter": "clips/2026-12-21/loops/lines-t0870.jpg"
+  },
+  "t0045": {
+   "lines": "clips/2026-12-21/loops/lines-t0045.mp4",
+   "lposter": "clips/2026-12-21/loops/lines-t0045.jpg"
+  }
+ },
+ "next": {
+  "karl": [
+   [
+    "Narrower stance at the kitchen",
+    "Keep your feet just outside shoulder width at the kitchen line, knees soft, so you can step either way."
+   ],
+   [
+    "Set your feet, then hit",
+    "On third shots and overheads, split-step and stop before you swing. Do not hit while you are still running."
+   ],
+   [
+    "Step to the ball",
+    "Take a small step toward wide balls before you hit. Do not reach or lunge with a straight arm."
+   ]
+  ],
+  "a": [
+   [
+    "Kitchen line, faster",
+    "After your return, get all the way to the kitchen line before the third shot lands."
+   ],
+   [
+    "Move up with your partner",
+    "Go forward together and stop together, within one stride of each other."
+   ],
+   [
+    "Turn on lobs",
+    "When a lob goes over you, turn sideways and run back. Do not back up facing the net."
+   ]
+  ],
+  "b": [],
+  "c": [],
+  "team": [
+   [
+    "Move up side by side",
+    "Go forward together after the third shot and stop together, so there is no gap between you."
+   ]
+  ]
  }
 }
