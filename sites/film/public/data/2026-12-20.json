@@ -33,7 +33,7 @@
    ]
   ]
  },
- "summary": "For Karl: folding flat at the waist on low balls, reaching from a wide stance, and facing the net on high balls. For Afonso: slow walk-ups after returns, lunging in mid-court, and a paddle that drops to the hip.",
+ "summary": "For Karl: reaching from a wide stance, big swings on high balls, and facing the net on lobs. For Afonso: slow walk-ups after returns, lunging in mid-court, and a paddle that drops to the hip.",
  "player_summary": {
   "karl": {
    "top_wins": [
@@ -42,12 +42,11 @@
     "Holding the right kitchen line and covering wide balls (rallies 18 and 32)."
    ],
    "top_fixes": [
-    "Folding at the waist on low balls instead of bending your knees (Rally 15).",
     "Reaching wide or across your body instead of taking a small step (rallies 26, 28 and 30).",
-    "Facing the net or taking a big over-the-shoulder swing on high balls (rallies 4, 19, 28, 29 and 30)."
+    "Big swings on chest-high balls instead of a short punch out in front (rallies 4, 28 and 30).",
+    "Facing the net on lobs instead of turning sideways and stepping back (rallies 19 and 29)."
    ],
    "drills": [
-    "Proud-chest knee-bend dink drill: hit 50 consecutive cross-court dinks while keeping your torso upright and stance just outside shoulder-width, dropping only through knees and ankles.",
     "Two-step shuffle dink drill: take two quick lateral stutter steps before every wide or middle dink so you never reach across your centerline.",
     "Sideways lob drop-step and compact punch drill: partner alternates fast chest-high feeds (short punch out in front, no backswing) with high lobs (immediate sideways turn and non-paddle hand pointing up)."
    ]
@@ -71,125 +70,6 @@
   }
  },
  "drills": [
-  {
-   "who": "karl",
-   "name": "Proud Chest Dinks",
-   "minutes": 8,
-   "tag": "waist-hinge",
-   "how": "At the kitchen line, hit cross-court dinks with knees bent, chest up and feet just outside shoulder width. Go for 50 in a row without folding at the waist.",
-   "fixes": "Folding flat at the waist on low balls",
-   "clips": [
-    15,
-    27
-   ],
-   "source": "Gemini",
-   "card": "media/2026-12-20/drills/drill-1.jpg",
-   "card_note": "The card says \"wide stance\". The target is feet just outside shoulder width, not wide.",
-   "anim": {
-    "dur": 4,
-    "actors": [
-     {
-      "who": "karl",
-      "label": "K",
-      "pts": [
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ],
-       [
-        14.5,
-        5
-       ]
-      ]
-     },
-     {
-      "who": "feeder",
-      "label": "F",
-      "pts": [
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ],
-       [
-        29.5,
-        15
-       ]
-      ]
-     }
-    ],
-    "ball": [
-     [
-      14.5,
-      5
-     ],
-     [
-      22,
-      10
-     ],
-     [
-      29.5,
-      15
-     ],
-     [
-      29.5,
-      15
-     ],
-     [
-      22,
-      10
-     ],
-     [
-      14.5,
-      5
-     ],
-     [
-      14.5,
-      5
-     ]
-    ],
-    "caption": "Cross-court dinks from the kitchen line. Knees bent, chest up."
-   }
-  },
   {
    "who": "karl",
    "name": "Two-Step Shuffle Dink",
@@ -2148,9 +2028,9 @@
    "focus": "Hitting: Afonso, Karl",
    "orig": [
     295.9,
-    303.77
+    303.31
    ],
-   "duration": 7.875,
+   "duration": 7.407,
    "players": [
     "afonso",
     "karl"
@@ -2171,7 +2051,7 @@
     },
     {
      "start": 7.1,
-     "end": 7.88,
+     "end": 7.36,
      "player": "karl",
      "shot": "reset",
      "tag": "waist-hinge",
@@ -2181,7 +2061,8 @@
      "note": "You fold flat at the waist on the right side digging a ball near your feet instead of dropping your hips.",
      "fix": "Keep your chest up and bend your knees to get under low balls so you stay balanced for the next shot.",
      "t": 7.1,
-     "overlay": "clips/2026-12-20/stills/pose-karl-303.0.jpg"
+     "overlay": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
+     "hidden": "after the point: Karl is picking the ball up (recut check)"
     }
    ],
    "cut_start": 295.9,
@@ -2189,7 +2070,7 @@
    "poster": "clips/2026-12-20/dec20-r15.jpg",
    "live": [
     1.0,
-    6.85
+    6.97
    ]
   },
   {
@@ -2494,7 +2375,9 @@
    "live": [
     1.0,
     7.41
-   ]
+   ],
+   "end_note": "The recording stops before this point ends.",
+   "src_end": true
   },
   {
    "n": 21,
@@ -3774,7 +3657,7 @@
     "t": 299.6,
     "start": 4.1,
     "player": "afonso",
-    "what": "After returning from the left baseline, Afonso stays near the baseline instead of moving up, leaving Karl alone at the right kitchen to dig a low ball folded at the waist (303 s).",
+    "what": "After returning from the left baseline, Afonso stays near the baseline instead of moving up, leaving Karl alone at the right kitchen.",
     "coaches": {
      "soft_game": {
       "verdict": "disagree",
@@ -3798,7 +3681,7 @@
      }
     },
     "best_fit": "strategist",
-    "why": "Afonso staying near the baseline created a massive one-up/one-back split that forced Karl into a desperate low dig."
+    "why": "Afonso staying near the baseline created a big one-up, one-back split that left Karl alone at the kitchen."
    },
    {
     "clip": "r16",
@@ -4477,7 +4360,7 @@
    ],
    "form": "staggered",
    "outcome": null,
-   "what": "After returning from the left baseline, Afonso stays near the baseline instead of moving up, leaving Karl alone at the right kitchen to dig a low ball folded at the waist (303 s)."
+   "what": "After returning from the left baseline, Afonso stays near the baseline instead of moving up, leaving Karl alone at the right kitchen."
   },
   {
    "clip": "r16",
@@ -4644,16 +4527,16 @@
  "next": {
   "karl": [
    [
-    "Knees, not waist",
-    "On low balls, bend your knees and keep your chest up. Do not fold forward."
-   ],
-   [
     "Feet before the dink",
     "Take two small side steps to get behind wide or middle dinks. Do not reach across your body."
    ],
    [
-    "Short punch, turn on lobs",
-    "On chest-high balls, use a short punch out in front. On lobs, turn sideways and step back."
+    "Short punch on high balls",
+    "On chest-high balls, use a short punch out in front, with no big backswing."
+   ],
+   [
+    "Turn on lobs",
+    "On lobs, turn sideways and step back before you hit."
    ]
   ],
   "afonso": [
@@ -4972,13 +4855,6 @@
   "karl": {
    "fixes": [
     {
-     "t": "Bend knees, not waist",
-     "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
-     "clip": "r15",
-     "at": 7.1,
-     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0"
-    },
-    {
      "t": "Step to wide dinks",
      "img": "clips/2026-12-20/stills/pose-karl-551.0.jpg",
      "clip": "r28",
@@ -4991,6 +4867,13 @@
      "clip": "r30",
      "at": 5.07,
      "how": "https://www.youtube.com/watch?v=8hCKpElKD6g"
+    },
+    {
+     "t": "Turn sideways on lobs",
+     "img": "clips/2026-12-20/stills/lob-karl-r19.jpg",
+     "clip": "r19",
+     "at": 6.45,
+     "how": "#/drills"
     }
    ],
    "keeps": [
@@ -5056,11 +4939,11 @@
   "all": {
    "fixes": [
     {
-     "t": "Bend knees, not waist",
-     "img": "clips/2026-12-20/stills/pose-karl-303.0.jpg",
-     "clip": "r15",
-     "at": 7.1,
-     "how": "https://www.youtube.com/watch?v=0_-sOr9tTB0",
+     "t": "Step to wide dinks",
+     "img": "clips/2026-12-20/stills/pose-karl-551.0.jpg",
+     "clip": "r28",
+     "at": 4.5,
+     "how": "https://www.youtube.com/watch?v=0NVpEx7THYg",
      "who": "karl"
     },
     {

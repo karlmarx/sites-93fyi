@@ -44,7 +44,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Film room clip check (no time between rallies)
         if: matrix.site == 'film'
-        run: python3 scripts/film_check_clips.py
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 scripts/film_check_clips.py
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

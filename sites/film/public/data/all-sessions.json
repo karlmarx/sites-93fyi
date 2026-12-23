@@ -22,7 +22,7 @@
     "karl": "Karl",
     "afonso": "Afonso"
    },
-   "summary": "For Karl: folding flat at the waist on low balls, reaching from a wide stance, and facing the net on high balls. For Afonso: slow walk-ups after returns, lunging in mid-court, and a paddle that drops to the hip."
+   "summary": "For Karl: reaching from a wide stance, big swings on high balls, and facing the net on lobs. For Afonso: slow walk-ups after returns, lunging in mid-court, and a paddle that drops to the hip."
   }
  ],
  "tag_counts": [
@@ -193,11 +193,6 @@
     "transition": {
      "tag_name": "Transition and resets",
      "good": 1,
-     "fix": 1
-    },
-    "waist-hinge": {
-     "tag_name": "Waist hinge",
-     "good": 0,
      "fix": 1
     },
     "kitchen-line": {
@@ -1146,22 +1141,6 @@
    "label": "Slow return advance",
    "note": "Afonso drops into a deep lunge on the left baseline return and then stops near the baseline instead of advancing.",
    "fix": "Use small adjustment steps behind the return and immediately jog forward to the NVZ after contact."
-  },
-  {
-   "session": "2026-12-20",
-   "rally": 15,
-   "clip_title": "Rally 15: Karl and Afonso return",
-   "player": "karl",
-   "player_name": "Karl",
-   "time_in_clip_s": 7.1,
-   "time_in_full_video_s": 7.1,
-   "tag": "waist-hinge",
-   "tag_name": "Waist hinge",
-   "gemini_tag": "waist-hinge",
-   "verdict": "fix",
-   "label": "Waist hinge",
-   "note": "You fold flat at the waist on the right side digging a ball near your feet instead of dropping your hips.",
-   "fix": "Keep your chest up and bend your knees to get under low balls so you stay balanced for the next shot."
   },
   {
    "session": "2026-12-20",
