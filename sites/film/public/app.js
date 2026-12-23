@@ -135,7 +135,7 @@
     const yt = ytId(s.recap && s.recap.url);
     const clipAt = (id, t) => { const c = s.clips.find((x) => x.id === id); return c ? clipLink(s.id, c, t) : "#/rallies"; };
     const watch = rec
-      ? `<video class="hvid" controls playsinline preload="metadata" poster="${esc(rec.poster)}" src="${esc(rec.src)}" aria-label="Your 1-minute recap video"></video><p class="hcap">Your 1-minute recap</p>`
+      ? `<video class="hvid" controls playsinline preload="metadata" poster="${esc(rec.poster)}" src="${esc(rec.src)}" aria-label="Your recap video"></video><p class="hcap">Your recap</p>`
       : yt ? `<button class="hvid ytf" data-yt="${yt}" aria-label="Play the full video"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt=""><span class="play" aria-hidden="true">▶</span></button><p class="hcap">All 33 rallies, with notes</p>` : "";
     const whoTag = (w) => w ? `<span class="who w-${w}">${w === "team" ? "Together" : esc(pName(s, w))}</span>` : "";
     const ext = (h) => /^https?:/.test(h);
