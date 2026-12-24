@@ -569,9 +569,9 @@
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     144.73,
-    154.51
+    155.71
    ],
-   "duration": 9.776,
+   "duration": 10.978,
    "players": [
     "karl",
     "a",
@@ -648,10 +648,8 @@
    ],
    "live": [
     1.0,
-    9.78
-   ],
-   "src_end": true,
-   "end_note": "The recording stops before this point ends."
+    10.27
+   ]
   },
   {
    "n": 8,
@@ -660,9 +658,9 @@
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     165.31,
-    175.49
+    176.09
    ],
-   "duration": 10.177,
+   "duration": 10.777,
    "players": [
     "karl",
     "a",
@@ -740,10 +738,8 @@
    ],
    "live": [
     1.0,
-    10.15
-   ],
-   "src_end": true,
-   "end_note": "The recording stops before this point ends."
+    10.14
+   ]
   },
   {
    "n": 9,
@@ -1757,9 +1753,9 @@
    "focus": "Hitting: Karl, Player A, Player B, Player C",
    "orig": [
     410.94,
-    418.48
+    419.18
    ],
-   "duration": 7.541,
+   "duration": 8.242,
    "players": [
     "karl",
     "a",
@@ -1838,10 +1834,8 @@
    ],
    "live": [
     1.0,
-    7.54
-   ],
-   "src_end": true,
-   "end_note": "The recording stops before this point ends."
+    7.56
+   ]
   },
   {
    "n": 20,
