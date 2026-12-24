@@ -9,7 +9,7 @@
 <meta name="description" content="A flirty little menu of ideas for April and May 2027. No plan. 18+.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍑</text></svg>">
 <style>
-:root{--bg:#0b0507;--card:#180c11;--card2:#231219;--line:#432230;--text:#ffeef3;--muted:#d3aebb;--pink:#ff2e78;--hot:#ff6fa3;--peach:#ffb38a;--lav:#c9a6ff;--green:#7ce8ae;--amber:#ffc766;--r:18px}
+:root{--bg:#0b0507;--card:#180c11;--card2:#231219;--line:#432230;--edge:#8f5268;--text:#ffeef3;--muted:#d3aebb;--pink:#ff2e78;--hot:#ff6fa3;--peach:#ffb38a;--lav:#c9a6ff;--green:#7ce8ae;--amber:#ffc766;--r:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -20,34 +20,37 @@ a{color:var(--hot)}
 h1,h2,h3{line-height:1.15;margin:0}
 h2{font-size:27px;font-weight:900;letter-spacing:-.4px;text-shadow:0 0 22px rgba(255,46,120,.45)}
 h3{font-size:18px}
-section{padding-top:44px;scroll-margin-top:46px}
+section{padding-top:42px;scroll-margin-top:28px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sub{color:var(--muted);margin:6px 0 16px}
 /* hero */
 .hero{text-align:center;padding:30px 0 6px;position:relative}
-.hero::before{content:"";position:absolute;inset:-80px -40px auto;height:440px;background:radial-gradient(closest-side,rgba(255,46,120,.32),transparent);z-index:-1}
-.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero::before{content:"";position:absolute;inset:-80px -16px auto;height:440px;background:radial-gradient(closest-side,rgba(255,46,120,.32),transparent);z-index:-1}
+.eyebrow{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .hero svg{width:150px;height:150px;display:block;margin:8px auto 0;filter:drop-shadow(0 0 12px rgba(255,46,120,.7));animation:sway 4s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes sway{50%{transform:rotate(4deg)}0%,100%{transform:rotate(-4deg)}}
 .neon{font-size:clamp(50px,16vw,92px);font-weight:900;letter-spacing:-2px;line-height:1;color:#fff0f5;-webkit-text-stroke:1.5px var(--pink);text-shadow:0 0 8px var(--pink),0 0 26px var(--pink),0 0 60px rgba(255,46,120,.7);margin:8px 0 14px}
 .hero p{margin:0 auto 18px;max-width:430px}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--pink);color:#1a0009;font-weight:800;font-size:17px;line-height:50px;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 0 24px rgba(255,46,120,.4)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:0 auto}
+.btn{min-height:50px;padding:0 8px;text-align:center;border-radius:14px;border:0;background:var(--pink);color:#1a0009;font-weight:800;font-size:17px;line-height:50px;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 0 24px rgba(255,46,120,.4)}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--pink)}
 .more{width:100%;margin-top:6px}
 .btn:active{transform:scale(.97)}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(11,5,7,.94);border-bottom:1px solid var(--line);margin:22px -16px 0}
-nav ul{display:flex;gap:4px;overflow-x:auto;list-style:none;margin:0;padding:0 10px;scrollbar-width:none}
-nav a{display:block;padding:13px 10px;white-space:nowrap;color:var(--text);text-decoration:none;font-weight:700;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:22px -16px 0}
+nav ul{display:flex;justify-content:space-between;list-style:none;margin:0 auto;padding:0 8px;max-width:560px}
+nav a{display:block;padding:0 6px;line-height:46px;border-bottom:3px solid transparent;white-space:nowrap;color:var(--text);text-decoration:none;font-weight:700;font-size:clamp(14px,4vw,16px)}
+nav a[aria-current]{color:var(--hot);border-color:var(--pink)}
+nav a:focus-visible{outline-offset:-3px}
 /* compare */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.vs .hd{border-radius:var(--r) var(--r) 0 0;padding:14px 12px 12px;background:var(--card2)}
+.vs .hd{display:flex;flex-direction:column;border-radius:var(--r) var(--r) 0 0;padding:14px 12px 12px;background:var(--card2)}
 .vs .hd span{font-size:30px;display:block}
 .vs .hd h3{font-size:19px}
-.vs .hd small{color:var(--muted);font-size:14px}
+.vs .hd small{margin-top:auto;padding-top:4px;color:var(--muted);font-size:14px}
 .vs .hd.o{border-top:4px solid #ff9340}.vs .hd.s{border-top:4px solid var(--lav)}
 .vs .cell{background:var(--card);padding:10px 12px;font-size:15.5px;border-top:1px solid var(--line)}
-.vs .cell b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--hot);margin-bottom:2px}
+.vs .cell b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--hot);margin-bottom:2px}
 .vs .cell.last{border-radius:0 0 var(--r) var(--r);padding-bottom:14px}
 .pick{background:var(--pink);color:#1a0009;border-radius:var(--r);padding:13px 15px;margin:12px 0;font-weight:700}
 /* details cards */
@@ -66,26 +69,27 @@ details[open] .pm{transform:rotate(45deg)}
 .body dd{margin:0;font-size:16px}
 .body p{margin:9px 0 0}
 .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
-.links a{font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;background:var(--bg)}
+.links a{font-size:15px;line-height:42px;padding:0 14px;border:1px solid var(--edge);border-radius:99px;text-decoration:none;background:var(--bg)}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.tag{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.tag{font-size:14px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
 .tag.legal,.tag.official,.tag.y{color:var(--green);border-color:#2f6b4c}
 .tag.tolerated,.tag.grey,.tag.p,.tag.l{color:var(--amber);border-color:#6e5220}
 .tag.r{color:var(--lav);border-color:#54407a}
 /* chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.chips button{font-weight:700;font-size:15px;line-height:1;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:12px 14px;cursor:pointer}
+.chips button{font-weight:700;font-size:15px;line-height:1;min-height:44px;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:99px;padding:0 13px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0009}
 .count{color:var(--muted);font-size:14.5px;margin:4px 0 12px}
+.chips.city{flex-wrap:nowrap;gap:6px}.chips.city button{flex:1 1 auto;padding:0 6px}
 /* events */
 [hidden]{display:none!important}
 .ev{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .ev .d{font-weight:800;color:var(--hot);font-size:15px;line-height:1.3}
-.ev a{color:var(--text);font-weight:800;text-decoration-color:var(--pink);text-underline-offset:3px}
+.ev a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--text);font-weight:800;text-decoration-color:var(--pink);text-underline-offset:3px}
 .ev p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
 .mo{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin:18px 0 8px}
 /* ratios */
-.stamp{display:inline-block;font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:6px;padding:3px 8px;transform:rotate(-2deg);margin-bottom:10px}
+.stamp{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:6px;padding:3px 8px;transform:rotate(-2deg);margin-bottom:10px}
 .stamp.real{color:var(--green)}.stamp.fake{color:var(--amber)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;margin:0 0 12px}
 .bar{display:flex;gap:2px;margin:6px 0 16px;height:46px}
@@ -99,11 +103,12 @@ details[open] .pm{transform:rotate(45deg)}
 .meter{margin:14px 0 18px}
 .track{position:relative;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--hot),var(--lav),var(--peach));margin:18px 14px 8px}
 .track span{position:absolute;top:50%;font-size:30px;line-height:1;transform:translate(-50%,-54%)}
-.ends{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
 /* routes */
 .route b.t{font-size:24px;color:var(--hot);display:block}
 .panel p{margin:6px 0 0}
 .panel h3+p{color:var(--muted)}
+.src a,.plain a{display:inline-block;padding:12px 0;margin:-12px 0}
 ul.plain{margin:6px 0 0;padding-left:20px}ul.plain li{margin:0 0 6px}
 #spin{position:fixed;inset:0;border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
 #spin::backdrop{background:rgba(5,0,3,.85)}
@@ -113,7 +118,10 @@ ul.plain{margin:6px 0 0;padding-left:20px}ul.plain li{margin:0 0 6px}
 #spin p{margin:0 0 6px;color:var(--muted)}
 #spin .btns{margin-top:16px}
 footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
-@media(max-width:374px){.vs{gap:0 6px}.vs .cell{font-size:14.5px;padding:9px}}
+#close{min-height:44px;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;padding:0 14px;cursor:pointer}
+@media(max-width:399px){.hero .btns,#spin .btns{grid-template-columns:1fr;max-width:250px}}
+@media(max-width:374px){nav ul{padding:0 6px}nav a{padding:0 4px;font-size:14px}.vs{gap:0 6px}.vs .cell,.vs .hd{padding-left:10px;padding-right:10px}.vs .cell{font-size:15px}}
+@media(max-width:339px){nav ul{flex-wrap:wrap}nav li{flex:1 0 33%;text-align:center}section{scroll-margin-top:78px}}
 </style>
 </head>
 <body>
@@ -135,7 +143,7 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <div class="btns"><button class="btn" id="go">Spin me</button><a class="btn ghost" href="#ideas">Show me the menu</a></div>
 </header>
 <nav aria-label="Sections"><ul>
-  <li><a href="#dates">Big dates</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#on">What’s on</a></li><li><a href="#ratio">Tops vs bottoms</a></li><li><a href="#around">Getting around</a></li><li><a href="#safe">Play safe</a></li>
+  <li><a href="#dates">Dates</a></li><li><a href="#ideas">Ideas</a></li><li><a href="#on">What’s on</a></li><li><a href="#ratio">Ratios</a></li><li><a href="#around">Travel</a></li><li><a href="#safe">Safety</a></li>
 </ul></nav>
 
 <section id="dates">
@@ -144,43 +152,43 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <div class="vs">
     <div class="hd o"><span>👑</span><h3>King’s Day</h3><small>Tuesday, April 27</small></div>
     <div class="hd s"><span>👟</span><h3>Sportswear Weekend</h3><small>May 6 to 9</small></div>
-    <div class="cell"><b>What is it?</b>The king’s birthday. Everyone wears orange and parties in the street.</div>
-    <div class="cell"><b>What is it?</b>A fetish weekend for gay men who love sneakers and sports gear.</div>
-    <div class="cell"><b>Your trip</b>Packed. Trams stop short of the center. Don’t arrive or leave that day.</div>
-    <div class="cell"><b>Your trip</b>The city runs as normal. Just add jockstraps.</div>
-    <div class="cell"><b>Room prices</b>About $475 a night so far. Guides warn it can double or triple.</div>
-    <div class="cell"><b>Room prices</b>About $480 a night. No warnings found.</div>
-    <div class="cell"><b>The gay bit</b>Huge. Two big dance parties, then two days of gay street party.</div>
-    <div class="cell"><b>The gay bit</b>All of it. Parties and socials, theme: sweat.</div>
-    <div class="cell last"><b>Book</b>Room now, with free cancelling. Party tickets from January.</div>
-    <div class="cell last"><b>Book</b>Room early. The 2027 program isn’t out yet.</div>
+    <div class="cell"><b><span class="vh">King’s Day: </span>What is it?</b>The king’s birthday. Everyone wears orange and parties in the street.</div>
+    <div class="cell"><b><span class="vh">Sportswear: </span>What is it?</b>A fetish weekend for gay men who love sneakers and sports gear.</div>
+    <div class="cell"><b><span class="vh">King’s Day: </span>Your trip</b>Packed. Trams stop short of the center. Don’t arrive or leave that day.</div>
+    <div class="cell"><b><span class="vh">Sportswear: </span>Your trip</b>The city runs as normal. Just add jockstraps.</div>
+    <div class="cell"><b><span class="vh">King’s Day: </span>Room prices</b>About $475 a night so far. Guides warn it can double or triple.</div>
+    <div class="cell"><b><span class="vh">Sportswear: </span>Room prices</b>About $480 a night. No warnings found.</div>
+    <div class="cell"><b><span class="vh">King’s Day: </span>The gay bit</b>Huge. Two big dance parties, then two days of gay street party.</div>
+    <div class="cell"><b><span class="vh">Sportswear: </span>The gay bit</b>All of it. Parties and socials, theme: sweat.</div>
+    <div class="cell last"><b><span class="vh">King’s Day: </span>Book</b>Room now, with free cancelling. Party tickets from January.</div>
+    <div class="cell last"><b><span class="vh">Sportswear: </span>Book</b>Room early. The 2027 program isn’t out yet.</div>
   </div>
   <div class="pick">Want chaos and crowds? King’s Day. Want fewer people wearing less? Sportswear.</div>
-  <details><summary><span class="ic">🧾</span><span class="tx"><h3>Where those prices come from</h3><p>Three hotels, public rates.</p></span><span class="pm">+</span></summary><div class="body">
+  <details><summary><span class="ic" aria-hidden="true">🧾</span><span class="tx"><h3>Where those prices come from</h3><p>Three hotels, public rates.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body">
     <p>Average of three central hotels (Radisson Blu City Center, W, The Social Hub City) for one night, two adults, refundable. April 24 to 27: $474. May 6 to 9: $483. A price tracker recorded them between October and December 2026, so they will move.</p>
     <p>A local guide says King’s Day weekend can cost two to three times the normal rate and sell out months ahead. These three didn’t show that jump yet.</p>
     <div class="links"><a href="https://traveldeals.com/stays/amsterdam/radisson-blu-hotel-amsterdam-city-center">Radisson Blu</a><a href="https://traveldeals.com/stays/amsterdam/w-amsterdam">W</a><a href="https://traveldeals.com/stays/amsterdam/the-social-hub-amsterdam-city">Social Hub</a><a href="https://www.amsterdamtourism.org/amsterdam-hotel-prices-by-month/">The warning</a></div></div></details>
-  <details><summary><span class="ic">🧡</span><span class="tx"><h3>King’s Day, the gay version</h3><p>It starts the Saturday before.</p></span><span class="pm">+</span></summary><div class="body"><dl>
+  <details><summary><span class="ic" aria-hidden="true">🧡</span><span class="tx"><h3>King’s Day, the gay version</h3><p>It starts the Saturday before.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl>
     <dt>Saturday, April 24</dt><dd>FunHouse XL, 22:00 to 07:00.</dd><dt>Sunday, April 25</dt><dd>Rapido, from 15:00.</dd><dt>Monday, April 26</dt><dd>King’s Night on Reguliersdwarsstraat.</dd><dt>Tuesday, April 27</dt><dd>King’s Day. Same street, less shame. Small museums often shut, big ones usually open.</dd></dl>
     <p>The street party times for 2027 aren’t posted yet.</p>
     <div class="links"><a href="https://clubrapido.com/events-tickets/funhose-xl-the-kings-queens-edition-24-04-2027-2200/">FunHouse XL</a><a href="https://clubrapido.com/events-tickets/rapido-the-king-edition-25-04-2027-1500/">Rapido</a><a href="https://www.reguliers.net/kingsday.php">Street party</a><a href="https://holland-explorer.com/kings-day-faq/">Transport</a></div></div></details>
   <h3 style="margin:22px 0 10px">The other big ones</h3>
-  <details><summary><span class="ic">🕊️</span><span class="tx"><h3>Liberation Day, May 5</h3><p>The Dutch celebrate the end of Nazi occupation. Free parties.</p></span><span class="pm">+</span></summary><div class="body"><dl>
+  <details><summary><span class="ic" aria-hidden="true">🕊️</span><span class="tx"><h3>Liberation Day, May 5</h3><p>The Dutch celebrate the end of Nazi occupation. Free parties.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl>
     <dt>So what?</dt><dd>There’s a yearly queer street party at the Homomonument, and a free concert on the river at 21:00. The 2027 queer program isn’t posted yet.</dd>
     <dt>The night before</dt><dd>May 4 is for remembering the dead. At 20:00 the whole country goes silent for two minutes. Stop where you are and join in.</dd></dl>
     <div class="links"><a href="https://queer-kalender.nl/en/page/381/het-homomonument">Homomonument</a><a href="https://www.iamsterdam.com/en/whats-on/calendar/concerts-and-music/concerts/amstel-concert">River concert</a></div></div></details>
-  <details><summary><span class="ic">✊</span><span class="tx"><h3>May Day in Berlin, May 1</h3><p>Workers’ day. Street parties, protests, shut shops.</p></span><span class="pm">+</span></summary><div class="body"><dl>
+  <details><summary><span class="ic" aria-hidden="true">✊</span><span class="tx"><h3>May Day in Berlin, May 1</h3><p>Workers’ day. Street parties, protests, shut shops.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl>
     <dt>So what?</dt><dd>Kreuzberg parties in the afternoon. The protest marches come in the evening, so be somewhere else by then. Somewhere horizontal.</dd>
     <dt>Shops</dt><dd>Shut. Buy lube and snacks on Friday.</dd></dl>
     <div class="links"><a href="https://www.berlin.de/en/events/may-day/">May Day</a></div></div></details>
-  <details><summary><span class="ic">🛒</span><span class="tx"><h3>When German shops shut</h3><p>Every Sunday, plus May 1, 6 and 17.</p></span><span class="pm">+</span></summary><div class="body"><p>Same in Berlin and Cologne. A few supermarkets in the big stations stay open. Bars, saunas and bad decisions are unaffected.</p>
+  <details><summary><span class="ic" aria-hidden="true">🛒</span><span class="tx"><h3>When German shops shut</h3><p>Every Sunday, plus May 1, 6 and 17.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>Same in Berlin and Cologne. A few supermarkets in the big stations stay open. Bars, saunas and bad decisions are unaffected.</p>
     <div class="links"><a href="https://www.berlin.de/en/tourism/travel-information/1740536-2862820-ladenoeffnungszeiten-sonntagsverkauf.en.html">Shop hours</a></div></div></details>
 </section>
 
 <section id="ideas">
   <h2>The menu</h2>
   <p class="sub">What are you in the mood for? Tap a card for the dirty details.</p>
-  <div class="chips" id="cc" role="group" aria-label="City"></div>
+  <div class="chips city" id="cc" role="group" aria-label="City"></div>
   <div class="chips" id="mc" role="group" aria-label="Mood"></div>
   <div class="count" id="n" aria-live="polite"></div>
   <div id="list"></div>
@@ -190,7 +198,7 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
 <section id="on">
   <h2>What’s coming</h2>
   <p class="sub">April and May 2027. Line up with it, or line up with someone else.</p>
-  <div class="chips" id="ec" role="group" aria-label="City for events"></div>
+  <div class="chips city" id="ec" role="group" aria-label="City for events"></div>
   <div class="meta" style="margin-bottom:6px"><span class="tag y">Confirmed</span><span class="tag p">Date sure, program to come</span><span class="tag l">Listed by a guide</span><span class="tag r">Regular night</span></div>
   <div id="evs"></div>
   <button class="btn ghost more" id="moree"></button>
@@ -215,9 +223,9 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   </div>
   <div class="panel"><span class="stamp fake">Totally made up</span>
     <p class="big">The city vibe-o-meter</p>
-    <div class="meter"><b>Berlin</b><div class="track"><span style="left:50%">🔄</span></div><div>Vers until Monday, 6 AM. Then asleep.</div></div>
-    <div class="meter"><b>Amsterdam</b><div class="track"><span style="left:78%">🍑</span></div><div>Says vers. Brought his own cushion.</div></div>
-    <div class="meter" style="margin-bottom:4px"><b>Cologne</b><div class="track"><span style="left:93%">🍻</span></div><div>Will do anything for a Kölsch and a compliment.</div></div>
+    <div class="meter"><b>Berlin</b><div class="track" aria-hidden="true"><span style="left:50%">🔄</span></div><div>Vers until Monday, 6 AM. Then asleep.</div></div>
+    <div class="meter"><b>Amsterdam</b><div class="track" aria-hidden="true"><span style="left:78%">🍑</span></div><div>Says vers. Brought his own cushion.</div></div>
+    <div class="meter" style="margin-bottom:4px"><b>Cologne</b><div class="track" aria-hidden="true"><span style="left:93%">🍻</span></div><div>Will do anything for a Kölsch and a compliment.</div></div>
     <div class="ends" style="margin-top:12px"><span>← “Total top” (mm-hm)</span><span>Pillow owner →</span></div>
     <p class="src">No data was harmed, or used.</p>
   </div>
@@ -237,25 +245,25 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <button class="btn ghost" id="kbtn" style="width:100%">Show me Cologne’s menu</button>
 
   <h3 style="margin:30px 0 10px">A third city, for a fling</h3>
-  <details><summary><span class="ic">🏳️‍🌈</span><span class="tx"><h3>Brussels</h3><p>Pride on Saturday, May 15. Skip the plane.</p></span><span class="pm">+</span></summary><div class="body"><p>The train from Amsterdam takes about two hours, from €25, so flying makes no sense. The 2027 program isn’t out yet.</p><div class="links"><a href="https://www.brusselspride.eu/en/home">Brussels Pride</a><a href="https://www.seat61.com/international-trains/trains-from-Amsterdam.htm">Trains</a></div></div></details>
-  <details><summary><span class="ic">🐻</span><span class="tx"><h3>Barcelona and Sitges</h3><p>Bears Week by the sea, April 29 to May 3.</p></span><span class="pm">+</span></summary><div class="body"><dl><dt>From Amsterdam</dt><dd>About 2 h 15 with KLM, Transavia or Vueling.</dd><dt>From Berlin</dt><dd>About 2 h 40 with easyJet, Ryanair or Vueling.</dd><dt>What’s on</dt><dd>The smaller, cuddlier Bears Week, around 2,500 men. Sitges is down the coast from Barcelona.</dd></dl><div class="links"><a href="https://www.gaysitgesguide.com/event/bears-week-sitges-may-edition/">Bears Week</a><a href="https://www.flightconnections.com/flights-from-ams-to-bcn">From Amsterdam</a><a href="https://www.flightconnections.com/flights-from-ber-to-bcn">From Berlin</a></div></div></details>
-  <details><summary><span class="ic">🌴</span><span class="tx"><h3>Gran Canaria</h3><p>Maspalomas Pride, May 3 to 9. Dunes. Need we say more?</p></span><span class="pm">+</span></summary><div class="body"><dl><dt>From Amsterdam</dt><dd>About 5 hours with Transavia, TUI or Corendon.</dd><dt>From Berlin</dt><dd>About 5 h 15 with Eurowings, easyJet or Sundair.</dd><dt>What’s on</dt><dd>The big parade is May 8. It clashes with Sportswear Weekend, so pick your poison.</dd></dl><p>It’s the longest flight here, but it’s also the only one with a proper tan.</p><div class="links"><a href="https://maspalomaspridebyfreedom.com/en">Pride</a><a href="https://www.flightsfrom.com/AMS-LPA">From Amsterdam</a><a href="https://www.flightsfrom.com/BER-LPA">From Berlin</a></div></div></details>
-  <details><summary><span class="ic">🎤</span><span class="tx"><h3>Eurovision in Burgas</h3><p>Bulgaria, final on May 15. Gay Christmas, with a beach.</p></span><span class="pm">+</span></summary><div class="body"><p>No nonstop from Berlin or Amsterdam turned up. Corendon flies from Cologne/Bonn between May and September, so it goes nicely with a Cologne stop.</p><p>Tickets aren’t on sale yet, and only through a free Eurovision fan account.</p><div class="links"><a href="https://www.eurovision.com/newsroom/frequently-asked-questions/faqs-burgas-2027/">Dates and tickets</a><a href="https://sofiaglobe.com/?p=128763">Flights</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🏳️‍🌈</span><span class="tx"><h3>Brussels</h3><p>Pride on Saturday, May 15. Skip the plane.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>The train from Amsterdam takes about two hours, from €25, so flying makes no sense. The 2027 program isn’t out yet.</p><div class="links"><a href="https://www.brusselspride.eu/en/home">Brussels Pride</a><a href="https://www.seat61.com/international-trains/trains-from-Amsterdam.htm">Trains</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🐻</span><span class="tx"><h3>Barcelona and Sitges</h3><p>Bears Week by the sea, April 29 to May 3.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl><dt>From Amsterdam</dt><dd>About 2 h 15 with KLM, Transavia or Vueling.</dd><dt>From Berlin</dt><dd>About 2 h 40 with easyJet, Ryanair or Vueling.</dd><dt>What’s on</dt><dd>The smaller, cuddlier Bears Week, around 2,500 men. Sitges is down the coast from Barcelona.</dd></dl><div class="links"><a href="https://www.gaysitgesguide.com/event/bears-week-sitges-may-edition/">Bears Week</a><a href="https://www.flightconnections.com/flights-from-ams-to-bcn">From Amsterdam</a><a href="https://www.flightconnections.com/flights-from-ber-to-bcn">From Berlin</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🌴</span><span class="tx"><h3>Gran Canaria</h3><p>Maspalomas Pride, May 3 to 9. Dunes. Need we say more?</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl><dt>From Amsterdam</dt><dd>About 5 hours with Transavia, TUI or Corendon.</dd><dt>From Berlin</dt><dd>About 5 h 15 with Eurowings, easyJet or Sundair.</dd><dt>What’s on</dt><dd>The big parade is May 8. It clashes with Sportswear Weekend, so pick your poison.</dd></dl><p>It’s the longest flight here, but it’s also the only one with a proper tan.</p><div class="links"><a href="https://maspalomaspridebyfreedom.com/en">Pride</a><a href="https://www.flightsfrom.com/AMS-LPA">From Amsterdam</a><a href="https://www.flightsfrom.com/BER-LPA">From Berlin</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🎤</span><span class="tx"><h3>Eurovision in Burgas</h3><p>Bulgaria, final on May 15. Gay Christmas, with a beach.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>No nonstop from Berlin or Amsterdam turned up. Corendon flies from Cologne/Bonn between May and September, so it goes nicely with a Cologne stop.</p><p>Tickets aren’t on sale yet, and only through a free Eurovision fan account.</p><div class="links"><a href="https://www.eurovision.com/newsroom/frequently-asked-questions/faqs-burgas-2027/">Dates and tickets</a><a href="https://sofiaglobe.com/?p=128763">Flights</a></div></div></details>
 </section>
 
 <section id="safe">
   <h2>Filthy, not foolish</h2>
   <p class="sub">Two minutes of sense, then back to it.</p>
-  <details><summary><span class="ic">👀</span><span class="tx"><h3>Manners</h3><p>Eye contact and a nod. A moved hand means no.</p></span><span class="pm">+</span></summary><div class="body"><p>Smile and move on. Ask before joining in. Never film or photograph anyone. Say what you want about condoms and PrEP before you start.</p></div></details>
-  <details><summary><span class="ic">💊</span><span class="tx"><h3>Health</h3><p>PrEP in your hand luggage. PEP within 72 hours.</p></span><span class="pm">+</span></summary><div class="body"><p>PEP can stop HIV after a risk. It has to start within 72 hours, and sooner is much better.</p><dl><dt>Berlin</dt><dd>Checkpoint BLN, or the Charité hospital at night.</dd><dt>Amsterdam</dt><dd>The GGD clinic on weekdays, a hospital emergency department otherwise.</dd><dt>Cologne</dt><dd>A hospital emergency department.</dd></dl><div class="links"><a href="https://schwulenberatungberlin.de/angebote/checkpoint-bln/">Checkpoint BLN</a><a href="https://www.ggd.amsterdam.nl/english/sti-hiv-sense/pep/">Amsterdam PEP</a></div></div></details>
-  <details><summary><span class="ic">🌳</span><span class="tx"><h3>Parks after dark</h3><p>Don’t. Go in daylight, take a friend.</p></span><span class="pm">+</span></summary><div class="body"><p>Men have been attacked at cruising spots in all three cities. Take one card, some cash and a copy of your ID, and leave the rest in the hotel. Emergencies: 112 in both countries.</p></div></details>
-  <details><summary><span class="ic">🚫</span><span class="tx"><h3>Never mix these</h3><p>GHB with alcohol. Poppers with Viagra.</p></span><span class="pm">+</span></summary><div class="body"><p>Both mixes can kill. If someone can’t be woken, lay them on their side, call 112 and stay with them.</p><p>Free, anonymous testing in Berlin, and €2.50 a sample in Amsterdam.</p><div class="links"><a href="https://drugchecking.berlin/sprechstundenzeiten-probenannahme">Berlin testing</a><a href="https://www.jellinek.nl/en/alcohol-drugs-behavior/drug-testing-service/">Amsterdam testing</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">👀</span><span class="tx"><h3>Manners</h3><p>Eye contact and a nod. A moved hand means no.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>Smile and move on. Ask before joining in. Never film or photograph anyone. Say what you want about condoms and PrEP before you start.</p></div></details>
+  <details><summary><span class="ic" aria-hidden="true">💊</span><span class="tx"><h3>Health</h3><p>PrEP in your hand luggage. PEP within 72 hours.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>PEP can stop HIV after a risk. It has to start within 72 hours, and sooner is much better.</p><dl><dt>Berlin</dt><dd>Checkpoint BLN, or the Charité hospital at night.</dd><dt>Amsterdam</dt><dd>The GGD clinic on weekdays, a hospital emergency department otherwise.</dd><dt>Cologne</dt><dd>A hospital emergency department.</dd></dl><div class="links"><a href="https://schwulenberatungberlin.de/angebote/checkpoint-bln/">Checkpoint BLN</a><a href="https://www.ggd.amsterdam.nl/english/sti-hiv-sense/pep/">Amsterdam PEP</a></div></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🌳</span><span class="tx"><h3>Parks after dark</h3><p>Don’t. Go in daylight, take a friend.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>Men have been attacked at cruising spots in all three cities. Take one card, some cash and a copy of your ID, and leave the rest in the hotel. Emergencies: 112 in both countries.</p></div></details>
+  <details><summary><span class="ic" aria-hidden="true">🚫</span><span class="tx"><h3>Never mix these</h3><p>GHB with alcohol. Poppers with Viagra.</p></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><p>Both mixes can kill. If someone can’t be woken, lay them on their side, call 112 and stay with them.</p><p>Free, anonymous testing in Berlin, and €2.50 a sample in Amsterdam.</p><div class="links"><a href="https://drugchecking.berlin/sprechstundenzeiten-probenannahme">Berlin testing</a><a href="https://www.jellinek.nl/en/alcohol-drugs-behavior/drug-testing-service/">Amsterdam testing</a></div></div></details>
 </section>
 
 <footer><p>Checked December 23, 2026. Hours, prices and men change, so tap the link before you head out.</p><p>What happens here stays here.</p></footer>
 </main>
 
-<dialog id="spin" aria-labelledby="st"><div class="box"><div class="e" id="se"></div><h3 id="st"></h3><p id="ss"></p><div id="sc" class="tag" style="display:inline-block"></div><div class="btns"><button class="btn" id="again">Again, harder</button><button class="btn ghost" id="show">Take me there</button></div><p style="margin-top:14px"><button id="close" style="background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;padding:10px;cursor:pointer">Too much, close</button></p></div></dialog>
+<dialog id="spin" aria-labelledby="st"><div class="box"><div class="e" id="se"></div><h3 id="st" aria-live="polite"></h3><p id="ss"></p><div id="sc" class="tag" style="display:inline-block"></div><div class="btns"><button class="btn" id="again">Again, harder</button><button class="btn ghost" id="show">Take me there</button></div><p style="margin:10px 0 -10px"><button id="close">Too much, close</button></p></div></dialog>
 
 <script src="data.js"></script>
 <script>
@@ -271,7 +279,7 @@ h+=`<div class="ev"><div class="d">${v[0]}</div><div><a href="${v[6]}" target="_
 function chips(sel,obj,get,set,then){const el=$(sel);el.innerHTML=Object.entries(obj).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==get()}">${v}</button>`).join("");
 el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;set(b.dataset.k);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));then()}}
 const draw=()=>{chips("#cc",CITY,()=>c,v=>c=v,ideas);chips("#mc",MOOD,()=>m,v=>m=v,ideas);ideas()};
-$("#morei").onclick=()=>{alli=true;ideas()};$("#moree").onclick=()=>{alle=true;events()};
+$("#morei").onclick=()=>{alli=true;ideas();document.querySelectorAll("#list summary")[LI].focus({preventScroll:true})};$("#moree").onclick=()=>{alle=true;events();document.querySelectorAll("#evs a")[LE].focus({preventScroll:true})};
 draw();chips("#ec",CITY,()=>e,v=>e=v,events);events();
 const dlg=$("#spin");
 function spin(){let n;do n=Math.floor(Math.random()*IDEAS.length);while(n==cur);cur=n;const d=IDEAS[n];$("#se").textContent=d.i;$("#st").textContent=d.t;$("#ss").textContent=d.s;$("#sc").textContent=CITY[d.c]}
@@ -280,6 +288,8 @@ dlg.onclick=ev=>{if(ev.target==dlg)dlg.close()};
 $("#show").onclick=()=>{dlg.close();c=IDEAS[cur].c;m="x";alli=true;draw();const el=$("#i"+cur);el.open=true;el.scrollIntoView({block:"center"});el.querySelector("summary").focus({preventScroll:true})};
 $("#kbtn").onclick=()=>{c="k";m="x";draw();$("#ideas").scrollIntoView()};
 document.querySelectorAll("main a[href^=http]").forEach(a=>{a.target="_blank";a.rel="noopener"});
+const nl=[...document.querySelectorAll("nav a")],io=new IntersectionObserver(es=>es.forEach(x=>{const a=nl.find(n=>n.hash=="#"+x.target.id);x.isIntersecting?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")}),{rootMargin:"-30% 0px -69% 0px"});
+document.querySelectorAll("section").forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
