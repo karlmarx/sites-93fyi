@@ -163,7 +163,7 @@ const EVENTS = [
   ["Apr 24","a","g","FunHouse XL","All-night gay dance party, 22:00 to 07:00.","y","https://clubrapido.com/events-tickets/funhose-xl-the-kings-queens-edition-24-04-2027-2200/"],
   ["Apr 25","a","g","Rapido","Shirts off in an old church, from 15:00.","y","https://clubrapido.com/events-tickets/rapido-the-king-edition-25-04-2027-1500/"],
   ["Apr 25","a","g","Sex on Sunday at Church","A different church. Same day. Busy boy.","r","https://www.clubchurch.nl/parties/sos"],
-  ["Apr 26","a","g","King’s Night","Gay street party on Reguliersdwarsstraat.","p","http://www.reguliers.net/kingsday.php"],
+  ["Apr 26","a","g","King’s Night","Gay street party on Reguliersdwarsstraat.","p","https://www.reguliers.net/kingsday.php"],
   ["Apr 27","a","p","King’s Day","The whole city, orange and drunk.","p","https://www.iamsterdam.com/en/whats-on/calendar/festivals/events/kings-day"],
   ["Apr 29 to May 2","k","g","Bears in May","Bear weekend. Hairy, friendly, thirsty.","l","https://pinksider.com/en/gay-prides/may/"],
   ["Apr 30","k","g","Maydance","Queer neon party, from 22:00.","l","https://pinksider.com/en/cologne/events/b1429/maydance/"],
