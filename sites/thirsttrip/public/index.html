@@ -31,8 +31,9 @@ section{padding-top:44px;scroll-margin-top:46px}
 .neon{font-size:clamp(50px,16vw,92px);font-weight:900;letter-spacing:-2px;line-height:1;color:#fff0f5;-webkit-text-stroke:1.5px var(--pink);text-shadow:0 0 8px var(--pink),0 0 26px var(--pink),0 0 60px rgba(255,46,120,.7);margin:8px 0 14px}
 .hero p{margin:0 auto 18px;max-width:430px}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--pink);color:#1a0009;font:800 17px/50px inherit;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 0 24px rgba(255,46,120,.4)}
+.btn{min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--pink);color:#1a0009;font-weight:800;font-size:17px;line-height:50px;font-family:inherit;text-decoration:none;cursor:pointer;box-shadow:0 0 24px rgba(255,46,120,.4)}
 .btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--pink)}
+.more{width:100%;margin-top:6px}
 .btn:active{transform:scale(.97)}
 /* nav */
 nav{position:sticky;top:0;z-index:5;background:rgba(11,5,7,.94);border-bottom:1px solid var(--line);margin:22px -16px 0}
@@ -73,10 +74,11 @@ details[open] .pm{transform:rotate(45deg)}
 .tag.r{color:var(--lav);border-color:#54407a}
 /* chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.chips button{font:700 15px/1 inherit;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:12px 14px;cursor:pointer}
+.chips button{font-weight:700;font-size:15px;line-height:1;font-family:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:12px 14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0009}
 .count{color:var(--muted);font-size:14.5px;margin:4px 0 12px}
 /* events */
+[hidden]{display:none!important}
 .ev{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .ev .d{font-weight:800;color:var(--hot);font-size:15px;line-height:1.3}
 .ev a{color:var(--text);font-weight:800;text-decoration-color:var(--pink);text-underline-offset:3px}
@@ -161,7 +163,7 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <details><summary><span class="ic">🧡</span><span class="tx"><h3>King’s Day, the gay version</h3><p>It starts the Saturday before.</p></span><span class="pm">+</span></summary><div class="body"><dl>
     <dt>Saturday, April 24</dt><dd>FunHouse XL, 22:00 to 07:00.</dd><dt>Sunday, April 25</dt><dd>Rapido, from 15:00.</dd><dt>Monday, April 26</dt><dd>King’s Night on Reguliersdwarsstraat.</dd><dt>Tuesday, April 27</dt><dd>King’s Day. Same street, less shame. Small museums often shut, big ones usually open.</dd></dl>
     <p>The street party times for 2027 aren’t posted yet.</p>
-    <div class="links"><a href="https://clubrapido.com/events-tickets/funhose-xl-the-kings-queens-edition-24-04-2027-2200/">FunHouse XL</a><a href="https://clubrapido.com/events-tickets/rapido-the-king-edition-25-04-2027-1500/">Rapido</a><a href="http://www.reguliers.net/kingsday.php">Street party</a><a href="https://holland-explorer.com/kings-day-faq/">Transport</a></div></div></details>
+    <div class="links"><a href="https://clubrapido.com/events-tickets/funhose-xl-the-kings-queens-edition-24-04-2027-2200/">FunHouse XL</a><a href="https://clubrapido.com/events-tickets/rapido-the-king-edition-25-04-2027-1500/">Rapido</a><a href="https://www.reguliers.net/kingsday.php">Street party</a><a href="https://holland-explorer.com/kings-day-faq/">Transport</a></div></div></details>
   <h3 style="margin:22px 0 10px">The other big ones</h3>
   <details><summary><span class="ic">🕊️</span><span class="tx"><h3>Liberation Day, May 5</h3><p>The Dutch celebrate the end of Nazi occupation. Free parties.</p></span><span class="pm">+</span></summary><div class="body"><dl>
     <dt>So what?</dt><dd>There’s a yearly queer street party at the Homomonument, and a free concert on the river at 21:00. The 2027 queer program isn’t posted yet.</dd>
@@ -182,6 +184,7 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <div class="chips" id="mc" role="group" aria-label="Mood"></div>
   <div class="count" id="n" aria-live="polite"></div>
   <div id="list"></div>
+  <button class="btn ghost more" id="morei"></button>
 </section>
 
 <section id="on">
@@ -190,6 +193,7 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
   <div class="chips" id="ec" role="group" aria-label="City for events"></div>
   <div class="meta" style="margin-bottom:6px"><span class="tag y">Confirmed</span><span class="tag p">Date sure, program to come</span><span class="tag l">Listed by a guide</span><span class="tag r">Regular night</span></div>
   <div id="evs"></div>
+  <button class="btn ghost more" id="moree"></button>
   <p class="src">Many nights aren’t posted yet. Lab.oratory adds more April and May dates later, and the XPOSED queer film festival and Amsterdam Art Week still have no 2027 dates.</p>
 </section>
 
@@ -258,21 +262,22 @@ footer{margin-top:44px;color:var(--muted);font-size:14.5px;text-align:center}
 const $=s=>document.querySelector(s),CITY={x:"All",b:"Berlin",a:"Amsterdam",k:"Cologne"};
 const MOOD={x:"Everything",cruise:"🔦 Cruise",steam:"♨️ Steam",party:"🪩 Dance",sun:"☀️ Bums out",bars:"🍸 Bars and drag",sport:"🏓 Sporty",culture:"🎨 Classy",recover:"🥱 Recover"};
 const ST={y:"Confirmed",l:"Listed by a guide",r:"Regular night",p:"Program to come"};
-let c="x",m="x",e="x",cur=0;
+let c="x",m="x",e="x",cur=0,alli=false,alle=false;const LI=8,LE=10;
 const card=(d,i)=>`<details id="i${i}"><summary><span class="ic" aria-hidden="true">${d.i}</span><span class="tx"><h3>${d.t}</h3><p>${d.s}</p><span class="meta"><span class="tag">${CITY[d.c]}</span>${d.l?`<span class="tag ${d.l}">${LEGAL[d.l][0]}</span>`:""}</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="body"><dl>${d.f.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl><div class="links">${d.u.map(u=>`<a href="${u[1]}" target="_blank" rel="noopener">${u[0]}</a>`).join("")}</div></div></details>`;
 const match=d=>(c=="x"||d.c==c)&&(m=="x"||d.m.includes(m));
-function ideas(){const r=IDEAS.map((d,i)=>[d,i]).filter(x=>match(x[0]));$("#list").innerHTML=r.map(x=>card(...x)).join("")||"<p>Nothing here. Even we have limits. Try another mood.</p>";$("#n").textContent=r.length+(r.length==1?" idea":" ideas")}
-function events(){let mo="",h="";EVENTS.filter(v=>e=="x"||v[1]==e).forEach(v=>{const n=v[0].slice(0,3);if(n!=mo){mo=n;h+=`<div class="mo">${n=="Apr"?"April":"May"}</div>`}
+function ideas(){const r=IDEAS.map((d,i)=>[d,i]).filter(x=>match(x[0]));const q=alli?r:r.slice(0,LI);$("#morei").hidden=q.length==r.length;$("#morei").textContent=`Show me all ${r.length}, I can take it`;$("#list").innerHTML=q.map(x=>card(...x)).join("")||"<p>Nothing here. Even we have limits. Try another mood.</p>";$("#n").textContent=r.length+(r.length==1?" idea":" ideas")}
+function events(){let mo="",h="";const r=EVENTS.filter(v=>e=="x"||v[1]==e),q=alle?r:r.slice(0,LE);$("#moree").hidden=q.length==r.length;$("#moree").textContent=`Show all ${r.length} dates`;q.forEach(v=>{const n=v[0].slice(0,3);if(n!=mo){mo=n;h+=`<div class="mo">${n=="Apr"?"April":"May"}</div>`}
 h+=`<div class="ev"><div class="d">${v[0]}</div><div><a href="${v[6]}" target="_blank" rel="noopener">${v[3]}</a><p>${v[4]}</p><div class="meta"><span class="tag">${CITY[v[1]]}</span><span class="tag ${v[5]}">${ST[v[5]]}</span></div></div></div>`});$("#evs").innerHTML=h}
 function chips(sel,obj,get,set,then){const el=$(sel);el.innerHTML=Object.entries(obj).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==get()}">${v}</button>`).join("");
 el.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;set(b.dataset.k);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));then()}}
 const draw=()=>{chips("#cc",CITY,()=>c,v=>c=v,ideas);chips("#mc",MOOD,()=>m,v=>m=v,ideas);ideas()};
+$("#morei").onclick=()=>{alli=true;ideas()};$("#moree").onclick=()=>{alle=true;events()};
 draw();chips("#ec",CITY,()=>e,v=>e=v,events);events();
 const dlg=$("#spin");
 function spin(){let n;do n=Math.floor(Math.random()*IDEAS.length);while(n==cur);cur=n;const d=IDEAS[n];$("#se").textContent=d.i;$("#st").textContent=d.t;$("#ss").textContent=d.s;$("#sc").textContent=CITY[d.c]}
 $("#go").onclick=()=>{spin();dlg.showModal()};$("#again").onclick=spin;$("#close").onclick=()=>dlg.close();
 dlg.onclick=ev=>{if(ev.target==dlg)dlg.close()};
-$("#show").onclick=()=>{dlg.close();c=IDEAS[cur].c;m="x";draw();const el=$("#i"+cur);el.open=true;el.scrollIntoView({block:"center"});el.querySelector("summary").focus({preventScroll:true})};
+$("#show").onclick=()=>{dlg.close();c=IDEAS[cur].c;m="x";alli=true;draw();const el=$("#i"+cur);el.open=true;el.scrollIntoView({block:"center"});el.querySelector("summary").focus({preventScroll:true})};
 $("#kbtn").onclick=()=>{c="k";m="x";draw();$("#ideas").scrollIntoView()};
 document.querySelectorAll("main a[href^=http]").forEach(a=>{a.target="_blank";a.rel="noopener"});
 </script>
