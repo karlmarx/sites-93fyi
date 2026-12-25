@@ -1062,6 +1062,8 @@
     S.sessions.forEach((s) => Object.entries(s.players || { karl: { name: "Karl" } }).forEach(([k, v]) => (names[k] = v.name)));
     const who = S.player && names[S.player] ? S.player : "karl";
     const order = ["karl", ...Object.keys(names).filter((k) => k !== "karl")];
+    const top = order.filter((k) => !/^[a-z]$/.test(k)), rest = order.filter((k) => /^[a-z]$/.test(k));
+    const pbtn = (k) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(names[k])}</button>`;
     const { per, rows } = trendData(who);
     const short = (s) => dLabel(s);
     const cols = `grid-template-columns:repeat(${Math.max(1, per.length)},1fr)`;
@@ -1078,6 +1080,7 @@
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Over time</div><h1 class="htitle">${who === "karl" ? "Your" : `${esc(names[who])}'s`} problems across dates</h1>
       <p class="hsub">Each bar is the share of rallies with the problem, out of the rallies where that part of the game shows.</p></div>
+      <div class="pbar">${top.map(pbtn).join("")}</div>
       ${per.length < 2 ? `<p class="small muted">Only one date has checked notes for ${esc(names[who])} so far. Trends start with the next date.</p>` : ""}
       <div class="trow thead small muted" style="${cols}">${per.map((x) => `<span>${esc(short(x.s))}</span>`).join("")}</div>
       ${probs.map((r) => { const [lab, cls] = ST[r.st]; return `<div class="panel tprob"><div class="head"><strong>${esc(tagName(r.t))}</strong><span class="chip ${cls}">${lab}</span></div>
@@ -1089,7 +1092,7 @@
       ${who === "karl" ? beforeAfter() : ""}
       <h2>Ask your own questions</h2>
       <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>
-      <details class="others"${who !== "karl" ? " open" : ""}><summary>Other players</summary><div class="pbar">${order.map((k) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(names[k])}</button>`).join("")}</div></details>`;
+      ${rest.length ? `<details class="others"${rest.includes(who) ? " open" : ""}><summary>Other players</summary><div class="pbar">${rest.map(pbtn).join("")}</div></details>` : ""}`;
   }
 
   function beforeAfter() {
