@@ -434,3 +434,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.note:focus-visible,i
 .tbar{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.tfill{display:block;height:100%;background:var(--bad);opacity:.8}
 .tprob{margin-bottom:8px}.tprob .head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
 .gw{padding:4px 0;border-bottom:1px solid var(--line)}.gw:last-child{border-bottom:0}
+.others{margin:28px 0 8px;border-top:1px solid var(--line);padding-top:10px}
+.others>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent-ink);font-weight:600}
