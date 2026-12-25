@@ -2332,9 +2332,9 @@
    "focus": "Hitting: Karl, Afonso",
    "orig": [
     391.6,
-    399.01
+    401.0
    ],
-   "duration": 7.407,
+   "duration": 9.4,
    "players": [
     "afonso",
     "karl"
@@ -2373,10 +2373,8 @@
    "poster": "clips/2026-12-20/dec20-r20.jpg",
    "live": [
     1.0,
-    7.41
-   ],
-   "end_note": "The recording stops before this point ends.",
-   "src_end": true
+    8.7
+   ]
   },
   {
    "n": 21,

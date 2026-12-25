@@ -670,7 +670,8 @@
    "live": [
     1.0,
     5.19
-   ]
+   ],
+   "not_karl": "Karl is too far away in this clip to check the notes"
   },
   {
    "n": 5,
@@ -725,7 +726,8 @@
    "live": [
     1.0,
     6.93
-   ]
+   ],
+   "not_karl": "the notes describe the player in pink shorts and a dark top, not Karl"
   },
   {
    "n": 6,
@@ -762,7 +764,8 @@
    "live": [
     0.59,
     6.5
-   ]
+   ],
+   "not_karl": "the notes describe the player in the orange shirt, not Karl"
   },
   {
    "n": 7,
@@ -1073,7 +1076,8 @@
    "live": [
     1.0,
     3.93
-   ]
+   ],
+   "not_karl": "the notes describe the player in the dark shirt, not Karl"
   },
   {
    "n": 13,
@@ -1101,7 +1105,8 @@
    "live": [
     1.0,
     1.88
-   ]
+   ],
+   "not_karl": "the server is in pink shorts and a dark top, so it may not be Karl"
   }
  ],
  "extras": [
