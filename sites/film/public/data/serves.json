@@ -95,7 +95,8 @@
   }
  ],
  "lab": {
-  "ready": false,
-  "note": "Gemini made a 3D serve lab for you. It goes here once the whole file comes through. It's Gemini's drawing of a serve, not measured from your videos."
+  "ready": true,
+  "href": "serve-lab.html",
+  "note": "Gemini made this 3D serve lab for you: a spinning model of a topspin serve, a power serve and a guess at your current habit, with slow motion and camera angles. It's Gemini's drawing, not measured from your videos, so treat its numbers and rule checks as made up."
  }
 }
