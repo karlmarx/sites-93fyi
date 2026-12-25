@@ -19,8 +19,11 @@
     const { parts } = parse();
     return `${location.origin}/#/${parts.join("/")}?s=${s.id}&player=${p}`;
   }
-  function playerBar(s) {
+  // On dates marked others_at_bottom the page is Karl's: the player buttons sit in a toggle at the bottom.
+  const othersBottom = (s) => !!(s && s.others_at_bottom);
+  function playerBar(s, force) {
     if (!s.players) return "";
+    if (othersBottom(s) && !force) return "";
     const ks = Object.keys(s.players).sort((a, b) => (b === "karl") - (a === "karl"));
     const opts = [...ks.map((k) => [k, pName(s, k)]), [null, ks.length === 2 ? "Both" : "All"]];
     return `<div class="pseg" role="group" aria-label="Whose notes">${opts.map(([k, l]) => `<button class="pb${(S.player || null) === k ? " on" : ""}" data-player="${k || "all"}" aria-pressed="${(S.player || null) === k}">${esc(l)}</button>`).join("")}
@@ -161,7 +164,7 @@
       karlOk && S.sessions.length > 1 ? ["📈", "Over time", "#/progress"] : null,
       ...(karlOk ? prev.map((x) => ["📅", x.title.replace(/ session$/, ""), `#/?s=${x.id}`]) : []),
     ].filter(Boolean);
-    const other = p ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
+    const other = p && !othersBottom(s) ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
     app.innerHTML = `<div class="home">
       <div class="hhead"><h1>${p ? `Hi ${esc(pName(s, p))}` : `${Object.keys(s.players).map((k) => esc(pName(s, k))).join(" &amp; ")}`}</h1><span class="hdate">${esc(s.title.replace(/ session$/, ""))}${other ? ` · with ${esc(other)}` : ""}</span></div>
       ${playerBar(s)}
@@ -341,6 +344,11 @@
     if (more) { more.open = false; more.classList.toggle("on", !!more.querySelector("a.on")); }
     if (keepScroll !== true) window.scrollTo(0, 0);
     dispatch(view, parts, q);
+    const cs = view === "clip" && S.byId[parts[1]] ? S.byId[parts[1]] : S.byId[S.cur];
+    if (othersBottom(cs) && view !== "progress" && app.querySelector(".pseg") === null && cs.players) {
+      const open = S.player && S.player !== "karl";
+      app.insertAdjacentHTML("beforeend", `<details class="others"${open ? " open" : ""}><summary>Other players</summary>${playerBar(cs, true)}</details>`);
+    }
     if (view !== "home" && view !== "clip") app.insertAdjacentHTML("afterbegin", `<p class="back"><a href="#/">← Home</a></p>`);
   }
   // ---------- Dates: one tap between sessions, oldest to newest ----------
@@ -1070,7 +1078,6 @@
     app.innerHTML = `
       <div class="hero"><div class="eyebrow">Over time</div><h1 class="htitle">${who === "karl" ? "Your" : `${esc(names[who])}'s`} problems across dates</h1>
       <p class="hsub">Each bar is the share of rallies with the problem, out of the rallies where that part of the game shows.</p></div>
-      <div class="pbar"><span class="small muted">Player</span>${order.map((k) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(names[k])}</button>`).join("")}</div>
       ${per.length < 2 ? `<p class="small muted">Only one date has checked notes for ${esc(names[who])} so far. Trends start with the next date.</p>` : ""}
       <div class="trow thead small muted" style="${cols}">${per.map((x) => `<span>${esc(short(x.s))}</span>`).join("")}</div>
       ${probs.map((r) => { const [lab, cls] = ST[r.st]; return `<div class="panel tprob"><div class="head"><strong>${esc(tagName(r.t))}</strong><span class="chip ${cls}">${lab}</span></div>
@@ -1081,7 +1088,8 @@
       <p class="small muted">Rough guide only. The camera angle, the wind (20 mph on Dec 19) and who you played with change what the video can show.</p>
       ${who === "karl" ? beforeAfter() : ""}
       <h2>Ask your own questions</h2>
-      <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>`;
+      <p class="small">All the notes from every session are in one file you can load into a Gemini Gem: <a href="data/all-sessions.json" download>all-sessions.json</a>.</p>
+      <details class="others"${who !== "karl" ? " open" : ""}><summary>Other players</summary><div class="pbar">${order.map((k) => `<button class="pb${k === who ? " on" : ""}" data-player="${k}">${esc(names[k])}</button>`).join("")}</div></details>`;
   }
 
   function beforeAfter() {
