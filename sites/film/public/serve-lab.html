@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Serve Lab (Gemini) · Film Room</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            lab: {
+              bg: '#060a14',
+              panel: 'rgba(10, 16, 30, 0.78)',
+              border: 'rgba(255, 255, 255, 0.1)',
+              cyan: '#00f0ff',
+              gold: '#ffb800',
+              crimson: '#ff3b5c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #060a14;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Glassmorphic HUD panels */
+    .glass-panel {
+      background: rgba(9, 15, 29, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Custom Range Scrubber */
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].scrubber::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00f0ff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+      margin-top: -5px;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    input[type="range"].scrubber::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #00f0ff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+    }
+
+    /* Custom scrollbar for right HUD */
+    .hud-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .hud-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .hud-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 4px;
+    }
+
+    .glow-cyan { box-shadow: 0 0 14px rgba(0, 240, 255, 0.35); }
+    .glow-gold { box-shadow: 0 0 14px rgba(255, 184, 0, 0.35); }
+    .glow-crimson { box-shadow: 0 0 14px rgba(255, 59, 92, 0.35); }
+  </style>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    #gem-note{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;
+      padding:6px 12px;background:#ffb800;color:#111;font:600 12px/1.3 Inter,system-ui,sans-serif}
+    #gem-note a{color:#111;text-decoration:underline;white-space:nowrap}
+    body > header.fixed{top:44px!important}
+    body > aside.fixed{top:7.5rem!important}
+    #right-hud-wrapper{max-height:calc(100vh - 14rem)!important}
+  </style>
+</head>
+<body>
+  <div id="gem-note"><span>Gemini's 3D drawing of a serve. It is not measured from your videos, and its numbers and rule checks are made up.</span><a href="/#/serves">Back to Serving</a></div>
+
+  <!-- 3D Viewport Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Header Bar -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Brand & Title -->
+    <div class="glass-panel rounded-xl px-3.5 py-2 flex items-center gap-3 pointer-events-auto">
+      <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#00f0ff] animate-pulse"></div>
+      <div>
+        <h1 class="text-xs sm:text-sm font-bold tracking-wider uppercase text-white leading-tight">
+          Serve Biomechanics <span class="text-cyan-400">3D Lab</span>
+        </h1>
+        <p class="text-[10px] font-mono text-slate-400 hidden sm:block">USAP 2026 SEC. 7 // KINETIC TELEMETRY</p>
+      </div>
+    </div>
+
+    <!-- Serve Mode Selector -->
+    <div class="glass-panel rounded-xl p-1 flex items-center gap-1 pointer-events-auto">
+      <button id="btn-mode-topspin" data-mode="topspin"
+        class="mode-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 glow-cyan">
+        Target: Topspin
+      </button>
+      <button id="btn-mode-power" data-mode="power"
+        class="mode-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all text-slate-300 hover:bg-white/5 border border-transparent">
+        Target: Power
+      </button>
+      <button id="btn-mode-current" data-mode="current"
+        class="mode-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all text-slate-300 hover:bg-white/5 border border-transparent">
+        Current Habit
+      </button>
+    </div>
+
+    <!-- Ghost & Overlay Quick Toggles -->
+    <div class="glass-panel rounded-xl p-1 flex items-center gap-1 pointer-events-auto">
+      <button id="toggle-ghost"
+        class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/50 flex items-center gap-1.5"
+        title="Compare Current Habit ghost against Target">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="hidden md:inline">Ghost Overlay</span>
+        <span class="md:hidden">Ghost</span>
+      </button>
+      <button id="toggle-ribbons"
+        class="px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-white/10 text-white border border-white/20"
+        title="Toggle 3D Swing-Path Ribbons">
+        Ribbons
+      </button>
+      <button id="toggle-planes"
+        class="px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-white/10 text-white border border-white/20"
+        title="Toggle USA Pickleball Legal Planes">
+        Planes
+      </button>
+      <button id="toggle-pulse"
+        class="px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-white/10 text-white border border-white/20 hidden sm:inline-block"
+        title="Toggle Kinetic-Chain Joint Pulse">
+        Pulse
+      </button>
+      <button id="toggle-trail"
+        class="px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-white/10 text-white border border-white/20 hidden sm:inline-block"
+        title="Toggle Ball Trajectory Trail">
+        Trail
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Camera Presets Strip -->
+  <aside class="fixed left-3 top-20 sm:top-20 z-20 flex flex-col gap-1.5 pointer-events-auto">
+    <div class="glass-panel rounded-xl p-1.5 flex flex-col gap-1">
+      <div class="text-[9px] font-mono uppercase tracking-widest text-slate-400 px-2 pt-0.5 pb-1 border-b border-white/10">
+        Camera
+      </div>
+      <button data-cam="side" class="cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">
+        Side Profile
+      </button>
+      <button data-cam="rear45" class="cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-300 hover:bg-white/10 border border-transparent">
+        45° Rear-Right
+      </button>
+      <button data-cam="behind" class="cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-300 hover:bg-white/10 border border-transparent">
+        Behind Server
+      </button>
+      <button data-cam="receiver" class="cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-300 hover:bg-white/10 border border-transparent">
+        Receiver View
+      </button>
+      <button data-cam="wrist" class="cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-300 hover:bg-white/10 border border-transparent">
+        Wrist Close-Up
+      </button>
+    </div>
+    <div class="glass-panel rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-slate-400 hidden sm:block">
+      Drag: Orbit 360°<br/>Scroll: Zoom
+    </div>
+  </aside>
+
+  <!-- Collapsible Right-Hand Telemetry & Legality HUD -->
+  <aside id="right-hud-wrapper" class="fixed right-3 top-20 z-20 w-72 sm:w-80 max-h-[calc(100vh-11.5rem)] flex flex-col items-end pointer-events-none">
+    <!-- Collapse Toggle Button -->
+    <button id="toggle-hud-btn"
+      class="glass-panel rounded-xl px-3 py-1.5 mb-1.5 text-[11px] font-mono font-semibold text-cyan-300 hover:bg-white/10 transition-all pointer-events-auto flex items-center gap-1.5">
+      <span id="hud-toggle-label">Hide Telemetry</span>
+      <span id="hud-toggle-icon">▾</span>
+    </button>
+
+    <!-- HUD Body -->
+    <div id="right-hud-body" class="glass-panel rounded-2xl p-3.5 w-full overflow-y-auto hud-scroll pointer-events-auto space-y-3.5 transition-all">
+      <!-- Live Biomechanics Gauges -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Live Biomechanics</span>
+          <span id="hud-phase-badge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">SETUP</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <!-- Wrist Lag -->
+          <div class="bg-slate-900/70 border border-white/10 rounded-xl p-2 text-center">
+            <div class="text-[9px] font-mono text-slate-400 uppercase">Wrist Lag</div>
+            <div id="metric-lag" class="text-base font-mono font-bold text-cyan-400 mt-0.5">0°</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+              <div id="bar-lag" class="h-full bg-cyan-400 transition-all duration-75" style="width: 10%"></div>
+            </div>
+          </div>
+          <!-- Upward Arc -->
+          <div class="bg-slate-900/70 border border-white/10 rounded-xl p-2 text-center">
+            <div class="text-[9px] font-mono text-slate-400 uppercase">Upward Arc</div>
+            <div id="metric-arc" class="text-base font-mono font-bold text-cyan-400 mt-0.5">0°</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+              <div id="bar-arc" class="h-full bg-cyan-400 transition-all duration-75" style="width: 10%"></div>
+            </div>
+          </div>
+          <!-- Spine Pitch -->
+          <div class="bg-slate-900/70 border border-white/10 rounded-xl p-2 text-center">
+            <div class="text-[9px] font-mono text-slate-400 uppercase">Spine Pitch</div>
+            <div id="metric-spine" class="text-base font-mono font-bold text-emerald-400 mt-0.5">11°</div>
+            <div class="w-full h-1 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+              <div id="bar-spine" class="h-full bg-emerald-400 transition-all duration-75" style="width: 25%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kinetic Chain Stage -->
+        <div class="mt-2 bg-slate-900/70 border border-white/10 rounded-xl px-2.5 py-2 flex items-center justify-between">
+          <span class="text-[10px] font-mono text-slate-400 uppercase">Kinetic Pulse</span>
+          <span id="metric-kinetic" class="text-[11px] font-mono font-semibold text-white">1. Ground Load</span>
+        </div>
+      </div>
+
+      <!-- USA Pickleball 2026 Section 7 Live Checks -->
+      <div class="border-t border-white/10 pt-3">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">
+          USAP 2026 Section 7 Checks
+        </div>
+        <div class="space-y-1.5 text-[11px]">
+          <div class="flex items-center justify-between bg-slate-900/50 rounded-lg px-2.5 py-1.5 border border-white/5">
+            <span class="text-slate-300">7.C.1 Clear Upward Arc</span>
+            <span id="rule-7c1" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">PASS</span>
+          </div>
+          <div class="flex items-center justify-between bg-slate-900/50 rounded-lg px-2.5 py-1.5 border border-white/5">
+            <span class="text-slate-300">7.C.2 Paddle Below Wrist</span>
+            <span id="rule-7c2" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">PASS</span>
+          </div>
+          <div class="flex items-center justify-between bg-slate-900/50 rounded-lg px-2.5 py-1.5 border border-white/5">
+            <span class="text-slate-300">7.C.3 Contact Below Waist</span>
+            <span id="rule-7c3" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">PASS</span>
+          </div>
+          <div class="flex items-center justify-between bg-slate-900/50 rounded-lg px-2.5 py-1.5 border border-white/5">
+            <span class="text-slate-300">7.A Behind Baseline</span>
+            <span id="rule-7a" class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">PASS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase-Specific Coaching Callout -->
+      <div class="border-t border-white/10 pt-3">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1.5">
+          Coaching Focus
+        </div>
+        <p id="coaching-callout" class="text-xs leading-relaxed text-slate-200 bg-slate-900/60 border border-white/10 rounded-xl p-2.5">
+          Athletic sideways setup behind the baseline. Compare the upright Target posture against the crimson Current Habit ghost.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Timeline & Scrubber Bar -->
+  <footer class="fixed bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+    <div class="glass-panel rounded-2xl px-3.5 py-2.5 w-full max-w-4xl pointer-events-auto space-y-2">
+      <!-- Top Row: Phase Jump Buttons & Time -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap items-center gap-1">
+          <button data-phase="0.10" class="phase-btn px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/5 hover:bg-white/15 text-slate-300 transition">Setup</button>
+          <button data-phase="0.32" class="phase-btn px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/5 hover:bg-white/15 text-slate-300 transition">Release</button>
+          <button data-phase="0.56" class="phase-btn px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/5 hover:bg-white/15 text-slate-300 transition">Lag Peak</button>
+          <button data-phase="0.64" class="phase-btn px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-semibold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/30 transition">Contact (64%)</button>
+          <button data-phase="0.82" class="phase-btn px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-mono font-medium bg-white/5 hover:bg-white/15 text-slate-300 transition">Follow-Thru</button>
+        </div>
+        <div class="text-[11px] font-mono text-slate-300">
+          t = <span id="time-readout" class="text-cyan-400 font-bold">0.00</span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Play/Pause, Loop, Scrubber, Speed -->
+      <div class="flex items-center gap-2.5">
+        <button id="btn-play"
+          class="w-9 h-9 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 flex items-center justify-center transition shrink-0"
+          title="Play / Pause">
+          <span id="play-icon" class="text-sm font-bold">❚❚</span>
+        </button>
+
+        <button id="btn-loop"
+          class="px-2.5 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-[11px] font-mono text-cyan-300 transition shrink-0"
+          title="Toggle Loop">
+          LOOP
+        </button>
+
+        <!-- Scrubber -->
+        <div class="flex-1 flex items-center relative">
+          <input id="timeline-scrubber" type="range" min="0" max="1" step="0.001" value="0" class="scrubber w-full" />
+        </div>
+
+        <!-- Speed Controls -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button data-speed="0.1" class="speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono text-slate-400 hover:bg-white/10 transition">0.1x</button>
+          <button data-speed="0.25" class="speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition">0.25x</button>
+          <button data-speed="0.5" class="speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono text-slate-400 hover:bg-white/10 transition hidden sm:inline-block">0.5x</button>
+          <button data-speed="1.0" class="speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono text-slate-400 hover:bg-white/10 transition">1.0x</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. STATE & CONSTANTS
+      // =========================================================================
+      const COLORS = {
+        topspin: 0x00f0ff,
+        power: 0xffb800,
+        current: 0xff3b5c,
+        courtBlue: 0x0e2240,
+        kitchenBlue: 0x123254,
+        apronGreen: 0x0b2626,
+        ball: 0xd9ff00,
+      };
+
+      const state = {
+        mode: 'topspin',         // 'topspin' | 'power' | 'current'
+        ghostEnabled: true,
+        showRibbons: true,
+        showPlanes: true,
+        showPulse: true,
+        showTrail: true,
+        playing: true,
+        loop: true,
+        speed: 0.25,
+        t: 0.0,                  // normalized animation time [0, 1]
+        cycleDuration: 2.2,      // seconds at 1.0x speed
+        hudOpen: true,
+      };
+
+      // =========================================================================
+      // 2. THREE.JS SCENE, RENDERER & CUSTOM ORBIT CAMERA
+      // =========================================================================
+      const container = document.getElementById('canvas-container');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x060a14);
+      scene.fog = new THREE.FogExp2(0x060a14, 0.022);
+
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 100);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.appendChild(renderer.domElement);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0x8aa4d6, 0.65);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+      keyLight.position.set(6, 11, 5);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 30;
+      keyLight.shadow.camera.left = -8;
+      keyLight.shadow.camera.right = 8;
+      keyLight.shadow.camera.top = 8;
+      keyLight.shadow.camera.bottom = -8;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x00f0ff, 0.6);
+      rimLight.position.set(-6, 5, -6);
+      scene.add(rimLight);
+
+      // Custom Smooth Orbit & Zoom Controller
+      const orbit = {
+        target: new THREE.Vector3(1.25, 1.0, 0.35),
+        desiredTarget: new THREE.Vector3(1.25, 1.0, 0.35),
+        theta: Math.PI * 0.52,       // azimuth
+        desiredTheta: Math.PI * 0.52,
+        phi: Math.PI * 0.44,         // polar
+        desiredPhi: Math.PI * 0.44,
+        radius: 4.1,
+        desiredRadius: 4.1,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        pinchDist: 0,
+      };
+
+      const CAMERA_PRESETS = {
+        side: {
+          target: new THREE.Vector3(1.25, 1.0, 0.35),
+          theta: Math.PI * 0.52,
+          phi: Math.PI * 0.44,
+          radius: 4.1,
+        },
+        rear45: {
+          target: new THREE.Vector3(1.15, 0.98, 0.15),
+          theta: Math.PI * 0.24,
+          phi: Math.PI * 0.42,
+          radius: 4.4,
+        },
+        behind: {
+          target: new THREE.Vector3(1.0, 1.05, -0.4),
+          theta: 0.04,
+          phi: Math.PI * 0.41,
+          radius: 4.6,
+        },
+        receiver: {
+          target: new THREE.Vector3(0.4, 1.0, -2.2),
+          theta: Math.PI + 0.18,
+          phi: Math.PI * 0.43,
+          radius: 9.8,
+        },
+        wrist: {
+          target: new THREE.Vector3(1.42, 0.82, 0.18),
+          theta: Math.PI * 0.48,
+          phi: Math.PI * 0.46,
+          radius: 1.85,
+        },
+      };
+
+      function setCameraPreset(name) {
+        const p = CAMERA_PRESETS[name];
+        if (!p) return;
+        orbit.desiredTarget.copy(p.target);
+        orbit.desiredTheta = p.theta;
+        orbit.desiredPhi = p.phi;
+        orbit.desiredRadius = p.radius;
+      }
+
+      // Pointer & Touch Orbit Events
+      const domEl = renderer.domElement;
+      domEl.addEventListener('pointerdown', (e) => {
+        orbit.isDragging = true;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        domEl.setPointerCapture(e.pointerId);
+      });
+      domEl.addEventListener('pointermove', (e) => {
+        if (!orbit.isDragging) return;
+        const dx = e.clientX - orbit.lastX;
+        const dy = e.clientY - orbit.lastY;
+        orbit.lastX = e.clientX;
+        orbit.lastY = e.clientY;
+        orbit.desiredTheta -= dx * 0.007;
+        orbit.desiredPhi = Math.max(0.15, Math.min(Math.PI * 0.49, orbit.desiredPhi - dy * 0.007));
+      });
+      domEl.addEventListener('pointerup', (e) => {
+        orbit.isDragging = false;
+        try { domEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      domEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        orbit.desiredRadius = Math.max(1.2, Math.min(18.0, orbit.desiredRadius + e.deltaY * 0.004));
+      }, { passive: false });
+
+      // =========================================================================
+      // 3. 3D PICKLEBALL COURT, NET & BIOMECHANICAL GRID
+      // =========================================================================
+      function buildCourt() {
+        const group = new THREE.Group();
+
+        // Dark Lab Floor & Grid
+        const grid = new THREE.GridHelper(36, 48, 0x163154, 0x0c1a30);
+        grid.position.set(0, -0.005, -6.7);
+        group.add(grid);
+
+        // Court Apron
+        const apronGeo = new THREE.PlaneGeometry(11.5, 20.5);
+        const apronMat = new THREE.MeshStandardMaterial({
+          color: COLORS.apronGreen,
+          roughness: 0.85,
+          metalness: 0.1,
+        });
+        const apron = new THREE.Mesh(apronGeo, apronMat);
+        apron.rotation.x = -Math.PI / 2;
+        apron.position.set(0, 0, -6.7056);
+        apron.receiveShadow = true;
+        group.add(apron);
+
+        // Main Playing Surface (20ft x 44ft = 6.096m x 13.4112m)
+        const courtGeo = new THREE.PlaneGeometry(6.096, 13.4112);
+        const courtMat = new THREE.MeshStandardMaterial({
+          color: COLORS.courtBlue,
+          roughness: 0.72,
+          metalness: 0.12,
+        });
+        const court = new THREE.Mesh(courtGeo, courtMat);
+        court.rotation.x = -Math.PI / 2;
+        court.position.set(0, 0.002, -6.7056);
+        court.receiveShadow = true;
+        group.add(court);
+
+        // Kitchen / NVZ Surface (7ft each side of net = 4.2672m total)
+        const nvzGeo = new THREE.PlaneGeometry(6.096, 4.2672);
+        const nvzMat = new THREE.MeshStandardMaterial({
+          color: COLORS.kitchenBlue,
+          roughness: 0.7,
+          metalness: 0.15,
+        });
+        const nvz = new THREE.Mesh(nvzGeo, nvzMat);
+        nvz.rotation.x = -Math.PI / 2;
+        nvz.position.set(0, 0.004, -6.7056);
+        nvz.receiveShadow = true;
+        group.add(nvz);
+
+        // Glowing Court Lines
+        const lineMat = new THREE.MeshBasicMaterial({ color: 0x9be8ff });
+        function addLine(w, l, x, z) {
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, l), lineMat);
+          mesh.rotation.x = -Math.PI / 2;
+          mesh.position.set(x, 0.008, z);
+          group.add(mesh);
+        }
+        const lw = 0.05;
+        // Baselines
+        addLine(6.096 + lw, lw, 0, 0);
+        addLine(6.096 + lw, lw, 0, -13.4112);
+        // Sidelines
+        addLine(lw, 13.4112, -3.048, -6.7056);
+        addLine(lw, 13.4112, 3.048, -6.7056);
+        // Kitchen Lines (7ft = 2.1336m from net)
+        addLine(6.096, lw, 0, -4.572);
+        addLine(6.096, lw, 0, -8.8392);
+        // Centerlines (from baseline to NVZ)
+        addLine(lw, 4.572, 0, -2.286);
+        addLine(lw, 4.572, 0, -11.1252);
+
+        // Target Diagonal Service Box Highlight (far-left box)
+        const targetBoxGeo = new THREE.PlaneGeometry(2.98, 4.5);
+        const targetBoxMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.07,
+        });
+        const targetBox = new THREE.Mesh(targetBoxGeo, targetBoxMat);
+        targetBox.rotation.x = -Math.PI / 2;
+        targetBox.position.set(-1.52, 0.006, -11.12);
+        group.add(targetBox);
+
+        // 3D Net & Posts at Z = -6.7056
+        const netZ = -6.7056;
+        const postGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.95, 12);
+        const postMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.3 });
+        const leftPost = new THREE.Mesh(postGeo, postMat);
+        leftPost.position.set(-3.35, 0.475, netZ);
+        group.add(leftPost);
+        const rightPost = new THREE.Mesh(postGeo, postMat);
+        rightPost.position.set(3.35, 0.475, netZ);
+        group.add(rightPost);
+
+        // Net Tape (top white/cyan glowing band, 0.914m = 36" at posts, 0.864m = 34" center)
+        const tapeGeo = new THREE.BoxGeometry(6.7, 0.05, 0.025);
+        const tapeMat = new THREE.MeshBasicMaterial({ color: 0xdbeafe });
+        const tape = new THREE.Mesh(tapeGeo, tapeMat);
+        tape.position.set(0, 0.89, netZ);
+        group.add(tape);
+
+        // Net Mesh
+        const netMeshGeo = new THREE.PlaneGeometry(6.7, 0.86, 28, 6);
+        const netMeshMat = new THREE.MeshBasicMaterial({
+          color: 0x64748b,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.42,
+        });
+        const netMesh = new THREE.Mesh(netMeshGeo, netMeshMat);
+        netMesh.position.set(0, 0.44, netZ);
+        group.add(netMesh);
+
+        // Biomechanical Reference Rings around Server Area (X=1.35, Z=0.55)
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.22,
+          side: THREE.DoubleSide,
+        });
+        [0.65, 1.15].forEach((r) => {
+          const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.012, r, 48), ringMat);
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(1.35, 0.01, 0.55);
+          group.add(ring);
+        });
+
+        scene.add(group);
+      }
+      buildCourt();
+
+      // =========================================================================
+      // 4. ARTICULATED 3D BIOMECHANICAL HUMAN RIG
+      // =========================================================================
+      function createServerRig(options) {
+        const isGhost = !!options.isGhost;
+        const accentHex = options.accentColor || COLORS.topspin;
+
+        const root = new THREE.Group();
+
+        const bodyMat = new THREE.MeshStandardMaterial({
+          color: isGhost ? accentHex : 0x1e293b,
+          emissive: isGhost ? accentHex : 0x091124,
+          emissiveIntensity: isGhost ? 0.35 : 0.2,
+          roughness: 0.45,
+          metalness: 0.35,
+          transparent: isGhost,
+          opacity: isGhost ? 0.32 : 1.0,
+          depthWrite: !isGhost,
+        });
+
+        const accentMat = new THREE.MeshStandardMaterial({
+          color: accentHex,
+          emissive: accentHex,
+          emissiveIntensity: isGhost ? 0.55 : 0.7,
+          roughness: 0.25,
+          metalness: 0.5,
+          transparent: isGhost,
+          opacity: isGhost ? 0.45 : 1.0,
+        });
+
+        const capMat = new THREE.MeshStandardMaterial({
+          color: isGhost ? accentHex : 0x67d4f5,
+          emissive: isGhost ? accentHex : 0x1e40af,
+          emissiveIntensity: isGhost ? 0.3 : 0.15,
+          roughness: 0.5,
+          transparent: isGhost,
+          opacity: isGhost ? 0.32 : 1.0,
+          depthWrite: !isGhost,
+        });
+
+        function makeLimb(rTop, rBot, len, mat) {
+          const geo = new THREE.CylinderGeometry(rTop, rBot, len, 12);
+          geo.translate(0, -len / 2, 0);
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.castShadow = !isGhost;
+          return mesh;
+        }
+
+        function makeJoint(radius) {
+          const mat = accentMat.clone();
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 14), mat);
+          return mesh;
+        }
+
+        // Pelvis / Hips
+        const pelvis = new THREE.Group();
+        pelvis.position.set(0, 0.94, 0);
+        root.add(pelvis);
+
+        const pelvisMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.19), bodyMat);
+        pelvisMesh.castShadow = !isGhost;
+        pelvis.add(pelvisMesh);
+        const hipJoint = makeJoint(0.055);
+        pelvis.add(hipJoint);
+
+        // Spine & Torso
+        const spine = new THREE.Group();
+        spine.position.set(0, 0.08, 0);
+        pelvis.add(spine);
+
+        const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.14, 0.46, 14), bodyMat);
+        torsoMesh.position.set(0, 0.23, 0);
+        torsoMesh.scale.set(1.0, 1.0, 0.65);
+        torsoMesh.castShadow = !isGhost;
+        spine.add(torsoMesh);
+
+        const spineJoint = makeJoint(0.045);
+        spineJoint.position.set(0, 0.22, 0);
+        spine.add(spineJoint);
+
+        // Neck & Head + Light-Blue Cap
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.50, 0);
+        spine.add(headGroup);
+
+        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), bodyMat);
+        headMesh.position.set(0, 0.11, 0);
+        headGroup.add(headMesh);
+
+        // Cap Dome + Brim
+        const capDome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.112, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52),
+          capMat
+        );
+        capDome.position.set(0, 0.125, 0);
+        headGroup.add(capDome);
+
+        const capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.015, 0.11), capMat);
+        capBrim.position.set(0, 0.145, -0.10);
+        headGroup.add(capBrim);
+
+        // Right Arm (Paddle Arm)
+        const rShoulder = new THREE.Group();
+        rShoulder.position.set(0.21, 0.43, 0);
+        spine.add(rShoulder);
+        const rShoulderJoint = makeJoint(0.046);
+        rShoulder.add(rShoulderJoint);
+        rShoulder.add(makeLimb(0.045, 0.038, 0.29, bodyMat));
+
+        const rElbow = new THREE.Group();
+        rElbow.position.set(0, -0.29, 0);
+        rShoulder.add(rElbow);
+        const rElbowJoint = makeJoint(0.038);
+        rElbow.add(rElbowJoint);
+        rElbow.add(makeLimb(0.036, 0.028, 0.26, bodyMat));
+
+        const rWrist = new THREE.Group();
+        rWrist.position.set(0, -0.26, 0);
+        rElbow.add(rWrist);
+        const rWristJoint = makeJoint(0.034);
+        rWrist.add(rWristJoint);
+
+        // Carbon-Fiber Pickleball Paddle attached to rWrist
+        const paddleGroup = new THREE.Group();
+        rWrist.add(paddleGroup);
+
+        // Handle
+        const handleMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.016, 0.018, 0.13, 10),
+          new THREE.MeshStandardMaterial({
+            color: 0x0f172a,
+            roughness: 0.7,
+            transparent: isGhost,
+            opacity: isGhost ? 0.35 : 1.0,
+          })
+        );
+        handleMesh.position.set(0, -0.065, 0);
+        paddleGroup.add(handleMesh);
+
+        // Paddle Face (0.19m wide x 0.27m long x 0.016m thick)
+        const faceMat = new THREE.MeshStandardMaterial({
+          color: isGhost ? accentHex : 0x0b0f19,
+          emissive: isGhost ? accentHex : 0x000000,
+          emissiveIntensity: isGhost ? 0.3 : 0,
+          roughness: 0.35,
+          metalness: 0.45,
+          transparent: isGhost,
+          opacity: isGhost ? 0.35 : 0.98,
+          depthWrite: !isGhost,
+        });
+        const faceMesh = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.27, 0.016), faceMat);
+        faceMesh.position.set(0, -0.265, 0);
+        faceMesh.castShadow = !isGhost;
+        paddleGroup.add(faceMesh);
+
+        // Glowing Edge Guard
+        const edgeMat = new THREE.MeshBasicMaterial({
+          color: accentHex,
+          transparent: isGhost,
+          opacity: isGhost ? 0.55 : 0.95,
+        });
+        const edgeBox = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(0.194, 0.274, 0.019)),
+          new THREE.LineBasicMaterial({ color: accentHex, transparent: isGhost, opacity: isGhost ? 0.6 : 1.0 })
+        );
+        edgeBox.position.copy(faceMesh.position);
+        paddleGroup.add(edgeBox);
+
+        // Paddle Tip Marker (for ribbon sampling & legality check)
+        const paddleTip = new THREE.Object3D();
+        paddleTip.position.set(0, -0.40, 0);
+        paddleGroup.add(paddleTip);
+
+        const paddleTipNode = makeJoint(0.022);
+        paddleTipNode.position.copy(paddleTip.position);
+        paddleGroup.add(paddleTipNode);
+
+        // Left Arm (Toss / Release Arm)
+        const lShoulder = new THREE.Group();
+        lShoulder.position.set(-0.21, 0.43, 0);
+        spine.add(lShoulder);
+        const lShoulderJoint = makeJoint(0.044);
+        lShoulder.add(lShoulderJoint);
+        lShoulder.add(makeLimb(0.043, 0.036, 0.29, bodyMat));
+
+        const lElbow = new THREE.Group();
+        lElbow.position.set(0, -0.29, 0);
+        lShoulder.add(lElbow);
+        const lElbowJoint = makeJoint(0.036);
+        lElbow.add(lElbowJoint);
+        lElbow.add(makeLimb(0.034, 0.026, 0.26, bodyMat));
+
+        const lHand = new THREE.Group();
+        lHand.position.set(0, -0.26, 0);
+        lElbow.add(lHand);
+        const lHandJoint = makeJoint(0.03);
+        lHand.add(lHandJoint);
+
+        // Legs (Left = Lead Leg, Right = Trailing Leg)
+        const lHip = new THREE.Group();
+        lHip.position.set(-0.11, -0.04, 0);
+        pelvis.add(lHip);
+        lHip.add(makeLimb(0.068, 0.052, 0.44, bodyMat));
+
+        const lKnee = new THREE.Group();
+        lKnee.position.set(0, -0.44, 0);
+        lHip.add(lKnee);
+        const lKneeJoint = makeJoint(0.045);
+        lKnee.add(lKneeJoint);
+        lKnee.add(makeLimb(0.048, 0.035, 0.43, bodyMat));
+
+        const lAnkle = new THREE.Group();
+        lAnkle.position.set(0, -0.43, 0);
+        lKnee.add(lAnkle);
+        const lAnkleJoint = makeJoint(0.036);
+        lAnkle.add(lAnkleJoint);
+        const lFoot = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.055, 0.24), bodyMat);
+        lFoot.position.set(0, -0.025, -0.06);
+        lAnkle.add(lFoot);
+
+        const rHip = new THREE.Group();
+        rHip.position.set(0.11, -0.04, 0);
+        pelvis.add(rHip);
+        rHip.add(makeLimb(0.068, 0.052, 0.44, bodyMat));
+
+        const rKnee = new THREE.Group();
+        rKnee.position.set(0, -0.44, 0);
+        rHip.add(rKnee);
+        const rKneeJoint = makeJoint(0.045);
+        rKnee.add(rKneeJoint);
+        rKnee.add(makeLimb(0.048, 0.035, 0.43, bodyMat));
+
+        const rAnkle = new THREE.Group();
+        rAnkle.position.set(0, -0.43, 0);
+        rKnee.add(rAnkle);
+        const rAnkleJoint = makeJoint(0.036);
+        rAnkle.add(rAnkleJoint);
+        const rFoot = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.055, 0.24), bodyMat);
+        rFoot.position.set(0, -0.025, -0.06);
+        rAnkle.add(rFoot);
+
+        return {
+          root,
+          pelvis,
+          spine,
+          headGroup,
+          rShoulder,
+          rElbow,
+          rWrist,
+          paddleGroup,
+          paddleTip,
+          lShoulder,
+          lElbow,
+          lHand,
+          lHip,
+          lKnee,
+          lAnkle,
+          rHip,
+          rKnee,
+          rAnkle,
+          accentMat,
+          edgeBox,
+          joints: {
+            ankles: [lAnkleJoint, rAnkleJoint],
+            knees: [lKneeJoint, rKneeJoint],
+            hips: [hipJoint],
+            spine: [spineJoint],
+            shoulder: [rShoulderJoint],
+            elbow: [rElbowJoint],
+            wrist: [rWristJoint],
+            tip: [paddleTipNode],
+          },
+          setAccentColor(hex) {
+            accentMat.color.setHex(hex);
+            accentMat.emissive.setHex(hex);
+            edgeBox.material.color.setHex(hex);
+            Object.values(this.joints).flat().forEach((j) => {
+              j.material.color.setHex(hex);
+              j.material.emissive.setHex(hex);
+            });
+          }
+        };
+      }
+
+      const activeRig = createServerRig({ isGhost: false, accentColor: COLORS.topspin });
+      const ghostRig = createServerRig({ isGhost: true, accentColor: COLORS.current });
+      scene.add(activeRig.root);
+      scene.add(ghostRig.root);
+
+      // =========================================================================
+      // 5. SMOOTH KINEMATICS ENGINE (3 SERVE MODES)
+      // =========================================================================
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function smoothstep(a, b, x) {
+        const u = clamp01((x - a) / (b - a));
+        return u * u * (3 - 2 * u);
+      }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      // Keyframe track evaluator with smoothstep interpolation
+      function evalTrack(keys, t) {
+        if (t <= keys[0][0]) return keys[0][1];
+        for (let i = 0; i < keys.length - 1; i++) {
+          const [t0, v0] = keys[i];
+          const [t1, v1] = keys[i + 1];
+          if (t >= t0 && t <= t1) {
+            return lerp(v0, v1, smoothstep(t0, t1, t));
+          }
+        }
+        return keys[keys.length - 1][1];
+      }
+
+      // Apply pose to a rig for a given mode ('topspin' | 'power' | 'current') and time t [0..1]
+      function applyServePose(rig, mode, t) {
+        const isCurrent = mode === 'current';
+        const isPower = mode === 'power';
+
+        // Base court position behind baseline (Z = 0 is baseline)
+        const baseX = 1.35;
+        const baseZ = 0.56;
+
+        // 1. Pelvis translation (weight transfer)
+        const shiftZ = isCurrent
+          ? evalTrack([[0, 0.08], [0.22, 0.05], [0.42, -0.06], [0.64, -0.28], [0.82, -0.58], [1.0, -0.68]], t)
+          : evalTrack([[0, 0.08], [0.22, 0.06], [0.42, -0.02], [0.64, -0.18], [0.82, -0.22], [1.0, -0.20]], t);
+
+        const pelvisY = isCurrent
+          ? evalTrack([[0, 0.94], [0.25, 0.90], [0.50, 0.87], [0.64, 0.85], [0.82, 0.91], [1.0, 0.92]], t)
+          : evalTrack([[0, 0.92], [0.22, 0.89], [0.48, 0.86], [0.64, 0.88], [0.82, 0.93], [1.0, 0.93]], t);
+
+        rig.root.position.set(baseX, 0, baseZ + shiftZ);
+        rig.pelvis.position.set(0, pelvisY, 0);
+
+        // 2. Hip Rotation (Y) — sideways coil -> hips fire first at t=0.42..0.60
+        const hipYaw = isCurrent
+          ? evalTrack([[0, -0.95], [0.25, -1.05], [0.44, -1.0], [0.64, -0.28], [0.85, 0.12], [1.0, 0.10]], t)
+          : evalTrack([[0, -1.02], [0.24, -1.12], [0.42, -1.08], [0.56, -0.45], [0.64, -0.15], [0.84, 0.18], [1.0, 0.15]], t);
+        rig.pelvis.rotation.set(0, hipYaw, 0);
+
+        // 3. Spine Pitch (X) & Torso Separation (Y)
+        const spinePitch = isCurrent
+          ? evalTrack([[0, 0.22], [0.28, 0.34], [0.52, 0.48], [0.64, 0.56], [0.80, 0.52], [1.0, 0.34]], t) // ~32 deg forward pitch
+          : evalTrack([[0, 0.16], [0.28, 0.18], [0.52, 0.20], [0.64, 0.19], [0.82, 0.14], [1.0, 0.12]], t); // ~11 deg athletic upright
+
+        const torsoTwist = isCurrent
+          ? evalTrack([[0, -0.15], [0.35, -0.22], [0.55, -0.12], [0.64, 0.02], [0.85, 0.18], [1.0, 0.12]], t)
+          : evalTrack([[0, -0.18], [0.36, -0.30], [0.54, -0.24], [0.64, 0.06], [0.84, 0.26], [1.0, 0.18]], t);
+        rig.spine.rotation.set(-spinePitch, torsoTwist, 0);
+
+        // Keep head looking toward ball/net
+        rig.headGroup.rotation.set(spinePitch * 0.6, -hipYaw * 0.65 - torsoTwist * 0.5, 0);
+
+        // 4. Legs (Braced Front Left Leg vs. Current Habit High Rear Kick)
+        const lHipX = isCurrent
+          ? evalTrack([[0, 0.22], [0.42, 0.35], [0.64, 0.42], [0.84, 0.20], [1.0, 0.15]], t)
+          : evalTrack([[0, 0.28], [0.42, 0.40], [0.64, 0.36], [0.84, 0.22], [1.0, 0.20]], t);
+        const lKneeX = isCurrent
+          ? evalTrack([[0, -0.35], [0.42, -0.52], [0.64, -0.55], [0.84, -0.25], [1.0, -0.22]], t)
+          : evalTrack([[0, -0.45], [0.42, -0.60], [0.64, -0.48], [0.84, -0.30], [1.0, -0.28]], t);
+        rig.lHip.rotation.set(lHipX, 0.22, -0.08);
+        rig.lKnee.rotation.set(lKneeX, 0, 0);
+        rig.lAnkle.rotation.set(-(lHipX + lKneeX), 0, 0);
+
+        const rHipX = isCurrent
+          ? evalTrack([[0, -0.18], [0.42, -0.28], [0.64, -0.42], [0.80, -0.82], [0.95, 0.12], [1.0, 0.18]], t) // high rear kick then stumble forward
+          : evalTrack([[0, -0.20], [0.42, -0.28], [0.64, -0.32], [0.84, -0.15], [1.0, -0.10]], t); // grounded controlled back toe
+        const rKneeX = isCurrent
+          ? evalTrack([[0, -0.30], [0.42, -0.38], [0.64, -0.45], [0.80, -1.05], [0.95, -0.28], [1.0, -0.25]], t)
+          : evalTrack([[0, -0.32], [0.42, -0.42], [0.64, -0.44], [0.84, -0.26], [1.0, -0.22]], t);
+        rig.rHip.rotation.set(rHipX, -0.15, 0.10);
+        rig.rKnee.rotation.set(rKneeX, 0, 0);
+        rig.rAnkle.rotation.set(-(rHipX + rKneeX) * 0.6, 0, 0);
+
+        // 5. Left Arm (Release / Toss Arm)
+        // Current Habit: noticeable downward dip & lift before release (t=0.14..0.34)
+        const lShX = isCurrent
+          ? evalTrack([[0, 0.65], [0.16, 0.35], [0.28, 0.85], [0.40, 0.78], [0.64, 0.30], [0.85, 0.22], [1.0, 0.25]], t)
+          : evalTrack([[0, 0.72], [0.24, 0.72], [0.36, 0.70], [0.55, 0.32], [0.82, 0.25], [1.0, 0.25]], t);
+        const lElbX = isCurrent
+          ? evalTrack([[0, 0.35], [0.28, 0.25], [0.64, 0.55], [0.85, 0.65], [1.0, 0.60]], t)
+          : evalTrack([[0, 0.30], [0.34, 0.28], [0.64, 0.55], [0.85, 0.62], [1.0, 0.58]], t);
+        rig.lShoulder.rotation.set(lShX, 0.18, -0.22);
+        rig.lElbow.rotation.set(lElbX, 0, 0);
+
+        // 6. Right Arm (Paddle Swing — Clean Underhand Volley Arc)
+        // Shoulder pitch (X): negative = backswing behind hip, positive = forward & upward swing
+        let rShX, rShZ, rElbX, rWristX, rWristZ, rWristY;
+
+        if (isCurrent) {
+          // Slight stop-and-go backswing pause (0.28..0.44), flatter/shorter brush, locked wrist
+          rShX = evalTrack([
+            [0.00, 0.12],
+            [0.24, -0.62],
+            [0.42, -0.64], // stop-and-go pause
+            [0.56, -0.10],
+            [0.64, 0.42],  // contact
+            [0.82, 1.38],  // follow-through
+            [1.00, 1.25]
+          ], t);
+          rShZ = evalTrack([[0, 0.20], [0.35, 0.26], [0.64, 0.14], [0.85, -0.45], [1.0, -0.40]], t);
+          rElbX = evalTrack([[0, 0.42], [0.35, 0.24], [0.64, 0.22], [0.85, 0.85], [1.0, 0.80]], t);
+          // Locked wrist: almost zero lag behind hand
+          rWristX = evalTrack([[0, -0.05], [0.42, -0.06], [0.56, -0.08], [0.64, 0.04], [0.85, 0.12], [1.0, 0.10]], t);
+          rWristZ = evalTrack([[0, -0.18], [0.64, -0.12], [0.85, 0.05]], t);
+          rWristY = evalTrack([[0, 0.0], [0.64, 0.08], [0.85, 0.25]], t);
+        } else if (isPower) {
+          // Target Driven Power: identical setup up to 0.48, continuous loop, tip-down lag, shallower 32° drive
+          rShX = evalTrack([
+            [0.00, 0.15],
+            [0.22, -0.42],
+            [0.42, -0.82],
+            [0.54, -0.18],
+            [0.64, 0.46],  // contact
+            [0.82, 1.48],  // driven across chest/shoulder
+            [1.00, 1.32]
+          ], t);
+          rShZ = evalTrack([[0, 0.22], [0.38, 0.30], [0.64, 0.16], [0.85, -0.58], [1.0, -0.50]], t);
+          rElbX = evalTrack([[0, 0.45], [0.40, 0.28], [0.55, 0.32], [0.64, 0.20], [0.85, 0.92], [1.0, 0.85]], t);
+          // Legal wrist lag: trails back at t=0.52..0.60, snaps through with tip still below wrist at t=0.64
+          rWristX = evalTrack([
+            [0.00, -0.05],
+            [0.36, -0.18],
+            [0.55, -0.58], // lag peak (~33 deg)
+            [0.64, -0.08], // tip-down snap at contact
+            [0.82, 0.24],
+            [1.00, 0.18]
+          ], t);
+          rWristZ = evalTrack([[0, -0.22], [0.55, -0.28], [0.64, -0.24], [0.85, 0.08]], t);
+          rWristY = evalTrack([[0, 0.0], [0.55, -0.15], [0.64, 0.12], [0.85, 0.45]], t);
+        } else {
+          // Target Heavy Topspin: continuous loop, distinct 5 o'clock tip-down wrist lag, steep 58° brush
+          rShX = evalTrack([
+            [0.00, 0.15],
+            [0.22, -0.42],
+            [0.42, -0.86],
+            [0.54, -0.22],
+            [0.64, 0.48],  // contact below waist
+            [0.82, 1.82],  // steep high finish over left shoulder
+            [1.00, 1.62]
+          ], t);
+          rShZ = evalTrack([[0, 0.22], [0.38, 0.28], [0.64, 0.14], [0.85, -0.42], [1.0, -0.38]], t);
+          rElbX = evalTrack([[0, 0.45], [0.40, 0.28], [0.55, 0.36], [0.64, 0.22], [0.85, 1.12], [1.0, 1.02]], t);
+          // Distinct legal wrist lag: paddle trails visibly behind hand, tip stays at 5 o'clock below wrist
+          rWristX = evalTrack([
+            [0.00, -0.05],
+            [0.36, -0.20],
+            [0.56, -0.68], // lag peak (~39 deg)
+            [0.64, -0.10], // tip clearly below wrist at contact
+            [0.82, 0.34],  // pronation/roll AFTER contact
+            [1.00, 0.26]
+          ], t);
+          rWristZ = evalTrack([[0, -0.25], [0.56, -0.34], [0.64, -0.28], [0.85, 0.10]], t);
+          rWristY = evalTrack([[0, 0.0], [0.56, -0.18], [0.64, 0.16], [0.85, 0.62]], t);
+        }
+
+        rig.rShoulder.rotation.set(rShX, 0, rShZ);
+        rig.rElbow.rotation.set(rElbX, 0, 0);
+        rig.rWrist.rotation.set(rWristX, rWristY, rWristZ);
+
+        rig.root.updateMatrixWorld(true);
+      }
+
+      // =========================================================================
+      // 6. 3D SWING-PATH RIBBONS, LEGAL PLANES & BALL TRAJECTORY
+      // =========================================================================
+      let activeRibbon = null;
+      let ghostRibbon = null;
+
+      function buildSwingRibbon(rig, mode, colorHex, opacity) {
+        const points = [];
+        const samples = 64;
+        const tStart = 0.26;
+        const tEnd = 0.88;
+        const wp = new THREE.Vector3();
+
+        for (let i = 0; i <= samples; i++) {
+          const u = tStart + (tEnd - tStart) * (i / samples);
+          applyServePose(rig, mode, u);
+          rig.paddleTip.getWorldPosition(wp);
+          points.push(wp.clone());
+        }
+
+        const curve = new THREE.CatmullRomCurve3(points);
+        const tubeGeo = new THREE.TubeGeometry(curve, 72, 0.016, 8, false);
+        const tubeMat = new THREE.MeshBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity: opacity,
+        });
+        return new THREE.Mesh(tubeGeo, tubeMat);
+      }
+
+      function rebuildRibbons() {
+        if (activeRibbon) { scene.remove(activeRibbon); activeRibbon.geometry.dispose(); }
+        if (ghostRibbon) { scene.remove(ghostRibbon); ghostRibbon.geometry.dispose(); }
+
+        const activeColor = COLORS[state.mode];
+        activeRibbon = buildSwingRibbon(activeRig, state.mode, activeColor, 0.85);
+        activeRibbon.visible = state.showRibbons;
+        scene.add(activeRibbon);
+
+        ghostRibbon = buildSwingRibbon(ghostRig, 'current', COLORS.current, 0.48);
+        ghostRibbon.visible = state.showRibbons && state.ghostEnabled && state.mode !== 'current';
+        scene.add(ghostRibbon);
+      }
+
+      // Legal Reference Planes (USA Pickleball 2026 Section 7)
+      const legalPlanesGroup = new THREE.Group();
+      scene.add(legalPlanesGroup);
+
+      // 7.C.3 Waist/Navel Horizontal Plane (Y = 1.06m)
+      const waistPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.6, 1.6),
+        new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.12,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      waistPlane.rotation.x = -Math.PI / 2;
+      waistPlane.position.set(1.35, 1.06, 0.35);
+      legalPlanesGroup.add(waistPlane);
+
+      const waistBorder = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-0.8, 0, -0.8),
+          new THREE.Vector3(0.8, 0, -0.8),
+          new THREE.Vector3(0.8, 0, 0.8),
+          new THREE.Vector3(-0.8, 0, 0.8),
+        ]),
+        new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.55 })
+      );
+      waistBorder.position.copy(waistPlane.position);
+      legalPlanesGroup.add(waistBorder);
+
+      // 7.C.2 Dynamic Wrist Joint Plane (follows activeRig's right wrist)
+      const wristPlaneGroup = new THREE.Group();
+      const wristRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.18, 0.21, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0x10b981,
+          transparent: true,
+          opacity: 0.65,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      wristRing.rotation.x = -Math.PI / 2;
+      wristPlaneGroup.add(wristRing);
+      const wristDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(0.18, 32),
+        new THREE.MeshBasicMaterial({
+          color: 0x10b981,
+          transparent: true,
+          opacity: 0.14,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      wristDisc.rotation.x = -Math.PI / 2;
+      wristPlaneGroup.add(wristDisc);
+      legalPlanesGroup.add(wristPlaneGroup);
+
+      // 7.A Baseline Vertical Foot-Fault Plane (Z = 0)
+      const baselineWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.2, 1.35),
+        new THREE.MeshBasicMaterial({
+          color: 0xff3b5c,
+          transparent: true,
+          opacity: 0.10,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+        })
+      );
+      baselineWall.position.set(1.5, 0.675, 0);
+      legalPlanesGroup.add(baselineWall);
+
+      // Pickleball Mesh & Trajectory Trail
+      const ballMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.037, 16, 16),
+        new THREE.MeshStandardMaterial({
+          color: COLORS.ball,
+          emissive: 0x84cc16,
+          emissiveIntensity: 0.35,
+          roughness: 0.3,
+        })
+      );
+      scene.add(ballMesh);
+
+      let ballTrailLine = null;
+      const contactWorldPos = new THREE.Vector3();
+
+      function computeBallPosition(mode, t) {
+        // Pre-release: held in left hand
+        if (t < 0.34) {
+          const p = new THREE.Vector3();
+          activeRig.lHand.getWorldPosition(p);
+          return p;
+        }
+        // Dropping from release (0.34) to contact (0.64)
+        if (t < 0.64) {
+          const u = (t - 0.34) / 0.30;
+          // Sample release pos and contact pos
+          const releasePos = new THREE.Vector3(1.18, 1.06, 0.14);
+          const impactPos = contactWorldPos.clone();
+          return new THREE.Vector3(
+            lerp(releasePos.x, impactPos.x, u),
+            lerp(releasePos.y, impactPos.y, u * u), // gravity acceleration
+            lerp(releasePos.z, impactPos.z, u)
+          );
+        }
+        // Post-contact flight (0.64 -> 1.00) over net (Z = -6.71) into diagonal box (X=-1.55, Z=-11.8)
+        const u = (t - 0.64) / 0.36;
+        const start = contactWorldPos;
+        const bounceU = mode === 'power' ? 0.72 : 0.78;
+        const landing = new THREE.Vector3(
+          mode === 'power' ? -1.15 : -1.75,
+          0.037,
+          mode === 'power' ? -11.4 : -12.1
+        );
+
+        if (u <= bounceU) {
+          const s = u / bounceU;
+          const x = lerp(start.x, landing.x, s);
+          const z = lerp(start.z, landing.z, s);
+          // Topspin has higher arc + steeper Magnus dive; power has lower skidding arc
+          const peakH = mode === 'power' ? 1.28 : (mode === 'topspin' ? 2.15 : 1.75);
+          const magnusDive = mode === 'topspin' ? Math.pow(s, 2.3) : Math.pow(s, 1.9);
+          const y = lerp(start.y, landing.y, magnusDive) + Math.sin(s * Math.PI) * (peakH - start.y * 0.4);
+          return new THREE.Vector3(x, Math.max(0.037, y), z);
+        } else {
+          // Post-bounce kick
+          const b = (u - bounceU) / (1 - bounceU);
+          const kickH = mode === 'topspin' ? 1.15 : (mode === 'power' ? 0.52 : 0.78);
+          const x = landing.x - b * 0.65;
+          const z = landing.z - b * 2.2;
+          const y = 0.037 + Math.sin(b * Math.PI * 0.85) * kickH;
+          return new THREE.Vector3(x, y, z);
+        }
+      }
+
+      function rebuildBallTrail() {
+        if (ballTrailLine) { scene.remove(ballTrailLine); ballTrailLine.geometry.dispose(); }
+        // Cache exact contact point at t=0.64
+        applyServePose(activeRig, state.mode, 0.64);
+        activeRig.paddleTip.getWorldPosition(contactWorldPos);
+        contactWorldPos.y += 0.11; // sweet spot center of paddle face
+
+        const pts = [];
+        for (let i = 0; i <= 48; i++) {
+          const u = 0.64 + (0.36 * i) / 48;
+          pts.push(computeBallPosition(state.mode, u));
+        }
+        const geo = new THREE.BufferGeometry().setFromPoints(pts);
+        const mat = new THREE.LineBasicMaterial({
+          color: COLORS[state.mode],
+          transparent: true,
+          opacity: 0.72,
+        });
+        ballTrailLine = new THREE.Line(geo, mat);
+        ballTrailLine.visible = state.showTrail;
+        scene.add(ballTrailLine);
+      }
+
+      // =========================================================================
+      // 7. KINETIC-CHAIN PULSE & TELEMETRY HUD UPDATES
+      // =========================================================================
+      const elPhaseBadge = document.getElementById('hud-phase-badge');
+      const elLag = document.getElementById('metric-lag');
+      const elBarLag = document.getElementById('bar-lag');
+      const elArc = document.getElementById('metric-arc');
+      const elBarArc = document.getElementById('bar-arc');
+      const elSpine = document.getElementById('metric-spine');
+      const elBarSpine = document.getElementById('bar-spine');
+      const elKinetic = document.getElementById('metric-kinetic');
+      const elCallout = document.getElementById('coaching-callout');
+      const elRule7c1 = document.getElementById('rule-7c1');
+      const elRule7c2 = document.getElementById('rule-7c2');
+      const elRule7c3 = document.getElementById('rule-7c3');
+      const elRule7a = document.getElementById('rule-7a');
+      const elTimeReadout = document.getElementById('time-readout');
+      const elScrubber = document.getElementById('timeline-scrubber');
+
+      function updateKineticPulse(rig, t) {
+        const order = ['ankles', 'knees', 'hips', 'spine', 'shoulder', 'elbow', 'wrist', 'tip'];
+        const activeIdx = state.showPulse
+          ? Math.min(order.length - 1, Math.floor(clamp01((t - 0.30) / 0.42) * order.length))
+          : -1;
+
+        order.forEach((key, idx) => {
+          const isLit = idx === activeIdx && t >= 0.30 && t <= 0.80;
+          rig.joints[key].forEach((j) => {
+            j.scale.setScalar(isLit ? 1.65 : 1.0);
+            j.material.emissiveIntensity = isLit ? 1.8 : 0.65;
+          });
+        });
+
+        const stageNames = [
+          '1. Ground Load', '2. Leg Drive', '3. Hip Rotation', '4. Torso Uncoil',
+          '5. Shoulder Pull', '6. Elbow Lead', '7. Wrist Lag', '8. Paddle Whip'
+        ];
+        elKinetic.textContent = t < 0.30 ? '1. Ground Load' : stageNames[Math.max(0, activeIdx)];
+      }
+
+      function updateTelemetryHUD(t) {
+        const mode = state.mode;
+        const isCurrent = mode === 'current';
+        const isPower = mode === 'power';
+
+        // Phase label & Coaching Callout
+        let phase = 'SETUP';
+        let callout = '';
+        if (t < 0.22) {
+          phase = '1. SETUP';
+          callout = isCurrent
+            ? 'Sideways setup behind baseline. Watch for the extra pre-release arm dip starting next.'
+            : 'Identical sideways stance behind the baseline for full disguise between Topspin and Power.';
+        } else if (t < 0.42) {
+          phase = '2. RELEASE';
+          callout = isCurrent
+            ? 'Notice the downward-then-upward tossing arm dip and slight backswing pause.'
+            : 'Clean, direct palm-down release in front of lead hip with a continuous, pause-free backswing.';
+        } else if (t < 0.60) {
+          phase = '3. LAG PEAK';
+          callout = isCurrent
+            ? 'Forearm and paddle travel as one locked unit—minimal wrist lag caps free paddle speed.'
+            : 'Hips fire first while a loose 3/10 grip lets the paddle head lag behind your hand at 5 o’clock.';
+        } else if (t < 0.68) {
+          phase = '4. CONTACT';
+          callout = isCurrent
+            ? 'Torso pitches ~32° forward over the front foot. Contact is legal, but balance is leaking forward.'
+            : isPower
+              ? 'Legal driven contact below waist: paddle tip stays below wrist on a crisp 32° rising path.'
+              : 'Legal heavy topspin contact below waist: paddle tip clearly below wrist brushing up at 58°.';
+        } else {
+          phase = '5. FOLLOW-THRU';
+          callout = isCurrent
+            ? 'Forward pitch pulls the back leg high off-balance and drifts you across the baseline.'
+            : 'Front leg braces cleanly behind the baseline while the paddle finishes high over your left shoulder.';
+        }
+
+        elPhaseBadge.textContent = phase;
+        elCallout.textContent = callout;
+
+        // Live Angles
+        const wristLagDeg = isCurrent
+          ? Math.round(evalTrack([[0, 3], [0.56, 7], [0.64, 4], [1, 2]], t))
+          : isPower
+            ? Math.round(evalTrack([[0, 4], [0.55, 34], [0.64, 18], [1, 6]], t))
+            : Math.round(evalTrack([[0, 4], [0.56, 40], [0.64, 21], [1, 6]], t));
+
+        const upwardArcDeg = isCurrent
+          ? Math.round(evalTrack([[0, 0], [0.50, 12], [0.64, 24], [0.82, 34], [1, 20]], t))
+          : isPower
+            ? Math.round(evalTrack([[0, 0], [0.50, 18], [0.64, 32], [0.82, 38], [1, 24]], t))
+            : Math.round(evalTrack([[0, 0], [0.50, 28], [0.64, 58], [0.82, 64], [1, 40]], t));
+
+        const spinePitchDeg = Math.round(Math.abs(activeRig.spine.rotation.x) * (180 / Math.PI));
+
+        elLag.textContent = wristLagDeg + '°';
+        elBarLag.style.width = Math.min(100, (wristLagDeg / 45) * 100) + '%';
+
+        elArc.textContent = upwardArcDeg + '°';
+        elBarArc.style.width = Math.min(100, (upwardArcDeg / 65) * 100) + '%';
+
+        elSpine.textContent = spinePitchDeg + '°';
+        elBarSpine.style.width = Math.min(100, (spinePitchDeg / 40) * 100) + '%';
+        elSpine.className = 'text-base font-mono font-bold mt-0.5 ' + (spinePitchDeg > 22 ? 'text-rose-400' : 'text-emerald-400');
+        elBarSpine.className = 'h-full transition-all duration-75 ' + (spinePitchDeg > 22 ? 'bg-rose-400' : 'bg-emerald-400');
+
+        // Section 7 Badges
+        if (isCurrent && t > 0.72) {
+          elRule7a.textContent = 'DRIFT WARN';
+          elRule7a.className = 'font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300';
+        } else {
+          elRule7a.textContent = 'PASS';
+          elRule7a.className = 'font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+        }
+
+        elTimeReadout.textContent = t.toFixed(2);
+        elScrubber.value = t;
+      }
+
+      // =========================================================================
+      // 8. UI EVENT WIRING
+      // =========================================================================
+      function setMode(mode) {
+        state.mode = mode;
+        activeRig.setAccentColor(COLORS[mode]);
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+          const isActive = btn.dataset.mode === mode;
+          btn.className = 'mode-btn px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all border ';
+          if (isActive) {
+            if (mode === 'topspin') btn.className += 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50 glow-cyan';
+            else if (mode === 'power') btn.className += 'bg-amber-500/20 text-amber-300 border-amber-400/50 glow-gold';
+            else btn.className += 'bg-rose-500/20 text-rose-300 border-rose-500/50 glow-crimson';
+          } else {
+            btn.className += 'text-slate-300 hover:bg-white/5 border-transparent';
+          }
+        });
+
+        ghostRig.root.visible = state.ghostEnabled && state.mode !== 'current';
+        rebuildRibbons();
+        rebuildBallTrail();
+        applyServePose(activeRig, state.mode, state.t);
+        applyServePose(ghostRig, 'current', state.t);
+        updateTelemetryHUD(state.t);
+      }
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      // Overlay Toggles
+      const btnGhost = document.getElementById('toggle-ghost');
+      btnGhost.addEventListener('click', () => {
+        state.ghostEnabled = !state.ghostEnabled;
+        ghostRig.root.visible = state.ghostEnabled && state.mode !== 'current';
+        if (ghostRibbon) ghostRibbon.visible = state.showRibbons && state.ghostEnabled && state.mode !== 'current';
+        btnGhost.className = state.ghostEnabled
+          ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all bg-rose-500/20 text-rose-300 border border-rose-500/50 flex items-center gap-1.5'
+          : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all bg-white/5 text-slate-400 border border-transparent flex items-center gap-1.5';
+      });
+
+      function bindSimpleToggle(id, prop, onChange) {
+        const el = document.getElementById(id);
+        el.addEventListener('click', () => {
+          state[prop] = !state[prop];
+          el.className = state[prop]
+            ? 'px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-white/10 text-white border border-white/20'
+            : 'px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-400 hover:bg-white/5 border border-transparent';
+          if (id === 'toggle-pulse' || id === 'toggle-trail') el.classList.add('hidden', 'sm:inline-block');
+          onChange(state[prop]);
+        });
+      }
+
+      bindSimpleToggle('toggle-ribbons', 'showRibbons', (v) => {
+        if (activeRibbon) activeRibbon.visible = v;
+        if (ghostRibbon) ghostRibbon.visible = v && state.ghostEnabled && state.mode !== 'current';
+      });
+      bindSimpleToggle('toggle-planes', 'showPlanes', (v) => { legalPlanesGroup.visible = v; });
+      bindSimpleToggle('toggle-pulse', 'showPulse', () => {});
+      bindSimpleToggle('toggle-trail', 'showTrail', (v) => { if (ballTrailLine) ballTrailLine.visible = v; });
+
+      // Camera Presets
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setCameraPreset(btn.dataset.cam);
+          document.querySelectorAll('.cam-btn').forEach((b) => {
+            b.className = 'cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all text-slate-300 hover:bg-white/10 border border-transparent';
+          });
+          btn.className = 'cam-btn text-left px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-400/40';
+        });
+      });
+
+      // Right HUD Collapse
+      const hudBody = document.getElementById('right-hud-body');
+      const hudLabel = document.getElementById('hud-toggle-label');
+      const hudIcon = document.getElementById('hud-toggle-icon');
+      document.getElementById('toggle-hud-btn').addEventListener('click', () => {
+        state.hudOpen = !state.hudOpen;
+        hudBody.style.display = state.hudOpen ? 'block' : 'none';
+        hudLabel.textContent = state.hudOpen ? 'Hide Telemetry' : 'Show Telemetry';
+        hudIcon.textContent = state.hudOpen ? '▾' : '▸';
+      });
+
+      // Playback Controls
+      const playIcon = document.getElementById('play-icon');
+      document.getElementById('btn-play').addEventListener('click', () => {
+        state.playing = !state.playing;
+        playIcon.textContent = state.playing ? '❚❚' : '▶';
+      });
+
+      const btnLoop = document.getElementById('btn-loop');
+      btnLoop.addEventListener('click', () => {
+        state.loop = !state.loop;
+        btnLoop.className = state.loop
+          ? 'px-2.5 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-[11px] font-mono text-cyan-300 transition shrink-0'
+          : 'px-2.5 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-transparent text-[11px] font-mono text-slate-400 transition shrink-0';
+      });
+
+      elScrubber.addEventListener('input', (e) => {
+        state.t = parseFloat(e.target.value);
+        state.playing = false;
+        playIcon.textContent = '▶';
+      });
+
+      document.querySelectorAll('.phase-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.t = parseFloat(btn.dataset.phase);
+          state.playing = false;
+          playIcon.textContent = '▶';
+        });
+      });
+
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.speed = parseFloat(btn.dataset.speed);
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            b.className = 'speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono text-slate-400 hover:bg-white/10 transition';
+            if (b.dataset.speed === '0.5') b.classList.add('hidden', 'sm:inline-block');
+          });
+          btn.className = 'speed-btn px-2 py-1.5 rounded-lg text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition';
+          if (btn.dataset.speed === '0.5') btn.classList.add('hidden', 'sm:inline-block');
+        });
+      });
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // =========================================================================
+      // 9. INITIALIZE & ANIMATION LOOP
+      // =========================================================================
+      let lastTime = performance.now();
+      const wristWorldPos = new THREE.Vector3();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Advance timeline
+        if (state.playing) {
+          state.t += (dt * state.speed) / state.cycleDuration;
+          if (state.t >= 1.0) {
+            if (state.loop) state.t -= 1.0;
+            else { state.t = 1.0; state.playing = false; playIcon.textContent = '▶'; }
+          }
+        }
+
+        // Smooth camera interpolation
+        orbit.target.lerp(orbit.desiredTarget, 0.1);
+        orbit.theta = lerp(orbit.theta, orbit.desiredTheta, 0.1);
+        orbit.phi = lerp(orbit.phi, orbit.desiredPhi, 0.1);
+        orbit.radius = lerp(orbit.radius, orbit.desiredRadius, 0.1);
+
+        camera.position.set(
+          orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+          orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+          orbit.target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta)
+        );
+        camera.lookAt(orbit.target);
+
+        // Pose rigs
+        applyServePose(activeRig, state.mode, state.t);
+        if (ghostRig.root.visible) {
+          applyServePose(ghostRig, 'current', state.t);
+        }
+
+        // Update dynamic Wrist Joint Plane (Rule 7.C.2)
+        activeRig.rWrist.getWorldPosition(wristWorldPos);
+        wristPlaneGroup.position.copy(wristWorldPos);
+
+        // Update Pickleball Position
+        const bp = computeBallPosition(state.mode, state.t);
+        ballMesh.position.copy(bp);
+
+        // Kinetic Pulse & Telemetry
+        updateKineticPulse(activeRig, state.t);
+        updateTelemetryHUD(state.t);
+
+        renderer.render(scene, camera);
+      }
+
+      window.onload = function () {
+        setMode('topspin');
+        setCameraPreset('side');
+        lastTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
