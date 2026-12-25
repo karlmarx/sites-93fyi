@@ -1,0 +1,101 @@
+{
+ "title": "Your serves",
+ "sub": "Every serve of yours the camera caught on Dec 19 and 20, at normal speed and at quarter speed. Each one has what I could see on the video and what Gemini said about it.",
+ "agree": [
+  "Every serve clear enough to judge is a volley serve: you drop the ball from your hand and hit it out of the air, with no bounce.",
+  "Nobody can see where the ball lands. The far court is too small in these videos."
+ ],
+ "gemini_points": [
+  "Little wrist lag: your forearm and paddle move as one stiff piece (serves 2 and 5). A looser grip lets the paddle head trail and whip through.",
+  "You lean forward a lot through contact, and your back leg kicks up behind you (serves 2, 4 and 5). Bracing the front leg keeps you stacked.",
+  "On serve 1 you drift 2 to 3 feet inside the baseline after serving, where a deep return can jam you."
+ ],
+ "gemini_caveat": "Gemini's points, not checked by me. The fence and the 30 fps video blur the wrist, so I can't confirm the wrist lag call.",
+ "later": "Your Dec 24 practice serves go here once they're in your Drive.",
+ "serves": [
+  {
+   "n": 1,
+   "date": "2026-12-19",
+   "clip": "c01",
+   "title": "Dec 19 serve 1",
+   "src": "clips/serves/serve-01-2026-12-19.mp4",
+   "slow": "clips/serves/serve-01-2026-12-19-slow025x.mp4",
+   "poster": "clips/serves/serve-01-2026-12-19.jpg",
+   "seen": "You start off the left edge of the frame and come into view at contact. The drop and backswing don't show.",
+   "view": "Partly in view",
+   "gemini": {
+    "type": "Volley serve",
+    "conf": "low",
+    "good": "Clean low-to-high paddle path, paddle head below the wrist at contact.",
+    "fix": "Hold your ground after the serve instead of drifting 2 to 3 feet inside the baseline."
+   }
+  },
+  {
+   "n": 2,
+   "date": "2026-12-19",
+   "clip": "c02",
+   "title": "Dec 19 serve 2",
+   "src": "clips/serves/serve-02-2026-12-19.mp4",
+   "slow": "clips/serves/serve-02-2026-12-19-slow025x.mp4",
+   "poster": "clips/serves/serve-02-2026-12-19.jpg",
+   "seen": "Volley serve. You hold the ball at the waist, let go, and hit it out of the air about 0.9 s in. Your whole body shows, behind the fence.",
+   "view": "In view",
+   "gemini": {
+    "type": "Volley serve",
+    "conf": "medium",
+    "good": "Legal swing: contact below the waist, paddle head below the wrist, a steep upward path, and a calm recovery behind the baseline.",
+    "fix": "Loosen your grip so the paddle head trails your hand (wrist lag) instead of moving as one piece with your forearm."
+   }
+  },
+  {
+   "n": 3,
+   "date": "2026-12-19",
+   "clip": "c13",
+   "title": "Dec 19 serve 3: Nasty Nelson",
+   "src": "clips/serves/serve-03-2026-12-19.mp4",
+   "slow": "clips/serves/serve-03-2026-12-19-slow025x.mp4",
+   "poster": "clips/serves/serve-03-2026-12-19.jpg",
+   "seen": "Your screwball serve attempt, the shank. Your body shows and the swing comes about 1.5 to 2 s in, but the ball is hard to see.",
+   "view": "Body in view, ball hard to see",
+   "gemini": null
+  },
+  {
+   "n": 4,
+   "date": "2026-12-19",
+   "clip": "c10",
+   "title": "Dec 19 serve 4",
+   "src": "clips/serves/serve-04-2026-12-19.mp4",
+   "slow": "clips/serves/serve-04-2026-12-19-slow025x.mp4",
+   "poster": "clips/serves/serve-04-2026-12-19.jpg",
+   "seen": "You're at the left edge of the frame. The ball shows around 0.6 to 0.9 s, but most of the swing is out of view.",
+   "view": "Mostly out of view",
+   "gemini": {
+    "type": "Volley serve",
+    "conf": "low",
+    "good": "You settle into a wide, ready stance behind the baseline before the return comes.",
+    "fix": "Lean forward less through contact so you stay over a braced front leg instead of stumbling wide to recover."
+   }
+  },
+  {
+   "n": 5,
+   "date": "2026-12-20",
+   "clip": "r08",
+   "title": "Dec 20 serve (rally 8)",
+   "src": "clips/serves/serve-05-2026-12-20.mp4",
+   "slow": "clips/serves/serve-05-2026-12-20-slow025x.mp4",
+   "poster": "clips/serves/serve-05-2026-12-20.jpg",
+   "seen": "Volley serve. You hold the ball at knee height, let go about 0.93 s in, and hit it out of the air at about 1.0 s. It never bounces.",
+   "view": "In view",
+   "gemini": {
+    "type": "Volley serve",
+    "conf": "medium",
+    "good": "Clean release with no extra arm dip, contact below the waist, paddle head below the wrist, and a strong upward brush.",
+    "note": "Gemini's answer was cut off before its main fix. It noted only a little wrist lag and a forward lean that lifts your back leg after contact."
+   }
+  }
+ ],
+ "lab": {
+  "ready": false,
+  "note": "Gemini made a 3D serve lab for you. It goes here once the whole file comes through. It's Gemini's drawing of a serve, not measured from your videos."
+ }
+}

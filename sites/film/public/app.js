@@ -162,6 +162,7 @@
       rec && yt ? ["▶️", "Full video", s.recap.url, null, 1] : null,
       !p && (s.player_recaps || {}).afonso ? ["▶️", "Afonso recap", s.player_recaps.afonso.src, null, 1] : null,
       karlOk && S.sessions.length > 1 ? ["📈", "Over time", "#/progress"] : null,
+      karlOk ? ["🎯", "Serving", "#/serves"] : null,
       ...(karlOk ? prev.map((x) => ["📅", x.title.replace(/ session$/, ""), `#/?s=${x.id}`]) : []),
     ].filter(Boolean);
     const other = p && !othersBottom(s) ? Object.keys(s.players).filter((k) => k !== p).map((k) => pName(s, k))[0] : "";
@@ -345,7 +346,7 @@
     if (keepScroll !== true) window.scrollTo(0, 0);
     dispatch(view, parts, q);
     const cs = view === "clip" && S.byId[parts[1]] ? S.byId[parts[1]] : S.byId[S.cur];
-    if (othersBottom(cs) && view !== "progress" && app.querySelector(".pseg") === null && cs.players) {
+    if (othersBottom(cs) && view !== "progress" && view !== "serves" && app.querySelector(".pseg") === null && cs.players) {
       const open = S.player && S.player !== "karl";
       app.insertAdjacentHTML("beforeend", `<details class="others"${open ? " open" : ""}><summary>Other players</summary>${playerBar(cs, true)}</details>`);
     }
@@ -412,6 +413,7 @@
     if (view === "report") return viewReport();
     if (view === "coach") return viewCoach();
     if (view === "progress") return viewProgress();
+    if (view === "serves") return viewServes();
     if (view === "visuals") return viewVisuals(q);
     if (view === "quiz") return viewQuiz();
     if (view === "rallies") return viewRallies();
@@ -1057,6 +1059,44 @@
     new: ["New", "bad"], unknown: ["Not enough video to tell", ""], strength: ["Going well", "good"],
   };
   const ST_ORDER = ["ongoing", "new", "better", "fixed", "unknown"];
+  // ---------- Serving ----------
+  let SV = null;
+  function viewServes() {
+    if (!SV) {
+      app.innerHTML = `<p class="muted">Loading...</p>`;
+      fetch("data/serves.json").then((r) => r.json()).then((d) => { SV = d; if (location.hash.startsWith("#/serves")) viewServes(); });
+      return;
+    }
+    const d = SV;
+    const conf = { low: "low confidence", medium: "medium confidence", high: "high confidence" };
+    const card = (v) => `<article class="panel svc" id="serve-${v.n}">
+        <div class="svhead"><h2 class="bh">${esc(v.title)}</h2><span class="chip">${esc(v.view)}</span></div>
+        <div class="svbody">
+          <div class="svvid"><video src="${esc(v.src)}" poster="${esc(v.poster)}" data-n="${esc(v.src)}" data-s="${esc(v.slow)}" controls playsinline loop muted preload="none"></video>
+            <div class="svsp" role="group" aria-label="Speed"><button class="pb on" data-sv="n">Normal</button><button class="pb" data-sv="s">¼ speed</button></div></div>
+          <div class="svtxt">
+            <p><strong>What I saw:</strong> ${esc(v.seen)}</p>
+            ${v.gemini ? `<p><strong>Gemini:</strong> ${esc(v.gemini.type)}, ${esc(conf[v.gemini.conf] || v.gemini.conf)}.</p>
+              <ul class="svl"><li><span class="g">Good:</span> ${esc(v.gemini.good)}</li>${v.gemini.fix ? `<li><span class="b">Fix:</span> ${esc(v.gemini.fix)}</li>` : ""}${v.gemini.note ? `<li>${esc(v.gemini.note)}</li>` : ""}</ul>`
+              : `<p class="muted small">Gemini skipped this serve.</p>`}
+            <a class="small" href="#/clip/${esc(v.date)}/${esc(v.clip)}">Open the full clip →</a>
+          </div>
+        </div></article>`;
+    app.innerHTML = `<p class="noprint"><a href="#/">← Home</a></p>
+      <div class="hero"><div class="eyebrow">Serving</div><h1 class="htitle">${esc(d.title)}</h1><p>${esc(d.sub)}</p></div>
+      <section class="panel svp"><h2 class="bh">What the video shows</h2><ul>${d.agree.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h2 class="bh">What Gemini would work on</h2><ul>${d.gemini_points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="small muted">${esc(d.gemini_caveat)}</p></section>
+      ${d.serves.map(card).join("")}
+      <section class="panel svp"><h2 class="bh">3D serve lab</h2>${d.lab.ready ? `<p>${esc(d.lab.note)}</p><p><a class="btn" href="${esc(d.lab.href)}" target="_blank" rel="noopener">Open the 3D lab ↗</a></p>` : `<p class="muted">${esc(d.lab.note)}</p>`}</section>
+      <p class="small muted">${esc(d.later)}</p>`;
+    app.querySelectorAll(".svsp").forEach((g) => g.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sv]"); if (!b) return;
+      const vid = g.parentElement.querySelector("video");
+      g.querySelectorAll(".pb").forEach((x) => x.classList.toggle("on", x === b));
+      vid.src = b.dataset.sv === "s" ? vid.dataset.s : vid.dataset.n; vid.play().catch(() => {});
+    }));
+  }
   function viewProgress() {
     const names = {};
     S.sessions.forEach((s) => Object.entries(s.players || { karl: { name: "Karl" } }).forEach(([k, v]) => (names[k] = v.name)));
