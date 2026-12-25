@@ -7,7 +7,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="vendor/three-r128.min.js"></script>
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -145,6 +145,8 @@
 </head>
 <body>
   <div id="gem-note"><span>Gemini's 3D drawing of a serve. It is not measured from your videos, and its numbers and rule checks are made up.</span><a href="/#/serves">Back to Serving</a></div>
+  <div id="no3d" style="display:none;position:fixed;inset:40% 16px auto;z-index:50;padding:14px;border-radius:12px;background:#0f172a;border:1px solid #334155;color:#e2e8f0;font:500 14px/1.4 Inter,system-ui,sans-serif;text-align:center">This browser can't draw the 3D model. Try it in Chrome on your phone or computer.</div>
+  <script>(function(){try{var c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))throw 0;}catch(e){addEventListener('DOMContentLoaded',function(){document.getElementById('no3d').style.display='block';});}})();</script>
 
   <!-- 3D Viewport Container -->
   <div id="canvas-container"></div>
