@@ -1,6 +1,6 @@
 {
  "title": "Your serves",
- "sub": "Every serve of yours the camera caught on Dec 19 and 20, at normal speed and at quarter speed. Each one has what I could see on the video and what Gemini said about it.",
+ "sub": "Every serve of Karl's the camera caught on Dec 19 and 20, at normal speed and at quarter speed. Each one has Claude's frame check and Gemini's review, labeled separately.",
  "agree": [
   "Every serve clear enough to judge is a volley serve: you drop the ball from your hand and hit it out of the air, with no bounce.",
   "Nobody can see where the ball lands. The far court is too small in these videos."
@@ -10,8 +10,8 @@
   "You lean forward a lot through contact, and your back leg kicks up behind you (serves 2, 4 and 5). Bracing the front leg keeps you stacked.",
   "On serve 1 you drift 2 to 3 feet inside the baseline after serving, where a deep return can jam you."
  ],
- "gemini_caveat": "Gemini's points, not checked by me. The fence and the 30 fps video blur the wrist, so I can't confirm the wrist lag call.",
- "later": "Your Dec 24 practice serves go here once they're in your Drive.",
+ "gemini_caveat": "These are Gemini's points. Claude's frame check couldn't confirm the wrist lag call, because the fence and the 30 fps video blur the wrist.",
+ "later": "Karl's Dec 24 practice serves go here once they're in Drive.",
  "serves": [
   {
    "n": 1,

@@ -1075,17 +1075,17 @@
           <div class="svvid"><video src="${esc(v.src)}" poster="${esc(v.poster)}" data-n="${esc(v.src)}" data-s="${esc(v.slow)}" controls playsinline loop muted preload="none"></video>
             <div class="svsp" role="group" aria-label="Speed"><button class="pb on" data-sv="n">Normal</button><button class="pb" data-sv="s">¼ speed</button></div></div>
           <div class="svtxt">
-            <p><strong>What I saw:</strong> ${esc(v.seen)}</p>
-            ${v.gemini ? `<p><strong>Gemini:</strong> ${esc(v.gemini.type)}, ${esc(conf[v.gemini.conf] || v.gemini.conf)}.</p>
+            <p><strong>Claude's frame check:</strong> ${esc(v.seen)}</p>
+            ${v.gemini ? `<p><strong>Gemini's review:</strong> ${esc(v.gemini.type)}, ${esc(conf[v.gemini.conf] || v.gemini.conf)}.</p>
               <ul class="svl"><li><span class="g">Good:</span> ${esc(v.gemini.good)}</li>${v.gemini.fix ? `<li><span class="b">Fix:</span> ${esc(v.gemini.fix)}</li>` : ""}${v.gemini.note ? `<li>${esc(v.gemini.note)}</li>` : ""}</ul>`
-              : `<p class="muted small">Gemini skipped this serve.</p>`}
+              : `<p class="muted small"><strong>Gemini's review:</strong> skipped this serve.</p>`}
             <a class="small" href="#/clip/${esc(v.date)}/${esc(v.clip)}">Open the full clip →</a>
           </div>
         </div></article>`;
     app.innerHTML = `<p class="noprint"><a href="#/">← Home</a></p>
       <div class="hero"><div class="eyebrow">Serving</div><h1 class="htitle">${esc(d.title)}</h1><p>${esc(d.sub)}</p></div>
-      <section class="panel svp"><h2 class="bh">What the video shows</h2><ul>${d.agree.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <h2 class="bh">What Gemini would work on</h2><ul>${d.gemini_points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      <section class="panel svp"><h2 class="bh">What Claude and Gemini agree on</h2><ul>${d.agree.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h2 class="bh">What Gemini's review would work on</h2><ul>${d.gemini_points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <p class="small muted">${esc(d.gemini_caveat)}</p></section>
       ${d.serves.map(card).join("")}
       <section class="panel svp"><h2 class="bh">3D serve lab</h2>${d.lab.ready ? `<p>${esc(d.lab.note)}</p><p><a class="btn" href="${esc(d.lab.href)}" target="_blank" rel="noopener">Open the 3D lab ↗</a></p>` : `<p class="muted">${esc(d.lab.note)}</p>`}</section>
