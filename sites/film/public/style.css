@@ -227,7 +227,7 @@ a.chip:hover,.jump a:hover,.top nav a:hover{background:var(--panel2);color:var(-
 .anim .nt { stroke: #1b2b33; stroke-width: 0.45; }
 .anim text { font: 700 1.5px sans-serif; fill: #fff; text-anchor: middle; }
 .ac-karl circle, .dot.ac-karl { fill: #c0392b; background: #c0392b; }
-.ac-afonso circle, .dot.ac-afonso { fill: #2e5fb8; background: #2e5fb8; }
+.ac-afonso circle, .dot.ac-afonso, .ac-partner circle, .dot.ac-partner { fill: #2e5fb8; background: #2e5fb8; }
 .ac-feeder circle, .ac-opp circle, .dot.ac-feeder { fill: #7d8c92; background: #7d8c92; }
 .anim .bl circle, .dot.bl { fill: #d4e157; stroke: #5d6b00; stroke-width: 0.15; background: #d4e157; }
 .lg2 { white-space: nowrap; margin-left: 4px; }
@@ -429,3 +429,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.note:focus-visible,i
 .ot{display:flex;flex-wrap:wrap;gap:6px}
 .ochip{padding:3px 10px;border-radius:999px;background:var(--panel2);font-size:14px}
 .ochip.rep{background:var(--accent-ink);color:#fff}
+.trow{display:grid;gap:8px;align-items:center;margin:4px 0}
+.thead{margin:10px 0 4px}.tcell{display:flex;flex-direction:column;gap:2px}
+.tbar{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}.tfill{display:block;height:100%;background:var(--bad);opacity:.8}
+.tprob{margin-bottom:8px}.tprob .head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.gw{padding:4px 0;border-bottom:1px solid var(--line)}.gw:last-child{border-bottom:0}
