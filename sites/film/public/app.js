@@ -169,6 +169,7 @@
     app.innerHTML = `<div class="home">
       <div class="hhead"><h1>${p ? `Hi ${esc(pName(s, p))}` : `${Object.keys(s.players).map((k) => esc(pName(s, k))).join(" &amp; ")}`}</h1><span class="hdate">${esc(s.title.replace(/ session$/, ""))}${other ? ` · with ${esc(other)}` : ""}</span></div>
       ${playerBar(s)}
+      ${karlOk ? highlights() : ""}
       ${watch ? `<section class="blk"><h2 class="bh">Watch</h2>${watch}</section>` : ""}
       ${H ? `<section class="blk"><h2 class="bh">${H.fixes.length ? (p ? "Your top 3" : "Top 3 to fix") : "What went well"}</h2>${H.fixes.length ? `<div class="fixes">${fixes}</div>` : ""}${keeps}${!H.fixes.length && s.far_note ? `<p class="small muted">${esc(s.far_note)}</p>` : ""}</section>` : ""}
       ${!p || p === "karl" ? overTime() : ""}
@@ -335,9 +336,10 @@
     else if (parts[0] === "progress" || (sp && sp[S.pref])) S.player = S.pref;
     else S.player = sp && sp.karl ? "karl" : null;
     const view = parts[0] || "home";
+    renderMenu();
     const navOn = view === "clip" ? "rallies" : view;
     document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === navOn));
-    const cn = document.querySelector('[data-nav="rallies"]');
+    const cn = document.querySelector('.qnav [data-nav="rallies"]');
     if (cn) cn.textContent = S.byId[S.cur].players ? "Rallies" : "Clips";
     footer(S.byId[S.cur]);
     dateStrip(view);
@@ -351,6 +353,57 @@
       app.insertAdjacentHTML("beforeend", `<details class="others"${open ? " open" : ""}><summary>Other players</summary>${playerBar(cs, true)}</details>`);
     }
     if (view !== "home" && view !== "clip") app.insertAdjacentHTML("afterbegin", `<p class="back"><a href="#/">← Home</a></p>`);
+  }
+  // ---------- All features menu: grouped, the showpieces first ----------
+  const FEATS = [
+    ["Show it off", [
+      ["🧊", "3D serve lab", "Spin a 3D model of a topspin and a power serve. Gemini's drawing.", "serve-lab.html", null, "lab"],
+      ["🎯", "Serving", "Every serve in slow motion, with Claude's and Gemini's reviews.", "#/serves", null, "serves"],
+      ["🆚", "Side by side", "Any two moments looping together in slow motion.", "#/compare", null, "compare"],
+      ["📈", "Over time", "Each problem across every date: still there, better or fixed.", "#/progress", null, "progress"],
+      ["🦴", "Body-line loops", "Slow-motion loops with yellow lines on the body.", "#/stills", (s) => (s.clips || []).some((c) => (c.notes || []).some((n) => n.overlay)) || !!s.loops, "stills"],
+      ["🎓", "5 coaching styles", "Five kinds of coach judge one decision per rally.", "#/lenses", (s) => !!s.lenses, "lenses"],
+      ["🖼️", "Gemini pictures", "Infographics and a comic made from the video.", "#/visuals", (s) => (s.visuals || []).length || !!s.comic, "visuals"],
+    ]],
+    ["Study", [
+      ["🎾", "Rallies", "Every rally with timed notes. Tap a note to replay it.", "#/rallies", null, "rallies"],
+      ["📝", "Coaching summary", "What went well and what to fix, in one page.", "#/coach", null, "coach"],
+      ["🏷️", "Themes", "Problems that keep showing up, ranked.", "#/themes", null, "themes"],
+      ["📄", "Afonso's report", "A full write-up for Afonso.", "#/report", (s) => !!s.report, "report"],
+      ["❓", "Quiz", "Test yourself on the Dec 19 notes.", "#/quiz", (s) => (s.quiz || []).length, "quiz"],
+    ]],
+    ["Practice", [
+      ["🏋️", "Drills", "A practice plan built from the problems.", "#/drills", null, "drills"],
+      ["✅", "Checklist", "Three things to focus on next time.", "#/next", (s) => !!s.next, "next"],
+      ["👥", "Team spacing", "Where Karl and Afonso stood in each rally.", "#/team", (s) => !!s.spacing, "team"],
+    ]],
+  ];
+  // A feature that only some dates have links to the newest date that has it.
+  function featHref(href, has) {
+    if (!has || href.startsWith("serve-")) return [href, ""];
+    if (has(S.byId[S.cur])) return [href, ""];
+    const s = S.sessions.find((x) => has(x));
+    return s ? [`${href}?s=${s.id}`, dLabel(s)] : [null, ""];
+  }
+  function renderMenu() {
+    const el = document.getElementById("menuItems");
+    if (!el) return;
+    el.innerHTML = FEATS.map(([g, items]) => `<div class="mgrp">${esc(g)}</div>` + items.map(([ic, l, d, href, has, nav]) => {
+      const [h, date] = featHref(href, has);
+      return h ? `<a class="mi" href="${esc(h)}" data-nav="${nav}"><span class="mic" aria-hidden="true">${ic}</span><span><b>${esc(l)}${date ? ` <small>${esc(date)}</small>` : ""}</b><small>${esc(d)}</small></span></a>` : "";
+    }).join("")).join("");
+  }
+  function highlights() {
+    const cards = [
+      ["serve-lab.html", "media/home/lab.jpg", "3D serve lab", "Spin a 3D serve, topspin or power"],
+      ["#/serves", "clips/serves/serve-02-2026-12-19.jpg", "Serving", "Every serve in slow motion"],
+      ["#/compare?a=2026-12-19%3Ac11%3A1&b=2026-12-20%3Ar22%3A1&player=karl&s=2026-12-20", "clips/2026-12-20/dec20-r22.jpg", "Side by side", "Dec 19 vs Dec 20: lob footwork got better"],
+      ["#/progress?player=karl", null, "Over time", "Every problem across 3 dates"],
+      ["#/stills?s=2026-12-21", "clips/2026-12-21/loops/lines-t0525.jpg", "Body-line loops", "Slow motion with yellow body lines"],
+      ["#/lenses?s=2026-12-20", null, "5 coaching styles", "Five coaches judge each rally"],
+    ];
+    return `<section class="blk hl"><h2 class="bh">Best of the film room</h2><div class="hlrow">${cards.map(([h, img, t, d]) =>
+      `<a class="hlc${img ? "" : " noimg"}" href="${esc(h)}">${img ? `<span class="hli" style="background-image:url('${esc(img)}')"></span>` : `<span class="hli hlg" aria-hidden="true">${t === "Over time" ? "📈" : "🎓"}</span>`}<span class="hlt">${esc(t)}</span><span class="hld">${esc(d)}</span></a>`).join("")}</div></section>`;
   }
   // ---------- Dates: one tap between sessions, oldest to newest ----------
   const dLabel = (x) => new Date(x.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -463,6 +516,7 @@
         <p class="hnote"><span class="ai">AI generated</span> No human coach reviewed this. "You" in the notes means the player in white shorts and a light blue cap.</p>
       </section>
       ${S.sessions.filter((x) => x.id !== s.id && x.players).map((x) => { const lp = localStorage.getItem("film.player"); return `<p class="small"><a href="#/?s=${x.id}${lp && x.players[lp] ? "&player=" + lp : ""}">${esc(x.intro ? x.intro.title : x.title)} →</a></p>`; }).join("")}
+      ${highlights()}
       ${hasFeat ? features(s) : ""}
       ${s.summary ? `<h2>The big themes</h2><div class="panel small">${esc(s.summary)}</div>
         <p class="small"><a href="#/themes">See every theme →</a> · <a href="#/compare">Compare two moments →</a> · <a href="#/drills">Practice plan →</a></p>` : ""}
