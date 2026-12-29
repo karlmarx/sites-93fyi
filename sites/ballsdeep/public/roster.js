@@ -7,6 +7,7 @@ const ROSTER = [
   { name: 'Rich', note: '' },
   { name: 'Mark', note: '' },
   { name: 'Ted', note: '' },
+  { name: 'Stephan', note: '' },
 ];
 
 // The "Contact us" button in the recruiting box (and the "Join us" links on open cards).
