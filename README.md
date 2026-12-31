@@ -26,6 +26,7 @@ Repo secret `CLOUDFLARE_API_TOKEN`: a scoped API token (not the Global API Key) 
 - `rogerserve` -> rogerserve.93.fyi: Roger's serves frame by frame (slow GIF loops, wrist and paddle head marked at contact, plain verdicts). Built by a repeatable pipeline in `sites/rogerserve/tools/`. See `sites/rogerserve/README.md`.
 - `ballsdeep` -> ballsdeep.men (its own domain, not a 93.fyi subdomain): Balls Deep pickleball team site, roster and record. See `sites/ballsdeep/README.md`.
 - `thirsttrip` -> thirsttrip.93.fyi: Thirst Trip, a cheeky 18+ menu of ideas for Berlin, Amsterdam and Cologne in April and May 2027 (big dates, ideas by city and mood, events, tops vs bottoms, getting around). Words only, no photos. Facts live in `sites/thirsttrip/public/data.js` with a source link each.
+- `contagious` -> contagious.93.fyi: one-page, sourced look at how likely a chest cold is still contagious on days 5 to 8 (day by day, what moves the risk, options). Dated Dec 31, 2026.
 
 ## Sites are public by default
 Your Cloudflare Zero Trust has a wildcard Access app ("93.fyi Subdomains") that puts a login in front of every *.93.fyi subdomain. After each deploy, `scripts/ensure-public.sh` creates a separate Access app for the site's exact hostname with a **Bypass / Everyone** policy, so that site opens with no login. The more specific hostname wins over the wildcard, and the wildcard app and other hostnames are never touched. If the hostname already has its own Access app, it is left alone.

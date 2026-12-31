@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181c" media="(prefers-color-scheme: dark)">
+<title>Am I still contagious this weekend?</title>
+<style>
+  :root {
+    --bg: #f6f2ea; --card: #ffffff; --line: #e2dbcd; --text: #1d2126; --muted: #5d6570;
+    --accent: #0f6b62; --accent-soft: #e2f1ee; --link: #0b5f8a;
+    --hot: #a44a14; --hot-bg: #fbe9da; --warm: #7a5d00; --warm-bg: #f8efc9;
+    --cool: #2a6634; --cool-bg: #e3f1e2; --cold: #34596a; --cold-bg: #e2edf2;
+    --warn: #8f2f1f; --warn-bg: #fbe6e1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c; --card: #1e2329; --line: #343c46; --text: #eef0f3; --muted: #a9b2bd;
+      --accent: #6fd0c3; --accent-soft: #1c3431; --link: #8cc8ee;
+      --hot: #ffb787; --hot-bg: #40281a; --warm: #f0d368; --warm-bg: #3a3215;
+      --cool: #9bdba3; --cool-bg: #1d3421; --cold: #a5cfe0; --cold-bg: #1c2f38;
+      --warn: #ffb3a4; --warn-bg: #40211c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 22px 18px 56px; }
+  .kicker { color: var(--muted); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -.01em; }
+  h2 { font-size: 21px; line-height: 1.25; margin: 34px 0 10px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  .card > :last-child, details > :last-child { margin-bottom: 0; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  sup { line-height: 0; }
+  sup a { text-decoration: none; font-weight: 600; padding: 0 1px; }
+  .lede { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 0 12px; }
+  .answer { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .answer .big { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 0 0 10px; }
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  .facts { list-style: none; padding: 0; margin: 0; }
+  .facts li { padding: 8px 0; border-top: 1px solid var(--line); margin: 0; }
+  .facts li:first-child { border-top: 0; padding-top: 0; }
+  .facts li:last-child { padding-bottom: 0; }
+  .doc { margin: 0 0 12px; padding: 12px 14px; border-left: 4px solid var(--warn); background: var(--warn-bg); border-radius: 0 10px 10px 0; }
+  .doc .label { color: var(--warn); }
+  .doc p { font-size: 18px; font-weight: 600; margin: 0; }
+  .toggle { display: flex; gap: 8px; margin: 0 0 12px; }
+  .toggle button {
+    flex: 1; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  .days { display: grid; gap: 8px; margin: 0 0 10px; }
+  .day { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .day .when { font-weight: 700; line-height: 1.2; }
+  .day .when small { display: block; font-weight: 500; color: var(--muted); font-size: 14px; margin-top: 3px; }
+  .day p { margin: 6px 0 0; font-size: 16px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .t-hot { color: var(--hot); background: var(--hot-bg); }
+  .t-warm { color: var(--warm); background: var(--warm-bg); }
+  .t-cool { color: var(--cool); background: var(--cool-bg); }
+  .t-cold { color: var(--cold); background: var(--cold-bg); }
+  .note { font-size: 15px; color: var(--muted); }
+  .num { font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--accent); margin: 0 0 4px; }
+  .two { display: grid; gap: 12px; margin-bottom: 12px; }
+  .two .card { margin: 0; }
+  @media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+  .up h3 { color: var(--hot); } .down h3 { color: var(--cool); }
+  details { border-top: 1px solid var(--line); padding-top: 10px; margin: 0 0 12px; }
+  summary { font-weight: 700; cursor: pointer; min-height: 30px; color: var(--link); }
+  details[open] summary { margin-bottom: 8px; }
+  .opt .tag { margin-bottom: 8px; }
+  ol.src { padding-left: 24px; font-size: 15px; }
+  ol.src li { margin-bottom: 9px; overflow-wrap: anywhere; }
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Written Thu, Dec 31, 2026 · for Fri, Jan 1 to Mon, Jan 4</p>
+  <h1>Am I still contagious this weekend?</h1>
+  <p class="lede">We planned Friday to Monday together, and I'm sick. Here is everything I know, checked against the research, so you can decide with the full picture.</p>
+
+  <section class="card answer" aria-labelledby="short">
+    <p class="label" id="short">The short answer</p>
+    <p class="big">I could still be contagious, most of all on Friday and Saturday. The chance falls each day, but it is not zero by Monday.</p>
+    <ul>
+      <li>My doctor said most social time is okay, but <b>no close physical contact</b>. A weekend sharing a bed is close physical contact.</li>
+      <li>Nobody has named the virus, so <b>no exact percentage exists</b>. A rough estimate for the weekend as planned is low, around 1 in 10 or less. It is only an estimate.</li>
+      <li>The two lower-risk choices: see each other without the close contact, or move the weekend back a week.</li>
+    </ul>
+  </section>
+
+  <h2>What I know about my case</h2>
+  <div class="card">
+    <ul class="facts">
+      <li><b>What it is:</b> a chest cold (acute viral bronchitis).</li>
+      <li><b>When it started:</b> around Monday, Dec 28. Possibly a day or two earlier.</li>
+      <li><b>Fever:</b> none at any point.</li>
+      <li><b>Tests:</b> COVID negative. Flu A and flu B negative.</li>
+    </ul>
+  </div>
+  <div class="doc">
+    <p class="label">What my doctor told me</p>
+    <p>Most social interaction is okay, but no physical close contact.</p>
+  </div>
+  <p>That advice comes first. The weekend we planned, as planned, is the one thing it rules out.</p>
+
+  <h2>Day by day</h2>
+  <p class="note">Day 1 is the day symptoms started. Tap a start date to see how the picture shifts.</p>
+  <div class="toggle" role="group" aria-label="When symptoms started">
+    <button type="button" id="b-mon" aria-pressed="true">Started Mon, Dec 28</button>
+    <button type="button" id="b-sat" aria-pressed="false">Started Sat, Dec 26</button>
+  </div>
+  <div class="days" id="days">
+    <div class="day">
+      <div class="when">Fri, Jan 1<small data-d>Day 5</small></div>
+      <div><span class="tag t-hot" data-t>Still possible</span><p data-x>Inside the window when live virus is still found for the common cold viruses.</p></div>
+    </div>
+    <div class="day">
+      <div class="when">Sat, Jan 2<small data-d>Day 6</small></div>
+      <div><span class="tag t-hot" data-t>Still possible, fading</span><p data-x>Near the end of that window. In studies, most healthy adults stop shedding live virus around now.</p></div>
+    </div>
+    <div class="day">
+      <div class="when">Sun, Jan 3<small data-d>Day 7</small></div>
+      <div><span class="tag t-warm" data-t>Less likely</span><p data-x>Past the window for most cold viruses. RSV can run to day 8.</p></div>
+    </div>
+    <div class="day">
+      <div class="when">Mon, Jan 4<small data-d>Day 8</small></div>
+      <div><span class="tag t-cool" data-t>Least likely</span><p data-x>The outer edge of the usual range. Low, not zero.</p></div>
+    </div>
+  </div>
+  <p class="note">These labels are a reading of the sources below, not a measurement. They assume I keep getting better. If I am not improving, shift everything a step worse.</p>
+
+  <h2>So what is the chance?</h2>
+  <div class="card">
+    <p>No study covers this exact situation: an unnamed cold virus, starting on day 5, sharing a bed. Anyone who gives you one precise number is guessing.</p>
+    <p><b>A rough estimate for the weekend as planned:</b> somewhere between about 2 and 12 in 100 that you catch it, if I keep improving. Higher if I do not.</p>
+    <details>
+      <summary>How that estimate was made, and why it is shaky</summary>
+      <ul>
+        <li>Chance a close partner catches a cold over the whole illness: roughly 10% to 40%. A household study found 7% to 9% for looser contact, and a study of couples found about 40%.<sup><a href="#s8">8</a>,<a href="#s11">11</a></sup></li>
+        <li>Share of spread that happens after day 4: at most 20% to 30%, going by flu and COVID.<sup><a href="#s5">5</a></sup></li>
+        <li>Multiply the two and you get about 2% to 12%.</li>
+        <li>Why it is shaky: it borrows timing from viruses I tested negative for, the couples study is from 1976, and with RSV live virus was still found through day 5 or 6.<sup><a href="#s6">6</a></sup> If this is RSV, think top of the range or above.</li>
+      </ul>
+      <p class="note">This is arithmetic on other studies, not a result from any study. Read it as "low, not zero".</p>
+    </details>
+    <p><b>If you did catch it:</b> most likely a cold or a chest cold like mine. A rough week, and a cough that can hang on for 2 to 3 weeks.<sup><a href="#s13">13</a></sup></p>
+  </div>
+
+  <h2>Three ways to do this</h2>
+  <div class="card opt">
+    <span class="tag t-hot">Highest risk</span>
+    <h3>1. The weekend as planned</h3>
+    <p>Shared bed, kissing, close the whole time. This goes against what my doctor said. The risk is the estimate above, highest on Friday and Saturday.</p>
+  </div>
+  <div class="card opt">
+    <span class="tag t-warm">Lower risk</span>
+    <h3>2. Together, without the close contact</h3>
+    <p>Separate beds, fresh air, hand washing, no kissing or shared drinks until I am well. This matches my doctor's advice and CDC's extra precautions.<sup><a href="#s1">1</a></sup> Lower, not zero.</p>
+  </div>
+  <div class="card opt">
+    <span class="tag t-cool">Lowest risk</span>
+    <h3>3. Move it back a week</h3>
+    <p>By Friday, Jan 8 I would be on day 12 or later. That is past the time these viruses are usually found live in healthy adults.<sup><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a></sup> I might still have a cough, and that alone is not a sign of being contagious.</p>
+  </div>
+
+  <h2>What moves the risk</h2>
+  <div class="two">
+    <div class="card up">
+      <h3>Up</h3>
+      <ul>
+        <li>I am not clearly better by Friday. CDC ties being less contagious to symptoms improving.<sup><a href="#s2">2</a></sup></li>
+        <li>Lots of coughing, sneezing or a runny nose.</li>
+        <li>Many hours close together in a closed room, the same bed, kissing, shared drinks.</li>
+        <li>It started later than I think.</li>
+        <li>A new fever, or getting worse again. That would be a reason to call it off and check with a doctor.</li>
+      </ul>
+    </div>
+    <div class="card down">
+      <h3>Down</h3>
+      <ul>
+        <li>A full day or more of clearly feeling better.</li>
+        <li>Every extra day. Sunday is safer than Friday.</li>
+        <li>It started before Monday.</li>
+        <li>Separate beds, open windows or time outdoors, hand washing, no shared cups or towels, a mask when close.<sup><a href="#s1">1</a></sup></li>
+        <li>Waiting a week.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>It matters more if</h3>
+    <p>You, or anyone you will be around in the week after, is an older adult, a young child, pregnant, or has a weakened immune system. Those are among the groups CDC lists as more likely to get seriously ill from respiratory viruses.<sup><a href="#s16">16</a></sup> If so, waiting is the safer call.</p>
+  </div>
+  <div class="card">
+    <h3>Which kind of contact carries the most</h3>
+    <ul>
+      <li><b>Long hours at close range.</b> In the couples study, colds rarely spread without many hours together.<sup><a href="#s8">8</a></sup> A shared bed is exactly that.</li>
+      <li><b>Hands, then nose or eyes.</b> Cold virus was found on the hands of 40% of people with a cold.<sup><a href="#s7">7</a></sup></li>
+      <li><b>Kissing.</b> For rhinovirus alone it passed in only 1 of 13 tries.<sup><a href="#s9">9</a></sup> But CDC lists kissing as a way RSV spreads,<sup><a href="#s4">4</a></sup> so with an unnamed virus it does not count as safe.</li>
+      <li><b>A short visit is different.</b> In the same study, 2 to 3 hours of cards in a small room passed it to 0 of 9 people.<sup><a href="#s9">9</a></sup></li>
+    </ul>
+  </div>
+
+  <h2>What the research says</h2>
+
+  <div class="card">
+    <p class="num">80% by day 5</p>
+    <h3>Most spreading happens early</h3>
+    <p>For flu and COVID, where this is measured best, at least 80% of spread happens by the end of day 5 and more than 90% by the end of day 7.<sup><a href="#s5">5</a></sup> I tested negative for both. Cold viruses are measured less well, but the early pattern shows up there too: rhinovirus levels are highest in the first 2 days of symptoms.<sup><a href="#s7">7</a></sup></p>
+  </div>
+
+  <div class="card">
+    <p class="num">3 to 8 days</p>
+    <h3>How long the likely viruses stay catching</h3>
+    <ul>
+      <li><b>RSV:</b> usually contagious for 3 to 8 days.<sup><a href="#s4">4</a></sup> In healthy adults given RSV in a study, live virus lasted about 4 to 5 days on average, and nearly everyone was clear by day 6 after it first appeared.<sup><a href="#s6">6</a></sup></li>
+      <li><b>Rhinovirus (the common cold):</b> found from 1 day before to 6 days after symptoms start.<sup><a href="#s7">7</a></sup> In adults given a cold in a study, shedding lasted about 3 and a half days.<sup><a href="#s10">10</a></sup></li>
+      <li><b>Parainfluenza and human metapneumovirus:</b> CDC gives no day count. For parainfluenza it says people are most contagious early in the illness.<sup><a href="#s14">14</a></sup></li>
+    </ul>
+    <p class="note">In one household study, only 6% of infections in adults aged 18 to 49 were still detectable after a week.<sup><a href="#s11">11</a></sup></p>
+  </div>
+
+  <div class="card">
+    <p class="num">9 of 24 couples</p>
+    <h3>How often a partner catches it</h3>
+    <p>In a study of 24 couples, one partner was given a cold virus and they lived together through the whole cold. 9 of the other partners caught it, about 4 in 10.<sup><a href="#s7">7</a>,<a href="#s8">8</a></sup> It rarely spread unless the sick partner had a lot of virus, clear symptoms, and many hours together.<sup><a href="#s8">8</a></sup></p>
+    <p>That is the whole cold from day 1. We would start on day 5, after the peak.</p>
+    <p class="note">In ordinary households (all ages, mostly not bed partners), about 7 in 100 household members caught the virus each time someone had one.<sup><a href="#s11">11</a></sup></p>
+  </div>
+
+  <div class="card">
+    <h3>A leftover cough is not the same as contagious</h3>
+    <p>A chest cold cough usually lasts 2 to 3 weeks.<sup><a href="#s3">3</a>,<a href="#s13">13</a></sup> CDC says some symptoms, like a lingering cough, can last after a person stops being infectious.<sup><a href="#s2">2</a></sup> So if I am still coughing next week, that alone does not mean I can pass it on.</p>
+  </div>
+
+  <div class="card">
+    <h3>No fever helps, but it does not clear me</h3>
+    <p>CDC says people tend to be more infectious when they have a fever.<sup><a href="#s2">2</a></sup> But plenty of adults never get one: in a study of healthy adults with RSV, only 40% had a fever.<sup><a href="#s12">12</a></sup> So no fever lowers the odds. It does not make them zero.</p>
+  </div>
+
+  <h2>How this fits CDC's rule</h2>
+  <div class="card">
+    <p>CDC says you can go back to normal activities once you have had 24 hours of symptoms getting better overall and no fever. Then it asks for 5 more days of extra care around others: distance, masks, fresh air, hand washing.<sup><a href="#s1">1</a></sup></p>
+    <p>Even if I turned the corner today, those 5 days run through about Jan 5. <b>The whole weekend sits inside CDC's extra-care window.</b> CDC also says plainly that you may still be able to spread the virus even when you feel better.<sup><a href="#s1">1</a></sup></p>
+  </div>
+
+  <h2>What nobody knows</h2>
+  <div class="card">
+    <ul>
+      <li><b>Which virus it is.</b> My tests ruled out COVID and flu. They did not name what it is. More than 90% of chest colds in healthy adults are viral. A few are bacterial, which could change the timeline.<sup><a href="#s13">13</a></sup></li>
+      <li><b>The exact start date.</b> A day or two either way moves every label above.</li>
+      <li><b>Whether I am contagious on a given day.</b> Home tests for these viruses are not widely available.<sup><a href="#s2">2</a></sup></li>
+      <li><b>How sure the negative tests are.</b> No test is perfect. Rapid flu antigen tests, for example, catch only 50% to 70% of cases.<sup><a href="#s15">15</a></sup></li>
+      <li><b>Your own immunity</b> to whatever this is.</li>
+      <li><b>When my doctor would clear close contact.</b> That is the best question to ask, and the answer beats this page.</li>
+    </ul>
+  </div>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li id="s1">CDC. <a href="https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html">Preventing Spread of Respiratory Viruses When You're Sick</a>. Reviewed Aug 18, 2025.</li>
+    <li id="s2">CDC. <a href="https://archive.cdc.gov/www_cdc_gov/respiratory-viruses/guidance/faqs.html">Respiratory Virus Guidance Update: Frequently Asked Questions</a> (archived page).</li>
+    <li id="s3">CDC. <a href="https://www.cdc.gov/acute-bronchitis/about/index.html">Chest Cold (Acute Bronchitis) Basics</a>. Reviewed Dec 16, 2026.</li>
+    <li id="s4">CDC. <a href="https://www.cdc.gov/rsv/causes/index.html">How RSV Spreads</a>. Reviewed Feb 20, 2026.</li>
+    <li id="s5">CDC. <a href="https://www.cdc.gov/infection-control/hcp/healthcare-personnel-epidemiology-control/viral-respiratory-infections.html">Viral Respiratory Infections</a> (infection control guidance for healthcare staff).</li>
+    <li id="s6">DeVincenzo JP, et al. Viral load drives disease in humans experimentally infected with respiratory syncytial virus. Am J Respir Crit Care Med. 2010. <a href="https://doi.org/10.1164/rccm.201002-0221OC">doi:10.1164/rccm.201002-0221OC</a></li>
+    <li id="s7">Jacobs SE, et al. Human rhinoviruses. Clin Microbiol Rev. 2013. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3553670">Full text on PubMed Central</a></li>
+    <li id="s8">D'Alessio DJ, et al. Transmission of experimental rhinovirus colds in volunteer married couples. J Infect Dis. 1976. <a href="https://doi.org/10.1093/infdis/133.1.28">doi:10.1093/infdis/133.1.28</a></li>
+    <li id="s9">D'Alessio DJ, et al. Short-duration exposure and the transmission of rhinoviral colds. J Infect Dis. 1984. <a href="https://doi.org/10.1093/infdis/150.2.189">doi:10.1093/infdis/150.2.189</a></li>
+    <li id="s10">Winther B, et al. Decreased rhinovirus shedding after intranasal oxymetazoline application in adults with induced colds compared with intranasal saline. Am J Rhinol Allergy. 2010. <a href="https://doi.org/10.2500/ajra.2010.24.3491">doi:10.2500/ajra.2010.24.3491</a></li>
+    <li id="s11">Jarju S, et al. Incidence, shedding, and transmission of common respiratory viruses: data from a prospective, longitudinal, household cohort study in the Gambia. EBioMedicine. 2026. <a href="https://doi.org/10.1016/j.ebiom.2026.106554">doi:10.1016/j.ebiom.2026.106554</a></li>
+    <li id="s12">Hall CB, et al. Respiratory syncytial virus infections in previously healthy working adults. Clin Infect Dis. 2001. <a href="https://doi.org/10.1086/322657">doi:10.1086/322657</a></li>
+    <li id="s13">American Family Physician. <a href="https://www.aafp.org/afp/2025/0300/acute-bronchitis">Acute Bronchitis: Rapid Evidence Review</a>. 2025.</li>
+    <li id="s14">CDC. <a href="https://www.cdc.gov/parainfluenza/hcp/clinical-overview/index.html">Clinical Overview of Human Parainfluenza Viruses</a> and <a href="https://www.cdc.gov/human-metapneumovirus/about/index.html">About Human Metapneumovirus</a>.</li>
+    <li id="s15">CDC. <a href="https://www.cdc.gov/flu/hcp/testing-methods/clinician_guidance_ridt.html">Rapid Influenza Diagnostic Tests</a>. Reviewed June 22, 2026.</li>
+    <li id="s16">CDC. <a href="https://www.cdc.gov/respiratory-viruses/risk-factors/index.html">People at Increased Risk for Severe Respiratory Illnesses</a>. Reviewed Aug 18, 2025.</li>
+  </ol>
+  <p class="note">The journal studies (6 to 12) were found through PubMed.</p>
+
+  <footer>
+    <p>This page is information, not medical advice. My doctor's word comes first, and yours does for you. It was put together with help from an AI research assistant, and every number links to where it came from.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var sets = {
+    mon: [
+      ["Day 5", "t-hot", "Still possible", "Inside the window when live virus is still found for the common cold viruses."],
+      ["Day 6", "t-hot", "Still possible, fading", "Near the end of that window. In studies, most healthy adults stop shedding live virus around now."],
+      ["Day 7", "t-warm", "Less likely", "Past the window for most cold viruses. RSV can run to day 8."],
+      ["Day 8", "t-cool", "Least likely", "The outer edge of the usual range. Low, not zero."]
+    ],
+    sat: [
+      ["Day 7", "t-warm", "Less likely", "Past the window for most cold viruses. RSV can run to day 8."],
+      ["Day 8", "t-cool", "Least likely", "The outer edge of the usual range. Low, not zero."],
+      ["Day 9", "t-cold", "Unlikely", "Past the usual range for the common culprits in healthy adults."],
+      ["Day 10", "t-cold", "Unlikely", "By now most mildly ill adults have stopped shedding, even with flu or COVID."]
+    ]
+  };
+  var rows = document.querySelectorAll("#days .day");
+  var bm = document.getElementById("b-mon"), bs = document.getElementById("b-sat");
+  function show(key) {
+    sets[key].forEach(function (s, i) {
+      var r = rows[i];
+      r.querySelector("[data-d]").textContent = s[0];
+      var t = r.querySelector("[data-t]");
+      t.className = "tag " + s[1];
+      t.textContent = s[2];
+      r.querySelector("[data-x]").textContent = s[3];
+    });
+    bm.setAttribute("aria-pressed", key === "mon" ? "true" : "false");
+    bs.setAttribute("aria-pressed", key === "sat" ? "true" : "false");
+  }
+  bm.addEventListener("click", function () { show("mon"); });
+  bs.addEventListener("click", function () { show("sat"); });
+})();
+</script>
+</body>
+</html>
