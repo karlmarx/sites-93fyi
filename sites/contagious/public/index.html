@@ -88,16 +88,16 @@
 </head>
 <body>
 <main>
-  <p class="kicker">Written Thu, Dec 31, 2026 · for Fri, Jan 1 to Mon, Jan 4</p>
+  <p class="kicker">Updated Thu, Dec 31, 2026, afternoon · for Fri, Jan 1 to Mon, Jan 4</p>
   <h1>Am I still contagious this weekend?</h1>
   <p class="lede">We planned Friday to Monday together, and I'm sick. Here is everything I know, checked against the research, so you can decide with the full picture.</p>
 
   <section class="card answer" aria-labelledby="short">
     <p class="label" id="short">The short answer</p>
-    <p class="big">I could still be contagious, most of all on Friday and Saturday. The chance falls each day, but it is not zero by Monday.</p>
+    <p class="big">I am probably past the most contagious stretch, but I can't be sure. By Friday it will be 8 days since my first symptoms. The chance is low and falling, not zero.</p>
     <ul>
       <li>My doctor said most social time is okay, but <b>no close physical contact</b>. A weekend sharing a bed is close physical contact.</li>
-      <li>Nobody has named the virus, so <b>no exact percentage exists</b>. A rough estimate for the weekend as planned is low, around 1 in 10 or less. It is only an estimate.</li>
+      <li>Nobody has named the virus, so <b>no exact percentage exists</b>. A rough estimate for the weekend as planned is about 4 in 100 or less. If what hit me on Monday was a second, newer bug, it is more like 3 to 12 in 100.</li>
       <li>The two lower-risk choices: see each other without the close contact, or move the weekend back a week.</li>
     </ul>
   </section>
@@ -106,7 +106,8 @@
   <div class="card">
     <ul class="facts">
       <li><b>What it is:</b> a chest cold (acute viral bronchitis).</li>
-      <li><b>When it started:</b> around Monday, Dec 28. Possibly a day or two earlier.</li>
+      <li><b>First symptoms:</b> Thursday, Dec 24.</li>
+      <li><b>The chest cold:</b> from around Monday, Dec 28.</li>
       <li><b>Fever:</b> none at any point.</li>
       <li><b>Tests:</b> COVID negative. Flu A and flu B negative.</li>
     </ul>
@@ -115,45 +116,56 @@
     <p class="label">What my doctor told me</p>
     <p>Most social interaction is okay, but no physical close contact.</p>
   </div>
-  <p>That advice comes first. The weekend we planned, as planned, is the one thing it rules out.</p>
+  <p>That advice comes first. The weekend we planned, as planned, is the one thing it rules out. The earlier start date does not change that unless my doctor says so.</p>
 
   <h2>Day by day</h2>
-  <p class="note">Day 1 is the day symptoms started. Tap a start date to see how the picture shifts.</p>
-  <div class="toggle" role="group" aria-label="When symptoms started">
-    <button type="button" id="b-mon" aria-pressed="true">Started Mon, Dec 28</button>
-    <button type="button" id="b-sat" aria-pressed="false">Started Sat, Dec 26</button>
+  <p class="note">Counted in days since my first symptoms. Tap Monday to see the picture if the chest cold was a separate, newer bug.</p>
+  <div class="toggle" role="group" aria-label="Which start date to count from">
+    <button type="button" id="b-thu" aria-pressed="true">From Thu, Dec 24</button>
+    <button type="button" id="b-mon" aria-pressed="false">From Mon, Dec 28</button>
   </div>
   <div class="days" id="days">
     <div class="day">
-      <div class="when">Fri, Jan 1<small data-d>Day 5</small></div>
-      <div><span class="tag t-hot" data-t>Still possible</span><p data-x>Inside the window when live virus is still found for the common cold viruses.</p></div>
+      <div class="when">Fri, Jan 1<small data-d>8 days in</small></div>
+      <div><span class="tag t-warm" data-t>Less likely</span><p data-x>Past the range found for the common cold virus. The last day of CDC's usual range for RSV.</p></div>
     </div>
     <div class="day">
-      <div class="when">Sat, Jan 2<small data-d>Day 6</small></div>
-      <div><span class="tag t-hot" data-t>Still possible, fading</span><p data-x>Near the end of that window. In studies, most healthy adults stop shedding live virus around now.</p></div>
+      <div class="when">Sat, Jan 2<small data-d>9 days in</small></div>
+      <div><span class="tag t-cool" data-t>Unlikely</span><p data-x>Past the usual range for both. Some people run longer.</p></div>
     </div>
     <div class="day">
-      <div class="when">Sun, Jan 3<small data-d>Day 7</small></div>
-      <div><span class="tag t-warm" data-t>Less likely</span><p data-x>Past the window for most cold viruses. RSV can run to day 8.</p></div>
+      <div class="when">Sun, Jan 3<small data-d>10 days in</small></div>
+      <div><span class="tag t-cool" data-t>Unlikely</span><p data-x>Most mildly ill adults have stopped shedding by now, even with flu or COVID.</p></div>
     </div>
     <div class="day">
-      <div class="when">Mon, Jan 4<small data-d>Day 8</small></div>
-      <div><span class="tag t-cool" data-t>Least likely</span><p data-x>The outer edge of the usual range. Low, not zero.</p></div>
+      <div class="when">Mon, Jan 4<small data-d>11 days in</small></div>
+      <div><span class="tag t-cold" data-t>Least likely</span><p data-x>Past every usual range on this page. A small share of people still run longer.</p></div>
     </div>
   </div>
   <p class="note">These labels are a reading of the sources below, not a measurement. They assume I keep getting better. If I am not improving, shift everything a step worse.</p>
 
+  <div class="card">
+    <h3>Why Monday still matters</h3>
+    <p>I first felt sick on Thursday, and the chest cold came on around Monday. That could be one illness moving into my chest, or a second bug on top of the first. Nothing I have can tell them apart. If it is one illness, count from Thursday. If it is two, count from Monday.</p>
+  </div>
+
   <h2>So what is the chance?</h2>
   <div class="card">
-    <p>No study covers this exact situation: an unnamed cold virus, starting on day 5, sharing a bed. Anyone who gives you one precise number is guessing.</p>
-    <p><b>A rough estimate for the weekend as planned:</b> somewhere between about 2 and 12 in 100 that you catch it, if I keep improving. Higher if I do not.</p>
+    <p>No study covers this exact situation: an unnamed cold virus, more than a week in, sharing a bed. Anyone who gives you one precise number is guessing.</p>
+    <p><b>A rough estimate for the weekend as planned, if I keep improving:</b></p>
+    <ul>
+      <li><b>One illness since Thursday:</b> about 4 in 100 or less that you catch it.</li>
+      <li><b>A second bug since Monday:</b> about 3 to 12 in 100.</li>
+    </ul>
+    <p>Higher if I am not improving.</p>
     <details>
       <summary>How that estimate was made, and why it is shaky</summary>
       <ul>
         <li>Chance a close partner catches a cold over the whole illness: roughly 10% to 40%. A household study found 7% to 9% for looser contact, and a study of couples found about 40%.<sup><a href="#s8">8</a>,<a href="#s11">11</a></sup></li>
-        <li>Share of spread that happens after day 4: at most 20% to 30%, going by flu and COVID.<sup><a href="#s5">5</a></sup></li>
-        <li>Multiply the two and you get about 2% to 12%.</li>
-        <li>Why it is shaky: it borrows timing from viruses I tested negative for, the couples study is from 1976, and with RSV live virus was still found through day 5 or 6.<sup><a href="#s6">6</a></sup> If this is RSV, think top of the range or above.</li>
+        <li>Share of spread still to come, going by flu and COVID: less than 10% after day 7, and at most 30% after day 3.<sup><a href="#s5">5</a></sup> Friday is day 8 counted from Thursday, and day 4 counted from Monday.</li>
+        <li>From Thursday: 10% to 40%, times 10%, gives 1% to 4% at most.</li>
+        <li>From Monday: 10% to 40%, times 30%, gives 3% to 12%.</li>
+        <li>Why it is shaky: it borrows timing from viruses I tested negative for, the couples study is from 1976, and some people stay contagious longer than usual. If this is RSV, think top of the range or above.</li>
       </ul>
       <p class="note">This is arithmetic on other studies, not a result from any study. Read it as "low, not zero".</p>
     </details>
@@ -164,7 +176,7 @@
   <div class="card opt">
     <span class="tag t-hot">Highest risk</span>
     <h3>1. The weekend as planned</h3>
-    <p>Shared bed, kissing, close the whole time. This goes against what my doctor said. The risk is the estimate above, highest on Friday and Saturday.</p>
+    <p>Shared bed, kissing, close the whole time. This goes against what my doctor said. The risk is the estimate above, highest on Friday.</p>
   </div>
   <div class="card opt">
     <span class="tag t-warm">Lower risk</span>
@@ -174,7 +186,7 @@
   <div class="card opt">
     <span class="tag t-cool">Lowest risk</span>
     <h3>3. Move it back a week</h3>
-    <p>By Friday, Jan 8 I would be on day 12 or later. That is past the time these viruses are usually found live in healthy adults.<sup><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a></sup> I might still have a cough, and that alone is not a sign of being contagious.</p>
+    <p>By Friday, Jan 8 it would be 15 days since Thursday and 11 since Monday. That is past the time these viruses are usually found live in healthy adults.<sup><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a></sup> I might still have a cough, and that alone is not a sign of being contagious.</p>
   </div>
 
   <h2>What moves the risk</h2>
@@ -185,7 +197,7 @@
         <li>I am not clearly better by Friday. CDC ties being less contagious to symptoms improving.<sup><a href="#s2">2</a></sup></li>
         <li>Lots of coughing, sneezing or a runny nose.</li>
         <li>Many hours close together in a closed room, the same bed, kissing, shared drinks.</li>
-        <li>It started later than I think.</li>
+        <li>Monday was a second, newer bug.</li>
         <li>A new fever, or getting worse again. That would be a reason to call it off and check with a doctor.</li>
       </ul>
     </div>
@@ -194,7 +206,7 @@
       <ul>
         <li>A full day or more of clearly feeling better.</li>
         <li>Every extra day. Sunday is safer than Friday.</li>
-        <li>It started before Monday.</li>
+        <li>Thursday and Monday are the same illness.</li>
         <li>Separate beds, open windows or time outdoors, hand washing, no shared cups or towels, a mask when close.<sup><a href="#s1">1</a></sup></li>
         <li>Waiting a week.</li>
       </ul>
@@ -237,7 +249,7 @@
     <p class="num">9 of 24 couples</p>
     <h3>How often a partner catches it</h3>
     <p>In a study of 24 couples, one partner was given a cold virus and they lived together through the whole cold. 9 of the other partners caught it, about 4 in 10.<sup><a href="#s7">7</a>,<a href="#s8">8</a></sup> It rarely spread unless the sick partner had a lot of virus, clear symptoms, and many hours together.<sup><a href="#s8">8</a></sup></p>
-    <p>That is the whole cold from day 1. We would start on day 5, after the peak.</p>
+    <p>That is the whole cold from day 1. We would start 8 days after my first symptoms, or 4 days after the chest cold began.</p>
     <p class="note">In ordinary households (all ages, mostly not bed partners), about 7 in 100 household members caught the virus each time someone had one.<sup><a href="#s11">11</a></sup></p>
   </div>
 
@@ -254,18 +266,24 @@
   <h2>How this fits CDC's rule</h2>
   <div class="card">
     <p>CDC says you can go back to normal activities once you have had 24 hours of symptoms getting better overall and no fever. Then it asks for 5 more days of extra care around others: distance, masks, fresh air, hand washing.<sup><a href="#s1">1</a></sup></p>
-    <p>Even if I turned the corner today, those 5 days run through about Jan 5. <b>The whole weekend sits inside CDC's extra-care window.</b> CDC also says plainly that you may still be able to spread the virus even when you feel better.<sup><a href="#s1">1</a></sup></p>
+    <p><b>That clock starts when I began getting better, not at the first symptom.</b> So first feeling sick on Thursday does not shorten it:</p>
+    <ul>
+      <li>If I started improving on Tuesday, Dec 29, the extra care runs through about Sunday, Jan 3.</li>
+      <li>If I started improving today, it runs through about Tuesday, Jan 5, the whole weekend.</li>
+      <li>If I am not improving yet, it has not started.</li>
+    </ul>
+    <p>CDC also says plainly that you may still be able to spread the virus even when you feel better.<sup><a href="#s1">1</a></sup></p>
   </div>
 
   <h2>What nobody knows</h2>
   <div class="card">
     <ul>
-      <li><b>Which virus it is.</b> My tests ruled out COVID and flu. They did not name what it is. More than 90% of chest colds in healthy adults are viral. A few are bacterial, which could change the timeline.<sup><a href="#s13">13</a></sup></li>
-      <li><b>The exact start date.</b> A day or two either way moves every label above.</li>
+      <li><b>Which virus it is.</b> My tests were negative for COVID and flu. They did not name what it is. More than 90% of chest colds in healthy adults are viral. A few are bacterial, which could change the timeline.<sup><a href="#s13">13</a></sup></li>
+      <li><b>Whether Thursday and Monday are one illness or two.</b> That moves every label above.</li>
       <li><b>Whether I am contagious on a given day.</b> Home tests for these viruses are not widely available.<sup><a href="#s2">2</a></sup></li>
       <li><b>How sure the negative tests are.</b> No test is perfect. Rapid flu antigen tests, for example, catch only 50% to 70% of cases.<sup><a href="#s15">15</a></sup></li>
       <li><b>Your own immunity</b> to whatever this is.</li>
-      <li><b>When my doctor would clear close contact.</b> That is the best question to ask, and the answer beats this page.</li>
+      <li><b>When my doctor would clear close contact,</b> given that I first felt sick on Thursday. That is the best question to ask, and the answer beats this page.</li>
     </ul>
   </div>
 
@@ -297,21 +315,61 @@
 <script>
 (function () {
   var sets = {
-    mon: [
-      ["Day 5", "t-hot", "Still possible", "Inside the window when live virus is still found for the common cold viruses."],
-      ["Day 6", "t-hot", "Still possible, fading", "Near the end of that window. In studies, most healthy adults stop shedding live virus around now."],
-      ["Day 7", "t-warm", "Less likely", "Past the window for most cold viruses. RSV can run to day 8."],
-      ["Day 8", "t-cool", "Least likely", "The outer edge of the usual range. Low, not zero."]
+    "thu": [
+      [
+        "8 days in",
+        "t-warm",
+        "Less likely",
+        "Past the range found for the common cold virus. The last day of CDC's usual range for RSV."
+      ],
+      [
+        "9 days in",
+        "t-cool",
+        "Unlikely",
+        "Past the usual range for both. Some people run longer."
+      ],
+      [
+        "10 days in",
+        "t-cool",
+        "Unlikely",
+        "Most mildly ill adults have stopped shedding by now, even with flu or COVID."
+      ],
+      [
+        "11 days in",
+        "t-cold",
+        "Least likely",
+        "Past every usual range on this page. A small share of people still run longer."
+      ]
     ],
-    sat: [
-      ["Day 7", "t-warm", "Less likely", "Past the window for most cold viruses. RSV can run to day 8."],
-      ["Day 8", "t-cool", "Least likely", "The outer edge of the usual range. Low, not zero."],
-      ["Day 9", "t-cold", "Unlikely", "Past the usual range for the common culprits in healthy adults."],
-      ["Day 10", "t-cold", "Unlikely", "By now most mildly ill adults have stopped shedding, even with flu or COVID."]
+    "mon": [
+      [
+        "4 days in",
+        "t-hot",
+        "Still possible",
+        "Inside the window when live virus is still found for these viruses."
+      ],
+      [
+        "5 days in",
+        "t-hot",
+        "Still possible",
+        "Still inside it. Live RSV lasted about 4 to 5 days on average in a study of healthy adults."
+      ],
+      [
+        "6 days in",
+        "t-warm",
+        "Still possible, fading",
+        "The last day the common cold virus is usually found. RSV can run to 8 days."
+      ],
+      [
+        "7 days in",
+        "t-warm",
+        "Less likely",
+        "Past the usual range for the common cold virus, still inside the one for RSV."
+      ]
     ]
   };
   var rows = document.querySelectorAll("#days .day");
-  var bm = document.getElementById("b-mon"), bs = document.getElementById("b-sat");
+  var bt = document.getElementById("b-thu"), bm = document.getElementById("b-mon");
   function show(key) {
     sets[key].forEach(function (s, i) {
       var r = rows[i];
@@ -321,11 +379,11 @@
       t.textContent = s[2];
       r.querySelector("[data-x]").textContent = s[3];
     });
+    bt.setAttribute("aria-pressed", key === "thu" ? "true" : "false");
     bm.setAttribute("aria-pressed", key === "mon" ? "true" : "false");
-    bs.setAttribute("aria-pressed", key === "sat" ? "true" : "false");
   }
+  bt.addEventListener("click", function () { show("thu"); });
   bm.addEventListener("click", function () { show("mon"); });
-  bs.addEventListener("click", function () { show("sat"); });
 })();
 </script>
 </body>
