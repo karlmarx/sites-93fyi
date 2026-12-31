@@ -51,9 +51,6 @@
   .facts li { padding: 8px 0; border-top: 1px solid var(--line); margin: 0; }
   .facts li:first-child { border-top: 0; padding-top: 0; }
   .facts li:last-child { padding-bottom: 0; }
-  .doc { margin: 0 0 12px; padding: 12px 14px; border-left: 4px solid var(--warn); background: var(--warn-bg); border-radius: 0 10px 10px 0; }
-  .doc .label { color: var(--warn); }
-  .doc p { font-size: 18px; font-weight: 600; margin: 0; }
   .toggle { display: flex; gap: 8px; margin: 0 0 12px; }
   .toggle button {
     flex: 1; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line);
@@ -94,11 +91,12 @@
 
   <section class="card answer" aria-labelledby="short">
     <p class="label" id="short">The short answer</p>
-    <p class="big">I am probably past the most contagious stretch, but I can't be sure. By Friday it will be 8 days since my first symptoms. The chance is low and falling, not zero.</p>
+    <p class="big">Viral bronchitis is usually contagious for a few days to a week. By Friday it will be 8 days since my first symptoms, so I should be just past that. Low risk, not no risk.</p>
     <ul>
-      <li>My doctor said most social time is okay, but <b>no close physical contact</b>. A weekend sharing a bed is close physical contact.</li>
+      <li>That window comes from Cleveland Clinic, WebMD and GoodRx.<sup><a href="#s17">17</a>,<a href="#s18">18</a>,<a href="#s19">19</a></sup> Healthline says it can be a week or longer.<sup><a href="#s20">20</a></sup></li>
       <li>Nobody has named the virus, so <b>no exact percentage exists</b>. A rough estimate for the weekend as planned is about 4 in 100 or less. If what hit me on Monday was a second, newer bug, it is more like 3 to 12 in 100.</li>
       <li>The two lower-risk choices: see each other without the close contact, or move the weekend back a week.</li>
+      <li>My doctor said no close physical contact for a few days, going by a Monday start. My symptoms actually began on Dec 24.</li>
     </ul>
   </section>
 
@@ -113,12 +111,6 @@
       <li><b>Tests:</b> COVID negative. Flu A and flu B negative.</li>
     </ul>
   </div>
-  <div class="doc">
-    <p class="label">What my doctor told me</p>
-    <p>Most social interaction is okay, but no physical close contact.</p>
-  </div>
-  <p>That advice comes first. The weekend we planned, as planned, is the one thing it rules out. The earlier start date does not change that unless my doctor says so.</p>
-
   <h2>Day by day</h2>
   <p class="note">Counted in days since my first symptoms. Tap Monday to see the picture if the chest cold was a separate, newer bug.</p>
   <div class="toggle" role="group" aria-label="Which start date to count from">
@@ -128,11 +120,11 @@
   <div class="days" id="days">
     <div class="day">
       <div class="when">Fri, Jan 1<small data-d>8 days in</small></div>
-      <div><span class="tag t-warm" data-t>Less likely</span><p data-x>Past the range found for the common cold virus. The last day of CDC's usual range for RSV.</p></div>
+      <div><span class="tag t-warm" data-t>Less likely</span><p data-x>Just past the usual week. Also the last day of CDC's usual range for RSV.</p></div>
     </div>
     <div class="day">
       <div class="when">Sat, Jan 2<small data-d>9 days in</small></div>
-      <div><span class="tag t-cool" data-t>Unlikely</span><p data-x>Past the usual range for both. Some people run longer.</p></div>
+      <div><span class="tag t-cool" data-t>Unlikely</span><p data-x>Past the usual week and past the RSV range. Some people run longer.</p></div>
     </div>
     <div class="day">
       <div class="when">Sun, Jan 3<small data-d>10 days in</small></div>
@@ -177,12 +169,12 @@
   <div class="card opt">
     <span class="tag t-hot">Highest risk</span>
     <h3>1. The weekend as planned</h3>
-    <p>Shared bed, kissing, close the whole time. This goes against what my doctor said. The risk is the estimate above, highest on Friday.</p>
+    <p>Shared bed, kissing, close the whole time. The risk is the estimate above, highest on Friday.</p>
   </div>
   <div class="card opt">
     <span class="tag t-warm">Lower risk</span>
     <h3>2. Together, without the close contact</h3>
-    <p>Separate beds, fresh air, hand washing, no kissing or shared drinks until I am well. This matches my doctor's advice and CDC's extra precautions.<sup><a href="#s1">1</a></sup> Lower, not zero.</p>
+    <p>Separate beds, fresh air, hand washing, no kissing or shared drinks until I am well. This matches CDC's extra precautions.<sup><a href="#s1">1</a></sup> Lower, not zero.</p>
   </div>
   <div class="card opt">
     <span class="tag t-cool">Lowest risk</span>
@@ -228,6 +220,17 @@
   </div>
 
   <h2>What the research says</h2>
+
+  <div class="card">
+    <p class="num">A few days to a week</p>
+    <h3>How long viral bronchitis is contagious</h3>
+    <ul>
+      <li><b>Cleveland Clinic:</b> a few days to a week.<sup><a href="#s17">17</a></sup></li>
+      <li><b>WebMD:</b> a few days, possibly as long as a week. It also says to assume you could spread it while you still have cold symptoms.<sup><a href="#s18">18</a></sup></li>
+      <li><b>GoodRx:</b> a couple of days to generally a week. Longer for some people with weak immune systems or other conditions.<sup><a href="#s19">19</a></sup></li>
+      <li><b>Healthline:</b> a week or longer when a virus caused it.<sup><a href="#s20">20</a></sup></li>
+    </ul>
+  </div>
 
   <div class="card">
     <p class="num">80% by day 5</p>
@@ -279,7 +282,6 @@
       <li><b>Whether I am contagious on a given day.</b> Home tests for these viruses are not widely available.<sup><a href="#s2">2</a></sup></li>
       <li><b>How sure the negative tests are.</b> No test is perfect. Rapid flu antigen tests, for example, catch only 50% to 70% of cases.<sup><a href="#s15">15</a></sup></li>
       <li><b>Your own immunity</b> to whatever this is.</li>
-      <li><b>When my doctor would clear close contact,</b> given that I first felt sick on Thursday. That is the best question to ask, and the answer beats this page.</li>
     </ul>
   </div>
 
@@ -301,11 +303,15 @@
     <li id="s14">CDC. <a href="https://www.cdc.gov/parainfluenza/hcp/clinical-overview/index.html">Clinical Overview of Human Parainfluenza Viruses</a> and <a href="https://www.cdc.gov/human-metapneumovirus/about/index.html">About Human Metapneumovirus</a>.</li>
     <li id="s15">CDC. <a href="https://www.cdc.gov/flu/hcp/testing-methods/clinician_guidance_ridt.html">Rapid Influenza Diagnostic Tests</a>. Reviewed June 22, 2026.</li>
     <li id="s16">CDC. <a href="https://www.cdc.gov/respiratory-viruses/risk-factors/index.html">People at Increased Risk for Severe Respiratory Illnesses</a>. Reviewed Aug 18, 2025.</li>
+    <li id="s17">Cleveland Clinic. <a href="https://my.clevelandclinic.org/health/diseases/3993-bronchitis">Bronchitis</a>. Updated Sept 8, 2022.</li>
+    <li id="s18">WebMD. <a href="https://www.webmd.com/lung/is-bronchitis-contagious">Is Bronchitis Contagious?</a> Reviewed June 29, 2025.</li>
+    <li id="s19">GoodRx. <a href="https://www.goodrx.com/conditions/lower-respiratory-infection/how-long-is-bronchitis-contagious">How Long Is Bronchitis Contagious?</a></li>
+    <li id="s20">Healthline. <a href="https://www.healthline.com/health/how-long-is-bronchitis-contagious">How Long Is Bronchitis Contagious?</a> July 19, 2023.</li>
   </ol>
   <p class="note">The journal studies (6 to 12) were found through PubMed.</p>
 
   <footer>
-    <p>This page is information, not medical advice. My doctor's word comes first, and yours does for you. It was put together with help from an AI research assistant, and every number links to where it came from.</p>
+    <p>This page is information, not medical advice. It is built from published sources, not from an exam of my case. It was put together with help from an AI research assistant, and every number links to where it came from.</p>
   </footer>
 </main>
 <script>
@@ -316,13 +322,13 @@
         "8 days in",
         "t-warm",
         "Less likely",
-        "Past the range found for the common cold virus. The last day of CDC's usual range for RSV."
+        "Just past the usual week. Also the last day of CDC's usual range for RSV."
       ],
       [
         "9 days in",
         "t-cool",
         "Unlikely",
-        "Past the usual range for both. Some people run longer."
+        "Past the usual week and past the RSV range. Some people run longer."
       ],
       [
         "10 days in",
@@ -360,7 +366,7 @@
         "7 days in",
         "t-warm",
         "Less likely",
-        "Past the usual range for the common cold virus, still inside the one for RSV."
+        "The end of the usual week. Still inside the range for RSV."
       ]
     ]
   };
